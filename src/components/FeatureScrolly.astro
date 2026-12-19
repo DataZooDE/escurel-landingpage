@@ -1,98 +1,98 @@
 ---
 /**
- * FeatureScrolly — 4-step sticky scrollytelling stage ("How Escurel Works")
- * explaining how Escurel extends standard Markdown skills into typed,
- * governed organisational memory that genuinely self-learns:
- *   01 Extending the Skill (Standard Skill vs Escurel Skill comparison card)
- *   02 Scaling to Organisational Knowledge (Pure Figure 2 SVG, 700x356)
- *   03 Files, Sync & Live ERP (3-column in-place flow)
- *   04 Why It Self-Learns So Much Faster (4-step 2x2 Self-Learning Flywheel)
+ * FeatureScrolly — Full-viewport pinned 4-step scrollytelling stage ("How Escurel Works")
+ * matching Nidorel's monumental pinned runway architecture:
+ *   01 Beyond prompt-only skills (Standard Skill vs Escurel Skill comparison)
+ *   02 Self-driven via the inbox (Animated 740x400 Figure 2 Knowledge Model SVG)
+ *   03 Real-time APIs & databases (Animated 3-column in-place connector architecture)
+ *   04 Built to self-learn faster (Animated 2x2 double-loop self-learning flywheel)
  *
- * Zero duplicate DOM IDs: each visual panel node renders once inside the desktop
- * sticky stage and is re-slotted inline inside its step on mobile (<= 58rem).
+ * Zero duplicate DOM IDs: each visual node renders once inside the desktop sticky stage
+ * and is re-slotted inline inside its step on mobile (<= 58rem).
  */
-interface StepLink {
-  label: string;
-  href: string;
-}
-
 interface ScrollyStep {
   num: string;
   tag: string;
   title: string;
   body: string;
-  links: StepLink[];
+  linkLabel: string;
+  linkHref: string;
 }
 
 const steps: ScrollyStep[] = [
   {
-    num: "01",
+    num: "1",
     tag: "EXTENDING THE SKILL",
-    title: "Beyond prompt-only skills.",
-    body: "Standard skills are static prompt files — blind to company state. Escurel extends the same Markdown skill so it captures your processes, declares linked instances, drives follow-up cascades, and evaluates itself.",
-    links: [{ label: "Skills & instances →", href: "/model/skills-and-instances/" }],
+    title: "Beyond prompt-only skills",
+    body: "Standard skills only hold static prompts. Escurel adds typed fields, owner approval, follow-ups, and evals — inside the same plain Markdown file.",
+    linkLabel: "Skills & instances →",
+    linkHref: "/model/skills-and-instances/",
   },
   {
-    num: "02",
+    num: "2",
     tag: "SELF-DRIVEN VIA THE INBOX",
-    title: "Interconnected instances driven by events.",
-    body: "Drop an event into the inbox and a skill-guided agent updates every linked instance, pauses for owner approval, and emits follow-on events — turning one input into a self-driven cascade of actions.",
-    links: [{ label: "Review & approval →", href: "/model/review-and-loops/" }],
+    title: "Self-driven via the inbox",
+    body: "Drop an event in the inbox. Skill-guided agents update linked instances, pause for owner approval, and emit follow-on cascades automatically.",
+    linkLabel: "Review & approval →",
+    linkHref: "/model/review-and-loops/",
   },
   {
-    num: "03",
+    num: "3",
     tag: "REAL-TIME CONNECTORS & SYNC",
-    title: "Real-time databases, APIs, and plain files.",
-    body: "Connectors read live transactional APIs, SQL databases, and SAP in real time alongside your Markdown and PDFs — so every linked instance reflects current truth without stale copies.",
-    links: [
-      { label: "Sync guide →", href: "/guides/workspaces-and-sync/" },
-      { label: "Live integrations", href: "/deploy/integrations/" },
-    ],
+    title: "Real-time APIs & databases",
+    body: "Connectors read live SQL, SAP, and transactional APIs alongside plain files — so linked instances always operate on real-time truth.",
+    linkLabel: "Live integrations →",
+    linkHref: "/deploy/integrations/",
   },
   {
-    num: "04",
-    tag: "WHY IT SELF-LEARNS SO MUCH FASTER",
-    title: "Typed skills unlock real self-learning.",
-    body: "Prompt files can't learn because nothing measures them. Typed skills tie every run, fix, and KPI to one contract — testing upgrades owners publish to every AI tool.",
-    links: [{ label: "How the three loops work →", href: "/start/why-loops/" }],
+    num: "4",
+    tag: "SELF-LEARNING FLYWHEEL",
+    title: "Built to self-learn faster",
+    body: "Typed skills tie every trace, correction, and KPI to one versioned contract — owners approve tested upgrades once for every AI tool.",
+    linkLabel: "How the three loops work →",
+    linkHref: "/start/why-loops/",
   },
 ];
 ---
 
 <section
-  class="fs-section not-content"
+  class="fs-runway not-content"
   aria-labelledby="fs-heading"
   data-fs-root
   data-active-step="0"
 >
-  <div class="fs-inner">
-    <header class="fs-header">
-      <p class="fs-eyebrow" data-fs-eyebrow>HOW ESCUREL WORKS · 01 OF 04</p>
-      <h2 id="fs-heading" class="fs-heading">
-        Extend the skills you already use <br class="fs-heading-br" />
-        <em>into learning organisational memory.</em>
-      </h2>
-      <p class="fs-intro">
-        Plain skills only hold prompts. Typed skills scale knowledge and self-learn.
-      </p>
-    </header>
+  <div class="fs-viewport" data-fs-viewport>
+    <!-- Continuous scroll-linked hairline along top edge of pinned viewport -->
+    <div class="fs-top-progress" aria-hidden="true">
+      <div class="fs-top-progress-fill" data-fs-progress style="width: 0%;"></div>
+    </div>
 
-    <div class="fs-layout">
-      <!-- Left column: Numbered vertical scroll rail -->
-      <div class="fs-rail" role="list" aria-label="How Escurel extends skills">
-        {steps.map((step, idx) => (
-          <article
-            role="listitem"
-            class={`fs-step${idx === 0 ? " is-active" : ""}`}
-            data-fs-step={idx}
-            data-step-num={step.num}
-            data-step-tag={step.tag}
-          >
-            <div class="fs-step-marker" aria-hidden="true">
-              <span class="fs-step-circle">{idx + 1}</span>
-            </div>
+    <!-- Ambient light layer (clipped separately so sticky is never broken) -->
+    <div class="fs-ambient" aria-hidden="true">
+      <span class="fs-glow fs-glow--stage"></span>
+      <span class="fs-glow fs-glow--corner"></span>
+    </div>
 
-            <div class="fs-step-content">
+    <div class="fs-inner">
+      <!-- LEFT COLUMN (~37%): Monumental pinned heading + ultra-clean accordion -->
+      <div class="fs-copy-col">
+        <header class="fs-header">
+          <p class="fs-eyebrow" data-fs-eyebrow>HOW ESCUREL WORKS · 1 OF 4</p>
+          <h2 id="fs-heading" class="fs-heading">
+            Extend plain <em>skills</em><br />
+            into <em>living</em> memory.
+          </h2>
+        </header>
+
+        <div class="fs-accordion" role="list" aria-label="How Escurel extends skills">
+          {steps.map((step, idx) => (
+            <article
+              role="listitem"
+              class={`fs-step${idx === 0 ? " is-active" : ""}`}
+              data-fs-step={idx}
+              data-step-num={step.num}
+              data-step-tag={step.tag}
+            >
               <button
                 type="button"
                 class="fs-step-trigger"
@@ -100,615 +100,692 @@ const steps: ScrollyStep[] = [
                 aria-controls={`fs-panel-${idx}`}
                 data-fs-trigger={idx}
               >
-                <span class="fs-step-meta">{step.num} · {step.tag}</span>
+                <span class="fs-step-circle" aria-hidden="true">{step.num}</span>
                 <span class="fs-step-title">{step.title}</span>
               </button>
 
-              <div class="fs-step-body">
-                <p class="fs-step-copy">{step.body}</p>
-                <nav class="fs-step-links" aria-label={`${step.tag} documentation`}>
-                  {step.links.map((link) => (
-                    <a href={link.href}>{link.label}</a>
-                  ))}
-                </nav>
+              <div class="fs-step-collapse">
+                <div class="fs-step-collapse-inner">
+                  <p class="fs-step-copy">{step.body}</p>
+                  <a class="fs-step-link" href={step.linkHref}>{step.linkLabel}</a>
+                </div>
               </div>
 
-              <!-- Mobile inline slot (<= 58rem): receives panel node via matchMedia -->
+              <!-- Mobile inline visual slot (<= 58rem): receives live panel node via matchMedia -->
               <div class="fs-step-mobile-visual" data-fs-mobile-slot={idx}></div>
-            </div>
-          </article>
-        ))}
+            </article>
+          ))}
+        </div>
       </div>
 
-      <!-- Right column: Sticky tonal stage (desktop > 58rem) -->
-      <div class="fs-stage-wrap">
-        <div class="fs-stage" data-fs-stage>
-          <div class="fs-stage-top">
-            <span class="fs-stage-label" data-fs-stage-label>
-              01 / 04 · EXTENDING THE SKILL
-            </span>
-            <div class="fs-progress-track" aria-hidden="true">
-              <div class="fs-progress-fill" data-fs-progress style="width: 25%;"></div>
+      <!-- RIGHT COLUMN (~63%): Frameless floating animated visual stage -->
+      <div class="fs-stage-col">
+        <div class="fs-panels">
+          <!-- PANEL 0: BIG Sculptural Standard Skill vs Escurel Skill Comparison -->
+          <div
+            class="fs-panel is-active"
+            id="fs-panel-0"
+            role="region"
+            aria-label="Step 1: Standard Skill versus Escurel Skill comparison"
+            data-fs-panel="0"
+          >
+            <div class="fs-visual-node" data-fs-visual="0">
+              <div class="fs-cmp">
+                <!-- Left: Standard Skill -->
+                <div class="fs-cmp-card fs-cmp-card--plain">
+                  <div class="fs-cmp-head">
+                    <strong class="fs-cmp-title">Standard Skill</strong>
+                    <span class="fs-cmp-pill fs-cmp-pill--plain">SKILL.md</span>
+                  </div>
+                  <ul class="fs-cmp-list">
+                    <li class="fs-cmp-row fs-cmp-row--ok">
+                      <span class="fs-cmp-mark fs-cmp-mark--ok" aria-hidden="true">✓</span>
+                      <div class="fs-cmp-row-text">
+                        <strong>Prompt instructions</strong>
+                        <span>Static text file</span>
+                      </div>
+                    </li>
+                    <li class="fs-cmp-row fs-cmp-row--muted">
+                      <span class="fs-cmp-mark fs-cmp-mark--muted" aria-hidden="true">✕</span>
+                      <div class="fs-cmp-row-text">
+                        <strong>No typed facts</strong>
+                        <span>Blind to company state</span>
+                      </div>
+                    </li>
+                    <li class="fs-cmp-row fs-cmp-row--muted">
+                      <span class="fs-cmp-mark fs-cmp-mark--muted" aria-hidden="true">✕</span>
+                      <div class="fs-cmp-row-text">
+                        <strong>No approval gate</strong>
+                        <span>No owner sign-off</span>
+                      </div>
+                    </li>
+                    <li class="fs-cmp-row fs-cmp-row--muted">
+                      <span class="fs-cmp-mark fs-cmp-mark--muted" aria-hidden="true">✕</span>
+                      <div class="fs-cmp-row-text">
+                        <strong>No traces or evals</strong>
+                        <span>Cannot self-learn</span>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Center luminous bridge -->
+                <div class="fs-cmp-bridge" aria-hidden="true">
+                  <span class="fs-cmp-plus">+ Escurel</span>
+                  <svg class="fs-cmp-bridge-svg" width="52" height="24" viewBox="0 0 52 24" fill="none">
+                    <path
+                      d="M4 12H44"
+                      stroke="#9fc5c9"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      class="fs-flow-dash"
+                      pathLength="100"
+                      d="M4 12H44"
+                      stroke="#006a61"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M36 5.5L44.5 12L36 18.5"
+                      stroke="#004149"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+
+                <!-- Right: Escurel Skill (Deep Teal Focal Card) -->
+                <div class="fs-cmp-card fs-cmp-card--escurel">
+                  <div class="fs-cmp-head">
+                    <strong class="fs-cmp-title fs-cmp-title--light">Escurel Skill</strong>
+                    <span class="fs-cmp-pill fs-cmp-pill--mint">Markdown contract</span>
+                  </div>
+                  <ul class="fs-cmp-list">
+                    <li class="fs-cmp-row fs-cmp-row--light">
+                      <span class="fs-cmp-mark fs-cmp-mark--mint" aria-hidden="true">✓</span>
+                      <div class="fs-cmp-row-text">
+                        <strong>Prompt instructions</strong>
+                        <span>Claude · ChatGPT · Codex · Copilot</span>
+                      </div>
+                    </li>
+                    <li class="fs-cmp-row fs-cmp-row--light">
+                      <span class="fs-cmp-mark fs-cmp-mark--mint" aria-hidden="true">+</span>
+                      <div class="fs-cmp-row-text">
+                        <strong>Typed fields &amp; links</strong>
+                        <span>Linked Instances steer work</span>
+                      </div>
+                    </li>
+                    <li class="fs-cmp-row fs-cmp-row--amber">
+                      <span class="fs-cmp-mark fs-cmp-mark--amber" aria-hidden="true">+</span>
+                      <div class="fs-cmp-row-text">
+                        <strong>Inbox &amp; follow-up cascades</strong>
+                        <span>Self-driven with owner approval</span>
+                      </div>
+                    </li>
+                    <li class="fs-cmp-row fs-cmp-row--light">
+                      <span class="fs-cmp-mark fs-cmp-mark--mint" aria-hidden="true">+</span>
+                      <div class="fs-cmp-row-text">
+                        <strong>Traces &amp; eval cases</strong>
+                        <span>Measures &amp; upgrades itself</span>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <p class="fs-visual-caption">
+                <span class="fs-cap-pill">Same plain Markdown file</span>
+                <span class="fs-cap-sep" aria-hidden="true">·</span>
+                <span>Zero vendor lock-in</span>
+              </p>
             </div>
           </div>
 
-          <div class="fs-panels">
-            <!-- Panel 0: Standard Skill vs Escurel Skill comparison card -->
-            <div
-              class="fs-panel is-active"
-              id="fs-panel-0"
-              role="region"
-              aria-label="01 Extending the Skill visual"
-              data-fs-panel="0"
-            >
-              <div class="fs-visual-node" data-fs-visual="0">
-                <figure class="fs-card">
-                  <div class="fs-card-body fs-card-body--padded">
-                    <div class="fs-cmp-grid">
-                      <!-- Left: Standard Skill -->
-                      <div class="fs-cmp-col fs-cmp-col--plain">
-                        <div class="fs-cmp-head">
-                          <strong class="fs-cmp-title">Standard Skill</strong>
-                          <span class="fs-cmp-pill fs-cmp-pill--plain">SKILL.md</span>
-                        </div>
-                        <ul class="fs-cmp-list">
-                          <li class="fs-cmp-item fs-cmp-item--ok">
-                            <span class="fs-cmp-mark fs-cmp-mark--ok" aria-hidden="true">✓</span>
-                            <div>
-                              <strong>Prompt instructions</strong>
-                            </div>
-                          </li>
-                          <li class="fs-cmp-item fs-cmp-item--no">
-                            <span class="fs-cmp-mark fs-cmp-mark--no" aria-hidden="true">✕</span>
-                            <div>
-                              <strong>No typed company facts</strong>
-                            </div>
-                          </li>
-                          <li class="fs-cmp-item fs-cmp-item--no">
-                            <span class="fs-cmp-mark fs-cmp-mark--no" aria-hidden="true">✕</span>
-                            <div>
-                              <strong>No human approval gate</strong>
-                            </div>
-                          </li>
-                          <li class="fs-cmp-item fs-cmp-item--no">
-                            <span class="fs-cmp-mark fs-cmp-mark--no" aria-hidden="true">✕</span>
-                            <div>
-                              <strong>No traces or evals</strong>
-                              <span>cannot self-learn</span>
-                            </div>
-                          </li>
-                        </ul>
-                      </div>
+          <!-- PANEL 1: MASSIVE Animated Pure Figure 2 Knowledge Model (740 x 400) -->
+          <div
+            class="fs-panel"
+            id="fs-panel-1"
+            role="region"
+            aria-label="Step 2: Five-node knowledge model with animated event cascade"
+            data-fs-panel="1"
+            aria-hidden="true"
+          >
+            <div class="fs-visual-node" data-fs-visual="1">
+              <div class="fs-fig2-card">
+                <svg
+                  class="fs-fig2-svg"
+                  viewBox="0 0 740 400"
+                  role="img"
+                  aria-label="Knowledge model: Skill at top declares type and instructions for Inbox events, Agent, Approval gate, and Instance typed fact. Confirmed writes emit follow-on events back to the Inbox."
+                >
+                  <defs>
+                    <marker
+                      id="fs-fig2-arrow-teal"
+                      viewBox="0 0 10 10"
+                      refX="8.5"
+                      refY="5"
+                      markerWidth="6.5"
+                      markerHeight="6.5"
+                      orient="auto-start-reverse"
+                    >
+                      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#004149" />
+                    </marker>
+                    <marker
+                      id="fs-fig2-arrow-mint"
+                      viewBox="0 0 10 10"
+                      refX="8.5"
+                      refY="5"
+                      markerWidth="6.5"
+                      markerHeight="6.5"
+                      orient="auto-start-reverse"
+                    >
+                      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#006a61" />
+                    </marker>
+                    <marker
+                      id="fs-fig2-arrow-amber"
+                      viewBox="0 0 10 10"
+                      refX="8.5"
+                      refY="5"
+                      markerWidth="6.5"
+                      markerHeight="6.5"
+                      orient="auto-start-reverse"
+                    >
+                      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#9a5300" />
+                    </marker>
+                  </defs>
 
-                      <!-- Center connector -->
-                      <div class="fs-cmp-mid" aria-hidden="true">
-                        <span class="fs-cmp-plus">+ Escurel</span>
-                        <svg class="fs-cmp-arrow" width="24" height="16" viewBox="0 0 24 16" fill="none">
-                          <path d="M2 8h18M14 3l6 5-6 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <!-- Soft structural reference curves from Skill -->
+                  <path
+                    d="M 318 92 Q 186 108 98 172"
+                    fill="none"
+                    stroke="#8ba8b2"
+                    stroke-width="1.5"
+                    stroke-dasharray="4.5 4.5"
+                  />
+                  <text x="184" y="99" text-anchor="middle" class="fs-svg-note">
+                    event names its skill
+                  </text>
+
+                  <line
+                    x1="342"
+                    y1="126"
+                    x2="270"
+                    y2="202"
+                    stroke="#004149"
+                    stroke-width="1.75"
+                    marker-end="url(#fs-fig2-arrow-teal)"
+                  />
+                  <text x="319" y="166" text-anchor="start" class="fs-svg-note fs-svg-note--teal">
+                    instructions
+                  </text>
+
+                  <path
+                    d="M 422 92 Q 554 108 640 174"
+                    fill="none"
+                    stroke="#8ba8b2"
+                    stroke-width="1.5"
+                    stroke-dasharray="4.5 4.5"
+                  />
+                  <text x="556" y="99" text-anchor="middle" class="fs-svg-note">
+                    declares the type
+                  </text>
+
+                  <!-- Top-right callout: organisational loop -->
+                  <path
+                    d="M 518 32 Q 466 36 424 60"
+                    fill="none"
+                    stroke="#9a5300"
+                    stroke-width="1.65"
+                    stroke-dasharray="4.5 3.5"
+                    marker-end="url(#fs-fig2-arrow-amber)"
+                  />
+                  <text x="528" y="29" class="fs-svg-note fs-svg-note--amber">changed only via</text>
+                  <text x="528" y="45" class="fs-svg-note fs-svg-note--amber">organisational loop</text>
+
+                  <!-- Node 1 (Top): Skill circle with gentle ring halo -->
+                  <circle cx="370" cy="78" r="61" fill="none" stroke="rgba(0, 106, 97, 0.2)" stroke-width="1.5" class="fs-svg-halo" />
+                  <circle cx="370" cy="78" r="54" fill="#004149" stroke="#002b30" stroke-width="1.6" />
+                  <text x="370" y="66" text-anchor="middle" class="fs-svg-skill-title">Skill</text>
+                  <text x="370" y="83" text-anchor="middle" class="fs-svg-skill-sub">type + instructions</text>
+                  <text x="370" y="99" text-anchor="middle" class="fs-svg-skill-sub">autonomy, follow-ups</text>
+
+                  <!-- Node 2: Inbox (immutable events) -->
+                  <rect
+                    x="16"
+                    y="176"
+                    width="146"
+                    height="120"
+                    rx="14"
+                    fill="#edf4ff"
+                    stroke="#1d5962"
+                    stroke-width="1.75"
+                  />
+                  <text x="89" y="198" text-anchor="middle" class="fs-svg-node-title">Inbox</text>
+                  <text x="89" y="212" text-anchor="middle" class="fs-svg-caption">immutable events</text>
+                  <rect x="28" y="220" width="122" height="20" rx="6" fill="#ffffff" stroke="#c3d7df" stroke-width="1.1" />
+                  <text x="89" y="234" text-anchor="middle" class="fs-svg-chip">Event</text>
+                  <rect x="28" y="244" width="122" height="20" rx="6" fill="#ffffff" stroke="#c3d7df" stroke-width="1.1" />
+                  <text x="89" y="258" text-anchor="middle" class="fs-svg-chip">Event</text>
+                  <rect x="28" y="268" width="122" height="20" rx="6" fill="#bfe9ee" stroke="#5da8b2" stroke-width="1.2" />
+                  <text x="89" y="282" text-anchor="middle" class="fs-svg-chip fs-svg-chip--strong">Follow-on event</text>
+
+                  <!-- Flow 1: Inbox -> Agent (base + animated comet) -->
+                  <line x1="164" y1="236" x2="195" y2="236" stroke="#9ec0c5" stroke-width="2" />
+                  <line
+                    x1="164"
+                    y1="236"
+                    x2="195"
+                    y2="236"
+                    stroke="#004149"
+                    stroke-width="2.2"
+                    marker-end="url(#fs-fig2-arrow-teal)"
+                    class="fs-comet fs-comet--1"
+                    pathLength="100"
+                  />
+
+                  <!-- Node 3: Agent pill -->
+                  <rect
+                    x="200"
+                    y="206"
+                    width="120"
+                    height="60"
+                    rx="30"
+                    fill="#ffffff"
+                    stroke="#004149"
+                    stroke-width="2"
+                  />
+                  <text x="260" y="232" text-anchor="middle" class="fs-svg-node-title">Agent</text>
+                  <text x="260" y="249" text-anchor="middle" class="fs-svg-node-sub">applies the skill</text>
+
+                  <!-- Flow 2: Agent -> Approval (76px wide gap + animated amber comet) -->
+                  <line x1="322" y1="236" x2="393" y2="236" stroke="#dfb988" stroke-width="2" />
+                  <line
+                    x1="322"
+                    y1="236"
+                    x2="393"
+                    y2="236"
+                    stroke="#9a5300"
+                    stroke-width="2.3"
+                    marker-end="url(#fs-fig2-arrow-amber)"
+                    class="fs-comet fs-comet--2"
+                    pathLength="100"
+                  />
+                  <text x="359" y="222" text-anchor="middle" class="fs-svg-flow fs-svg-flow--amber">held write</text>
+
+                  <!-- Node 4: Approval pill (amber dashed) -->
+                  <rect
+                    x="398"
+                    y="206"
+                    width="126"
+                    height="60"
+                    rx="30"
+                    fill="#fff6ea"
+                    stroke="#9a5300"
+                    stroke-width="1.9"
+                    stroke-dasharray="6 3.5"
+                  />
+                  <text x="461" y="232" text-anchor="middle" class="fs-svg-node-title fs-svg-node-title--amber">Approval</text>
+                  <text x="461" y="249" text-anchor="middle" class="fs-svg-node-sub fs-svg-node-sub--amber">owner decides</text>
+
+                  <!-- Flow 3: Approval -> Instance (70px wide gap + animated mint comet) -->
+                  <line x1="526" y1="236" x2="591" y2="236" stroke="#9ad1c9" stroke-width="2" />
+                  <line
+                    x1="526"
+                    y1="236"
+                    x2="591"
+                    y2="236"
+                    stroke="#006a61"
+                    stroke-width="2.3"
+                    marker-end="url(#fs-fig2-arrow-mint)"
+                    class="fs-comet fs-comet--3"
+                    pathLength="100"
+                  />
+                  <text x="560" y="222" text-anchor="middle" class="fs-svg-flow fs-svg-flow--teal">confirmed</text>
+
+                  <!-- Node 5: Instance circle -->
+                  <circle
+                    cx="654"
+                    cy="236"
+                    r="58"
+                    fill="#bfe9ee"
+                    stroke="#004149"
+                    stroke-width="2.1"
+                  />
+                  <text x="654" y="224" text-anchor="middle" class="fs-svg-inst-title">Instance</text>
+                  <text x="654" y="241" text-anchor="middle" class="fs-svg-inst-sub">typed fact</text>
+                  <text x="654" y="256" text-anchor="middle" class="fs-svg-inst-sub">state = its thread</text>
+
+                  <!-- Bottom arc 1: Thread binding -->
+                  <path
+                    d="M 612 280 Q 370 338 162 286"
+                    fill="none"
+                    stroke="#6d9ba3"
+                    stroke-width="1.4"
+                    stroke-dasharray="4.5 4.5"
+                  />
+                  <rect x="228" y="299" width="284" height="22" rx="11" fill="#ffffff" stroke="#e4eef2" stroke-width="1" />
+                  <text x="370" y="314" text-anchor="middle" class="fs-svg-arc-label">
+                    thread: all events bound to this instance
+                  </text>
+
+                  <!-- Bottom arc 2: Follow-on event return arrow with live flowing comet -->
+                  <path
+                    d="M 638 292 Q 370 406 102 318 Q 89 313 89 299"
+                    fill="none"
+                    stroke="#a8d8d2"
+                    stroke-width="2.2"
+                  />
+                  <path
+                    d="M 638 292 Q 370 406 102 318 Q 89 313 89 299"
+                    fill="none"
+                    stroke="#006a61"
+                    stroke-width="2.4"
+                    marker-end="url(#fs-fig2-arrow-mint)"
+                    class="fs-comet fs-comet--return"
+                    pathLength="100"
+                  />
+                  <rect x="222" y="344" width="296" height="24" rx="12" fill="#ffffff" stroke="#cde7e4" stroke-width="1.1" />
+                  <text x="370" y="360" text-anchor="middle" class="fs-svg-arc-label fs-svg-arc-label--teal">
+                    confirmed write emits a follow-on event
+                  </text>
+                </svg>
+                <div class="fs-fig2-foot">
+                  <span class="fs-pill-mint">5-node knowledge model</span>
+                  <span class="fs-foot-note">Plain Markdown · full event history</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 2: BIG Animated Real-Time Connectors & Plain Files Architecture -->
+          <div
+            class="fs-panel"
+            id="fs-panel-2"
+            role="region"
+            aria-label="Step 3: Real-time connectors and plain files architecture"
+            data-fs-panel="2"
+            aria-hidden="true"
+          >
+            <div class="fs-visual-node" data-fs-visual="2">
+              <div class="fs-conn">
+                <!-- Left: Source Cards -->
+                <div class="fs-conn-col">
+                  <span class="fs-mini-eyebrow">Sources</span>
+                  <div class="fs-conn-stack">
+                    <div class="fs-conn-card">
+                      <span class="fs-conn-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                          <path d="M4 3h8l4 4v10H4V3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                          <path d="M7 10.5h6M7 13.5h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
                         </svg>
+                      </span>
+                      <div class="fs-conn-card-body">
+                        <strong>Plain Markdown</strong>
+                        <span>Clean skills &amp; instances</span>
                       </div>
+                    </div>
 
-                      <!-- Right: Escurel Skill (deep teal focal) -->
-                      <div class="fs-cmp-col fs-cmp-col--escurel">
-                        <div class="fs-cmp-head">
-                          <strong class="fs-cmp-title fs-cmp-title--light">Escurel Skill</strong>
-                          <span class="fs-cmp-pill fs-cmp-pill--teal">Markdown contract</span>
+                    <div class="fs-conn-card">
+                      <span class="fs-conn-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                          <rect x="3.5" y="3.5" width="13" height="13" rx="2.5" stroke="currentColor" stroke-width="1.7" />
+                          <path d="M7 7.5h6M7 10.5h6M7 13.5h3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                        </svg>
+                      </span>
+                      <div class="fs-conn-card-body">
+                        <strong>PDFs &amp; Office</strong>
+                        <span>Originals untouched</span>
+                      </div>
+                    </div>
+
+                    <div class="fs-conn-card fs-conn-card--live">
+                      <span class="fs-conn-icon fs-conn-icon--teal" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                          <ellipse cx="10" cy="5.5" rx="6" ry="2.4" stroke="currentColor" stroke-width="1.7" />
+                          <path d="M4 5.5v4.5c0 1.35 2.7 2.4 6 2.4s6-1.05 6-2.4V5.5M4 10v4.5c0 1.35 2.7 2.4 6 2.4s6-1.05 6-2.4V10" stroke="currentColor" stroke-width="1.7" />
+                        </svg>
+                      </span>
+                      <div class="fs-conn-card-body">
+                        <div class="fs-live-row">
+                          <strong>Live SQL, SAP &amp; APIs</strong>
+                          <span class="fs-live-badge"><i aria-hidden="true"></i>LIVE</span>
                         </div>
-                        <ul class="fs-cmp-list">
-                          <li class="fs-cmp-item fs-cmp-item--light">
-                            <span class="fs-cmp-mark fs-cmp-mark--mint" aria-hidden="true">✓</span>
-                            <div>
-                              <strong>Prompt instructions</strong>
-                              <span>Claude, ChatGPT, Codex, Copilot</span>
-                            </div>
-                          </li>
-                          <li class="fs-cmp-item fs-cmp-item--light">
-                            <span class="fs-cmp-mark fs-cmp-mark--mint" aria-hidden="true">+</span>
-                            <div>
-                              <strong>Typed fields &amp; links</strong>
-                              <span>linked Instances steer work</span>
-                            </div>
-                          </li>
-                          <li class="fs-cmp-item fs-cmp-item--amber">
-                            <span class="fs-cmp-mark fs-cmp-mark--amber" aria-hidden="true">+</span>
-                            <div>
-                              <strong>Inbox &amp; follow-up cascades</strong>
-                              <span>self-driven with owner approval</span>
-                            </div>
-                          </li>
-                          <li class="fs-cmp-item fs-cmp-item--light">
-                            <span class="fs-cmp-mark fs-cmp-mark--mint" aria-hidden="true">+</span>
-                            <div>
-                              <strong>Traces &amp; eval cases</strong>
-                              <span>measures &amp; upgrades itself</span>
-                            </div>
-                          </li>
-                        </ul>
+                        <span>Real-time connectors</span>
                       </div>
                     </div>
                   </div>
-                  <figcaption class="fs-card-foot fs-card-foot--center">
-                    <span class="fs-foot-quiet">Same plain Markdown file · Zero vendor lock-in</span>
-                  </figcaption>
-                </figure>
+                </div>
+
+                <!-- Animated Converging Rails -->
+                <div class="fs-conn-rails" aria-hidden="true">
+                  <svg class="fs-rails-svg fs-rails-svg--in" viewBox="0 0 60 280" preserveAspectRatio="none" fill="none">
+                    <path d="M0 44 C30 44 28 118 60 118" stroke="#c3d9de" stroke-width="2" />
+                    <path d="M0 44 C30 44 28 118 60 118" stroke="#006a61" stroke-width="2.2" class="fs-rail-pulse fs-rail-pulse--1" pathLength="100" />
+                    <path d="M0 140 L60 140" stroke="#c3d9de" stroke-width="2" />
+                    <path d="M0 140 L60 140" stroke="#006a61" stroke-width="2.2" class="fs-rail-pulse fs-rail-pulse--2" pathLength="100" />
+                    <path d="M0 236 C30 236 28 162 60 162" stroke="#c3d9de" stroke-width="2" />
+                    <path d="M0 236 C30 236 28 162 60 162" stroke="#10b981" stroke-width="2.4" class="fs-rail-pulse fs-rail-pulse--3" pathLength="100" />
+                  </svg>
+                  <svg class="fs-rails-svg-mob" width="24" height="28" viewBox="0 0 24 28" fill="none">
+                    <path d="M12 2v22M6 18l6 6 6-6" stroke="#006a61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+
+                <!-- Center: Deep Teal Sculptural Hub -->
+                <div class="fs-conn-hub">
+                  <span class="fs-hub-badge">REAL-TIME IN PLACE</span>
+                  <strong class="fs-hub-title">Escurel</strong>
+                  <ul class="fs-hub-list">
+                    <li><span aria-hidden="true">✓</span> Permissions first</li>
+                    <li><span aria-hidden="true">✓</span> Conflicts pause</li>
+                    <li><span aria-hidden="true">✓</span> Zero stale copies</li>
+                  </ul>
+                </div>
+
+                <!-- Animated Diverging Rails -->
+                <div class="fs-conn-rails" aria-hidden="true">
+                  <svg class="fs-rails-svg fs-rails-svg--out" viewBox="0 0 60 280" preserveAspectRatio="none" fill="none">
+                    <path d="M0 124 C30 124 28 84 60 84" stroke="#c3d9de" stroke-width="2" />
+                    <path d="M0 124 C30 124 28 84 60 84" stroke="#004149" stroke-width="2.2" class="fs-rail-pulse fs-rail-pulse--2" pathLength="100" />
+                    <path d="M0 156 C30 156 28 196 60 196" stroke="#c3d9de" stroke-width="2" />
+                    <path d="M0 156 C30 156 28 196 60 196" stroke="#006a61" stroke-width="2.4" class="fs-rail-pulse fs-rail-pulse--1" pathLength="100" />
+                  </svg>
+                  <svg class="fs-rails-svg-mob" width="24" height="28" viewBox="0 0 24 28" fill="none">
+                    <path d="M12 2v22M6 18l6 6 6-6" stroke="#006a61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+
+                <!-- Right: Verified Output Cards -->
+                <div class="fs-conn-col">
+                  <span class="fs-mini-eyebrow">Verified outputs</span>
+                  <div class="fs-conn-stack fs-conn-stack--out">
+                    <div class="fs-out-card">
+                      <span class="fs-out-dot" aria-hidden="true"></span>
+                      <strong>Cited passages</strong>
+                      <span>Exact source link every time</span>
+                    </div>
+                    <div class="fs-out-card fs-out-card--mint">
+                      <span class="fs-out-dot fs-out-dot--teal" aria-hidden="true"></span>
+                      <strong>Live transactional data</strong>
+                      <span>Real queries, never guessed</span>
+                    </div>
+                  </div>
+                </div>
               </div>
+
+              <p class="fs-visual-caption">
+                <span>OneDrive · SharePoint · Drive · S3 · Git · zero copied credentials</span>
+              </p>
             </div>
+          </div>
 
-            <!-- Panel 1: Pure Figure 2 (5-node Knowledge Model, preserved collision-free 700x356 SVG) -->
-            <div
-              class="fs-panel"
-              id="fs-panel-1"
-              role="region"
-              aria-label="02 Self-driven via the Inbox visual"
-              data-fs-panel="1"
-              aria-hidden="true"
-            >
-              <div class="fs-visual-node" data-fs-visual="1">
-                <figure class="fs-card">
-                  <div class="fs-card-body fs-card-body--svg">
-                    <svg
-                      class="fs-fig2-svg"
-                      viewBox="0 0 700 356"
-                      role="img"
-                      aria-label="Knowledge model: Skill at top declares type and instructions for Inbox events, Agent, Approval gate, and Instance typed fact. Confirmed writes emit follow-on events back to the Inbox."
-                    >
-                      <defs>
-                        <marker
-                          id="fs-fig2-arrow-teal"
-                          viewBox="0 0 10 10"
-                          refX="8.5"
-                          refY="5"
-                          markerWidth="6.5"
-                          markerHeight="6.5"
-                          orient="auto-start-reverse"
-                        >
-                          <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#004149" />
-                        </marker>
-                        <marker
-                          id="fs-fig2-arrow-mint"
-                          viewBox="0 0 10 10"
-                          refX="8.5"
-                          refY="5"
-                          markerWidth="6.5"
-                          markerHeight="6.5"
-                          orient="auto-start-reverse"
-                        >
-                          <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#006a61" />
-                        </marker>
-                        <marker
-                          id="fs-fig2-arrow-amber"
-                          viewBox="0 0 10 10"
-                          refX="8.5"
-                          refY="5"
-                          markerWidth="6.5"
-                          markerHeight="6.5"
-                          orient="auto-start-reverse"
-                        >
-                          <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#9a5300" />
-                        </marker>
-                      </defs>
+          <!-- PANEL 3: BIG Animated 4-Stage Double-Loop Self-Learning Flywheel -->
+          <div
+            class="fs-panel"
+            id="fs-panel-3"
+            role="region"
+            aria-label="Step 4: Four-stage self-learning flywheel"
+            data-fs-panel="3"
+            aria-hidden="true"
+          >
+            <div class="fs-visual-node" data-fs-visual="3">
+              <div class="fs-fly-wrap">
+                <div class="fs-fly-grid">
+                  <!-- 01 -->
+                  <div class="fs-fly-card">
+                    <div class="fs-fly-head">
+                      <span class="fs-fly-num">01</span>
+                      <span class="fs-fly-tag">Traces</span>
+                    </div>
+                    <strong class="fs-fly-title">Record traces &amp; fixes</strong>
+                    <p class="fs-fly-copy">Every run and correction links back to its skill.</p>
+                  </div>
 
-                      <!-- Structural reference lines from Skill -->
-                      <path
-                        d="M 303 86 Q 178 100 94 162"
-                        fill="none"
-                        stroke="#7a9aa2"
-                        stroke-width="1.4"
-                        stroke-dasharray="4 4"
-                      />
-                      <text
-                        x="170"
-                        y="92"
-                        text-anchor="middle"
-                        class="fs-svg-note"
-                      >event names its skill</text>
-
-                      <line
-                        x1="324"
-                        y1="115"
-                        x2="256"
-                        y2="184"
-                        stroke="#004149"
-                        stroke-width="1.5"
-                        marker-end="url(#fs-fig2-arrow-teal)"
-                      />
-                      <text
-                        x="301"
-                        y="156"
-                        text-anchor="start"
-                        class="fs-svg-note fs-svg-note--teal"
-                      >instructions</text>
-
-                      <path
-                        d="M 397 86 Q 522 100 604 160"
-                        fill="none"
-                        stroke="#7a9aa2"
-                        stroke-width="1.4"
-                        stroke-dasharray="4 4"
-                      />
-                      <text
-                        x="530"
-                        y="92"
-                        text-anchor="middle"
-                        class="fs-svg-note"
-                      >declares the type</text>
-
-                      <!-- Top-right callout: organisational loop -->
-                      <path
-                        d="M 484 30 Q 444 34 402 58"
-                        fill="none"
-                        stroke="#9a5300"
-                        stroke-width="1.5"
-                        stroke-dasharray="4 3"
-                        marker-end="url(#fs-fig2-arrow-amber)"
-                      />
-                      <text x="492" y="27" class="fs-svg-note fs-svg-note--amber">changed only via</text>
-                      <text x="492" y="41" class="fs-svg-note fs-svg-note--amber">organisational loop</text>
-
-                      <!-- Node 1 (Top): Skill circle -->
-                      <circle
-                        cx="350"
-                        cy="74"
-                        r="48"
-                        fill="#004149"
-                        stroke="#002b30"
-                        stroke-width="1.5"
-                      />
-                      <text x="350" y="63" text-anchor="middle" class="fs-svg-skill-title">Skill</text>
-                      <text x="350" y="79" text-anchor="middle" class="fs-svg-skill-sub">type + instructions</text>
-                      <text x="350" y="92" text-anchor="middle" class="fs-svg-skill-sub">autonomy, follow-ups</text>
-
-                      <!-- Node 2: Inbox (events) -->
-                      <rect
-                        x="18"
-                        y="164"
-                        width="134"
-                        height="104"
-                        rx="12"
-                        fill="#edf4ff"
-                        stroke="#1d5962"
-                        stroke-width="1.6"
-                      />
-                      <text x="85" y="182" text-anchor="middle" class="fs-svg-node-title">Inbox</text>
-                      <text x="85" y="194" text-anchor="middle" class="fs-svg-caption">immutable events</text>
-                      <rect x="29" y="201" width="112" height="17" rx="5" fill="#ffffff" stroke="#c6d9e0" stroke-width="1" />
-                      <text x="85" y="213" text-anchor="middle" class="fs-svg-chip">Event</text>
-                      <rect x="29" y="222" width="112" height="17" rx="5" fill="#ffffff" stroke="#c6d9e0" stroke-width="1" />
-                      <text x="85" y="234" text-anchor="middle" class="fs-svg-chip">Event</text>
-                      <rect x="29" y="243" width="112" height="17" rx="5" fill="#bfe9ee" stroke="#78b7bf" stroke-width="1" />
-                      <text x="85" y="255" text-anchor="middle" class="fs-svg-chip fs-svg-chip--strong">Follow-on event</text>
-
-                      <!-- Flow: Inbox -> Agent -->
-                      <line
-                        x1="154"
-                        y1="214"
-                        x2="185"
-                        y2="214"
-                        stroke="#004149"
-                        stroke-width="1.7"
-                        marker-end="url(#fs-fig2-arrow-teal)"
-                      />
-
-                      <!-- Node 3: Agent -->
-                      <rect
-                        x="190"
-                        y="188"
-                        width="108"
-                        height="52"
-                        rx="26"
-                        fill="#ffffff"
-                        stroke="#004149"
-                        stroke-width="1.8"
-                      />
-                      <text x="244" y="211" text-anchor="middle" class="fs-svg-node-title">Agent</text>
-                      <text x="244" y="226" text-anchor="middle" class="fs-svg-node-sub">applies the skill</text>
-
-                      <!-- Flow: Agent -> Approval (74px wide gap) -->
-                      <line
-                        x1="300"
-                        y1="214"
-                        x2="367"
-                        y2="214"
-                        stroke="#9a5300"
-                        stroke-width="1.7"
-                        marker-end="url(#fs-fig2-arrow-amber)"
-                      />
-                      <text x="335" y="203" text-anchor="middle" class="fs-svg-flow fs-svg-flow--amber">held write</text>
-
-                      <!-- Node 4: Approval -->
-                      <rect
-                        x="372"
-                        y="188"
-                        width="112"
-                        height="52"
-                        rx="26"
-                        fill="#fff6ea"
-                        stroke="#9a5300"
-                        stroke-width="1.7"
-                        stroke-dasharray="5 3"
-                      />
-                      <text x="428" y="211" text-anchor="middle" class="fs-svg-node-title fs-svg-node-title--amber">Approval</text>
-                      <text x="428" y="226" text-anchor="middle" class="fs-svg-node-sub fs-svg-node-sub--amber">owner decides</text>
-
-                      <!-- Flow: Approval -> Instance (78px wide gap) -->
-                      <line
-                        x1="486"
-                        y1="214"
-                        x2="557"
-                        y2="214"
-                        stroke="#006a61"
-                        stroke-width="1.7"
-                        marker-end="url(#fs-fig2-arrow-mint)"
-                      />
-                      <text x="523" y="203" text-anchor="middle" class="fs-svg-flow fs-svg-flow--teal">confirmed</text>
-
-                      <!-- Node 5: Instance circle -->
-                      <circle
-                        cx="614"
-                        cy="214"
-                        r="52"
-                        fill="#bfe9ee"
-                        stroke="#004149"
-                        stroke-width="2"
-                      />
-                      <text x="614" y="203" text-anchor="middle" class="fs-svg-inst-title">Instance</text>
-                      <text x="614" y="219" text-anchor="middle" class="fs-svg-inst-sub">typed fact</text>
-                      <text x="614" y="232" text-anchor="middle" class="fs-svg-inst-sub">state = its thread</text>
-
-                      <!-- Bottom arc 1: Thread link -->
-                      <path
-                        d="M 578 254 Q 350 310 152 264"
-                        fill="none"
-                        stroke="#5d8f96"
-                        stroke-width="1.35"
-                        stroke-dasharray="4 4"
-                      />
-                      <rect x="220" y="280" width="260" height="19" rx="9" fill="#ffffff" />
-                      <text
-                        x="350"
-                        y="293"
-                        text-anchor="middle"
-                        class="fs-svg-arc-label"
-                      >thread: all events bound to this instance</text>
-
-                      <!-- Bottom arc 2: Follow-on event return arrow -->
-                      <path
-                        d="M 602 265 Q 354 366 96 290 Q 84 286 84 273"
-                        fill="none"
-                        stroke="#006a61"
-                        stroke-width="1.65"
-                        marker-end="url(#fs-fig2-arrow-mint)"
-                      />
-                      <rect x="222" y="317" width="256" height="20" rx="10" fill="#ffffff" />
-                      <text
-                        x="350"
-                        y="331"
-                        text-anchor="middle"
-                        class="fs-svg-arc-label fs-svg-arc-label--teal"
-                      >confirmed write emits a follow-on event</text>
+                  <!-- Arrow 01 -> 02 -->
+                  <div class="fs-fly-harrow" aria-hidden="true">
+                    <svg viewBox="0 0 42 20" fill="none">
+                      <path d="M2 10h34" stroke="#b6cfd5" stroke-width="2" stroke-linecap="round" />
+                      <path d="M2 10h34" stroke="#004149" stroke-width="2.2" stroke-linecap="round" class="fs-rail-pulse fs-rail-pulse--1" pathLength="100" />
+                      <path d="M30 4.5l6.5 5.5L30 15.5" stroke="#004149" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                   </div>
-                  <figcaption class="fs-card-foot">
-                    <span class="fs-pill-mint">5-node knowledge model</span>
-                    <span class="fs-foot-note">Plain Markdown · full event history</span>
-                  </figcaption>
-                </figure>
-              </div>
-            </div>
 
-            <!-- Panel 2: Real-time Connectors & Sync (3-column in-place flow) -->
-            <div
-              class="fs-panel"
-              id="fs-panel-2"
-              role="region"
-              aria-label="03 Real-time Connectors and Sync visual"
-              data-fs-panel="2"
-              aria-hidden="true"
-            >
-              <div class="fs-visual-node" data-fs-visual="2">
-                <figure class="fs-card">
-                  <div class="fs-card-body fs-card-body--padded">
-                    <div class="fs-data-flow">
-                      <!-- Column 1: Sources -->
-                      <div class="fs-df-col">
-                        <span class="fs-mini-eyebrow">Sources</span>
-                        <div class="fs-df-stack">
-                          <div class="fs-df-item">
-                            <span class="fs-df-icon" aria-hidden="true">
-                              <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-                                <path d="M3 2.5h6.5L13 6v7.5H3v-11z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
-                                <path d="M5.5 8.5h5M5.5 11h3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
-                              </svg>
-                            </span>
-                            <div>
-                              <strong>Plain Markdown</strong>
-                              <span>Clean skills &amp; instances</span>
-                            </div>
-                          </div>
-                          <div class="fs-df-item">
-                            <span class="fs-df-icon" aria-hidden="true">
-                              <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-                                <rect x="2.5" y="2.5" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.4" />
-                                <path d="M5.5 6h5M5.5 8.5h5M5.5 11h2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
-                              </svg>
-                            </span>
-                            <div>
-                              <strong>PDFs &amp; Office</strong>
-                              <span>Originals untouched</span>
-                            </div>
-                          </div>
-                          <div class="fs-df-item fs-df-item--live">
-                            <span class="fs-df-icon" aria-hidden="true">
-                              <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-                                <ellipse cx="8" cy="4.2" rx="5" ry="2" stroke="currentColor" stroke-width="1.4" />
-                                <path d="M3 4.2v3.6c0 1.1 2.2 2 5 2s5-.9 5-2V4.2M3 7.8v3.6c0 1.1 2.2 2 5 2s5-.9 5-2V7.8" stroke="currentColor" stroke-width="1.4" />
-                              </svg>
-                            </span>
-                            <div>
-                              <strong>Live SQL, SAP &amp; APIs</strong>
-                              <span>Real-time connectors</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      <!-- Arrow 1 -->
-                      <div class="fs-df-arrow" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                          <path d="M3.5 10h12M11.5 5.5l4.5 4.5-4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                      </div>
-
-                      <!-- Column 2: Escurel Hub -->
-                      <div class="fs-df-hub">
-                        <span class="fs-hub-badge">REAL-TIME</span>
-                        <strong class="fs-hub-title">Escurel</strong>
-                        <ul class="fs-hub-points">
-                          <li>Real-time in place</li>
-                          <li>Permissions first</li>
-                          <li>Conflicts pause</li>
-                        </ul>
-                      </div>
-
-                      <!-- Arrow 2 -->
-                      <div class="fs-df-arrow" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                          <path d="M3.5 10h12M11.5 5.5l4.5 4.5-4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                      </div>
-
-                      <!-- Column 3: Verified Outputs -->
-                      <div class="fs-df-col">
-                        <span class="fs-mini-eyebrow">Verified outputs</span>
-                        <div class="fs-df-stack">
-                          <div class="fs-df-out">
-                            <span class="fs-out-dot" aria-hidden="true"></span>
-                            <strong>Cited passages</strong>
-                            <span>Exact source link every time</span>
-                          </div>
-                          <div class="fs-df-out fs-df-out--mint">
-                            <span class="fs-out-dot fs-out-dot--teal" aria-hidden="true"></span>
-                            <strong>Live transactional data</strong>
-                            <span>Real queries, never guesses</span>
-                          </div>
-                        </div>
-                      </div>
+                  <!-- 02 -->
+                  <div class="fs-fly-card">
+                    <div class="fs-fly-head">
+                      <span class="fs-fly-num">02</span>
+                      <span class="fs-fly-tag">Evals</span>
                     </div>
+                    <strong class="fs-fly-title">Test against skill evals &amp; KPIs</strong>
+                    <p class="fs-fly-copy">Candidate upgrades run on real team outcomes.</p>
                   </div>
-                  <figcaption class="fs-card-foot fs-card-foot--center">
-                    <span class="fs-foot-quiet">OneDrive · SharePoint · Drive · S3 · Git · zero copied credentials</span>
-                  </figcaption>
-                </figure>
-              </div>
-            </div>
 
-            <!-- Panel 3: Why It Self-Learns So Much Faster (4-step 2x2 Self-Learning Flywheel) -->
-            <div
-              class="fs-panel"
-              id="fs-panel-3"
-              role="region"
-              aria-label="04 Why It Self-Learns So Much Faster visual"
-              data-fs-panel="3"
-              aria-hidden="true"
-            >
-              <div class="fs-visual-node" data-fs-visual="3">
-                <figure class="fs-card">
-                  <div class="fs-card-body fs-card-body--padded">
-                    <div class="fs-csi-grid">
-                      <!-- 01 -->
-                      <div class="fs-csi-card">
-                        <div class="fs-csi-head">
-                          <span class="fs-csi-num">01</span>
-                          <span class="fs-csi-step-tag">Traces</span>
-                        </div>
-                        <strong class="fs-csi-title">Record traces &amp; fixes</strong>
-                        <p class="fs-csi-copy">Every run and correction links back to its skill.</p>
-                      </div>
+                  <!-- Bridge 02 -> 03 (animated amber dashed elbow) -->
+                  <div class="fs-fly-bridge" aria-hidden="true">
+                    <svg class="fs-fly-bridge-svg" viewBox="0 0 680 42" preserveAspectRatio="none" fill="none">
+                      <path
+                        d="M 526 2 L 526 17 Q 526 21 522 21 L 158 21 Q 154 21 154 25 L 154 37"
+                        stroke="#dfc093"
+                        stroke-width="2"
+                      />
+                      <path
+                        d="M 526 2 L 526 17 Q 526 21 522 21 L 158 21 Q 154 21 154 25 L 154 37"
+                        stroke="#9a5300"
+                        stroke-width="2.2"
+                        class="fs-comet fs-comet--amber-slow"
+                        pathLength="100"
+                      />
+                      <path
+                        d="M 148 31.5 L 154 38.5 L 160 31.5"
+                        stroke="#9a5300"
+                        stroke-width="2.1"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    <svg class="fs-rails-svg-mob" width="24" height="28" viewBox="0 0 24 28" fill="none">
+                      <path d="M12 2v22M6 18l6 6 6-6" stroke="#9a5300" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
 
-                      <!-- Arrow 01 -> 02 -->
-                      <div class="fs-csi-arrow" aria-hidden="true">
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                          <path d="M2.5 8h10M9 4.5L12.5 8 9 11.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                      </div>
-
-                      <!-- 02 -->
-                      <div class="fs-csi-card">
-                        <div class="fs-csi-head">
-                          <span class="fs-csi-num">02</span>
-                          <span class="fs-csi-step-tag">Evals</span>
-                        </div>
-                        <strong class="fs-csi-title">Test against skill evals &amp; KPIs</strong>
-                        <p class="fs-csi-copy">Candidate upgrades run on real team outcomes.</p>
-                      </div>
-
-                      <!-- Down row connector: 02 -> 03 -->
-                      <div class="fs-csi-bridge" aria-hidden="true">
-                        <svg width="100%" height="24" viewBox="0 0 420 24" preserveAspectRatio="none" fill="none">
-                          <path d="M 332 1 L 332 9 Q 332 12 329 12 L 91 12 Q 88 12 88 15 L 88 20" stroke="#9a5300" stroke-width="1.5" stroke-dasharray="4 3" />
-                          <path d="M 84 16.5 L 88 21 L 92 16.5" stroke="#9a5300" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                      </div>
-
-                      <!-- 03 -->
-                      <div class="fs-csi-card fs-csi-card--amber">
-                        <div class="fs-csi-head">
-                          <span class="fs-csi-num fs-csi-num--amber">03</span>
-                          <span class="fs-pill-amber">Held for owner</span>
-                        </div>
-                        <strong class="fs-csi-title">Hold draft Skill v2 for owner</strong>
-                        <p class="fs-csi-copy">Rule diff waits with full test evidence attached.</p>
-                      </div>
-
-                      <!-- Arrow 03 -> 04 -->
-                      <div class="fs-csi-arrow fs-csi-arrow--teal" aria-hidden="true">
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                          <path d="M2.5 8h10M9 4.5L12.5 8 9 11.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                      </div>
-
-                      <!-- 04 -->
-                      <div class="fs-csi-card fs-csi-card--focal">
-                        <div class="fs-csi-head">
-                          <span class="fs-csi-num fs-csi-num--teal">04</span>
-                          <span class="fs-pill-live">✓ v2 live</span>
-                        </div>
-                        <strong class="fs-csi-title">Approve once → every AI tool upgraded</strong>
-                        <p class="fs-csi-copy">Claude, ChatGPT, Codex &amp; Copilot run the new contract.</p>
-                      </div>
+                  <!-- 03 -->
+                  <div class="fs-fly-card fs-fly-card--amber">
+                    <div class="fs-fly-head">
+                      <span class="fs-fly-num fs-fly-num--amber">03</span>
+                      <span class="fs-pill-amber">Held for owner</span>
                     </div>
+                    <strong class="fs-fly-title">Hold draft Skill v2 for owner</strong>
+                    <p class="fs-fly-copy">Rule diff waits with full test evidence attached.</p>
                   </div>
-                  <figcaption class="fs-card-foot fs-card-foot--center">
-                    <span class="fs-foot-quiet">Self-learning flywheel · every Skill v2 keeps its trace &amp; eval evidence</span>
-                  </figcaption>
-                </figure>
+
+                  <!-- Arrow 03 -> 04 -->
+                  <div class="fs-fly-harrow fs-fly-harrow--teal" aria-hidden="true">
+                    <svg viewBox="0 0 42 20" fill="none">
+                      <path d="M2 10h34" stroke="#9cd0ca" stroke-width="2" stroke-linecap="round" />
+                      <path d="M2 10h34" stroke="#006a61" stroke-width="2.3" stroke-linecap="round" class="fs-rail-pulse fs-rail-pulse--2" pathLength="100" />
+                      <path d="M30 4.5l6.5 5.5L30 15.5" stroke="#006a61" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+
+                  <!-- 04 -->
+                  <div class="fs-fly-card fs-fly-card--focal">
+                    <div class="fs-fly-head">
+                      <span class="fs-fly-num fs-fly-num--focal">04</span>
+                      <span class="fs-pill-live">✓ v2 live</span>
+                    </div>
+                    <strong class="fs-fly-title fs-fly-title--light">Approve once → every AI tool upgraded</strong>
+                    <p class="fs-fly-copy fs-fly-copy--light">Claude, ChatGPT, Codex &amp; Copilot run the new contract.</p>
+                  </div>
+                </div>
+
+                <!-- Animated compounding return arc -->
+                <div class="fs-fly-return" aria-hidden="true">
+                  <svg class="fs-fly-return-svg" viewBox="0 0 680 34" preserveAspectRatio="none" fill="none">
+                    <path
+                      d="M 540 2 L 540 16 Q 540 20 536 20 L 144 20 Q 140 20 140 16 L 140 5"
+                      stroke="#b5dcd7"
+                      stroke-width="1.9"
+                    />
+                    <path
+                      d="M 540 2 L 540 16 Q 540 20 536 20 L 144 20 Q 140 20 140 16 L 140 5"
+                      stroke="#006a61"
+                      stroke-width="2.2"
+                      class="fs-comet fs-comet--return"
+                      pathLength="100"
+                    />
+                    <path
+                      d="M 134 10.5 L 140 3.5 L 146 10.5"
+                      stroke="#006a61"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  <span class="fs-fly-return-label">↻ Compounding loop · v2 powers the next cycle of traces &amp; evals</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
     </div>
+
+    <!-- Subtle bottom step indicator dots (desktop) -->
+    <div class="fs-dots" aria-label="Jump to step">
+      {steps.map((step, idx) => (
+        <button
+          type="button"
+          class={`fs-dot${idx === 0 ? " is-active" : ""}`}
+          aria-label={`Step ${step.num}: ${step.title}`}
+          data-fs-dot={idx}
+        ></button>
+      ))}
+    </div>
   </div>
 </section>
 
 <script is:inline>
   (() => {
+    const HEADER_OFFSET = 64;
     const roots = document.querySelectorAll("[data-fs-root]");
+
     roots.forEach((root) => {
       if (root.dataset.fsBound) return;
       root.dataset.fsBound = "1";
 
+      const viewportEl = root.querySelector("[data-fs-viewport]");
       const steps = Array.from(root.querySelectorAll("[data-fs-step]"));
       const triggers = Array.from(root.querySelectorAll("[data-fs-trigger]"));
+      const dots = Array.from(root.querySelectorAll("[data-fs-dot]"));
       const panels = Array.from(root.querySelectorAll("[data-fs-panel]"));
       const visuals = Array.from(root.querySelectorAll("[data-fs-visual]"));
       const mobileSlots = Array.from(root.querySelectorAll("[data-fs-mobile-slot]"));
       const eyebrowEl = root.querySelector("[data-fs-eyebrow]");
-      const stageLabelEl = root.querySelector("[data-fs-stage-label]");
       const progressFillEl = root.querySelector("[data-fs-progress]");
 
       const total = steps.length;
-      const totalLabel = String(total).padStart(2, "0");
       const mqMobile = window.matchMedia("(max-width: 58rem)");
       const mqReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -721,19 +798,8 @@ const steps: ScrollyStep[] = [
         activeIndex = idx;
         root.dataset.activeStep = String(idx);
 
-        const stepEl = steps[idx];
-        const num = stepEl.dataset.stepNum || String(idx + 1).padStart(2, "0");
-        const tag = stepEl.dataset.stepTag || "";
-        const pct = ((idx + 1) / total) * 100;
-
         if (eyebrowEl) {
-          eyebrowEl.textContent = `HOW ESCUREL WORKS · ${num} OF ${totalLabel}`;
-        }
-        if (stageLabelEl) {
-          stageLabelEl.textContent = `${num} / ${totalLabel} · ${tag}`;
-        }
-        if (progressFillEl) {
-          progressFillEl.style.width = `${pct}%`;
+          eyebrowEl.textContent = `HOW ESCUREL WORKS · ${idx + 1} OF ${total}`;
         }
 
         steps.forEach((el, i) => {
@@ -741,6 +807,9 @@ const steps: ScrollyStep[] = [
         });
         triggers.forEach((btn, i) => {
           btn.setAttribute("aria-expanded", i === idx ? "true" : "false");
+        });
+        dots.forEach((dot, i) => {
+          dot.classList.toggle("is-active", i === idx);
         });
         panels.forEach((panel, i) => {
           const isCurrent = i === idx;
@@ -758,6 +827,32 @@ const steps: ScrollyStep[] = [
         });
       };
 
+      const getRunwayMetrics = () => {
+        const runRect = root.getBoundingClientRect();
+        const viewportH = viewportEl
+          ? viewportEl.getBoundingClientRect().height
+          : Math.max(620, Math.min(880, window.innerHeight - HEADER_OFFSET));
+        const scrollable = Math.max(1, runRect.height - viewportH);
+        const progress = Math.max(0, Math.min(1, (HEADER_OFFSET - runRect.top) / scrollable));
+        return { runRect, scrollable, progress };
+      };
+
+      const jumpToStep = (idx) => {
+        if (idx < 0 || idx >= total) return;
+        setActiveStep(idx);
+
+        if (!mqMobile.matches) {
+          const { runRect, scrollable } = getRunwayMetrics();
+          const runwayTop = window.scrollY + runRect.top - HEADER_OFFSET;
+          const targetY = runwayTop + ((idx + 0.15) / total) * scrollable;
+          scrollLockUntil = Date.now() + 750;
+          window.scrollTo({
+            top: targetY,
+            behavior: mqReduced.matches ? "auto" : "smooth",
+          });
+        }
+      };
+
       placeVisuals(mqMobile.matches);
       if (typeof mqMobile.addEventListener === "function") {
         mqMobile.addEventListener("change", (e) => placeVisuals(e.matches));
@@ -765,45 +860,25 @@ const steps: ScrollyStep[] = [
         mqMobile.addListener((e) => placeVisuals(e.matches));
       }
 
-      // Click activation
       triggers.forEach((btn, idx) => {
-        btn.addEventListener("click", () => {
-          scrollLockUntil = Date.now() + 700;
-          setActiveStep(idx);
-
-          if (!mqMobile.matches) {
-            const rect = steps[idx].getBoundingClientRect();
-            const vh = window.innerHeight;
-            if (rect.top < 88 || rect.bottom > vh - 40) {
-              steps[idx].scrollIntoView({
-                behavior: mqReduced.matches ? "auto" : "smooth",
-                block: "center",
-              });
-            }
-          }
-        });
+        btn.addEventListener("click", () => jumpToStep(idx));
+      });
+      dots.forEach((dot, idx) => {
+        dot.addEventListener("click", () => jumpToStep(idx));
       });
 
-      // rAF-throttled scroll midpoint tracking (window.innerHeight * 0.42)
       const syncFromScroll = () => {
         rafPending = false;
-        if (mqMobile.matches || Date.now() < scrollLockUntil) return;
+        if (mqMobile.matches) return;
 
-        const targetY = window.innerHeight * 0.42;
-        let closestIdx = 0;
-        let closestDist = Infinity;
+        const { progress } = getRunwayMetrics();
+        if (progressFillEl) {
+          progressFillEl.style.width = `${(progress * 100).toFixed(2)}%`;
+        }
 
-        steps.forEach((el, i) => {
-          const rect = el.getBoundingClientRect();
-          const mid = rect.top + rect.height / 2;
-          const dist = Math.abs(mid - targetY);
-          if (dist < closestDist) {
-            closestDist = dist;
-            closestIdx = i;
-          }
-        });
-
-        setActiveStep(closestIdx);
+        if (Date.now() < scrollLockUntil) return;
+        const idx = Math.min(total - 1, Math.floor(progress * total));
+        setActiveStep(idx);
       };
 
       const onScrollOrResize = () => {
@@ -815,7 +890,6 @@ const steps: ScrollyStep[] = [
       window.addEventListener("scroll", onScrollOrResize, { passive: true });
       window.addEventListener("resize", onScrollOrResize, { passive: true });
 
-      // Initial state
       setActiveStep(0);
       syncFromScroll();
     });
@@ -823,154 +897,168 @@ const steps: ScrollyStep[] = [
 </script>
 
 <style>
-  /* No overflow: hidden on ancestors so position: sticky pins natively */
-  .fs-section {
+  /* =========================================================================
+   * 1. TRUE FULL-VIEWPORT PINNED SCROLLYTELLING RUNWAY (Desktop > 58rem)
+   *    Zero overflow: hidden on ancestors so position: sticky pins natively.
+   * ========================================================================= */
+  .fs-runway {
+    position: relative;
+    height: 2900px;
     background: #edf4ff;
     border-top: 1px solid #dce4e8;
     border-bottom: 1px solid #dce4e8;
-    padding-block: clamp(3.5rem, 6vw, 5.25rem);
     color: #091d2e;
     font-family: "Lato", system-ui, -apple-system, sans-serif;
   }
 
+  .fs-viewport {
+    position: sticky;
+    top: 64px;
+    height: calc(100vh - 64px);
+    min-height: 620px;
+    max-height: 880px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* Continuous deep-teal scroll hairline glued to top edge */
+  .fs-top-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: rgba(0, 65, 73, 0.1);
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .fs-top-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #004149 0%, #006a61 75%, #1b8a86 100%);
+    will-change: width;
+  }
+
+  /* Dedicated clipped backdrop layer for ambient radial glow */
+  .fs-ambient {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .fs-glow {
+    position: absolute;
+    border-radius: 999px;
+    pointer-events: none;
+  }
+
+  .fs-glow--stage {
+    width: 680px;
+    height: 540px;
+    right: 4%;
+    top: 50%;
+    transform: translateY(-50%);
+    background: radial-gradient(
+      ellipse at center,
+      rgba(191, 233, 238, 0.55) 0%,
+      rgba(191, 233, 238, 0.18) 46%,
+      transparent 74%
+    );
+  }
+
+  .fs-glow--corner {
+    width: 420px;
+    height: 420px;
+    left: -120px;
+    bottom: -140px;
+    background: radial-gradient(
+      circle,
+      rgba(217, 234, 255, 0.85) 0%,
+      transparent 70%
+    );
+  }
+
   .fs-inner {
-    max-width: 72rem;
+    position: relative;
+    z-index: 1;
+    max-width: 1280px;
+    width: 100%;
     margin-inline: auto;
-    padding-inline: clamp(16px, 4vw, 40px);
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+    display: grid;
+    grid-template-columns: minmax(0, 0.365fr) minmax(0, 0.635fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+
+  /* =========================================================================
+   * 2. ULTRA-CLEAN LEFT COLUMN & ACCORDION-COLLAPSED STEPS
+   * ========================================================================= */
+  .fs-copy-col {
+    min-width: 0;
   }
 
   .fs-header {
-    max-width: 52rem;
-    margin-bottom: clamp(2.1rem, 3.8vw, 2.85rem);
+    margin-bottom: clamp(1.75rem, 3vw, 2.35rem);
   }
 
   .fs-eyebrow {
-    margin: 0 0 0.65rem;
+    margin: 0 0 0.75rem;
     font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.72rem;
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: #006a61;
   }
 
   .fs-heading {
-    margin: 0 0 0.7rem;
+    margin: 0;
     font-family: "Arvo", Georgia, serif;
     font-weight: 700;
-    font-size: clamp(1.7rem, 3.1vw, 2.45rem);
-    line-height: 1.16;
-    letter-spacing: -0.015em;
+    font-size: clamp(2rem, 3.1vw, 2.85rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
     color: #091d2e;
     text-wrap: balance;
   }
 
   .fs-heading em {
     font-style: normal;
-    color: #004149;
+    color: #006a61;
   }
 
-  .fs-intro {
-    margin: 0;
-    font-size: clamp(0.98rem, 1.3vw, 1.06rem);
-    line-height: 1.5;
-    color: #40484d;
-  }
-
-  /* Desktop 2-column sticky layout */
-  .fs-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 4.5fr) minmax(0, 7fr);
-    gap: clamp(2rem, 4vw, 3.5rem);
-    align-items: start;
-  }
-
-  /* Left scroll rail */
-  .fs-rail {
-    position: relative;
+  .fs-accordion {
     display: flex;
     flex-direction: column;
-    min-width: 0;
+    border-top: 1px solid rgba(9, 29, 46, 0.1);
   }
 
   .fs-step {
-    position: relative;
-    display: grid;
-    grid-template-columns: 32px minmax(0, 1fr);
-    gap: 15px;
-    min-height: 190px;
-    padding-bottom: 28px;
-    opacity: 0.45;
-    transition: opacity 240ms ease;
-  }
-
-  .fs-step:hover {
-    opacity: 0.78;
+    border-bottom: 1px solid rgba(9, 29, 46, 0.1);
+    padding-block: 0.25rem;
+    transition: border-color 260ms ease;
   }
 
   .fs-step.is-active {
-    opacity: 1;
-  }
-
-  .fs-step:last-child {
-    min-height: 170px;
-    padding-bottom: 10px;
-  }
-
-  .fs-step:not(:last-child)::before {
-    content: "";
-    position: absolute;
-    left: 15.25px;
-    top: 32px;
-    bottom: 0;
-    width: 1.5px;
-    background: #c8d6de;
-  }
-
-  .fs-step-marker {
-    position: relative;
-    z-index: 1;
-    padding-top: 2px;
-  }
-
-  .fs-step-circle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 999px;
-    background: #dbe9f5;
-    color: #40484d;
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.78rem;
-    font-weight: 700;
-    transition: background 220ms ease, color 220ms ease, box-shadow 220ms ease;
-  }
-
-  .fs-step.is-active .fs-step-circle {
-    background: #004149;
-    color: #ffffff;
-    box-shadow: 0 0 0 4px rgba(191, 233, 238, 0.78);
-  }
-
-  .fs-step-content {
-    min-width: 0;
+    border-bottom-color: rgba(0, 65, 73, 0.26);
   }
 
   .fs-step-trigger {
-    appearance: none;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 5px;
     width: 100%;
-    padding: 0;
     border: 0;
     background: transparent;
+    padding: 0.85rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
     text-align: left;
     cursor: pointer;
     color: inherit;
+    font: inherit;
   }
 
   .fs-step-trigger:focus-visible {
@@ -979,52 +1067,91 @@ const steps: ScrollyStep[] = [
     border-radius: 8px;
   }
 
-  .fs-step-meta {
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.67rem;
+  .fs-step-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    flex: 0 0 30px;
+    display: grid;
+    place-items: center;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.78rem;
     font-weight: 600;
-    letter-spacing: 0.13em;
-    text-transform: uppercase;
-    color: #006a61;
+    background: #dce9f4;
+    color: #6a8290;
+    transition:
+      background-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .fs-step.is-active .fs-step-circle {
+    background: #004149;
+    color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(0, 65, 73, 0.12);
+    transform: scale(1.04);
   }
 
   .fs-step-title {
     font-family: "Arvo", Georgia, serif;
+    font-size: 1.06rem;
     font-weight: 700;
-    font-size: clamp(1.08rem, 1.5vw, 1.22rem);
-    line-height: 1.26;
-    letter-spacing: -0.01em;
-    color: #091d2e;
+    line-height: 1.25;
+    color: #1b313e;
+    transition: color 240ms ease;
   }
 
-  .fs-step-body {
-    margin-top: 9px;
+  .fs-step-trigger:hover .fs-step-title {
+    color: #004149;
+  }
+
+  .fs-step.is-active .fs-step-title {
+    color: #091d2e;
+    font-size: 1.12rem;
+  }
+
+  /* Collapsed accordion body — reveals cleanly ONLY for active step */
+  .fs-step-collapse {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .fs-step.is-active .fs-step-collapse {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .fs-step-collapse-inner {
+    overflow: hidden;
+    padding-left: calc(30px + 0.9rem);
   }
 
   .fs-step-copy {
-    margin: 0 0 11px;
-    font-size: 0.93rem;
-    line-height: 1.55;
-    color: #40484d;
+    margin: 0 0 0.7rem;
+    font-size: 0.98rem;
+    line-height: 1.56;
+    color: #364752;
+    max-width: 38ch;
   }
 
-  .fs-step-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 18px;
-  }
-
-  .fs-step-links a {
-    font-family: "Lato", system-ui, -apple-system, sans-serif;
-    font-size: 0.85rem;
+  .fs-step-link {
+    display: inline-block;
+    margin-bottom: 1.05rem;
+    font-size: 0.88rem;
     font-weight: 700;
     color: #006a61;
     text-decoration: none;
-    border-bottom: 1px solid transparent;
-    transition: border-color 140ms ease, color 140ms ease;
+    border-bottom: 1px solid rgba(0, 106, 97, 0.32);
+    padding-bottom: 1px;
+    transition: color 180ms ease, border-color 180ms ease;
   }
 
-  .fs-step-links a:hover {
+  .fs-step-link:hover {
     color: #004149;
     border-bottom-color: #004149;
   }
@@ -1033,243 +1160,186 @@ const steps: ScrollyStep[] = [
     display: none;
   }
 
-  /* Right sticky stage (uniform 430–460px panel height) */
-  .fs-stage-wrap {
-    position: sticky;
-    top: 88px;
+  /* Subtle bottom indicator dots */
+  .fs-dots {
+    position: absolute;
+    bottom: clamp(14px, 2.4vh, 26px);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 3;
+  }
+
+  .fs-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(0, 65, 73, 0.22);
+    cursor: pointer;
+    transition:
+      width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 240ms ease;
+  }
+
+  .fs-dot.is-active {
+    width: 28px;
+    background: #004149;
+  }
+
+  .fs-dot:focus-visible {
+    outline: 2px solid #006a61;
+    outline-offset: 3px;
+  }
+
+  /* =========================================================================
+   * 3. FRAMELESS FLOATING RIGHT STAGE (~63% width)
+   * ========================================================================= */
+  .fs-stage-col {
     min-width: 0;
   }
 
-  .fs-stage {
-    background: #f7f9ff;
-    border: 1.5px solid #dce4e8;
-    border-radius: 18px;
-    padding: 18px 20px 20px;
-    box-shadow: 0 12px 32px rgba(9, 29, 46, 0.08);
-  }
-
-  .fs-stage-top {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    margin-bottom: 14px;
-  }
-
-  .fs-stage-label {
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #004149;
-  }
-
-  .fs-progress-track {
-    width: 100%;
-    height: 4px;
-    border-radius: 999px;
-    background: #d9eaff;
-    overflow: hidden;
-  }
-
-  .fs-progress-fill {
-    height: 100%;
-    border-radius: 999px;
-    background: #004149;
-    width: 25%;
-    transition: width 280ms ease;
-  }
-
-  /* Single-cell grid deck for zero-jump cross-fade */
   .fs-panels {
     display: grid;
-    grid-template-areas: "stage";
+    align-items: center;
+    min-height: 490px;
   }
 
   .fs-panel {
-    grid-area: stage;
-    min-width: 0;
-    min-height: 430px;
-    max-height: 460px;
-    display: flex;
+    grid-area: 1 / 1;
     opacity: 0;
-    transform: translateY(8px);
     visibility: hidden;
     pointer-events: none;
+    transform: translateY(24px) scale(0.97);
     transition:
-      opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
-      visibility 0ms linear 260ms;
+      opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 420ms;
   }
 
   .fs-panel.is-active {
     opacity: 1;
-    transform: translateY(0);
     visibility: visible;
     pointer-events: auto;
+    transform: translateY(0) scale(1);
     transition:
-      opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
-      visibility 0ms linear 0ms;
+      opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0s;
   }
 
-  .fs-visual-node {
+  .fs-visual-caption {
+    margin: 1.15rem 0 0;
     display: flex;
-    flex-direction: column;
-    width: 100%;
-    min-width: 0;
-  }
-
-  /* Shared compact visual card */
-  .fs-card {
-    margin: 0;
-    flex: 1 1 auto;
-    display: flex;
-    flex-direction: column;
-    border-radius: 14px;
-    border: 1px solid #dce4e8;
-    background: #ffffff;
-    overflow: hidden;
-  }
-
-  .fs-card-body {
-    flex: 1 1 auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-width: 0;
-  }
-
-  .fs-card-body--svg {
-    padding: 10px 12px 6px;
-  }
-
-  .fs-card-body--padded {
-    padding: 20px;
-  }
-
-  .fs-card-foot {
-    display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px 12px;
-    padding: 11px 16px;
-    border-top: 1px solid #dce4e8;
-    background: #f7f9ff;
-  }
-
-  .fs-card-foot--center {
     justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: #546974;
     text-align: center;
   }
 
-  .fs-pill-mint {
-    display: inline-flex;
-    align-items: center;
-    padding: 3px 9px;
+  .fs-cap-pill {
+    display: inline-block;
+    padding: 0.22rem 0.65rem;
     border-radius: 999px;
-    background: #bfe9ee;
-    color: #001f23;
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.67rem;
-    font-weight: 700;
+    background: #ffffff;
+    border: 1px solid #d2e0e7;
+    color: #004149;
+    font-weight: 600;
   }
 
-  .fs-foot-note,
-  .fs-foot-quiet {
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.68rem;
-    color: #40484d;
-    line-height: 1.4;
+  .fs-cap-sep {
+    opacity: 0.5;
   }
 
-  .fs-mini-eyebrow {
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.64rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #006a61;
-  }
-
-  /* ── Step 01: Standard Skill vs Escurel Skill comparison card ────── */
-  .fs-cmp-grid {
+  /* =========================================================================
+   * VISUAL 1: BIG Sculptural Standard Skill vs Escurel Skill Comparison
+   * ========================================================================= */
+  .fs-cmp {
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) auto minmax(0, 1.14fr);
+    gap: 14px;
     align-items: stretch;
-    gap: 12px;
   }
 
-  .fs-cmp-col {
+  .fs-cmp-card {
+    border-radius: 20px;
+    padding: 28px 26px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    padding: 16px 15px;
-    border-radius: 13px;
     min-width: 0;
   }
 
-  .fs-cmp-col--plain {
-    background: #f7f9ff;
-    border: 1px solid #dce4e8;
+  .fs-cmp-card--plain {
+    background: #ffffff;
+    border: 1px solid #dce6ec;
+    box-shadow:
+      0 20px 44px -26px rgba(9, 29, 46, 0.18),
+      0 2px 6px rgba(9, 29, 46, 0.04);
   }
 
-  .fs-cmp-col--escurel {
-    background: #004149;
-    background-image: radial-gradient(85% 60% at 100% 0%, rgba(143, 227, 216, 0.18), transparent 72%);
-    border: 1px solid #002f35;
+  .fs-cmp-card--escurel {
+    background: linear-gradient(155deg, #00353d 0%, #00464f 55%, #0c5d66 100%);
+    border: 1px solid rgba(143, 227, 216, 0.24);
     color: #ffffff;
-    box-shadow: 0 12px 28px -16px rgba(0, 49, 56, 0.55);
+    box-shadow:
+      0 28px 60px -22px rgba(0, 65, 73, 0.48),
+      0 0 0 1px rgba(143, 227, 216, 0.1);
   }
 
   .fs-cmp-head {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #dce4e8;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(9, 29, 46, 0.08);
   }
 
-  .fs-cmp-col--escurel .fs-cmp-head {
-    border-bottom-color: rgba(191, 233, 238, 0.2);
+  .fs-cmp-card--escurel .fs-cmp-head {
+    border-bottom-color: rgba(191, 233, 238, 0.18);
   }
 
   .fs-cmp-title {
     font-family: "Arvo", Georgia, serif;
-    font-size: 1rem;
+    font-size: 1.15rem;
     font-weight: 700;
-    line-height: 1.2;
     color: #091d2e;
+    line-height: 1.2;
   }
 
   .fs-cmp-title--light {
+    font-size: 1.22rem;
     color: #ffffff;
   }
 
   .fs-cmp-pill {
-    display: inline-flex;
-    align-items: center;
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.62rem;
-    font-weight: 700;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.67rem;
+    font-weight: 600;
     letter-spacing: 0.04em;
+    padding: 0.24rem 0.62rem;
+    border-radius: 999px;
     white-space: nowrap;
   }
 
   .fs-cmp-pill--plain {
-    background: #e6eef6;
-    border: 1px solid #cfdce6;
-    color: #40484d;
+    background: #eef4f8;
+    color: #4f6470;
   }
 
-  .fs-cmp-pill--teal {
-    background: rgba(143, 227, 216, 0.18);
-    border: 1px solid rgba(143, 227, 216, 0.42);
-    color: #8fe3d8;
+  .fs-cmp-pill--mint {
+    background: rgba(143, 227, 216, 0.16);
+    border: 1px solid rgba(143, 227, 216, 0.36);
+    color: #bfe9ee;
   }
 
   .fs-cmp-list {
@@ -1278,676 +1348,1000 @@ const steps: ScrollyStep[] = [
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 9px;
-    flex: 1 1 auto;
+    gap: 14px;
+    flex: 1;
     justify-content: center;
   }
 
-  .fs-cmp-item {
-    display: grid;
-    grid-template-columns: 16px minmax(0, 1fr);
-    align-items: start;
-    gap: 8px;
-    padding: 6px 8px;
-    border-radius: 8px;
-    font-size: 0.8rem;
-    line-height: 1.3;
+  .fs-cmp-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 8px 10px;
+    border-radius: 12px;
   }
 
-  .fs-cmp-item strong {
-    display: block;
-    font-weight: 700;
-    font-size: 0.82rem;
-    line-height: 1.25;
-  }
-
-  .fs-cmp-item span {
-    display: block;
-    margin-top: 2px;
-    font-size: 0.72rem;
-    line-height: 1.3;
-  }
-
-  .fs-cmp-item--ok strong {
-    color: #091d2e;
-  }
-
-  .fs-cmp-item--no strong {
-    color: #4f5961;
-    font-weight: 600;
-  }
-
-  .fs-cmp-item--no span {
-    color: #5c6670;
-  }
-
-  .fs-cmp-item--light strong {
-    color: #ffffff;
-  }
-
-  .fs-cmp-item--light span {
-    color: #cfeff3;
-  }
-
-  .fs-cmp-item--amber {
-    background: rgba(240, 180, 106, 0.14);
-    border: 1px dashed #f0b46a;
-  }
-
-  .fs-cmp-item--amber strong {
-    color: #fff5e6;
-  }
-
-  .fs-cmp-item--amber span {
-    color: #f5d3a4;
+  .fs-cmp-row--amber {
+    background: rgba(255, 200, 120, 0.13);
+    border: 1px dashed rgba(255, 198, 112, 0.62);
+    animation: fs-amber-glow 3s ease-in-out infinite;
   }
 
   .fs-cmp-mark {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.78rem;
-    font-weight: 700;
-    line-height: 1.3;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    flex: 0 0 24px;
+    display: grid;
+    place-items: center;
+    font-size: 0.8rem;
+    font-weight: 800;
+    margin-top: 1px;
   }
 
   .fs-cmp-mark--ok {
+    background: #e0f2f2;
     color: #006a61;
   }
 
-  .fs-cmp-mark--no {
-    color: #8c4a4a;
+  .fs-cmp-mark--muted {
+    background: #eef2f5;
+    color: #8a9ba6;
   }
 
   .fs-cmp-mark--mint {
-    color: #8fe3d8;
+    background: rgba(143, 227, 216, 0.22);
+    color: #a8f0e6;
   }
 
   .fs-cmp-mark--amber {
-    color: #f0b46a;
+    background: rgba(255, 196, 108, 0.25);
+    color: #ffd99a;
   }
 
-  .fs-cmp-mid {
+  .fs-cmp-row-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .fs-cmp-row-text strong {
+    font-size: 0.96rem;
+    line-height: 1.25;
+  }
+
+  .fs-cmp-row-text span {
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+
+  .fs-cmp-row--ok .fs-cmp-row-text strong {
+    color: #091d2e;
+  }
+  .fs-cmp-row--ok .fs-cmp-row-text span {
+    color: #546974;
+  }
+
+  .fs-cmp-row--muted .fs-cmp-row-text strong {
+    color: #6b7f8c;
+  }
+  .fs-cmp-row--muted .fs-cmp-row-text span {
+    color: #8c9da8;
+  }
+
+  .fs-cmp-row--light .fs-cmp-row-text strong,
+  .fs-cmp-row--amber .fs-cmp-row-text strong {
+    color: #ffffff;
+  }
+  .fs-cmp-row--light .fs-cmp-row-text span {
+    color: #b7dce0;
+  }
+  .fs-cmp-row--amber .fs-cmp-row-text span {
+    color: #ffe2b3;
+  }
+
+  .fs-cmp-bridge {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 5px;
-    color: #004149;
+    gap: 6px;
     padding-inline: 2px;
   }
 
   .fs-cmp-plus {
-    display: inline-flex;
-    align-items: center;
-    padding: 3px 8px;
-    border-radius: 999px;
-    background: #bfe9ee;
-    border: 1px solid #8cc6ce;
-    color: #00262b;
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.62rem;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.68rem;
     font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #004149;
+    background: #ffffff;
+    border: 1px solid #b9dde0;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
     white-space: nowrap;
+    box-shadow: 0 8px 18px -10px rgba(0, 65, 73, 0.35);
   }
 
-  /* ── Step 02: Pure Figure 2 inline SVG ───────────────────────────── */
-  .fs-fig2-svg {
+  .fs-cmp-bridge-svg {
     display: block;
+  }
+
+  .fs-flow-dash {
+    stroke-dasharray: 26 74;
+    animation: fs-dash-move 1.9s linear infinite;
+  }
+
+  /* =========================================================================
+   * VISUAL 2: MASSIVE Animated Pure Figure 2 Knowledge Model (740 x 400)
+   * ========================================================================= */
+  .fs-fig2-card {
+    background: #ffffff;
+    border: 1px solid #dce6ec;
+    border-radius: 22px;
+    padding: 20px 22px 16px;
+    box-shadow:
+      0 26px 60px -26px rgba(9, 29, 46, 0.2),
+      0 2px 8px rgba(9, 29, 46, 0.04);
+  }
+
+  .fs-fig2-svg {
     width: 100%;
     height: auto;
-    max-height: 365px;
+    display: block;
+    overflow: visible;
   }
 
   .fs-svg-skill-title {
     font-family: "Arvo", Georgia, serif;
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 700;
     fill: #ffffff;
   }
-
   .fs-svg-skill-sub {
     font-family: "Lato", system-ui, sans-serif;
-    font-size: 9.2px;
-    fill: #cfeff3;
-  }
-
-  .fs-svg-inst-title {
-    font-family: "Arvo", Georgia, serif;
-    font-size: 14.5px;
-    font-weight: 700;
-    fill: #00262b;
-  }
-
-  .fs-svg-inst-sub {
-    font-family: "Lato", system-ui, sans-serif;
-    font-size: 9.2px;
-    fill: #0d434a;
+    font-size: 10.5px;
+    fill: #cdeef2;
   }
 
   .fs-svg-node-title {
     font-family: "Arvo", Georgia, serif;
-    font-size: 13.5px;
+    font-size: 15px;
     font-weight: 700;
-    fill: #004149;
+    fill: #091d2e;
   }
-
   .fs-svg-node-title--amber {
-    fill: #9a5300;
+    fill: #844500;
   }
 
   .fs-svg-node-sub {
     font-family: "Lato", system-ui, sans-serif;
-    font-size: 9.5px;
-    fill: #40484d;
+    font-size: 11px;
+    fill: #465a66;
   }
-
   .fs-svg-node-sub--amber {
-    fill: #7e4400;
+    fill: #8a4b00;
   }
 
-  .fs-svg-chip {
-    font-family: "JetBrains Mono", ui-monospace, monospace;
-    font-size: 8.8px;
-    font-weight: 500;
-    fill: #2b3b47;
-  }
-
-  .fs-svg-chip--strong {
-    fill: #002b30;
+  .fs-svg-inst-title {
+    font-family: "Arvo", Georgia, serif;
+    font-size: 16.5px;
     font-weight: 700;
+    fill: #002328;
+  }
+  .fs-svg-inst-sub {
+    font-family: "Lato", system-ui, sans-serif;
+    font-size: 11px;
+    fill: #13454c;
   }
 
   .fs-svg-caption {
     font-family: "JetBrains Mono", ui-monospace, monospace;
-    font-size: 8.5px;
-    fill: #51626b;
+    font-size: 9px;
+    letter-spacing: 0.02em;
+    fill: #4b6770;
+  }
+
+  .fs-svg-chip {
+    font-family: "Lato", system-ui, sans-serif;
+    font-size: 10.5px;
+    font-weight: 600;
+    fill: #324a54;
+  }
+  .fs-svg-chip--strong {
+    fill: #00343b;
+    font-weight: 700;
   }
 
   .fs-svg-note {
-    font-family: "JetBrains Mono", ui-monospace, monospace;
-    font-size: 8.6px;
-    fill: #51626b;
+    font-family: "Lato", system-ui, sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    fill: #546d78;
   }
-
   .fs-svg-note--teal {
     fill: #004149;
-    font-weight: 600;
+    font-weight: 700;
   }
-
   .fs-svg-note--amber {
     fill: #9a5300;
-    font-weight: 600;
+    font-weight: 700;
   }
 
   .fs-svg-flow {
     font-family: "JetBrains Mono", ui-monospace, monospace;
-    font-size: 8.5px;
+    font-size: 9.8px;
     font-weight: 700;
   }
-
   .fs-svg-flow--amber {
     fill: #9a5300;
   }
-
   .fs-svg-flow--teal {
     fill: #006a61;
   }
 
   .fs-svg-arc-label {
-    font-family: "JetBrains Mono", ui-monospace, monospace;
-    font-size: 8.6px;
-    fill: #406168;
+    font-family: "Lato", system-ui, sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    fill: #4d6770;
   }
-
   .fs-svg-arc-label--teal {
-    fill: #006a61;
+    fill: #005b54;
     font-weight: 700;
   }
 
-  /* ── Step 03: Files, Sync & Live ERP (3-column flow) ─────────────── */
-  .fs-data-flow {
-    display: grid;
-    grid-template-columns: minmax(0, 1.32fr) 22px minmax(0, 0.94fr) 22px minmax(0, 1.16fr);
-    align-items: center;
-    gap: 8px;
+  .fs-svg-halo {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: fs-halo-pulse 3.2s ease-in-out infinite;
   }
 
-  .fs-df-col {
+  .fs-comet {
+    stroke-linecap: round;
+    stroke-dasharray: 28 72;
+    animation: fs-dash-move 2.4s linear infinite;
+  }
+  .fs-comet--2 {
+    animation-delay: -0.7s;
+  }
+  .fs-comet--3 {
+    animation-delay: -1.3s;
+  }
+  .fs-comet--return {
+    stroke-dasharray: 18 82;
+    animation: fs-dash-move 3.8s linear infinite;
+  }
+  .fs-comet--amber-slow {
+    stroke-dasharray: 18 82;
+    animation: fs-dash-move 3.2s linear infinite;
+  }
+
+  .fs-fig2-foot {
+    margin-top: 10px;
+    padding-top: 12px;
+    border-top: 1px solid #e6eff3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .fs-pill-mint {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #004149;
+    background: #dff3f1;
+    border: 1px solid #b5dfd9;
+    padding: 0.24rem 0.7rem;
+    border-radius: 999px;
+  }
+
+  .fs-foot-note {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.7rem;
+    color: #5d727e;
+  }
+
+  /* =========================================================================
+   * VISUAL 3: BIG Animated Real-Time Connectors & Plain Files Architecture
+   * ========================================================================= */
+  .fs-conn {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) 56px minmax(0, 0.84fr) 56px minmax(0, 0.96fr);
+    align-items: center;
+    gap: 0;
+  }
+
+  .fs-conn-col {
     display: flex;
     flex-direction: column;
     gap: 10px;
     min-width: 0;
   }
 
-  .fs-df-stack {
+  .fs-mini-eyebrow {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #4f6c75;
+    padding-left: 4px;
+  }
+
+  .fs-conn-stack {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 14px;
   }
 
-  .fs-df-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 9px;
-    padding: 12px;
-    border-radius: 11px;
-    border: 1px solid #d5e1e6;
-    background: #f7f9ff;
-  }
-
-  .fs-df-item--live {
-    border-color: #93cfd6;
-    background: #eff9fa;
-  }
-
-  .fs-df-icon {
-    flex: 0 0 26px;
-    width: 26px;
-    height: 26px;
-    border-radius: 7px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+  .fs-conn-card {
     background: #ffffff;
-    border: 1px solid #cfe0e6;
+    border: 1px solid #dce6ec;
+    border-radius: 16px;
+    padding: 18px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow:
+      0 18px 36px -22px rgba(9, 29, 46, 0.18),
+      0 1px 3px rgba(9, 29, 46, 0.04);
+  }
+
+  .fs-conn-card--live {
+    border-color: rgba(16, 185, 129, 0.45);
+    box-shadow:
+      0 20px 42px -20px rgba(0, 106, 97, 0.24),
+      0 0 0 1px rgba(16, 185, 129, 0.12);
+  }
+
+  .fs-conn-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    flex: 0 0 40px;
+    display: grid;
+    place-items: center;
+    background: #edf4ff;
     color: #004149;
   }
 
-  .fs-df-item strong {
-    display: block;
-    font-family: "Lato", system-ui, sans-serif;
-    font-size: 0.84rem;
-    font-weight: 700;
-    color: #091d2e;
-    line-height: 1.25;
-  }
-
-  .fs-df-item span {
-    display: block;
-    margin-top: 2px;
-    font-size: 0.74rem;
-    color: #40484d;
-    line-height: 1.3;
-  }
-
-  .fs-df-arrow {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  .fs-conn-icon--teal {
+    background: #dcf3f0;
     color: #006a61;
   }
 
-  .fs-df-hub {
+  .fs-conn-card-body {
     display: flex;
     flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .fs-conn-card-body strong {
+    font-size: 0.96rem;
+    line-height: 1.25;
+    color: #091d2e;
+  }
+
+  .fs-conn-card-body span {
+    font-size: 0.8rem;
+    color: #546974;
+  }
+
+  .fs-live-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .fs-live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #047857;
+    background: #d1fae5;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+  }
+
+  .fs-live-badge i {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #10b981;
+    animation: fs-live-ping 1.8s ease-in-out infinite;
+  }
+
+  .fs-conn-rails {
+    display: flex;
     align-items: center;
     justify-content: center;
-    text-align: center;
-    gap: 9px;
-    padding: 26px 12px;
-    min-height: 204px;
-    border-radius: 14px;
-    background: #004149;
-    background-image: radial-gradient(90% 60% at 100% 0%, rgba(143, 227, 216, 0.2), transparent 70%);
-    border: 1px solid #002f35;
+    height: 280px;
+  }
+
+  .fs-rails-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .fs-rails-svg-mob {
+    display: none;
+  }
+
+  .fs-rail-pulse {
+    stroke-linecap: round;
+    stroke-dasharray: 22 78;
+    animation: fs-dash-move 2.1s linear infinite;
+  }
+  .fs-rail-pulse--2 {
+    animation-delay: -0.7s;
+  }
+  .fs-rail-pulse--3 {
+    animation-delay: -1.4s;
+  }
+
+  .fs-conn-hub {
+    background: linear-gradient(160deg, #00353d 0%, #00464f 58%, #0e5f68 100%);
+    border: 1px solid rgba(143, 227, 216, 0.28);
+    border-radius: 22px;
+    padding: 32px 22px;
+    min-height: 286px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     color: #ffffff;
-    box-shadow: 0 10px 24px -14px rgba(0, 49, 56, 0.5);
+    box-shadow:
+      0 28px 60px -22px rgba(0, 65, 73, 0.5),
+      0 0 0 1px rgba(143, 227, 216, 0.1);
   }
 
   .fs-hub-badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: rgba(143, 227, 216, 0.2);
-    color: #8fe3d8;
+    align-self: flex-start;
     font-family: "JetBrains Mono", ui-monospace, monospace;
-    font-size: 0.6rem;
+    font-size: 0.62rem;
     font-weight: 700;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
+    color: #a8f0e6;
+    background: rgba(143, 227, 216, 0.14);
+    border: 1px solid rgba(143, 227, 216, 0.3);
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+    margin-bottom: 14px;
   }
 
   .fs-hub-title {
     font-family: "Arvo", Georgia, serif;
-    font-size: 1.16rem;
+    font-size: 1.65rem;
     font-weight: 700;
-    line-height: 1.15;
-    color: #ffffff;
+    line-height: 1.1;
+    margin-bottom: 18px;
   }
 
-  .fs-hub-points {
+  .fs-hub-list {
     list-style: none;
-    margin: 2px 0 0;
+    margin: 0;
     padding: 0;
-    display: grid;
-    gap: 6px;
-    font-family: "JetBrains Mono", ui-monospace, monospace;
-    font-size: 0.66rem;
-    color: #cfeff3;
-  }
-
-  .fs-df-out {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    padding: 16px 14px;
-    border-radius: 11px;
-    border: 1px solid #cfe0e6;
-    background: #edf4ff;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: #d6f1f4;
   }
 
-  .fs-df-out--mint {
-    background: #e9f7f6;
-    border-color: #93cfc8;
+  .fs-hub-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .fs-hub-list li span {
+    color: #8fe3d8;
+    font-weight: 800;
+  }
+
+  .fs-out-card {
+    background: #ffffff;
+    border: 1px solid #dce6ec;
+    border-radius: 16px;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow:
+      0 20px 40px -24px rgba(9, 29, 46, 0.18),
+      0 1px 3px rgba(9, 29, 46, 0.04);
+  }
+
+  .fs-out-card--mint {
+    background: linear-gradient(155deg, #e7f7f5 0%, #d4f0ec 100%);
+    border-color: #9ed4cc;
   }
 
   .fs-out-dot {
-    width: 8px;
-    height: 8px;
+    width: 10px;
+    height: 10px;
     border-radius: 999px;
-    background: #1d5962;
-    margin-bottom: 2px;
+    background: #004149;
+    margin-bottom: 4px;
   }
 
   .fs-out-dot--teal {
     background: #006a61;
+    box-shadow: 0 0 0 4px rgba(0, 106, 97, 0.16);
   }
 
-  .fs-df-out strong {
-    font-size: 0.86rem;
-    font-weight: 700;
+  .fs-out-card strong {
+    font-family: "Arvo", Georgia, serif;
+    font-size: 1.04rem;
     color: #091d2e;
     line-height: 1.25;
   }
 
-  .fs-df-out span {
-    font-size: 0.75rem;
-    color: #3a4c57;
-    line-height: 1.35;
+  .fs-out-card span {
+    font-size: 0.84rem;
+    color: #465d68;
+    line-height: 1.4;
   }
 
-  /* ── Step 04: 2×2 Self-Learning Flywheel ─────────────────────────── */
-  .fs-csi-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr);
-    align-items: stretch;
-    gap: 0 6px;
-  }
-
-  .fs-csi-bridge {
-    grid-column: 1 / -1;
-    height: 24px;
-    display: flex;
-    align-items: center;
-  }
-
-  .fs-csi-arrow {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #006a61;
-  }
-
-  .fs-csi-arrow--teal {
-    color: #004149;
-  }
-
-  .fs-csi-card {
+  /* =========================================================================
+   * VISUAL 4: BIG Animated 4-Stage Double-Loop Self-Learning Flywheel
+   * ========================================================================= */
+  .fs-fly-wrap {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding: 16px 15px 17px;
-    border-radius: 13px;
-    border: 1px solid #d2e0e5;
-    background: #f7f9ff;
-    min-width: 0;
+    gap: 0;
   }
 
-  .fs-csi-card--amber {
-    background: #fff6ea;
-    border: 1.5px dashed #9a5300;
+  .fs-fly-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+    align-items: stretch;
   }
 
-  .fs-csi-card--focal {
-    background: #004149;
-    background-image: radial-gradient(80% 60% at 100% 0%, rgba(143, 227, 216, 0.2), transparent 72%);
-    border: 1px solid #002f35;
-    color: #ffffff;
+  .fs-fly-card {
+    background: #ffffff;
+    border: 1px solid #dce6ec;
+    border-radius: 18px;
+    padding: 24px 24px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow:
+      0 20px 44px -24px rgba(9, 29, 46, 0.18),
+      0 2px 6px rgba(9, 29, 46, 0.04);
   }
 
-  .fs-csi-head {
+  .fs-fly-card--amber {
+    background: #fffaf2;
+    border: 1.6px dashed #c07a21;
+    box-shadow:
+      0 20px 44px -24px rgba(154, 83, 0, 0.22),
+      0 0 0 4px rgba(255, 200, 120, 0.16);
+    animation: fs-amber-card-glow 3s ease-in-out infinite;
+  }
+
+  .fs-fly-card--focal {
+    background: linear-gradient(155deg, #00353d 0%, #00464f 56%, #0c5f68 100%);
+    border: 1px solid rgba(143, 227, 216, 0.3);
+    box-shadow:
+      0 26px 56px -22px rgba(0, 65, 73, 0.48),
+      0 0 0 1px rgba(143, 227, 216, 0.12);
+  }
+
+  .fs-fly-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
   }
 
-  .fs-csi-num {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 26px;
-    height: 21px;
-    padding-inline: 6px;
-    border-radius: 999px;
-    background: #dbe9f0;
-    color: #004149;
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.66rem;
+  .fs-fly-num {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.78rem;
     font-weight: 700;
+    color: #004149;
+    background: #e5eefc;
+    padding: 0.22rem 0.56rem;
+    border-radius: 8px;
   }
 
-  .fs-csi-num--amber {
-    background: rgba(154, 83, 0, 0.14);
-    color: #9a5300;
+  .fs-fly-num--amber {
+    background: #ffebd0;
+    color: #844500;
   }
 
-  .fs-csi-num--teal {
-    background: rgba(143, 227, 216, 0.2);
-    color: #8fe3d8;
+  .fs-fly-num--focal {
+    background: rgba(143, 227, 216, 0.18);
+    color: #a8f0e6;
   }
 
-  .fs-csi-step-tag {
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.63rem;
+  .fs-fly-tag {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.68rem;
     font-weight: 600;
-    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #51626b;
+    letter-spacing: 0.08em;
+    color: #5b727e;
   }
 
   .fs-pill-amber {
-    display: inline-flex;
-    align-items: center;
-    padding: 2px 8px;
-    border-radius: 999px;
-    border: 1px dashed #9a5300;
-    background: #ffffff;
-    color: #9a5300;
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.62rem;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.66rem;
     font-weight: 700;
-    white-space: nowrap;
+    color: #844500;
+    background: #ffe8c6;
+    border: 1px solid #e6b879;
+    padding: 0.2rem 0.58rem;
+    border-radius: 999px;
   }
 
   .fs-pill-live {
-    display: inline-flex;
-    align-items: center;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: rgba(143, 227, 216, 0.2);
-    border: 1px solid rgba(143, 227, 216, 0.45);
-    color: #8fe3d8;
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.62rem;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.68rem;
     font-weight: 700;
-    white-space: nowrap;
+    color: #003138;
+    background: #8fe3d8;
+    padding: 0.22rem 0.62rem;
+    border-radius: 999px;
   }
 
-  .fs-csi-title {
+  .fs-fly-title {
     font-family: "Arvo", Georgia, serif;
-    font-size: 0.94rem;
+    font-size: 1.12rem;
     font-weight: 700;
-    line-height: 1.28;
+    line-height: 1.24;
     color: #091d2e;
   }
 
-  .fs-csi-card--focal .fs-csi-title {
+  .fs-fly-title--light {
     color: #ffffff;
   }
 
-  .fs-csi-copy {
+  .fs-fly-copy {
     margin: 0;
-    font-size: 0.79rem;
-    line-height: 1.44;
-    color: #40484d;
+    font-size: 0.9rem;
+    line-height: 1.48;
+    color: #465d68;
   }
 
-  .fs-csi-card--amber .fs-csi-copy {
-    color: #6b3b00;
+  .fs-fly-copy--light {
+    color: #c8eaee;
   }
 
-  .fs-csi-card--focal .fs-csi-copy {
-    color: #d6f1f4;
+  .fs-fly-harrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 2px;
   }
 
-  /* Responsive mobile stack (<= 58rem down to 390px) */
+  .fs-fly-harrow svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .fs-fly-bridge {
+    grid-column: 1 / -1;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .fs-fly-bridge-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .fs-fly-return {
+    position: relative;
+    margin-top: 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .fs-fly-return-svg {
+    width: 100%;
+    height: 34px;
+    display: block;
+  }
+
+  .fs-fly-return-label {
+    margin-top: 4px;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #005b54;
+    letter-spacing: 0.02em;
+    text-align: center;
+  }
+
+  /* =========================================================================
+   * 4. KEYFRAMES
+   * ========================================================================= */
+  @keyframes fs-dash-move {
+    from {
+      stroke-dashoffset: 100;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes fs-amber-glow {
+    0%,
+    100% {
+      border-color: rgba(255, 198, 112, 0.52);
+      background: rgba(255, 200, 120, 0.11);
+    }
+    50% {
+      border-color: rgba(255, 212, 138, 0.92);
+      background: rgba(255, 204, 128, 0.2);
+    }
+  }
+
+  @keyframes fs-amber-card-glow {
+    0%,
+    100% {
+      box-shadow:
+        0 20px 44px -24px rgba(154, 83, 0, 0.2),
+        0 0 0 3px rgba(255, 200, 120, 0.12);
+    }
+    50% {
+      box-shadow:
+        0 22px 48px -22px rgba(154, 83, 0, 0.3),
+        0 0 0 6px rgba(255, 200, 120, 0.22);
+    }
+  }
+
+  @keyframes fs-halo-pulse {
+    0%,
+    100% {
+      opacity: 0.35;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.85;
+      transform: scale(1.06);
+    }
+  }
+
+  @keyframes fs-live-ping {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+    }
+    50% {
+      box-shadow: 0 0 0 5px rgba(16, 185, 129, 0);
+    }
+  }
+
+  /* =========================================================================
+   * 5. TABLET TWEAK (58rem < w <= 72rem)
+   * ========================================================================= */
+  @media (max-width: 72rem) and (min-width: 58.01rem) {
+    .fs-inner {
+      grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr);
+      gap: 1.75rem;
+    }
+
+    .fs-cmp-card {
+      padding: 20px 18px;
+    }
+
+    .fs-conn {
+      grid-template-columns: minmax(0, 1.05fr) 36px minmax(0, 0.84fr) 36px minmax(0, 0.95fr);
+    }
+
+    .fs-conn-hub {
+      padding: 26px 16px;
+    }
+  }
+
+  /* =========================================================================
+   * 6. MOBILE LAYOUT (<= 58rem) — Disable 2900px runway & sticky, show all 4
+   * ========================================================================= */
   @media (max-width: 58rem) {
-    .fs-layout {
+    .fs-runway {
+      height: auto;
+      padding-block: clamp(3rem, 7vw, 4.25rem);
+    }
+
+    .fs-viewport {
+      position: static;
+      height: auto;
+      min-height: 0;
+      max-height: none;
+    }
+
+    .fs-top-progress,
+    .fs-stage-col,
+    .fs-dots {
+      display: none;
+    }
+
+    .fs-inner {
       grid-template-columns: minmax(0, 1fr);
       gap: 0;
     }
 
-    .fs-stage-wrap {
-      display: none;
+    .fs-header {
+      margin-bottom: 1.75rem;
+    }
+
+    .fs-heading {
+      font-size: clamp(1.85rem, 7vw, 2.3rem);
     }
 
     .fs-step {
-      min-height: 0;
-      opacity: 1;
-      gap: 12px;
-      grid-template-columns: 28px minmax(0, 1fr);
-      padding-bottom: 32px;
+      padding-block: 1.35rem;
     }
 
     .fs-step:last-child {
-      min-height: 0;
-      padding-bottom: 8px;
+      padding-bottom: 0.25rem;
+      border-bottom: 0;
     }
 
-    .fs-step:hover {
-      opacity: 1;
+    .fs-step-trigger {
+      padding: 0 0 0.65rem;
+      pointer-events: none;
     }
 
-    .fs-step:not(:last-child)::before {
-      left: 13.25px;
-      top: 28px;
-    }
-
-    .fs-step-circle {
-      width: 28px;
-      height: 28px;
-      font-size: 0.72rem;
+    .fs-step-circle,
+    .fs-step.is-active .fs-step-circle {
       background: #004149;
       color: #ffffff;
       box-shadow: none;
+      transform: none;
     }
 
-    .fs-step.is-active .fs-step-circle {
-      box-shadow: 0 0 0 3px rgba(191, 233, 238, 0.72);
+    .fs-step-title,
+    .fs-step.is-active .fs-step-title {
+      font-size: 1.12rem;
+      color: #091d2e;
+    }
+
+    .fs-step-collapse {
+      display: block;
+      grid-template-rows: none;
+      opacity: 1;
+      transition: none;
+    }
+
+    .fs-step-collapse-inner {
+      overflow: visible;
+      padding-left: calc(30px + 0.9rem);
+      padding-top: 0.45rem;
+    }
+
+    .fs-step-copy {
+      max-width: none;
+      font-size: 0.95rem;
     }
 
     .fs-step-mobile-visual {
       display: block;
-      margin-top: 14px;
-      min-width: 0;
+      margin-top: 0.5rem;
     }
 
-    .fs-fig2-svg {
-      max-height: none;
-    }
-  }
-
-  @media (max-width: 40rem) {
-    .fs-heading-br {
-      display: none;
-    }
-
-    .fs-card-body--padded {
-      padding: 14px;
-    }
-
-    .fs-cmp-grid {
+    /* Stack multi-column visuals cleanly for 390px viewports */
+    .fs-cmp {
       grid-template-columns: minmax(0, 1fr);
-      gap: 8px;
+      gap: 12px;
     }
 
-    .fs-cmp-mid {
+    .fs-cmp-card {
+      padding: 20px 18px;
+    }
+
+    .fs-cmp-head {
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .fs-cmp-bridge {
       flex-direction: row;
-      gap: 8px;
-      padding-block: 2px;
+      padding-block: 4px;
     }
 
-    .fs-cmp-arrow {
+    .fs-cmp-bridge-svg {
       transform: rotate(90deg);
-    }
-
-    .fs-cmp-col {
-      padding: 14px 13px;
-    }
-
-    .fs-data-flow {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 6px;
-    }
-
-    .fs-df-arrow {
-      transform: rotate(90deg);
-      height: 22px;
-    }
-
-    .fs-df-hub {
-      min-height: 0;
-      padding: 16px 14px;
-    }
-
-    .fs-csi-grid {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 6px;
-    }
-
-    .fs-csi-arrow {
-      transform: rotate(90deg);
+      width: 34px;
       height: 18px;
     }
 
-    .fs-csi-bridge {
+    .fs-fig2-card {
+      padding: 12px 10px 12px;
+      border-radius: 16px;
+    }
+
+    .fs-conn {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 6px;
+    }
+
+    .fs-conn-rails {
+      height: auto;
+      padding-block: 4px;
+    }
+
+    .fs-rails-svg {
       display: none;
     }
 
-    .fs-csi-card {
-      padding: 13px;
+    .fs-rails-svg-mob {
+      display: block;
     }
 
-    .fs-card-foot {
-      padding: 10px 13px;
+    .fs-conn-hub {
+      min-height: 0;
+      padding: 22px 20px;
+    }
+
+    .fs-fly-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .fs-fly-harrow {
+      display: none;
+    }
+
+    .fs-fly-bridge {
+      height: auto;
+      padding-block: 2px;
+    }
+
+    .fs-fly-bridge-svg,
+    .fs-fly-return-svg {
+      display: none;
+    }
+
+    .fs-fly-return {
+      margin-top: 10px;
     }
   }
 
+  /* =========================================================================
+   * 7. REDUCED MOTION
+   * ========================================================================= */
   @media (prefers-reduced-motion: reduce) {
-    .fs-step,
-    .fs-step-circle,
-    .fs-progress-fill,
     .fs-panel,
-    .fs-panel.is-active,
-    .fs-step-links a {
+    .fs-step-collapse,
+    .fs-step-circle,
+    .fs-dot {
       transition: none !important;
     }
 
-    .fs-panel {
-      transform: none !important;
+    .fs-flow-dash,
+    .fs-comet,
+    .fs-rail-pulse,
+    .fs-svg-halo,
+    .fs-cmp-row--amber,
+    .fs-fly-card--amber,
+    .fs-live-badge i {
+      animation: none !important;
+    }
+
+    .fs-flow-dash,
+    .fs-comet,
+    .fs-rail-pulse {
+      stroke-dasharray: 4 4;
+      stroke-dashoffset: 0;
     }
   }
 </style>

@@ -1,12 +1,12 @@
 ---
 /**
- * Interactive pure-HTML UI mocks framed in a deep-teal theater container,
- * styled with the Nidorel deep-teal + #f7f9ff ice-paper palette (Arvo / Lato / JetBrains Mono).
+ * High-fidelity interactive HTML/CSS recreations of the real original software
+ * inside a Nidorel deep-teal theater container:
+ * - Tab 1 (default): Authentic macOS Claude Desktop with live ChatGPT Desktop full-app skin toggle
+ * - Tab 2: Authentic macOS VS Code (Light Modern) + Escurel Workbench (Appendix A2/A3/A4) with Page / Markdown toggle
+ * - Tab 3: Authentic macOS dark Terminal running `escurel ui` (k9s-style TUI)
  *
- * Grounded in real Escurel interfaces:
- * - Tab 1 (default): Claude & ChatGPT in action (citations, provenance drawer, held draft approval)
- * - Tab 2: Today & Review Workbench (Today planner, typed order page, live ERP impact query)
- * - Tab 3: For Developers — interactive escurel ui terminal TUI + native VS Code extension note
+ * Pure semantic HTML + scoped CSS + vanilla inline JS. Zero external dependencies.
  */
 
 interface TuiSkill {
@@ -110,16 +110,24 @@ const erpImpactRows = [
     exposure: "\u20ac10,800",
   },
 ];
+
+const claudeRecents = [
+  { title: "Supplier risk — weekly check", group: "today", active: true },
+  { title: "Hoffmann ETA escalation", group: "today", active: false },
+  { title: "Nordic Pack Lot #44", group: "prev", active: false },
+  { title: "Q4 renewal prep", group: "prev", active: false },
+  { title: "Spindle vibration playbook", group: "prev", active: false },
+];
 ---
 
 <section class="pm-band not-content" id="product-tour" aria-labelledby="pm-heading" data-pm-root>
   <div class="pm-inner">
     <header class="pm-head">
-      <span class="pm-eyebrow">PRODUCT TOUR &middot; LIVE INTERFACES</span>
+      <span class="pm-eyebrow">PRODUCT TOUR &middot; REAL INTERFACES</span>
       <h2 id="pm-heading">Curate where you work. <em>Zero black boxes.</em></h2>
       <p>
-        Every interface connects to the same plain-Markdown memory &mdash; whether you chat in Claude or ChatGPT,
-        approve team changes in the workbench, or work in your terminal.
+        Every interface connects to the same plain-Markdown memory &mdash; whether you chat in Claude Desktop
+        or ChatGPT Desktop, review agent drafts in VS Code, or browse your workspace in the terminal.
       </p>
     </header>
 
@@ -136,7 +144,7 @@ const erpImpactRows = [
             aria-controls="pm-panel-mcp"
             tabindex="0"
           >
-            Claude &amp; ChatGPT in action
+            Claude Desktop &amp; ChatGPT
           </button>
           <button
             type="button"
@@ -147,7 +155,7 @@ const erpImpactRows = [
             aria-controls="pm-panel-workbench"
             tabindex="-1"
           >
-            Today &amp; Review Workbench
+            VS Code Workbench
           </button>
           <button
             type="button"
@@ -158,13 +166,13 @@ const erpImpactRows = [
             aria-controls="pm-panel-tui"
             tabindex="-1"
           >
-            For Developers (VS Code &amp; TUI)
+            Terminal (<span class="pm-tab-mono">escurel ui</span>)
           </button>
         </div>
       </div>
 
       <!-- ================================================================
-           TAB 1 (DEFAULT): Claude & ChatGPT in action
+           TAB 1 (DEFAULT): Authentic macOS Claude Desktop / ChatGPT Desktop
            ================================================================ -->
       <div
         role="tabpanel"
@@ -173,187 +181,458 @@ const erpImpactRows = [
         class="pm-panel"
         tabindex="0"
       >
-        <div class="pm-mcp-grid" data-pm-mcp>
-          <!-- Left: Assistant Chat Window -->
-          <div class="pm-win pm-chat">
-            <div class="pm-chat-head">
-              <div class="pm-harness-switch" role="group" aria-label="Switch AI desktop app">
-                <button
-                  type="button"
-                  class="pm-harness-btn is-active"
-                  data-harness="claude"
-                  aria-pressed="true"
-                >
-                  <span class="pm-h-avatar pm-h-avatar--claude" aria-hidden="true">C</span>
-                  <span>Claude Desktop</span>
-                </button>
-                <button
-                  type="button"
-                  class="pm-harness-btn"
-                  data-harness="chatgpt"
-                  aria-pressed="false"
-                >
-                  <span class="pm-h-avatar pm-h-avatar--chatgpt" aria-hidden="true">G</span>
-                  <span>ChatGPT Desktop</span>
-                </button>
-              </div>
-              <div class="pm-conn-pill pm-conn-pill--sm">
-                <svg class="pm-mark" viewBox="0 0 32 32" width="13" height="13" aria-hidden="true">
-                  <rect x="2" y="2" width="13" height="13" rx="3" fill="#003a42" />
-                  <rect x="17" y="2" width="13" height="13" rx="3" fill="#0a5c63" />
-                  <rect x="2" y="17" width="13" height="13" rx="3" fill="#1b8a86" />
-                  <rect x="17" y="17" width="13" height="13" rx="3" fill="#003a42" />
-                  <circle cx="23.5" cy="23.5" r="3" fill="#8fe3d8" />
-                </svg>
-                <span>Shared Markdown</span>
-              </div>
-            </div>
-
-            <div class="pm-chat-body">
-              <div class="pm-prompt">
-                Which customer orders are at risk from supplier delays this week?
-              </div>
-
-              <div class="pm-answer">
-                <span class="pm-answer-from">
-                  <span class="pm-h-avatar pm-h-avatar--claude pm-h-avatar--xs" data-mcp-avatar aria-hidden="true">C</span>
-                  <strong data-mcp-name>Claude Desktop</strong>
-                </span>
-                <p>
-                  Two orders need attention under <span class="pm-cite">Vendor SLA v2</span>:
-                </p>
-                <ul class="pm-answer-list">
-                  <li>
-                    <strong>Hoffmann Automotive</strong> &mdash; ETA moved twice; 4 downstream orders affected
-                    <span class="pm-cite">Order 4500123</span>
-                  </li>
-                  <li>
-                    <strong>Nordic Pack (Lot #44)</strong> &mdash; delayed 30h, past the 24h escalation rule
-                    <span class="pm-cite">Nordic Pack</span>
-                  </li>
-                </ul>
-
-                <div class="pm-prov">
-                  <button
-                    type="button"
-                    class="pm-prov-toggle"
-                    data-mcp-prov-toggle
-                    aria-expanded="false"
-                    aria-controls="pm-prov-drawer"
-                  >
-                    <span class="pm-prov-caret" data-mcp-prov-caret aria-hidden="true">&#9656;</span>
-                    <span data-mcp-prov-label>Show how I got this</span>
-                  </button>
-                  <ol id="pm-prov-drawer" class="pm-prov-drawer" data-mcp-prov-drawer hidden>
-                    <li>Read <strong>Vendor SLA v2</strong> from your shared workspace rules</li>
-                    <li>Checked <strong>Order 4500123</strong> and linked supplier notes</li>
-                    <li>Queried live ERP delivery schedule (read-only)</li>
-                  </ol>
-                </div>
-              </div>
-
-              <div class="pm-prompt">
-                Add that Nordic Pack agreed to re-route Lot #44 via Kiel ferry.
-              </div>
-
-              <div class="pm-answer">
-                <p>
-                  A draft update to <span class="pm-cite">Nordic Pack</span> is waiting for your review
-                  &mdash; nothing was overwritten silently.
-                </p>
-              </div>
-            </div>
-
-            <div class="pm-chat-input">
-              <span class="pm-chat-ph">Ask across your shared notes, rules &amp; live orders&hellip;</span>
-              <span class="pm-chat-chip">Read-only by default</span>
-            </div>
+        <div class="pm-subbar">
+          <span class="pm-subbar-note">
+            Same plain-Markdown memory &amp; approval card &mdash; switch desktop app live
+          </span>
+          <div class="pm-skin-toggle" role="group" aria-label="View in desktop app">
+            <span class="pm-skin-label">View in:</span>
+            <button
+              type="button"
+              class="pm-skin-btn is-active"
+              data-client-btn="claude"
+              aria-pressed="true"
+            >
+              <span class="pm-skin-dot pm-skin-dot--claude" aria-hidden="true"></span>
+              <span>Claude Desktop</span>
+            </button>
+            <button
+              type="button"
+              class="pm-skin-btn"
+              data-client-btn="chatgpt"
+              aria-pressed="false"
+            >
+              <span class="pm-skin-dot pm-skin-dot--chatgpt" aria-hidden="true"></span>
+              <span>ChatGPT Desktop</span>
+            </button>
           </div>
+        </div>
 
-          <!-- Right: Review Draft Card -->
-          <div class="pm-win pm-context">
-            <div class="pm-titlebar pm-titlebar--compact">
-              <div class="pm-titlebar-text">Review draft &middot; Shared workspace</div>
-              <span class="pm-ctx-pill" data-mcp-header-pill>Awaiting approval</span>
+        <div class="pm-desktop-app" data-pm-desktop data-client="claude">
+          <!-- Left Sidebar (Claude #F5F4EE / ChatGPT #F9F9F9) -->
+          <aside class="da-sidebar" aria-label="Conversation history">
+            <div class="da-sb-traffic">
+              <div class="mac-lights" aria-hidden="true">
+                <span class="mac-light mac-light--close"></span>
+                <span class="mac-light mac-light--min"></span>
+                <span class="mac-light mac-light--max"></span>
+              </div>
+              <button type="button" class="da-icon-btn" aria-label="Toggle sidebar" tabindex="-1">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2.5" width="12" height="11" rx="2" />
+                  <line x1="6" y1="2.5" x2="6" y2="13.5" />
+                </svg>
+              </button>
             </div>
 
-            <div class="pm-ctx-body">
-              <div class="pm-ctx-draft pm-ctx-draft--pending" data-mcp-draft="pending">
-                <div class="pm-draft-head">
-                  <div>
-                    <div class="pm-draft-kicker">HELD DRAFT</div>
-                    <div class="pm-draft-title">Nordic Pack &middot; held draft</div>
-                  </div>
-                  <span class="pm-pill-dashed">Awaiting approval</span>
-                </div>
+            <!-- Claude New Chat Action -->
+            <div class="da-new-claude">
+              <span class="da-new-circle" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="8" y1="3" x2="8" y2="13" />
+                  <line x1="3" y1="8" x2="13" y2="8" />
+                </svg>
+              </span>
+              <span>New chat</span>
+            </div>
 
-                <div class="pm-draft-diff" role="region" aria-label="Proposed update to Nordic Pack">
-                  <div class="pm-draft-line pm-draft-line--del">
-                    <span class="pm-draft-sig" aria-hidden="true">&minus;</span>
-                    <span>Status: Delayed 30h (escalation open)</span>
-                  </div>
-                  <div class="pm-draft-line pm-draft-line--add">
-                    <span class="pm-draft-sig" aria-hidden="true">+</span>
-                    <span>Status: Re-routed via Kiel ferry &middot; confirmed with carrier</span>
-                  </div>
-                </div>
+            <!-- ChatGPT New Chat Action -->
+            <div class="da-new-chatgpt">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10.5 2.5l3 3-7 7H3.5v-3l7-7z" />
+                <path d="M9.5 3.5l3 3" />
+              </svg>
+              <span>New chat</span>
+            </div>
 
-                <div class="pm-draft-meta">
-                  Source: your chat note &middot; file untouched until you approve
-                </div>
+            <!-- Claude Primary Nav Links -->
+            <nav class="da-sb-nav" aria-label="Claude workspace">
+              <span class="da-sb-link">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2.5 4A1.5 1.5 0 0 1 4 2.5h8A1.5 1.5 0 0 1 13.5 4v6A1.5 1.5 0 0 1 12 11.5H7l-3.5 2v-2H4A1.5 1.5 0 0 1 2.5 10V4Z" />
+                </svg>
+                <span>Chats</span>
+              </span>
+              <span class="da-sb-link">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 4.5A1.5 1.5 0 0 1 3.5 3h3l1.2 1.5H12.5A1.5 1.5 0 0 1 14 6v5.5A1.5 1.5 0 0 1 12.5 13h-9A1.5 1.5 0 0 1 2 11.5v-7Z" />
+                </svg>
+                <span>Projects</span>
+              </span>
+              <span class="da-sb-link">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1" />
+                  <rect x="9" y="2.5" width="4.5" height="4.5" rx="1" />
+                  <rect x="2.5" y="9" width="4.5" height="4.5" rx="1" />
+                  <rect x="9" y="9" width="4.5" height="4.5" rx="1" />
+                </svg>
+                <span>Artifacts</span>
+              </span>
+            </nav>
 
-                <div class="pm-ctx-actions">
-                  <button type="button" class="pm-btn pm-btn--primary" data-mcp-approve>
-                    Approve draft
-                  </button>
-                  <button type="button" class="pm-btn pm-btn--ghost" data-mcp-discard>
-                    Discard
-                  </button>
+            <!-- Recents List (Claude shows single Recents heading; ChatGPT shows Today / Previous 7 Days) -->
+            <div class="da-sb-scroll">
+              <div class="da-sb-group-claude">Recents</div>
+              <div class="da-sb-group-gpt">Today</div>
+              {claudeRecents.filter((r) => r.group === "today").map((item) => (
+                <div class={`da-recent${item.active ? " is-active" : ""}`}>
+                  <span>{item.title}</span>
                 </div>
+              ))}
+              <div class="da-sb-group-gpt da-sb-group-gpt--spaced">Previous 7 Days</div>
+              {claudeRecents.filter((r) => r.group === "prev").map((item) => (
+                <div class="da-recent">
+                  <span>{item.title}</span>
+                </div>
+              ))}
+            </div>
+
+            <!-- Account Footer -->
+            <div class="da-sb-footer">
+              <span class="da-user-av" aria-hidden="true">JR</span>
+              <div class="da-user-meta">
+                <span class="da-user-name">Joachim</span>
+                <span class="da-user-plan" data-client-plan-claude>Pro</span>
+                <span class="da-user-plan-gpt" data-client-plan-gpt>Plus</span>
               </div>
+              <svg class="da-user-chev" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 4.5 6 7.5 9 4.5" />
+              </svg>
+            </div>
+          </aside>
 
-              <div class="pm-ctx-draft pm-ctx-draft--approved" data-mcp-draft="approved" hidden>
-                <div class="pm-draft-confirm">
-                  <strong>&#10003; Approved &middot; saved to shared Markdown &amp; live in Claude + ChatGPT</strong>
-                  <span>Nordic Pack now reflects the Kiel ferry re-route across every connected AI tool.</span>
+          <!-- Right Main Window Column -->
+          <div class="da-main">
+            <!-- macOS Unified Window Title Bar -->
+            <header class="da-topbar">
+              <div class="da-topbar-mobile-left">
+                <div class="mac-lights" aria-hidden="true">
+                  <span class="mac-light mac-light--close"></span>
+                  <span class="mac-light mac-light--min"></span>
+                  <span class="mac-light mac-light--max"></span>
                 </div>
-                <div class="pm-ctx-actions">
-                  <button type="button" class="pm-btn pm-btn--reset" data-mcp-reset>
-                    Reset demo
-                  </button>
-                </div>
-              </div>
-
-              <div class="pm-ctx-draft pm-ctx-draft--discarded" data-mcp-draft="discarded" hidden>
-                <div class="pm-draft-discard">
-                  <strong>Draft discarded &middot; Nordic Pack kept unchanged</strong>
-                  <span>Your note stayed in chat history without changing the shared record.</span>
-                </div>
-                <div class="pm-ctx-actions">
-                  <button type="button" class="pm-btn pm-btn--reset" data-mcp-reset>
-                    Reset demo
-                  </button>
-                </div>
-              </div>
-
-              <div class="pm-ctx-summary">
-                <div class="pm-ctx-summary-kicker">LINKED CONTEXT</div>
-                <div class="pm-wiki-row">
-                  <span class="pm-cite">Vendor SLA v2</span>
-                  <span class="pm-cite">Order 4500123</span>
-                  <span class="pm-cite">Nordic Pack</span>
-                </div>
-                <p>
-                  Every citation opens the underlying plain-Markdown file or live read-only record so
-                  you can verify every fact yourself.
-                </p>
-              </div>
-
-              <div class="pm-ctx-note">
-                <span>
-                  Currently viewing via&nbsp;<strong data-mcp-client-label>Claude Desktop</strong>.
-                  Switch clients on the left &mdash; same citations, same shared memory, zero re-setup.
+                <span class="da-mobile-app-tag">
+                  <span class="da-mobile-app-claude">Claude</span>
+                  <span class="da-mobile-app-gpt">ChatGPT</span>
                 </span>
+              </div>
+
+              <div class="da-topbar-gpt-model">
+                <span>ChatGPT 5.2</span>
+                <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 4.5 6 7.5 9 4.5" />
+                </svg>
+              </div>
+
+              <div class="da-title-pill">
+                <span>Supplier risk &mdash; weekly check</span>
+                <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 4.5 6 7.5 9 4.5" />
+                </svg>
+              </div>
+
+              <div class="da-topbar-right">
+                <span class="da-share-btn" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 2.5v7.5" />
+                    <path d="M5 5.5 8 2.5l3 3" />
+                    <path d="M3 10.5v2A1.5 1.5 0 0 0 4.5 14h7a1.5 1.5 0 0 0 1.5-1.5v-2" />
+                  </svg>
+                  <span>Share</span>
+                </span>
+              </div>
+            </header>
+
+            <!-- Conversation Scroll Area -->
+            <div class="da-scroll">
+              <div class="da-thread">
+                <!-- Turn 1: User Prompt -->
+                <div class="da-user-row">
+                  <span class="da-prompt-av" aria-hidden="true">JR</span>
+                  <div class="da-user-bubble">
+                    Which customer orders are at risk from supplier delays this week?
+                  </div>
+                </div>
+
+                <!-- Turn 1: Authentic MCP Tool-Call Pills (<details>) -->
+                <div class="da-tool-stack" aria-label="Escurel MCP tool calls">
+                  <details class="da-tool-pill">
+                    <summary>
+                      <svg class="pm-mark da-tool-mark" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+                        <rect x="2" y="2" width="13" height="13" rx="3" fill="#003a42" />
+                        <rect x="17" y="2" width="13" height="13" rx="3" fill="#0a5c63" />
+                        <rect x="2" y="17" width="13" height="13" rx="3" fill="#1b8a86" />
+                        <rect x="17" y="17" width="13" height="13" rx="3" fill="#003a42" />
+                        <circle cx="23.5" cy="23.5" r="3" fill="#8fe3d8" />
+                      </svg>
+                      <span class="da-tool-verb">Read skill</span>
+                      <span class="da-tool-arg">Vendor SLA (v2)</span>
+                      <span class="da-tool-meta">
+                        <span class="da-tool-srv">escurel</span>
+                        <span class="da-tool-ok" aria-label="succeeded">&#10003;</span>
+                        <svg class="da-tool-chev" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M3 4.5 6 7.5 9 4.5" />
+                        </svg>
+                      </span>
+                    </summary>
+                    <div class="da-tool-detail">
+                      Loaded <code>vendor-sla.md</code> (v2) from your shared Markdown workspace &mdash; delay escalation rule set to &gt; 24h.
+                    </div>
+                  </details>
+
+                  <details class="da-tool-pill">
+                    <summary>
+                      <svg class="pm-mark da-tool-mark" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+                        <rect x="2" y="2" width="13" height="13" rx="3" fill="#003a42" />
+                        <rect x="17" y="2" width="13" height="13" rx="3" fill="#0a5c63" />
+                        <rect x="2" y="17" width="13" height="13" rx="3" fill="#1b8a86" />
+                        <rect x="17" y="17" width="13" height="13" rx="3" fill="#003a42" />
+                        <circle cx="23.5" cy="23.5" r="3" fill="#8fe3d8" />
+                      </svg>
+                      <span class="da-tool-verb">Search instances</span>
+                      <span class="da-tool-arg">supplier delays &middot; 2 linked records</span>
+                      <span class="da-tool-meta">
+                        <span class="da-tool-srv">escurel</span>
+                        <span class="da-tool-ok" aria-label="succeeded">&#10003;</span>
+                        <svg class="da-tool-chev" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M3 4.5 6 7.5 9 4.5" />
+                        </svg>
+                      </span>
+                    </summary>
+                    <div class="da-tool-detail">
+                      Matched <strong>Order 4500123</strong> (Hoffmann Automotive) and <strong>Nordic Pack Lot #44</strong> with linked carrier notices.
+                    </div>
+                  </details>
+
+                  <details class="da-tool-pill">
+                    <summary>
+                      <svg class="pm-mark da-tool-mark" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+                        <rect x="2" y="2" width="13" height="13" rx="3" fill="#003a42" />
+                        <rect x="17" y="2" width="13" height="13" rx="3" fill="#0a5c63" />
+                        <rect x="2" y="17" width="13" height="13" rx="3" fill="#1b8a86" />
+                        <rect x="17" y="17" width="13" height="13" rx="3" fill="#003a42" />
+                        <circle cx="23.5" cy="23.5" r="3" fill="#8fe3d8" />
+                      </svg>
+                      <span class="da-tool-verb">Query live ERP</span>
+                      <span class="da-tool-arg">delivery schedule &middot; read-only</span>
+                      <span class="da-tool-meta">
+                        <span class="da-tool-srv">escurel</span>
+                        <span class="da-tool-ok" aria-label="succeeded">&#10003;</span>
+                        <svg class="da-tool-chev" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M3 4.5 6 7.5 9 4.5" />
+                        </svg>
+                      </span>
+                    </summary>
+                    <div class="da-tool-detail">
+                      Checked live open customer deliveries against confirmed supplier ETAs using a read-only ERP query.
+                    </div>
+                  </details>
+                </div>
+
+                <!-- Turn 1: Assistant Answer (Claude Serif / ChatGPT Sans + OpenAI Knot) -->
+                <div class="da-assistant-row">
+                  <div class="da-gpt-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3.2c2.1 0 3.9 1.2 4.7 3 .8-.1 1.7.1 2.5.6 1.8 1 2.6 3.1 2.1 5 .7 1.3.7 2.9 0 4.2-.8 1.8-2.8 2.9-4.7 2.6-.9 1.5-2.6 2.4-4.6 2.2-2.1 0-3.9-1.2-4.7-3-.8.1-1.7-.1-2.5-.6-1.8-1-2.6-3.1-2.1-5-.7-1.3-.7-2.9 0-4.2.8-1.8 2.8-2.9 4.7-2.6.9-1.5 2.6-2.4 4.6-2.2Z" />
+                      <circle cx="12" cy="12" r="2.6" />
+                    </svg>
+                  </div>
+                  <div class="da-answer">
+                    <p>
+                      Two customer orders need attention under your
+                      <span class="da-cite">Vendor SLA v2</span> skill:
+                    </p>
+
+                    <div class="da-table-wrap">
+                      <table class="da-table" aria-label="Customer orders at risk">
+                        <thead>
+                          <tr>
+                            <th scope="col">Order</th>
+                            <th scope="col">Customer</th>
+                            <th scope="col">Impact</th>
+                            <th scope="col">Rule</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td class="da-td-id">4500123</td>
+                            <td>Hoffmann Automotive</td>
+                            <td>4 orders late (&euro;132,400)</td>
+                            <td><span class="da-rule-pill">Escalate &gt; 24h</span></td>
+                          </tr>
+                          <tr>
+                            <td class="da-td-id">Lot #44</td>
+                            <td>Nordic Pack</td>
+                            <td>30h carrier delay</td>
+                            <td><span class="da-rule-pill">Escalate &gt; 24h</span></td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div class="da-answer-actions" aria-hidden="true">
+                      <span>
+                        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1.5" />
+                          <path d="M10.5 5.5V4A1.5 1.5 0 0 0 9 2.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5" />
+                        </svg>
+                      </span>
+                      <span>
+                        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M5.5 7.5 8 3a1.2 1.2 0 0 1 2.2.7v2.8h2.6a1.2 1.2 0 0 1 1.2 1.4l-.8 4.4A1.4 1.4 0 0 1 11.8 13.5H5.5v-6Z" />
+                          <rect x="2.5" y="7.5" width="3" height="6" rx="0.6" />
+                        </svg>
+                      </span>
+                      <span>
+                        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M13 7a5 5 0 1 1-1.3-3.4L13 5" />
+                          <path d="M13 2v3h-3" />
+                        </svg>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Turn 2: User Prompt -->
+                <div class="da-user-row">
+                  <span class="da-prompt-av" aria-hidden="true">JR</span>
+                  <div class="da-user-bubble">
+                    Add that Nordic Pack agreed to re-route Lot #44 via Kiel ferry.
+                  </div>
+                </div>
+
+                <!-- Turn 2: Paused MCP Tool-Call Pill (Amber Accent) -->
+                <div class="da-tool-stack">
+                  <details class="da-tool-pill da-tool-pill--paused" data-mcp-paused-pill>
+                    <summary>
+                      <svg class="pm-mark da-tool-mark" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+                        <rect x="2" y="2" width="13" height="13" rx="3" fill="#003a42" />
+                        <rect x="17" y="2" width="13" height="13" rx="3" fill="#0a5c63" />
+                        <rect x="2" y="17" width="13" height="13" rx="3" fill="#1b8a86" />
+                        <rect x="17" y="17" width="13" height="13" rx="3" fill="#003a42" />
+                        <circle cx="23.5" cy="23.5" r="3" fill="#8fe3d8" />
+                      </svg>
+                      <span class="da-tool-verb" data-mcp-stage-verb>Stage draft</span>
+                      <span class="da-tool-arg" data-mcp-stage-arg>Nordic Pack &middot; held for owner approval</span>
+                      <span class="da-tool-meta">
+                        <span class="da-tool-srv">escurel</span>
+                        <span class="da-tool-pause" data-mcp-stage-icon aria-label="awaiting approval">&#10074;&#10074;</span>
+                        <svg class="da-tool-chev" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M3 4.5 6 7.5 9 4.5" />
+                        </svg>
+                      </span>
+                    </summary>
+                    <div class="da-tool-detail" data-mcp-stage-detail>
+                      Draft staged against <code>nordic-pack.md</code>. Shared Markdown stays untouched until the owner approves below.
+                    </div>
+                  </details>
+                </div>
+
+                <!-- Interactive Embedded MCP App / Artifact Approval Card -->
+                <div class="da-artifact" data-mcp-card>
+                  <div class="da-artifact-head">
+                    <div class="da-artifact-title">
+                      <svg class="pm-mark" viewBox="0 0 32 32" width="15" height="15" aria-hidden="true">
+                        <rect x="2" y="2" width="13" height="13" rx="3" fill="#003a42" />
+                        <rect x="17" y="2" width="13" height="13" rx="3" fill="#0a5c63" />
+                        <rect x="2" y="17" width="13" height="13" rx="3" fill="#1b8a86" />
+                        <rect x="17" y="17" width="13" height="13" rx="3" fill="#003a42" />
+                        <circle cx="23.5" cy="23.5" r="3" fill="#8fe3d8" />
+                      </svg>
+                      <span>Draft held for approval &middot; Nordic Pack</span>
+                    </div>
+                    <span class="da-status-pill" data-mcp-status-pill>Awaiting approval</span>
+                  </div>
+
+                  <div class="da-artifact-body" data-mcp-state="pending">
+                    <div class="da-diff" role="region" aria-label="Proposed change to Nordic Pack">
+                      <div class="da-diff-line da-diff-line--del">
+                        <span class="da-diff-sig" aria-hidden="true">&minus;</span>
+                        <span>Status: Delayed 30h (escalation open)</span>
+                      </div>
+                      <div class="da-diff-line da-diff-line--add">
+                        <span class="da-diff-sig" aria-hidden="true">+</span>
+                        <span>Status: Re-routed via Kiel ferry &middot; confirmed with carrier</span>
+                      </div>
+                    </div>
+                    <div class="da-artifact-foot">
+                      <span class="da-artifact-meta">File untouched until approved &middot; nordic-pack.md</span>
+                      <div class="da-artifact-actions">
+                        <button type="button" class="da-btn da-btn--primary" data-mcp-approve>
+                          Approve &amp; save
+                        </button>
+                        <button type="button" class="da-btn da-btn--ghost" data-mcp-discard>
+                          Discard
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="da-artifact-body da-artifact-body--done" data-mcp-state="approved" hidden>
+                    <div class="da-done-msg da-done-msg--ok">
+                      <strong>&#10003; Approved &amp; saved to plain Markdown &mdash; live in Claude &amp; ChatGPT</strong>
+                      <span>Nordic Pack now reflects the Kiel ferry re-route across every connected tool.</span>
+                    </div>
+                    <button type="button" class="da-btn da-btn--reset" data-mcp-reset>Reset</button>
+                  </div>
+
+                  <div class="da-artifact-body da-artifact-body--done" data-mcp-state="discarded" hidden>
+                    <div class="da-done-msg da-done-msg--muted">
+                      <strong>Draft discarded &mdash; Nordic Pack kept unchanged</strong>
+                      <span>Your note stays in chat history without altering the shared Markdown file.</span>
+                    </div>
+                    <button type="button" class="da-btn da-btn--reset" data-mcp-reset>Reset</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Authentic Bottom Composer -->
+            <div class="da-composer-wrap">
+              <div class="da-composer">
+                <div class="da-composer-input">
+                  <span class="da-ph-claude">Reply to Claude...</span>
+                  <span class="da-ph-gpt">Ask anything</span>
+                </div>
+                <div class="da-composer-bar">
+                  <div class="da-composer-l">
+                    <span class="da-c-icon-btn" aria-hidden="true">+</span>
+                    <span class="da-c-chip-claude">
+                      <span class="da-teal-dot" aria-hidden="true"></span>
+                      <span>Escurel</span>
+                    </span>
+                    <span class="da-c-chip-gpt">
+                      <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="2.5" y1="5" x2="13.5" y2="5" />
+                        <circle cx="5.5" cy="5" r="1.5" fill="currentColor" stroke="none" />
+                        <line x1="2.5" y1="11" x2="13.5" y2="11" />
+                        <circle cx="10.5" cy="11" r="1.5" fill="currentColor" stroke="none" />
+                      </svg>
+                      <span>Tools</span>
+                    </span>
+                  </div>
+                  <div class="da-composer-r">
+                    <span class="da-model-picker">
+                      <span>Claude Sonnet 4.6</span>
+                      <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 4.5 6 7.5 9 4.5" />
+                      </svg>
+                    </span>
+                    <span class="da-gpt-mic" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="6" y="2" width="4" height="7" rx="2" />
+                        <path d="M3.5 7.5a4.5 4.5 0 0 0 9 0" />
+                        <line x1="8" y1="12" x2="8" y2="14" />
+                      </svg>
+                    </span>
+                    <span class="da-send-btn" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M8 12.5v-9" />
+                        <path d="M4.2 7.2 8 3.5l3.8 3.7" />
+                      </svg>
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -361,7 +640,7 @@ const erpImpactRows = [
       </div>
 
       <!-- ================================================================
-           TAB 2: Today & Review Workbench
+           TAB 2: Authentic macOS VS Code (Light Modern) + Escurel Workbench
            ================================================================ -->
       <div
         role="tabpanel"
@@ -371,196 +650,408 @@ const erpImpactRows = [
         tabindex="0"
         hidden
       >
-        <div class="pm-win pm-wb" data-pm-wb>
-          <div class="pm-titlebar">
-            <div class="pm-dots" aria-hidden="true">
-              <span class="pm-dot pm-dot--r"></span>
-              <span class="pm-dot pm-dot--y"></span>
-              <span class="pm-dot pm-dot--g"></span>
+        <div class="vsc-win" data-pm-vsc>
+          <!-- macOS VS Code Title Bar (#F8F8F8, 36px) -->
+          <header class="vsc-titlebar">
+            <div class="vsc-tb-left">
+              <div class="mac-lights" aria-hidden="true">
+                <span class="mac-light mac-light--close"></span>
+                <span class="mac-light mac-light--min"></span>
+                <span class="mac-light mac-light--max"></span>
+              </div>
+              <div class="vsc-nav-arrows" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 3.5 5.5 8 10 12.5" />
+                </svg>
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 3.5 10.5 8 6 12.5" />
+                </svg>
+              </div>
             </div>
-            <div class="pm-titlebar-text">Escurel Workbench &mdash; Today &amp; Order Review</div>
-            <div class="pm-conn-pill">
-              <span class="pm-live-dot" aria-hidden="true"></span>
-              <span>Live ERP read-only</span>
+
+            <div class="vsc-command-bar" aria-label="Workspace">
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="7" cy="7" r="4.2" />
+                <line x1="10.2" y1="10.2" x2="13.5" y2="13.5" />
+              </svg>
+              <span>team-kb &mdash; Escurel</span>
             </div>
-          </div>
 
-          <div class="pm-wb-body">
-            <!-- Left Rail: Today Planner -->
-            <aside class="pm-wb-side" aria-label="Today planner">
-              <div class="pm-wb-planner-title">Today</div>
+            <div class="vsc-tb-right" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2.5" width="12" height="11" rx="1.5" />
+                <line x1="5.8" y1="2.5" x2="5.8" y2="13.5" />
+              </svg>
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2.5" width="12" height="11" rx="1.5" />
+                <line x1="2" y1="9.8" x2="14" y2="9.8" />
+              </svg>
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2.5" width="12" height="11" rx="1.5" />
+                <line x1="10.2" y1="2.5" x2="10.2" y2="13.5" />
+              </svg>
+            </div>
+          </header>
 
-              <div class="pm-wb-group">
-                <div class="pm-wb-sec">
-                  <span>DECISIONS WAITING</span>
-                  <span class="pm-badge-count pm-badge-count--amber" data-wb-count>2</span>
+          <!-- 3-Part VS Code Body -->
+          <div class="vsc-body">
+            <!-- 46px Activity Bar (#F3F3F3) -->
+            <div class="vsc-activity" aria-hidden="true">
+              <div class="vsc-act-top">
+                <span class="vsc-act-icon">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" />
+                    <path d="M14 3v5h5" />
+                  </svg>
+                </span>
+                <span class="vsc-act-icon">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="6.5" />
+                    <line x1="16" y1="16" x2="21" y2="21" />
+                  </svg>
+                </span>
+                <span class="vsc-act-icon">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="6" cy="6" r="2.5" />
+                    <circle cx="18" cy="6" r="2.5" />
+                    <circle cx="6" cy="18" r="2.5" />
+                    <path d="M6 8.5v7" />
+                    <path d="M18 8.5c0 4-6 3-12 7" />
+                  </svg>
+                </span>
+                <span class="vsc-act-icon">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3.5" y="12.5" width="7" height="7" rx="1" />
+                    <rect x="13.5" y="12.5" width="7" height="7" rx="1" />
+                    <rect x="3.5" y="2.5" width="7" height="7" rx="1" />
+                    <rect x="14.5" y="3.5" width="6" height="6" rx="1" />
+                  </svg>
+                </span>
+                <span class="vsc-act-icon is-active">
+                  <svg class="pm-mark" viewBox="0 0 32 32" width="20" height="20">
+                    <rect x="2" y="2" width="13" height="13" rx="3" fill="#003a42" />
+                    <rect x="17" y="2" width="13" height="13" rx="3" fill="#0a5c63" />
+                    <rect x="2" y="17" width="13" height="13" rx="3" fill="#1b8a86" />
+                    <rect x="17" y="17" width="13" height="13" rx="3" fill="#003a42" />
+                    <circle cx="23.5" cy="23.5" r="3" fill="#8fe3d8" />
+                  </svg>
+                  <span class="vsc-act-badge" data-vsc-badge>2</span>
+                </span>
+              </div>
+              <div class="vsc-act-bottom">
+                <span class="vsc-act-icon">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8.5" r="3.5" />
+                    <path d="M5 19.5c1.6-3.5 4.2-5 7-5s5.4 1.5 7 5" />
+                  </svg>
+                </span>
+                <span class="vsc-act-icon">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- 215px Primary Side Bar (#F8F8F8) -->
+            <aside class="vsc-sidebar" aria-label="Escurel workbench explorer">
+              <div class="vsc-sb-title">
+                <span>ESCUREL: TEAM-KB</span>
+                <span class="vsc-sb-dots" aria-hidden="true">&middot;&middot;&middot;</span>
+              </div>
+
+              <div class="vsc-tree-sec">
+                <div class="vsc-tree-head">
+                  <span class="vsc-chev">&#9662;</span>
+                  <span>AWAITING APPROVAL</span>
+                  <span class="vsc-tree-badge vsc-tree-badge--amber" data-vsc-count>2</span>
                 </div>
-                <div class="pm-wb-item pm-wb-item--active" data-wb-row>
-                  <div class="pm-wb-item-main">
-                    <span class="pm-wb-item-title">Order 4500123</span>
-                    <span class="pm-wb-item-sub">Hoffmann Automotive &middot; Proposed changes &middot; 3m</span>
+                <div class="vsc-tree-item is-selected" data-vsc-row>
+                  <span class="vsc-item-dot vsc-item-dot--amber" data-vsc-row-dot aria-hidden="true"></span>
+                  <div class="vsc-item-copy">
+                    <span class="vsc-item-name">Order 4500123</span>
+                    <span class="vsc-item-sub">Hoffmann &middot; 3m</span>
                   </div>
-                  <span class="pm-wb-state" data-wb-row-state>held</span>
                 </div>
-                <div class="pm-wb-item">
-                  <div class="pm-wb-item-main">
-                    <span class="pm-wb-item-title">Order 4500140</span>
-                    <span class="pm-wb-item-sub">Plan ready &middot; supplier-risk agent &middot; 1h</span>
+                <div class="vsc-tree-item">
+                  <span class="vsc-item-dot vsc-item-dot--muted" aria-hidden="true"></span>
+                  <div class="vsc-item-copy">
+                    <span class="vsc-item-name">Order 4500140</span>
+                    <span class="vsc-item-sub">Plan ready &middot; 1h</span>
                   </div>
-                  <span class="pm-wb-state pm-wb-state--wait">waiting</span>
                 </div>
               </div>
 
-              <div class="pm-wb-group">
-                <div class="pm-wb-sec">AGENT ACTIVITY</div>
-                <div class="pm-wb-quiet">
-                  <span class="pm-st pm-st--ok pm-st--sm" aria-hidden="true">&#10003;</span>
-                  <span>Running &middot; supplier-risk on order-4500152</span>
+              <div class="vsc-tree-sec vsc-tree-sec--desk">
+                <div class="vsc-tree-head">
+                  <span class="vsc-chev">&#9662;</span>
+                  <span>KNOWLEDGE</span>
+                </div>
+                <div class="vsc-tree-file">
+                  <span class="vsc-fbadge vsc-fbadge--skill">S</span>
+                  <span>vendor-sla.md</span>
+                </div>
+                <div class="vsc-tree-file">
+                  <span class="vsc-fbadge vsc-fbadge--skill">S</span>
+                  <span>customer-order.md</span>
+                </div>
+                <div class="vsc-tree-file">
+                  <span class="vsc-fbadge vsc-fbadge--md">M</span>
+                  <span>nordic-pack.md</span>
                 </div>
               </div>
 
-              <div class="pm-wb-group">
-                <div class="pm-wb-sec">NEEDS ATTENTION</div>
-                <div class="pm-wb-warn">
-                  <span aria-hidden="true">&#9888;</span>
-                  <span>1 failed run &middot; carrier portal did not answer &middot; 2h</span>
+              <div class="vsc-tree-sec vsc-tree-sec--desk">
+                <div class="vsc-tree-head">
+                  <span class="vsc-chev">&#9662;</span>
+                  <span>INBOX</span>
+                  <span class="vsc-tree-badge">4</span>
+                </div>
+                <div class="vsc-tree-file">
+                  <span class="vsc-fbadge vsc-fbadge--mail">@</span>
+                  <span>supplier-delay-4500123.eml</span>
+                </div>
+                <div class="vsc-tree-file">
+                  <span class="vsc-fbadge vsc-fbadge--md">M</span>
+                  <span>kiel-reroute-note.md</span>
+                </div>
+              </div>
+
+              <div class="vsc-tree-sec vsc-tree-sec--desk">
+                <div class="vsc-tree-head">
+                  <span class="vsc-chev">&#9662;</span>
+                  <span>AGENT RUNS</span>
+                </div>
+                <div class="vsc-tree-run">
+                  <span class="vsc-run-ok" aria-hidden="true">&#10003;</span>
+                  <span>supplier-risk (12s)</span>
+                </div>
+                <div class="vsc-tree-run">
+                  <span class="vsc-run-warn" aria-hidden="true">&#9888;</span>
+                  <span>delivery-check (failed)</span>
                 </div>
               </div>
             </aside>
 
-            <!-- Right Main Pane: Typed Instance Page -->
-            <div class="pm-wb-main">
-              <div class="pm-wb-page-head">
-                <div>
-                  <h3>Customer order 4500123 &mdash; Hoffmann Automotive</h3>
-                  <p class="pm-wb-page-meta">Last written by supplier-risk agent &middot; Skill: customer-order</p>
-                </div>
-                <span class="pm-pill-dashed" data-wb-status-pill>Awaiting approval</span>
-              </div>
-
-              <!-- Amber Approval Banner -->
-              <div class="pm-banner pm-banner--pending" data-wb-banner="pending">
-                <div class="pm-banner-copy">
-                  <strong>&#9888; Agent changes need your approval</strong>
-                  <span>Supplier moved ETA by 14 days &middot; impact queried live from ERP</span>
-                </div>
-                <div class="pm-banner-actions">
-                  <button type="button" class="pm-btn pm-btn--primary" data-wb-approve>
-                    Approve changes
-                  </button>
-                  <button type="button" class="pm-btn pm-btn--ghost" data-wb-discard>
-                    Discard
-                  </button>
-                </div>
-              </div>
-
-              <div class="pm-banner pm-banner--approved" data-wb-banner="approved" hidden>
-                <div class="pm-banner-copy">
-                  <strong>&#10003; Approved &amp; confirmed &middot; Updated across Claude, ChatGPT &amp; Copilot</strong>
-                  <span>Saved to plain Markdown with full decision history.</span>
-                </div>
-                <div class="pm-banner-actions">
-                  <button type="button" class="pm-btn pm-btn--reset" data-wb-reset>
-                    Reset demo
-                  </button>
-                </div>
-              </div>
-
-              <div class="pm-banner pm-banner--discarded" data-wb-banner="discarded" hidden>
-                <div class="pm-banner-copy">
-                  <strong>Changes discarded &middot; Order 4500123 kept unchanged</strong>
-                  <span>Original record untouched; agent note remains in history.</span>
-                </div>
-                <div class="pm-banner-actions">
-                  <button type="button" class="pm-btn pm-btn--reset" data-wb-reset>
-                    Reset demo
-                  </button>
-                </div>
-              </div>
-
-              <!-- Compact Typed Fields Row -->
-              <dl class="pm-wb-fields" aria-label="Order typed fields">
-                <div>
-                  <dt>Status</dt>
-                  <dd><span class="pm-wb-field-pill">open</span></dd>
-                </div>
-                <div>
-                  <dt>Customer</dt>
-                  <dd>Hoffmann Automotive</dd>
-                </div>
-                <div>
-                  <dt>Value</dt>
-                  <dd>&euro;184,200</dd>
-                </div>
-                <div>
-                  <dt>ETA</dt>
-                  <dd>2026-10-02</dd>
-                </div>
-                <div>
-                  <dt>Urgent</dt>
-                  <dd><span class="pm-wb-urgent">Yes</span></dd>
-                </div>
-              </dl>
-
-              <!-- Live ERP Impact Card -->
-              <div class="pm-erp-card">
-                <div class="pm-erp-head">
-                  <span class="pm-erp-eyebrow">
-                    IMPACT OF SUPPLIER DELAY &middot; COMPUTED BY LIVE ERP QUERY, NOT THE MODEL
-                  </span>
-                </div>
-
-                <div class="pm-erp-metrics">
-                  <div class="pm-erp-metric">
-                    <span class="pm-erp-num">4</span>
-                    <span class="pm-erp-label">orders late</span>
+            <!-- Main VS Code Editor Area (#FFFFFF) -->
+            <div class="vsc-editor">
+              <!-- Editor Tab Strip -->
+              <div class="vsc-tabs">
+                <div class="vsc-tab-list">
+                  <div class="vsc-tab is-active">
+                    <svg class="pm-mark" viewBox="0 0 32 32" width="13" height="13" aria-hidden="true">
+                      <rect x="2" y="2" width="13" height="13" rx="3" fill="#003a42" />
+                      <rect x="17" y="2" width="13" height="13" rx="3" fill="#0a5c63" />
+                      <rect x="2" y="17" width="13" height="13" rx="3" fill="#1b8a86" />
+                      <rect x="17" y="17" width="13" height="13" rx="3" fill="#003a42" />
+                      <circle cx="23.5" cy="23.5" r="3" fill="#8fe3d8" />
+                    </svg>
+                    <span class="vsc-tab-name">Order 4500123 &mdash; Hoffmann Automotive</span>
+                    <span class="vsc-tab-x" aria-hidden="true">&times;</span>
                   </div>
-                  <div class="pm-erp-divider" aria-hidden="true"></div>
-                  <div class="pm-erp-metric">
-                    <span class="pm-erp-num">&euro;132,400</span>
-                    <span class="pm-erp-label">penalty exposure</span>
+                  <div class="vsc-tab vsc-tab--inactive">
+                    <span class="vsc-tab-name">vendor-sla.md</span>
                   </div>
                 </div>
 
-                <div class="pm-erp-table-wrap">
-                  <table class="pm-erp-table" aria-label="Late downstream customer orders">
-                    <thead>
-                      <tr>
-                        <th scope="col">Order</th>
-                        <th scope="col">Customer</th>
-                        <th scope="col">Delay</th>
-                        <th scope="col" class="is-num">Exposure</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {erpImpactRows.map((row) => (
+                <div class="vsc-view-switch" role="group" aria-label="Editor view mode">
+                  <button
+                    type="button"
+                    class="vsc-view-btn is-active"
+                    data-vsc-view-btn="page"
+                    aria-pressed="true"
+                  >
+                    Page
+                  </button>
+                  <button
+                    type="button"
+                    class="vsc-view-btn"
+                    data-vsc-view-btn="markdown"
+                    aria-pressed="false"
+                  >
+                    Markdown
+                  </button>
+                </div>
+              </div>
+
+              <!-- Breadcrumbs -->
+              <div class="vsc-crumbs">
+                <span>team-kb</span>
+                <span class="vsc-crumb-sep">&rsaquo;</span>
+                <span>instances</span>
+                <span class="vsc-crumb-sep">&rsaquo;</span>
+                <span>customer-order</span>
+                <span class="vsc-crumb-sep">&rsaquo;</span>
+                <span class="vsc-crumb-cur">4500123.md</span>
+              </div>
+
+              <!-- View A: Real Appendix A3/A4 Page View -->
+              <div class="vsc-page" data-vsc-pane="page">
+                <div class="vsc-page-head">
+                  <div>
+                    <h3>Customer order 4500123 &mdash; Hoffmann Automotive</h3>
+                    <p>Last written by <code>supplier-risk</code> agent &middot; Skill: <code>customer-order</code></p>
+                  </div>
+                  <span class="vsc-status-badge" data-vsc-status-pill>Awaiting approval</span>
+                </div>
+
+                <!-- Amber Approval Banner -->
+                <div class="vsc-banner vsc-banner--pending" data-vsc-banner="pending">
+                  <div class="vsc-banner-copy">
+                    <strong>&#9888; Agent changes need your approval</strong>
+                    <span>Supplier moved ETA by 14 days &middot; impact computed live from ERP</span>
+                  </div>
+                  <div class="vsc-banner-actions">
+                    <button type="button" class="vsc-btn vsc-btn--primary" data-vsc-approve>
+                      Approve changes
+                    </button>
+                    <button type="button" class="vsc-btn vsc-btn--ghost" data-vsc-discard>
+                      Discard
+                    </button>
+                  </div>
+                </div>
+
+                <div class="vsc-banner vsc-banner--approved" data-vsc-banner="approved" hidden>
+                  <div class="vsc-banner-copy">
+                    <strong>&#10003; Approved &amp; saved &mdash; synced to Claude, ChatGPT &amp; Copilot</strong>
+                    <span>Plain Markdown updated with decision history; approval queue decremented.</span>
+                  </div>
+                  <div class="vsc-banner-actions">
+                    <button type="button" class="vsc-btn vsc-btn--reset" data-vsc-reset>Reset</button>
+                  </div>
+                </div>
+
+                <div class="vsc-banner vsc-banner--discarded" data-vsc-banner="discarded" hidden>
+                  <div class="vsc-banner-copy">
+                    <strong>Changes discarded &mdash; Order 4500123 kept unchanged</strong>
+                    <span>Original Markdown file untouched; agent note remains in history.</span>
+                  </div>
+                  <div class="vsc-banner-actions">
+                    <button type="button" class="vsc-btn vsc-btn--reset" data-vsc-reset>Reset</button>
+                  </div>
+                </div>
+
+                <!-- 5-Field Typed Metadata Bar -->
+                <dl class="vsc-fields" aria-label="Order typed metadata">
+                  <div>
+                    <dt>Status</dt>
+                    <dd><span class="vsc-f-pill">open</span></dd>
+                  </div>
+                  <div>
+                    <dt>Customer</dt>
+                    <dd>Hoffmann Automotive</dd>
+                  </div>
+                  <div>
+                    <dt>Value</dt>
+                    <dd>&euro;184,200</dd>
+                  </div>
+                  <div>
+                    <dt>ETA</dt>
+                    <dd>2026-10-02</dd>
+                  </div>
+                  <div>
+                    <dt>Urgent</dt>
+                    <dd><span class="vsc-f-urgent">Yes</span></dd>
+                  </div>
+                </dl>
+
+                <!-- Live ERP Impact Card -->
+                <div class="vsc-erp">
+                  <div class="vsc-erp-head">
+                    <span>4 orders late &nbsp;|&nbsp; &euro;132,400 penalty exposure</span>
+                    <span class="vsc-erp-note">computed by live ERP query, not the model</span>
+                  </div>
+
+                  <div class="vsc-erp-table-wrap">
+                    <table class="vsc-erp-table" aria-label="Downstream late customer orders">
+                      <thead>
                         <tr>
-                          <td class="pm-erp-id">{row.order}</td>
-                          <td>{row.customer}</td>
-                          <td class="pm-erp-delay">{row.delay}</td>
-                          <td class="is-num pm-erp-amt">{row.exposure}</td>
+                          <th scope="col">Order</th>
+                          <th scope="col">Customer</th>
+                          <th scope="col">Delay</th>
+                          <th scope="col" class="is-num">Exposure</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                      </thead>
+                      <tbody>
+                        {erpImpactRows.map((row) => (
+                          <tr>
+                            <td class="vsc-erp-id">{row.order}</td>
+                            <td>{row.customer}</td>
+                            <td class="vsc-erp-delay">{row.delay}</td>
+                            <td class="is-num vsc-erp-amt">{row.exposure}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- Follow-up Triggers Footer -->
+                <div class="vsc-foot">
+                  <span class="vsc-foot-lbl">Follow-ups declared by skill:</span>
+                  <div class="vsc-triggers">
+                    <button type="button" class="vsc-trigger" data-vsc-trigger="Reassess risk queued (read-only dry run).">
+                      Reassess risk
+                    </button>
+                    <button type="button" class="vsc-trigger" data-vsc-trigger="Customer notice draft opened for review.">
+                      Draft customer notice
+                    </button>
+                  </div>
+                  <span class="vsc-toast" data-vsc-toast aria-live="polite"></span>
                 </div>
               </div>
 
-              <!-- Follow-up Triggers Footer -->
-              <div class="pm-wb-foot">
-                <span class="pm-wb-foot-label">Follow-ups declared by skill:</span>
-                <div class="pm-wb-triggers">
-                  <span class="pm-wb-trigger">Reassess risk</span>
-                  <span class="pm-wb-trigger">Draft customer notice</span>
-                </div>
+              <!-- View B: Authentic VS Code Light Modern Markdown Source View -->
+              <div class="vsc-code" data-vsc-pane="markdown" hidden>
+                <div class="vsc-code-line"><span class="vsc-ln">1</span><span class="syn-delim">---</span></div>
+                <div class="vsc-code-line"><span class="vsc-ln">2</span><span class="syn-key">id</span><span class="syn-punc">:</span> <span class="syn-str">4500123</span></div>
+                <div class="vsc-code-line"><span class="vsc-ln">3</span><span class="syn-key">skill</span><span class="syn-punc">:</span> <span class="syn-str">customer-order</span></div>
+                <div class="vsc-code-line"><span class="vsc-ln">4</span><span class="syn-key">status</span><span class="syn-punc">:</span> <span class="syn-str">open</span></div>
+                <div class="vsc-code-line"><span class="vsc-ln">5</span><span class="syn-key">customer</span><span class="syn-punc">:</span> <span class="syn-str">"Hoffmann Automotive"</span></div>
+                <div class="vsc-code-line"><span class="vsc-ln">6</span><span class="syn-key">value_eur</span><span class="syn-punc">:</span> <span class="syn-num">184200</span></div>
+                <div class="vsc-code-line"><span class="vsc-ln">7</span><span class="syn-key">eta</span><span class="syn-punc">:</span> <span class="syn-str">2026-10-02</span></div>
+                <div class="vsc-code-line"><span class="vsc-ln">8</span><span class="syn-key">urgent</span><span class="syn-punc">:</span> <span class="syn-kw">true</span></div>
+                <div class="vsc-code-line"><span class="vsc-ln">9</span><span class="syn-key">review</span><span class="syn-punc">:</span> <span class="syn-str" data-vsc-md-review>awaiting_approval</span></div>
+                <div class="vsc-code-line"><span class="vsc-ln">10</span><span class="syn-delim">---</span></div>
+                <div class="vsc-code-line"><span class="vsc-ln">11</span><span>&nbsp;</span></div>
+                <div class="vsc-code-line"><span class="vsc-ln">12</span><span class="syn-h"># Customer order 4500123 &mdash; Hoffmann Automotive</span></div>
+                <div class="vsc-code-line"><span class="vsc-ln">13</span><span>&nbsp;</span></div>
+                <div class="vsc-code-line"><span class="vsc-ln">14</span><span class="syn-txt">Supplier moved ETA by 14 days. Escalation governed by </span><span class="syn-link">[[vendor-sla]]</span><span class="syn-txt"> (v2).</span></div>
+                <div class="vsc-code-line"><span class="vsc-ln">15</span><span>&nbsp;</span></div>
+                <div class="vsc-code-line"><span class="vsc-ln">16</span><span class="syn-h">## Live impact query</span></div>
+                <div class="vsc-code-line"><span class="vsc-ln">17</span><span class="syn-com">&lt;!-- Read-only ERP query executed on view; model never invents numbers --&gt;</span></div>
+                <div class="vsc-code-line"><span class="vsc-ln">18</span><span class="syn-delim">```escurel-query</span></div>
+                <div class="vsc-code-line"><span class="vsc-ln">19</span><span class="syn-key">source</span><span class="syn-punc">:</span> <span class="syn-str">erp.downstream_orders</span></div>
+                <div class="vsc-code-line"><span class="vsc-ln">20</span><span class="syn-key">where</span><span class="syn-punc">:</span> <span class="syn-str">customer_order == "4500123"</span></div>
+                <div class="vsc-code-line"><span class="vsc-ln">21</span><span class="syn-delim">```</span></div>
+                <div class="vsc-code-line"><span class="vsc-ln">22</span><span>&nbsp;</span></div>
+                <div class="vsc-code-line"><span class="vsc-ln">23</span><span class="syn-h">## Linked records</span></div>
+                <div class="vsc-code-line"><span class="vsc-ln">24</span><span class="syn-txt">- </span><span class="syn-link">[[nordic-pack]]</span><span class="syn-txt"> &mdash; Lot #44 carrier notice</span></div>
+                <div class="vsc-code-line"><span class="vsc-ln">25</span><span class="syn-txt">- </span><span class="syn-link">[[decision/q4-logistics-sla]]</span><span class="syn-txt"> &mdash; 24h threshold</span></div>
               </div>
             </div>
           </div>
+
+          <!-- Authentic 24px VS Code Bottom Status Bar (#004149) -->
+          <footer class="vsc-statusbar">
+            <div class="vsc-sb-l">
+              <span>&#9095; main</span>
+              <span>&#10003; Escurel Connected</span>
+              <span class="vsc-sb-hide-sm">12 skills</span>
+              <span class="vsc-sb-hide-sm">0 conflicts</span>
+            </div>
+            <div class="vsc-sb-r">
+              <span data-vsc-sb-mode>Markdown</span>
+              <span class="vsc-sb-hide-sm">UTF-8</span>
+              <span data-vsc-sb-pos>Ln 14, Col 1</span>
+            </div>
+          </footer>
         </div>
       </div>
 
       <!-- ================================================================
-           TAB 3: For Developers (VS Code & TUI)
+           TAB 3: Authentic macOS Dark Terminal (escurel ui k9s-style TUI)
            ================================================================ -->
       <div
         role="tabpanel"
@@ -570,93 +1061,120 @@ const erpImpactRows = [
         tabindex="0"
         hidden
       >
-        <div class="pm-tui" data-pm-tui>
-          <div class="pm-tui-top">
-            <div class="pm-tui-top-l">
-              <span class="pm-tui-brand">ESCUREL UI</span>
-              <span class="pm-tui-meta">workspace: <b>personal</b></span>
-              <span class="pm-tui-meta">Plain Markdown &middot; <b>Local index ready</b></span>
+        <div class="term-win" data-pm-tui>
+          <!-- macOS Terminal Title Bar (#161B22) -->
+          <header class="term-titlebar">
+            <div class="mac-lights" aria-hidden="true">
+              <span class="mac-light mac-light--close"></span>
+              <span class="mac-light mac-light--min"></span>
+              <span class="mac-light mac-light--max"></span>
             </div>
-            <div class="pm-tui-top-r">
-              <span class="pm-tui-ext-badge">Also available as a native VS Code extension</span>
-              <span class="pm-tui-ok">conflicts:0</span>
-              <span class="pm-tui-stat">12 skills &middot; 84 instances</span>
+            <div class="term-title">
+              <span class="term-title-icon" aria-hidden="true">&gt;_</span>
+              <span>escurel ui &mdash; ~/team-kb &mdash; 120&times;34</span>
             </div>
-          </div>
+            <div class="term-tb-spacer" aria-hidden="true"></div>
+          </header>
 
-          <div class="pm-tui-split">
-            <div class="pm-tui-left" role="listbox" aria-label="Skills list">
-              <div class="pm-tui-sec">SKILLS [5 of 12]</div>
-              {tuiSkills.map((sk, idx) => (
-                <button
-                  type="button"
-                  role="option"
-                  class={`pm-tui-row${idx === 0 ? " is-active" : ""}`}
-                  aria-selected={idx === 0 ? "true" : "false"}
-                  data-tui-skill={sk.key}
-                >
-                  <span class="pm-tui-row-name">{sk.label}</span>
-                  <span class="pm-tui-row-cnt">{sk.count}</span>
-                </button>
-              ))}
+          <!-- Terminal Canvas (#0B141A) -->
+          <div class="term-canvas">
+            <div class="term-banner">
+              <div class="term-banner-l">
+                <span class="term-brand">ESCUREL UI</span>
+                <span class="term-meta">workspace: <b>personal</b></span>
+                <span class="term-meta">Plain Markdown &middot; <b>Local index ready</b></span>
+              </div>
+              <div class="term-banner-r">
+                <span class="term-ok">conflicts:0</span>
+                <span class="term-stat">skills:12</span>
+                <span class="term-stat">instances:84</span>
+                <span class="term-stat term-stat--hide">mode:local</span>
+              </div>
             </div>
 
-            <div class="pm-tui-right">
-              {tuiSkills.map((sk, idx) => (
-                <div
-                  class="pm-tui-detail"
-                  data-tui-detail={sk.key}
-                  hidden={idx !== 0}
-                >
-                  <div class="pm-tui-sec">INSTANCE &middot; {sk.instance}</div>
-                  <dl class="pm-tui-kv">
-                    <div>
-                      <dt>skill</dt>
-                      <dd>{sk.label} &middot; <span class="pm-tui-mint">{sk.version}</span></dd>
-                    </div>
-                    <div>
-                      <dt>review</dt>
-                      <dd class={sk.approval === "owner approval" ? "pm-tui-amber" : "pm-tui-mint"}>
-                        {sk.approval}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>updated</dt>
-                      <dd>{sk.updated}</dd>
-                    </div>
-                    <div>
-                      <dt>storage</dt>
-                      <dd>Plain Markdown</dd>
-                    </div>
-                    <div class="pm-tui-kv-full">
-                      <dt>source</dt>
-                      <dd>{sk.source}</dd>
-                    </div>
-                  </dl>
-
-                  <div class="pm-tui-excerpt">{sk.excerpt}</div>
-
-                  <div class="pm-tui-sec pm-tui-sec--sub">BACKLINKS [{sk.backlinks.length}]</div>
-                  <div class="pm-tui-links">
-                    {sk.backlinks.map((bl) => (
-                      <span class="pm-tui-link">{bl}</span>
-                    ))}
-                  </div>
+            <div class="term-grid">
+              <div class="term-box term-box--skills" role="listbox" aria-label="Skills list">
+                <div class="term-box-title">SKILLS [5/12]</div>
+                <div class="term-skill-list">
+                  {tuiSkills.map((sk, idx) => (
+                    <button
+                      type="button"
+                      role="option"
+                      class={`term-row${idx === 0 ? " is-active" : ""}`}
+                      aria-selected={idx === 0 ? "true" : "false"}
+                      data-tui-skill={sk.key}
+                    >
+                      <span class="term-row-arrow" aria-hidden="true">{idx === 0 ? "\u25b8" : " "}</span>
+                      <span class="term-row-name">{sk.label}</span>
+                      <span class="term-row-cnt">{sk.count}</span>
+                    </button>
+                  ))}
                 </div>
-              ))}
-            </div>
-          </div>
+              </div>
 
-          <div class="pm-tui-keys" aria-label="TUI keybindings">
-            <span><kbd>j/k</kbd> navigate</span>
-            <span><kbd>Enter</kbd> open</span>
-            <span><kbd>/</kbd> search</span>
-            <span><kbd>s</kbd> skills</span>
-            <span><kbd>c</kbd> conflicts</span>
-            <span><kbd>w</kbd> workspace</span>
-            <span><kbd>h/Esc</kbd> back</span>
-            <span><kbd>?</kbd> help</span>
-            <span><kbd>q</kbd> quit</span>
+              <div class="term-box term-box--detail">
+                <div class="term-box-title" data-tui-box-title>INSTANCE &middot; {tuiSkills[0].instance}</div>
+                {tuiSkills.map((sk, idx) => (
+                  <div
+                    class="term-detail"
+                    data-tui-detail={sk.key}
+                    data-tui-instance={sk.instance}
+                    hidden={idx !== 0}
+                  >
+                    <dl class="term-kv">
+                      <div>
+                        <dt>skill</dt>
+                        <dd>{sk.label} <span class="term-mint">{sk.version}</span></dd>
+                      </div>
+                      <div>
+                        <dt>review</dt>
+                        <dd class={sk.approval === "owner approval" ? "term-amber" : "term-mint"}>
+                          {sk.approval}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>updated</dt>
+                        <dd>{sk.updated}</dd>
+                      </div>
+                      <div>
+                        <dt>storage</dt>
+                        <dd>Plain Markdown</dd>
+                      </div>
+                      <div class="term-kv-full">
+                        <dt>source</dt>
+                        <dd>{sk.source}</dd>
+                      </div>
+                    </dl>
+
+                    <div class="term-excerpt">{sk.excerpt}</div>
+
+                    <div class="term-subhead">BACKLINKS [{sk.backlinks.length}]</div>
+                    <div class="term-links">
+                      {sk.backlinks.map((bl) => (
+                        <span class="term-link">[[{bl}]]</span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div class="term-cmd">
+              <span class="term-cmd-prompt">&lt;skills&gt;</span>
+              <span class="term-cmd-msg">Plain Markdown &middot; Local index ready</span>
+            </div>
+
+            <div class="term-keys" aria-label="TUI keybindings">
+              <span><kbd>j/k</kbd> navigate</span>
+              <span><kbd>Enter</kbd> open</span>
+              <span><kbd>/</kbd> search</span>
+              <span><kbd>s</kbd> skills</span>
+              <span><kbd>c</kbd> conflicts</span>
+              <span><kbd>w</kbd> workspace</span>
+              <span><kbd>h/Esc</kbd> back</span>
+              <span><kbd>?</kbd> help</span>
+              <span><kbd>q</kbd> quit</span>
+            </div>
           </div>
         </div>
       </div>
@@ -682,7 +1200,7 @@ const erpImpactRows = [
   }
 
   .pm-inner {
-    max-width: 72rem;
+    max-width: 78rem;
     margin-inline: auto;
     padding-inline: clamp(16px, 4vw, 40px);
   }
@@ -690,7 +1208,7 @@ const erpImpactRows = [
   .pm-head {
     text-align: center;
     max-width: 48rem;
-    margin: 0 auto clamp(2rem, 4vw, 3rem);
+    margin: 0 auto clamp(2rem, 4vw, 2.75rem);
   }
 
   .pm-eyebrow {
@@ -723,25 +1241,27 @@ const erpImpactRows = [
   .pm-head p {
     margin: 0.9rem auto 0;
     font-family: var(--font-sans, "Lato", system-ui, sans-serif);
-    font-size: 1.06rem;
+    font-size: 1.05rem;
     line-height: 1.58;
     color: var(--on-surface-variant, #40484d);
     text-wrap: pretty;
   }
 
   /* ==========================================================================
-     Deep-Teal Theater Frame (.pm-theater)
+     Deep-Teal Theater Frame (max-width: 1180px)
      ========================================================================== */
   .pm-theater {
+    max-width: 1180px;
+    margin-inline: auto;
     border-radius: 24px;
     background:
       linear-gradient(rgba(191, 233, 238, 0.045) 1px, transparent 1px),
       linear-gradient(90deg, rgba(191, 233, 238, 0.045) 1px, transparent 1px),
       linear-gradient(135deg, #004149 0%, #1d5962 100%);
     background-size: 48px 48px, 48px 48px, 100% 100%;
-    padding: clamp(16px, 3vw, 32px);
+    padding: clamp(16px, 2.2vw, 24px);
     color: #ffffff;
-    box-shadow: 0 20px 48px -20px rgba(9, 29, 46, 0.35);
+    box-shadow: 0 24px 56px -22px rgba(9, 29, 46, 0.42);
     overflow: hidden;
   }
 
@@ -751,7 +1271,7 @@ const erpImpactRows = [
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 12px 18px;
-    margin-bottom: 18px;
+    margin-bottom: 12px;
   }
 
   .pm-theater-label {
@@ -760,7 +1280,7 @@ const erpImpactRows = [
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #cce8ec;
+    color: #d6eef1;
   }
 
   .pm-tablist {
@@ -769,68 +1289,64 @@ const erpImpactRows = [
     gap: 6px;
   }
 
+  /* WCAG AAA tab contrast */
   .pm-tab {
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 4px;
     min-height: 40px;
     padding: 0 15px;
-    border: 1px solid rgba(191, 233, 238, 0.24);
+    border: 1px solid rgba(209, 239, 242, 0.34);
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.1);
+    background: #063036;
     color: #ffffff;
     font-family: var(--font-sans, "Lato", system-ui, sans-serif);
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     font-weight: 700;
     line-height: 1.15;
     cursor: pointer;
-    overflow: hidden;
     transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
   }
 
-  .pm-tab code {
+  .pm-tab .pm-tab-mono {
     color: inherit;
-    background: rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.16);
     border: 0;
-    padding: 0.08rem 0.35rem;
+    padding: 0.08rem 0.36rem;
     border-radius: 4px;
     font-family: var(--font-mono, "JetBrains Mono", monospace);
-    font-size: 0.8em;
+    font-size: 0.86em;
+    font-weight: 600;
   }
 
   .pm-tab:hover {
-    background: rgba(255, 255, 255, 0.18);
+    background: #0c444c;
+    border-color: rgba(226, 246, 248, 0.62);
   }
 
   .pm-tab.is-active {
     background: #ffffff;
-    color: #00262b;
+    color: #002b31;
     border-color: #ffffff;
   }
 
-  .pm-tab.is-active code {
-    color: #00262b;
-    background: rgba(0, 38, 43, 0.12);
-  }
-
-  .pm-tab.is-active::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 3px;
-    background: #8fe3d8;
+  .pm-tab.is-active .pm-tab-mono {
+    background: #e2f2f4;
+    color: #002b31;
   }
 
   .pm-tab:focus-visible,
-  .pm-btn:focus-visible,
-  .pm-harness-btn:focus-visible,
-  .pm-prov-toggle:focus-visible,
-  .pm-tui-row:focus-visible,
-  .pm-panel:focus-visible {
-    outline: 3px solid #8fe3d8;
+  .pm-panel:focus-visible,
+  .pm-skin-btn:focus-visible,
+  .da-btn:focus-visible,
+  .da-tool-pill summary:focus-visible,
+  .vsc-view-btn:focus-visible,
+  .vsc-btn:focus-visible,
+  .vsc-trigger:focus-visible,
+  .term-row:focus-visible {
+    outline: 2px solid #8fe3d8;
     outline-offset: 2px;
   }
 
@@ -839,101 +1355,7 @@ const erpImpactRows = [
   }
 
   .pm-panel {
-    animation: pmFadeIn 220ms ease;
-  }
-
-  @keyframes pmFadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(4px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  /* ==========================================================================
-     Shared Crisp Window Chrome & Buttons
-     ========================================================================== */
-  .pm-win {
-    background: #ffffff;
-    color: #091d2e;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 12px 32px rgba(9, 29, 46, 0.24);
-    border: 1px solid rgba(191, 233, 238, 0.24);
-    font-family: var(--font-sans, "Lato", system-ui, sans-serif);
-  }
-
-  .pm-titlebar {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 40px;
-    padding: 6px 14px;
-    background: #091d2e;
-    color: #cce8ec;
-    font-family: var(--font-mono, "JetBrains Mono", monospace);
-    font-size: 0.72rem;
-    font-weight: 600;
-  }
-
-  .pm-titlebar--compact {
-    justify-content: space-between;
-  }
-
-  .pm-titlebar-text {
-    flex: 1 1 auto;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .pm-dots {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    flex: none;
-  }
-
-  .pm-dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    display: inline-block;
-  }
-  .pm-dot--r { background: #ff6b61; }
-  .pm-dot--y { background: #f4be4f; }
-  .pm-dot--g { background: #31c46d; }
-
-  .pm-conn-pill {
-    flex: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: #9df2e6;
-    color: #00201d;
-    font-family: var(--font-mono, "JetBrains Mono", monospace);
-    font-size: 0.64rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  .pm-conn-pill--sm {
-    padding: 4px 9px;
-  }
-
-  .pm-live-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #006a61;
-    flex: none;
+    opacity: 1;
   }
 
   .pm-mark {
@@ -941,1292 +1363,2315 @@ const erpImpactRows = [
     flex: none;
   }
 
-  .pm-btn {
+  /* Shared authentic macOS traffic lights */
+  .mac-lights {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    min-height: 34px;
-    padding: 0 13px;
-    border-radius: 8px;
-    font-family: var(--font-sans, "Lato", system-ui, sans-serif);
-    font-size: 0.8rem;
-    font-weight: 700;
-    line-height: 1;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background 120ms ease, transform 120ms ease, border-color 120ms ease;
+    gap: 7px;
+    flex: none;
   }
 
-  .pm-btn:active {
-    transform: translateY(1px);
-  }
-
-  .pm-btn--primary {
-    border: 1px solid #004149;
-    background: #004149;
-    color: #ffffff;
-  }
-
-  .pm-btn--primary:hover {
-    background: #1d5962;
-    border-color: #1d5962;
-  }
-
-  .pm-btn--ghost {
-    border: 1px solid #c0c8cd;
-    background: #ffffff;
-    color: #40484d;
-  }
-
-  .pm-btn--ghost:hover {
-    background: #edf4ff;
-    color: #091d2e;
-  }
-
-  .pm-btn--reset {
-    border: 1px solid #006a61;
-    background: #ffffff;
-    color: #004149;
-  }
-
-  .pm-btn--reset:hover {
-    background: #edf4ff;
-  }
-
-  .pm-st {
-    display: inline-grid;
-    place-items: center;
-    width: 18px;
-    height: 18px;
+  .mac-light {
+    width: 11.5px;
+    height: 11.5px;
     border-radius: 50%;
-    font-size: 0.7rem;
-    font-weight: 700;
-    flex: none;
+    box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.14);
   }
 
-  .pm-st--sm {
-    width: 16px;
-    height: 16px;
-    font-size: 0.62rem;
-  }
-
-  .pm-st--ok {
-    background: #e0f2f2;
-    color: #004a3f;
-  }
-
-  .pm-pill-dashed {
-    display: inline-flex;
-    align-items: center;
-    padding: 3px 9px;
-    border-radius: 999px;
-    border: 1.5px dashed #9a5300;
-    background: #fff6ea;
-    color: #7c4300;
-    font-family: var(--font-mono, "JetBrains Mono", monospace);
-    font-size: 0.66rem;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-
-  .pm-pill-dashed--approved {
-    border: 1.5px solid #006a61;
-    background: #e0f2f2;
-    color: #004a3f;
-  }
-
-  .pm-pill-dashed--closed {
-    border: 1.5px solid #70787d;
-    background: #edf4ff;
-    color: #40484d;
-  }
-
-  .pm-cite {
-    display: inline-flex;
-    align-items: center;
-    padding: 1px 7px;
-    border-radius: 999px;
-    background: #e6f4f2;
-    color: #004149;
-    border: 1px solid #b5ded8;
-    font-family: var(--font-sans, "Lato", system-ui, sans-serif);
-    font-size: 0.76rem;
-    font-weight: 700;
-    line-height: 1.35;
-    white-space: nowrap;
-    vertical-align: baseline;
-  }
+  .mac-light--close { background: #ff5f57; }
+  .mac-light--min { background: #febc2e; }
+  .mac-light--max { background: #28c840; }
 
   /* ==========================================================================
-     Tab 1: Claude & ChatGPT in action
+     Tab 1 Sub-bar (Claude Desktop | ChatGPT Desktop Full-App Toggle)
      ========================================================================== */
-  .pm-mcp-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.92fr);
-    gap: 18px;
-    align-items: stretch;
-  }
-
-  .pm-chat {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .pm-chat-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 8px 12px;
-    background: #f7f9ff;
-    border-bottom: 1px solid #dce4e8;
-  }
-
-  .pm-harness-switch {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 3px;
-    border-radius: 10px;
-    background: #edf4ff;
-    border: 1px solid #dce4e8;
-  }
-
-  .pm-harness-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 30px;
-    padding: 0 10px;
-    border: 0;
-    border-radius: 7px;
-    background: transparent;
-    color: #40484d;
-    font-family: var(--font-sans, "Lato", system-ui, sans-serif);
-    font-size: 0.78rem;
-    font-weight: 700;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background 120ms ease, color 120ms ease, box-shadow 120ms ease;
-  }
-
-  .pm-harness-btn.is-active {
-    background: #ffffff;
-    color: #091d2e;
-    box-shadow: 0 1px 2px rgba(9, 29, 46, 0.12);
-  }
-
-  .pm-h-avatar {
-    display: inline-grid;
-    place-items: center;
-    width: 20px;
-    height: 20px;
-    border-radius: 6px;
-    font-family: var(--font-mono, "JetBrains Mono", monospace);
-    font-size: 0.68rem;
-    font-weight: 700;
-    color: #ffffff;
-    flex: none;
-  }
-
-  .pm-h-avatar--xs {
-    width: 18px;
-    height: 18px;
-    font-size: 0.62rem;
-  }
-
-  .pm-h-avatar--claude { background: #8a4f2d; }
-  .pm-h-avatar--chatgpt { background: #091d2e; }
-
-  .pm-chat-body {
-    flex: 1 1 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 16px 16px 10px;
-  }
-
-  .pm-prompt {
-    align-self: flex-end;
-    max-width: 88%;
-    padding: 10px 14px;
-    border-radius: 14px 14px 4px 14px;
-    background: #d9eaff;
-    color: #091d2e;
-    font-size: 0.89rem;
-    line-height: 1.46;
-  }
-
-  .pm-answer {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-size: 0.89rem;
-    line-height: 1.52;
-    color: #091d2e;
-  }
-
-  .pm-answer p {
-    margin: 0;
-  }
-
-  .pm-answer-from {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.78rem;
-    color: #40484d;
-  }
-
-  .pm-answer-list {
-    margin: 0;
-    padding-left: 1.1rem;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .pm-answer-list li {
-    line-height: 1.48;
-  }
-
-  .pm-answer-list .pm-cite {
-    margin-left: 4px;
-  }
-
-  /* Collapsible Provenance Drawer */
-  .pm-prov {
-    margin-top: 2px;
-  }
-
-  .pm-prov-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 10px;
-    border-radius: 8px;
-    border: 1px solid #dce4e8;
-    background: #f7f9ff;
-    color: #004149;
-    font-family: var(--font-sans, "Lato", system-ui, sans-serif);
-    font-size: 0.78rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background 120ms ease, border-color 120ms ease;
-  }
-
-  .pm-prov-toggle:hover {
-    background: #edf4ff;
-    border-color: #9dc7c2;
-  }
-
-  .pm-prov-caret {
-    display: inline-block;
-    font-size: 0.72rem;
-    color: #006a61;
-  }
-
-  .pm-prov-drawer {
-    margin: 8px 0 0;
-    padding: 10px 14px 10px 28px;
-    border-radius: 10px;
-    background: #f7f9ff;
-    border: 1px solid #dce4e8;
-    color: #2b3b47;
-    font-size: 0.8rem;
-    line-height: 1.5;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .pm-prov-drawer[hidden] {
-    display: none;
-  }
-
-  .pm-chat-input {
-    margin: 8px 14px 14px;
-    padding: 10px 12px;
-    border-radius: 12px;
-    background: #edf4ff;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    font-size: 0.82rem;
-    color: #40484d;
-  }
-
-  .pm-chat-ph {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .pm-chat-chip {
-    flex: none;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: #ffffff;
-    border: 1px solid #dce4e8;
-    font-family: var(--font-mono, "JetBrains Mono", monospace);
-    font-size: 0.63rem;
-    font-weight: 700;
-    color: #004149;
-  }
-
-  /* Right Side Panel: Review Draft */
-  .pm-context {
-    background: #f7f9ff;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .pm-ctx-pill {
-    flex: none;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.14);
-    color: #bfe9ee;
-    font-family: var(--font-mono, "JetBrains Mono", monospace);
-    font-size: 0.63rem;
-    font-weight: 600;
-    white-space: nowrap;
-  }
-
-  .pm-ctx-pill--ok {
-    background: #9df2e6;
-    color: #00201d;
-  }
-
-  .pm-ctx-pill--closed {
-    background: rgba(255, 255, 255, 0.18);
-    color: #e5eefc;
-  }
-
-  .pm-ctx-body {
-    flex: 1 1 auto;
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .pm-ctx-draft {
-    border-radius: 12px;
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-  }
-
-  .pm-ctx-draft[hidden] {
-    display: none;
-  }
-
-  .pm-ctx-draft--pending {
-    border: 1.5px dashed #9a5300;
-    background: #fff6ea;
-    color: #091d2e;
-  }
-
-  .pm-ctx-draft--approved {
-    border: 1.5px solid #006a61;
-    background: #e0f2f2;
-    color: #004a3f;
-  }
-
-  .pm-ctx-draft--discarded {
-    border: 1.5px solid #70787d;
-    background: #edf4ff;
-    color: #2b3b47;
-  }
-
-  .pm-draft-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .pm-draft-kicker {
-    font-family: var(--font-mono, "JetBrains Mono", monospace);
-    font-size: 0.62rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: #7c4300;
-  }
-
-  .pm-draft-title {
-    margin-top: 2px;
-    font-size: 0.96rem;
-    font-weight: 700;
-    color: #091d2e;
-  }
-
-  .pm-draft-diff {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    padding: 9px 10px;
-    border-radius: 9px;
-    background: rgba(255, 255, 255, 0.85);
-    border: 1px solid #ebd8be;
-    font-size: 0.8rem;
-    line-height: 1.45;
-  }
-
-  .pm-draft-line {
-    display: flex;
-    align-items: baseline;
-    gap: 7px;
-    border-radius: 5px;
-    padding: 3px 6px;
-  }
-
-  .pm-draft-sig {
-    flex: none;
-    font-family: var(--font-mono, "JetBrains Mono", monospace);
-    font-weight: 700;
-  }
-
-  .pm-draft-line--del {
-    background: #ffecec;
-    color: #8a1c1c;
-  }
-
-  .pm-draft-line--add {
-    background: #e0f5ef;
-    color: #004a3f;
-    font-weight: 600;
-  }
-
-  .pm-draft-meta {
-    font-size: 0.76rem;
-    color: #5c4b37;
-  }
-
-  .pm-draft-confirm,
-  .pm-draft-discard {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-size: 0.82rem;
-    line-height: 1.45;
-  }
-
-  .pm-draft-confirm strong {
-    font-size: 0.88rem;
-    color: #003a32;
-  }
-
-  .pm-draft-discard strong {
-    font-size: 0.88rem;
-    color: #091d2e;
-  }
-
-  .pm-ctx-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .pm-ctx-summary {
-    background: #ffffff;
-    border: 1px solid #dce4e8;
-    border-radius: 12px;
-    padding: 12px 13px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .pm-ctx-summary-kicker {
-    font-family: var(--font-mono, "JetBrains Mono", monospace);
-    font-size: 0.62rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: #006a61;
-  }
-
-  .pm-wiki-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .pm-ctx-summary p {
-    margin: 0;
-    font-size: 0.78rem;
-    line-height: 1.45;
-    color: #40484d;
-  }
-
-  .pm-ctx-note {
-    margin-top: auto;
-    padding: 10px 12px;
-    border-radius: 10px;
-    background: #edf4ff;
-    font-size: 0.78rem;
-    line-height: 1.48;
-    color: #2b3b47;
-  }
-
-  /* ==========================================================================
-     Tab 2: Today & Review Workbench
-     ========================================================================== */
-  .pm-wb-body {
-    display: grid;
-    grid-template-columns: 264px minmax(0, 1fr);
-    min-height: 416px;
-  }
-
-  .pm-wb-side {
-    background: #f7f9ff;
-    border-right: 1px solid #dce4e8;
-    padding: 16px 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .pm-wb-planner-title {
-    font-family: var(--font-display, "Arvo", Georgia, serif);
-    font-size: 1.12rem;
-    font-weight: 700;
-    color: #091d2e;
-    padding: 0 4px;
-  }
-
-  .pm-wb-group {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
-
-  .pm-wb-sec {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    padding: 0 4px;
-    font-family: var(--font-mono, "JetBrains Mono", monospace);
-    font-size: 0.63rem;
-    font-weight: 700;
-    letter-spacing: 0.09em;
-    color: #40484d;
-  }
-
-  .pm-badge-count {
-    display: inline-grid;
-    place-items: center;
-    min-width: 20px;
-    height: 20px;
-    padding: 0 6px;
-    border-radius: 999px;
-    font-family: var(--font-mono, "JetBrains Mono", monospace);
-    font-size: 0.68rem;
-    font-weight: 700;
-  }
-
-  .pm-badge-count--amber {
-    background: #fff6ea;
-    color: #7c4300;
-    border: 1.5px dashed #9a5300;
-  }
-
-  .pm-wb-item {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 9px 10px;
-    border-radius: 9px;
-    background: #ffffff;
-    border: 1px solid #e2e8ed;
-  }
-
-  .pm-wb-item--active {
-    background: #edf4ff;
-    border-color: #9dc7c2;
-    box-shadow: inset 3px 0 0 #006a61;
-  }
-
-  .pm-wb-item--done {
-    background: #e0f2f2;
-    border-color: #8cc9c2;
-    box-shadow: inset 3px 0 0 #006a61;
-  }
-
-  .pm-wb-item-main {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .pm-wb-item-title {
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: #091d2e;
-  }
-
-  .pm-wb-item-sub {
-    font-size: 0.72rem;
-    line-height: 1.35;
-    color: #40484d;
-  }
-
-  .pm-wb-state {
-    flex: none;
-    padding: 2px 7px;
-    border-radius: 999px;
-    background: #fff6ea;
-    color: #7c4300;
-    font-family: var(--font-mono, "JetBrains Mono", monospace);
-    font-size: 0.61rem;
-    font-weight: 700;
-  }
-
-  .pm-wb-state--wait {
-    background: #edf4ff;
-    color: #2b3b47;
-  }
-
-  .pm-wb-state--approved {
-    background: #9df2e6;
-    color: #00201d;
-  }
-
-  .pm-wb-state--closed {
-    background: #e5ebf0;
-    color: #40484d;
-  }
-
-  .pm-wb-quiet {
-    display: flex;
-    align-items: flex-start;
-    gap: 7px;
-    padding: 7px 8px;
-    border-radius: 8px;
-    background: #ffffff;
-    border: 1px solid #e2e8ed;
-    font-size: 0.74rem;
-    line-height: 1.4;
-    color: #2b3b47;
-  }
-
-  .pm-wb-warn {
-    display: flex;
-    align-items: flex-start;
-    gap: 7px;
-    padding: 8px 9px;
-    border-radius: 8px;
-    border: 1px dashed #9a5300;
-    background: #fff6ea;
-    color: #7c4300;
-    font-size: 0.74rem;
-    font-weight: 600;
-    line-height: 1.4;
-  }
-
-  .pm-wb-main {
-    padding: 18px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    background: #ffffff;
-  }
-
-  .pm-wb-page-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .pm-wb-page-head h3 {
-    margin: 0;
-    font-family: var(--font-display, "Arvo", Georgia, serif);
-    font-size: 1.15rem;
-    font-weight: 700;
-    line-height: 1.25;
-    color: #091d2e;
-  }
-
-  .pm-wb-page-meta {
-    margin: 3px 0 0;
-    font-size: 0.78rem;
-    color: #40484d;
-  }
-
-  /* Approval Banners */
-  .pm-banner {
+  .pm-subbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 10px 14px;
-    padding: 12px 14px;
-    border-radius: 10px;
+    margin-bottom: 12px;
   }
 
-  .pm-banner[hidden] {
+  .pm-subbar-note {
+    font-family: var(--font-sans, "Lato", system-ui, sans-serif);
+    font-size: 0.82rem;
+    color: #d6eef1;
+  }
+
+  .pm-skin-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(4, 34, 39, 0.58);
+    border: 1px solid rgba(191, 233, 238, 0.28);
+  }
+
+  .pm-skin-label {
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #cce8ec;
+    padding-left: 8px;
+    padding-right: 2px;
+  }
+
+  .pm-skin-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #eaf8fa;
+    font-family: var(--font-sans, "Lato", system-ui, sans-serif);
+    font-size: 0.77rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 140ms ease, color 140ms ease;
+  }
+
+  .pm-skin-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .pm-skin-btn.is-active {
+    background: #ffffff;
+    color: #091d2e;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  }
+
+  .pm-skin-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex: none;
+  }
+
+  .pm-skin-dot--claude { background: #d97757; }
+  .pm-skin-dot--chatgpt { background: #10a37f; }
+
+  /* ==========================================================================
+     Tab 1: Authentic macOS Claude Desktop (default) + ChatGPT Desktop Skin
+     ========================================================================== */
+  .pm-desktop-app {
+    /* Claude Desktop warm parchment design tokens */
+    --da-bg: #faf9f5;
+    --da-sb-bg: #f5f4ee;
+    --da-sb-border: #e6e3da;
+    --da-sb-active: #eae6dc;
+    --da-sb-ink: #2b2a27;
+    --da-sb-muted: #706d64;
+    --da-topbar-bg: #f5f4ee;
+    --da-topbar-border: #e6e3da;
+    --da-ink: #2b2a27;
+    --da-muted: #6c6960;
+    --da-user-bg: #f0eee6;
+    --da-user-radius: 18px;
+    --da-tool-bg: #ffffff;
+    --da-tool-border: #e5e2d9;
+    --da-tool-radius: 10px;
+    --da-card-border: #dfdcd2;
+    --da-answer-font: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    --da-answer-size: 14.5px;
+    --da-composer-radius: 18px;
+    --da-composer-border: #dfdcd2;
+    --da-send-bg: #d97757;
+    --da-send-radius: 8px;
+    --da-av-bg: #453f38;
+    --da-av-ink: #faf9f5;
+
+    display: grid;
+    grid-template-columns: 212px minmax(0, 1fr);
+    min-height: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--da-bg);
+    color: var(--da-ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-sans, "Lato", sans-serif);
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.24),
+      0 22px 54px -18px rgba(0, 0, 0, 0.55);
+    transition: background 180ms ease;
+  }
+
+  /* ChatGPT Desktop full-app skin transform */
+  .pm-desktop-app[data-client="chatgpt"] {
+    --da-bg: #ffffff;
+    --da-sb-bg: #f9f9f9;
+    --da-sb-border: #ececec;
+    --da-sb-active: #ebebeb;
+    --da-sb-ink: #0d0d0d;
+    --da-sb-muted: #6e6e6e;
+    --da-topbar-bg: #ffffff;
+    --da-topbar-border: #f0f0f0;
+    --da-ink: #0d0d0d;
+    --da-muted: #5d5d5d;
+    --da-user-bg: #f4f4f4;
+    --da-user-radius: 20px;
+    --da-tool-bg: #ffffff;
+    --da-tool-border: #e5e5e5;
+    --da-tool-radius: 12px;
+    --da-card-border: #e5e5e5;
+    --da-answer-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-sans, "Lato", sans-serif);
+    --da-answer-size: 14px;
+    --da-composer-radius: 26px;
+    --da-composer-border: #e2e2e2;
+    --da-send-bg: #111111;
+    --da-send-radius: 999px;
+    --da-av-bg: #1f2937;
+    --da-av-ink: #ffffff;
+  }
+
+  /* Left Sidebar */
+  .da-sidebar {
+    background: var(--da-sb-bg);
+    border-right: 1px solid var(--da-sb-border);
+    display: flex;
+    flex-direction: column;
+    padding: 0 8px 10px;
+    font-size: 12.5px;
+    color: var(--da-sb-ink);
+  }
+
+  .da-sb-traffic {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 44px;
+    padding: 0 6px;
+  }
+
+  .da-icon-btn {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--da-sb-muted);
+    cursor: default;
+  }
+
+  /* Claude vs ChatGPT new chat button */
+  .da-new-claude {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    margin: 2px 0 6px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #2b2a27;
+  }
+
+  .da-new-circle {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #d97757;
+    color: #ffffff;
+    flex: none;
+  }
+
+  .da-new-chatgpt {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    margin: 2px 0 8px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0d0d0d;
+  }
+
+  .pm-desktop-app[data-client="chatgpt"] .da-new-claude { display: none; }
+  .pm-desktop-app[data-client="chatgpt"] .da-new-chatgpt { display: flex; }
+
+  .da-sb-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    margin-bottom: 12px;
+  }
+
+  .pm-desktop-app[data-client="chatgpt"] .da-sb-nav {
     display: none;
   }
 
-  .pm-banner--pending {
-    border: 1.5px dashed #9a5300;
-    background: #fff6ea;
-    color: #091d2e;
+  .da-sb-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5.5px 8px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    color: #484640;
   }
 
-  .pm-banner--approved {
-    border: 1.5px solid #006a61;
-    background: #e0f2f2;
-    color: #004a3f;
-  }
-
-  .pm-banner--discarded {
-    border: 1.5px solid #70787d;
-    background: #edf4ff;
-    color: #2b3b47;
-  }
-
-  .pm-banner-copy {
+  .da-sb-scroll {
+    flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 2px;
-    flex: 1 1 240px;
+    gap: 1px;
+    overflow: hidden;
   }
 
-  .pm-banner-copy strong {
-    font-size: 0.87rem;
-    line-height: 1.3;
+  .da-sb-group-claude {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--da-sb-muted);
+    padding: 4px 8px 3px;
   }
 
-  .pm-banner-copy span {
-    font-size: 0.78rem;
-    color: #40484d;
+  .da-sb-group-gpt {
+    display: none;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--da-sb-muted);
+    padding: 4px 10px 3px;
   }
 
-  .pm-banner--approved .pm-banner-copy span {
-    color: #004a3f;
+  .da-sb-group-gpt--spaced {
+    margin-top: 10px;
   }
 
-  .pm-banner-actions {
+  .pm-desktop-app[data-client="chatgpt"] .da-sb-group-claude { display: none; }
+  .pm-desktop-app[data-client="chatgpt"] .da-sb-group-gpt { display: block; }
+
+  .da-recent {
+    padding: 6px 8px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    line-height: 1.25;
+    color: #3d3b36;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .pm-desktop-app[data-client="chatgpt"] .da-recent {
+    padding: 6px 10px;
+    border-radius: 8px;
+    color: #212121;
+  }
+
+  .da-recent.is-active {
+    background: var(--da-sb-active);
+    color: var(--da-sb-ink);
+    font-weight: 600;
+  }
+
+  .da-sb-footer {
+    margin-top: 8px;
+    padding: 8px 6px 2px;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
     gap: 8px;
+  }
+
+  .da-user-av {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--da-av-bg);
+    color: var(--da-av-ink);
+    font-size: 10.5px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+
+  .da-user-meta {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    flex: 1;
+  }
+
+  .da-user-name {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--da-sb-ink);
+  }
+
+  .da-user-plan,
+  .da-user-plan-gpt {
+    font-size: 11px;
+    color: var(--da-sb-muted);
+  }
+
+  .da-user-plan-gpt { display: none; }
+  .pm-desktop-app[data-client="chatgpt"] .da-user-plan { display: none; }
+  .pm-desktop-app[data-client="chatgpt"] .da-user-plan-gpt { display: inline; }
+
+  .da-user-chev {
+    color: var(--da-sb-muted);
+    flex: none;
+  }
+
+  /* Right Main Window Column */
+  .da-main {
+    display: flex;
+    flex-direction: column;
+    background: var(--da-bg);
+    min-width: 0;
+  }
+
+  .da-topbar {
+    height: 44px;
+    padding: 0 14px;
+    background: var(--da-topbar-bg);
+    border-bottom: 1px solid var(--da-topbar-border);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .da-topbar-mobile-left {
+    display: none;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .da-mobile-app-tag {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--da-ink);
+  }
+
+  .da-mobile-app-gpt { display: none; }
+  .pm-desktop-app[data-client="chatgpt"] .da-mobile-app-claude { display: none; }
+  .pm-desktop-app[data-client="chatgpt"] .da-mobile-app-gpt { display: inline; }
+
+  .da-topbar-gpt-model {
+    display: none;
+    align-items: center;
+    gap: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0d0d0d;
+  }
+
+  .pm-desktop-app[data-client="chatgpt"] .da-topbar-gpt-model {
+    display: inline-flex;
+  }
+
+  .da-title-pill {
+    grid-column: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--da-ink);
+    white-space: nowrap;
+  }
+
+  .pm-desktop-app[data-client="chatgpt"] .da-title-pill {
+    font-weight: 500;
+    color: #5d5d5d;
+    font-size: 12.5px;
+  }
+
+  .da-topbar-right {
+    grid-column: 3;
+    justify-self: end;
+    display: flex;
     align-items: center;
   }
 
-  /* Typed Fields Row */
-  .pm-wb-fields {
+  .da-share-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--da-card-border);
+    background: #ffffff;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--da-ink);
+  }
+
+  /* Conversation Area */
+  .da-scroll {
+    flex: 1;
+    padding: 14px 20px 8px;
+    overflow: hidden;
+  }
+
+  .da-thread {
+    max-width: 680px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .da-user-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+  }
+
+  .pm-desktop-app[data-client="chatgpt"] .da-user-row {
+    justify-content: flex-end;
+  }
+
+  .da-prompt-av {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--da-av-bg);
+    color: var(--da-av-ink);
+    font-size: 10px;
+    font-weight: 700;
     display: grid;
-    grid-template-columns: 0.85fr 1.6fr 1fr 1.05fr 0.72fr;
-    gap: 10px;
-    margin: 0;
-    padding: 11px 13px;
-    border-radius: 10px;
-    background: #f7f9ff;
-    border: 1px solid #dce4e8;
+    place-items: center;
+    flex: none;
+    margin-top: 5px;
   }
 
-  .pm-wb-fields dt {
+  .pm-desktop-app[data-client="chatgpt"] .da-prompt-av {
+    display: none;
+  }
+
+  .da-user-bubble {
+    background: var(--da-user-bg);
+    color: var(--da-ink);
+    padding: 7.5px 13px;
+    border-radius: var(--da-user-radius);
+    font-size: 13.5px;
+    line-height: 1.4;
+    max-width: 90%;
+  }
+
+  .pm-desktop-app[data-client="chatgpt"] .da-user-bubble {
+    max-width: 78%;
+    padding: 10px 16px;
+  }
+
+  /* Authentic Claude MCP Tool-Call Pills (<details>) */
+  .da-tool-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-left: 33px;
+  }
+
+  .pm-desktop-app[data-client="chatgpt"] .da-tool-stack {
+    padding-left: 34px;
+  }
+
+  .da-tool-pill {
+    border: 1px solid var(--da-tool-border);
+    border-radius: var(--da-tool-radius);
+    background: var(--da-tool-bg);
+    box-shadow: 0 1px 2px rgba(43, 42, 39, 0.03);
+    overflow: hidden;
+  }
+
+  .da-tool-pill--paused {
+    border-color: #e4c089;
+    background: #fffbf2;
+  }
+
+  .da-tool-pill--paused.is-done {
+    border-color: #b7dec9;
+    background: #f4fbf7;
+  }
+
+  .da-tool-pill--paused.is-discarded {
+    border-color: #d6dce2;
+    background: #f7f9fb;
+  }
+
+  .da-tool-pill summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px;
+    font-size: 12px;
+    line-height: 1.25;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .da-tool-pill summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .da-tool-pill summary:hover {
+    background: rgba(0, 0, 0, 0.018);
+  }
+
+  .da-tool-verb {
+    font-weight: 600;
+    color: var(--da-ink);
+    white-space: nowrap;
+    flex: none;
+  }
+
+  .da-tool-arg {
+    color: var(--da-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .da-tool-meta {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+  }
+
+  .da-tool-srv {
     font-family: var(--font-mono, "JetBrains Mono", monospace);
-    font-size: 0.62rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #5c656d;
+    font-size: 10.5px;
+    color: #7c7970;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: #f2f0ea;
   }
 
-  .pm-wb-fields dd {
-    margin: 3px 0 0;
-    font-size: 0.83rem;
+  .pm-desktop-app[data-client="chatgpt"] .da-tool-srv {
+    background: #f3f3f3;
+    color: #5d5d5d;
+  }
+
+  .da-tool-ok {
+    font-size: 11px;
+    font-weight: 800;
+    color: #187a4a;
+  }
+
+  .da-tool-pause {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    color: #9a5300;
+  }
+
+  .da-tool-pill--paused.is-done .da-tool-pause {
+    color: #187a4a;
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+
+  .da-tool-pill--paused.is-discarded .da-tool-pause {
+    color: #5c656d;
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+
+  .da-tool-chev {
+    color: #8a867c;
+    transition: transform 140ms ease;
+  }
+
+  .da-tool-pill[open] .da-tool-chev {
+    transform: rotate(180deg);
+  }
+
+  .da-tool-detail {
+    padding: 7px 10px 8px 34px;
+    border-top: 1px solid #f0ede5;
+    font-size: 11.75px;
+    line-height: 1.45;
+    color: #4b4942;
+    background: #fdfcf9;
+  }
+
+  .da-tool-detail code {
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 0.92em;
+    background: #efede6;
+    color: #2b2a27;
+    padding: 0 4px;
+    border-radius: 3px;
+  }
+
+  /* Assistant Editorial Response */
+  .da-assistant-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding-left: 33px;
+  }
+
+  .pm-desktop-app[data-client="chatgpt"] .da-assistant-row {
+    padding-left: 0;
+  }
+
+  .da-gpt-badge {
+    display: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid #e5e5e5;
+    background: #ffffff;
+    color: #0d0d0d;
+    place-items: center;
+    flex: none;
+    margin-top: 1px;
+  }
+
+  .pm-desktop-app[data-client="chatgpt"] .da-gpt-badge {
+    display: grid;
+  }
+
+  .da-answer {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--da-answer-font);
+    font-size: var(--da-answer-size);
+    line-height: 1.56;
+    color: var(--da-ink);
+  }
+
+  .da-answer p {
+    margin: 0 0 9px;
+  }
+
+  .da-cite {
+    display: inline-block;
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 0.78em;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: #e6f2f2;
+    color: #004149;
+    border: 1px solid #c4e1df;
+    vertical-align: baseline;
+  }
+
+  .da-table-wrap {
+    border: 1px solid var(--da-card-border);
+    border-radius: 9px;
+    overflow: hidden;
+    background: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-sans, "Lato", sans-serif);
+  }
+
+  .da-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.25px;
+    text-align: left;
+  }
+
+  .da-table th {
+    padding: 6px 10px;
+    background: #f5f4ef;
+    color: #555249;
+    font-weight: 600;
+    font-size: 11.25px;
+    border-bottom: 1px solid var(--da-card-border);
+  }
+
+  .pm-desktop-app[data-client="chatgpt"] .da-table th {
+    background: #f7f7f7;
+    color: #444444;
+  }
+
+  .da-table td {
+    padding: 6px 10px;
+    border-bottom: 1px solid #f0eee8;
+    color: var(--da-ink);
+  }
+
+  .da-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .da-td-id {
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-weight: 600;
+    font-size: 11.75px;
+    color: #004149;
+    white-space: nowrap;
+  }
+
+  .da-rule-pill {
+    display: inline-block;
+    font-size: 10.75px;
+    font-weight: 600;
+    padding: 1.5px 6px;
+    border-radius: 999px;
+    background: #fff5e3;
+    color: #8c4d00;
+    border: 1px solid #ebd0a0;
+    white-space: nowrap;
+  }
+
+  .da-answer-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 7px;
+    color: #8d897f;
+  }
+
+  .da-answer-actions span {
+    display: grid;
+    place-items: center;
+  }
+
+  /* Embedded MCP App / Artifact Approval Card */
+  .da-artifact {
+    margin-left: 33px;
+    border: 1px solid var(--da-card-border);
+    border-radius: 12px;
+    background: #ffffff;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(43, 42, 39, 0.045);
+  }
+
+  .pm-desktop-app[data-client="chatgpt"] .da-artifact {
+    margin-left: 34px;
+  }
+
+  .da-artifact-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding: 6.5px 11px;
+    background: var(--da-sb-bg);
+    border-bottom: 1px solid var(--da-card-border);
+  }
+
+  .da-artifact-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.25px;
+    font-weight: 600;
+    color: var(--da-ink);
+  }
+
+  .da-status-pill {
+    font-size: 10.5px;
     font-weight: 700;
-    color: #091d2e;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #fff6ea;
+    color: #9a5300;
+    border: 1px dashed #d6a256;
+    white-space: nowrap;
+  }
+
+  .da-status-pill.is-approved {
+    background: #edf9f2;
+    color: #166534;
+    border: 1px solid #9dd4b5;
+  }
+
+  .da-status-pill.is-discarded {
+    background: #f1f4f7;
+    color: #4b5563;
+    border: 1px solid #cbd5e1;
+  }
+
+  .da-artifact-body {
+    padding: 8px 11px;
+  }
+
+  .da-diff {
+    border: 1px solid #e6e4de;
+    border-radius: 8px;
+    overflow: hidden;
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 11.25px;
+    line-height: 1.5;
+  }
+
+  .da-diff-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 4.5px 9px;
+  }
+
+  .da-diff-line--del {
+    background: #fdf2f2;
+    color: #991b1b;
+  }
+
+  .da-diff-line--add {
+    background: #f0fdf5;
+    color: #166534;
+    border-top: 1px solid #e2efe7;
+  }
+
+  .da-diff-sig {
+    font-weight: 700;
+    flex: none;
+  }
+
+  .da-artifact-foot {
+    margin-top: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .da-artifact-meta {
+    font-size: 11.25px;
+    color: var(--da-muted);
+  }
+
+  .da-artifact-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .da-btn {
+    border-radius: 7px;
+    padding: 6px 12px;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-sans, "Lato", sans-serif);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 120ms ease, background 120ms ease;
+  }
+
+  .da-btn--primary {
+    border: 1px solid #004149;
+    background: #004149;
+    color: #ffffff;
+  }
+
+  .da-btn--primary:hover {
+    filter: brightness(1.1);
+  }
+
+  .da-btn--ghost {
+    border: 1px solid #d5d2c8;
+    background: #ffffff;
+    color: #42403b;
+  }
+
+  .da-btn--ghost:hover {
+    background: #f4f2ec;
+  }
+
+  .da-btn--reset {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f2936;
+    flex: none;
+  }
+
+  .da-btn--reset:hover {
+    background: #f4f7f9;
+  }
+
+  .da-artifact-body--done {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .da-artifact-body--done[hidden],
+  .da-artifact-body[hidden] {
+    display: none;
+  }
+
+  .da-done-msg {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 12.25px;
+    line-height: 1.4;
+  }
+
+  .da-done-msg--ok strong { color: #166534; }
+  .da-done-msg--ok span { color: #365a45; font-size: 11.5px; }
+  .da-done-msg--muted strong { color: #334155; }
+  .da-done-msg--muted span { color: #64748b; font-size: 11.5px; }
+
+  /* Bottom Composer (Claude card / ChatGPT pill) */
+  .da-composer-wrap {
+    padding: 4px 20px 12px;
+  }
+
+  .da-composer {
+    max-width: 680px;
+    margin-inline: auto;
+    background: #ffffff;
+    border: 1px solid var(--da-composer-border);
+    border-radius: var(--da-composer-radius);
+    padding: 8px 11px 7px 13px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.045);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .pm-desktop-app[data-client="chatgpt"] .da-composer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 8px 7px 14px;
+    gap: 8px;
+  }
+
+  .da-composer-input {
+    font-size: 13.5px;
+    color: #8f8c83;
+    flex: 1;
+  }
+
+  .da-ph-gpt { display: none; }
+  .pm-desktop-app[data-client="chatgpt"] .da-ph-claude { display: none; }
+  .pm-desktop-app[data-client="chatgpt"] .da-ph-gpt { display: inline; color: #7a7a7a; }
+
+  .da-composer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .pm-desktop-app[data-client="chatgpt"] .da-composer-input {
+    order: 2;
+    padding-left: 2px;
+  }
+
+  .pm-desktop-app[data-client="chatgpt"] .da-composer-bar {
+    display: contents;
+  }
+
+  .pm-desktop-app[data-client="chatgpt"] .da-composer-l {
+    order: 1;
+  }
+
+  .pm-desktop-app[data-client="chatgpt"] .da-composer-r {
+    order: 3;
+  }
+
+  .da-composer-l,
+  .da-composer-r {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .da-c-icon-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    border: 1px solid #e5e2d9;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    line-height: 1;
+    color: #5a574f;
+  }
+
+  .pm-desktop-app[data-client="chatgpt"] .da-c-icon-btn {
+    border: 0;
+    border-radius: 50%;
+    color: #111111;
+    background: transparent;
+  }
+
+  .da-c-chip-claude {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 7px;
+    background: #eef7f6;
+    border: 1px solid #cae6e3;
+    font-size: 11.75px;
+    font-weight: 600;
+    color: #004149;
+  }
+
+  .da-teal-dot {
+    width: 6.5px;
+    height: 6.5px;
+    border-radius: 50%;
+    background: #0d9488;
+  }
+
+  .da-c-chip-gpt {
+    display: none;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #424242;
+  }
+
+  .pm-desktop-app[data-client="chatgpt"] .da-c-chip-claude { display: none; }
+  .pm-desktop-app[data-client="chatgpt"] .da-c-chip-gpt { display: inline-flex; }
+
+  .da-model-picker {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.75px;
+    font-weight: 500;
+    color: #6c6960;
+    padding: 4px 6px;
+    border-radius: 6px;
+  }
+
+  .pm-desktop-app[data-client="chatgpt"] .da-model-picker {
+    display: none;
+  }
+
+  .da-gpt-mic {
+    display: none;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    color: #444444;
+  }
+
+  .pm-desktop-app[data-client="chatgpt"] .da-gpt-mic {
+    display: grid;
+  }
+
+  .da-send-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: var(--da-send-radius);
+    background: var(--da-send-bg);
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+
+  /* ==========================================================================
+     Tab 2: Hyper-Authentic VS Code (Light Modern) + Escurel Workbench
+     ========================================================================== */
+  .vsc-win {
+    border-radius: 14px;
+    overflow: hidden;
+    background: #ffffff;
+    opacity: 1;
+    color: #1f1f1f;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", var(--font-sans, sans-serif);
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.24),
+      0 22px 54px -18px rgba(0, 0, 0, 0.55);
+  }
+
+  .vsc-titlebar {
+    height: 36px;
+    padding: 0 12px;
+    background: #f8f8f8;
+    border-bottom: 1px solid #e5e5e5;
+    display: grid;
+    grid-template-columns: 1fr minmax(140px, 340px) 1fr;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .vsc-tb-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .vsc-nav-arrows {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #9e9e9e;
+  }
+
+  .vsc-command-bar {
+    height: 22px;
+    padding: 0 10px;
+    border-radius: 6px;
+    background: #efefef;
+    border: 1px solid #dcdcdc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 11.75px;
+    font-weight: 500;
+    color: #424242;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .vsc-tb-right {
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #616161;
+  }
+
+  .vsc-body {
+    display: grid;
+    grid-template-columns: 46px 215px minmax(0, 1fr);
+    min-height: 510px;
+  }
+
+  /* 46px Activity Bar */
+  .vsc-activity {
+    background: #f3f3f3;
+    border-right: 1px solid #e5e5e5;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 6px 0;
+  }
+
+  .vsc-act-top,
+  .vsc-act-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .vsc-act-icon {
+    position: relative;
+    width: 46px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    color: #616161;
+  }
+
+  .vsc-act-icon.is-active {
+    background: #ffffff;
+    box-shadow: inset 2px 0 0 #004149;
+  }
+
+  .vsc-act-badge {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    min-width: 15px;
+    height: 15px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #004149;
+    color: #ffffff;
+    font-size: 9.5px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    line-height: 1;
+  }
+
+  /* 215px Primary Side Bar */
+  .vsc-sidebar {
+    background: #f8f8f8;
+    border-right: 1px solid #e5e5e5;
+    display: flex;
+    flex-direction: column;
+    font-size: 12px;
+    color: #3b3b3b;
+  }
+
+  .vsc-sb-title {
+    height: 35px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10.75px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #555555;
+  }
+
+  .vsc-sb-dots {
+    letter-spacing: 0.06em;
+    color: #777777;
+  }
+
+  .vsc-tree-sec {
+    border-top: 1px solid #ebebeb;
+    padding-bottom: 4px;
+  }
+
+  .vsc-tree-head {
+    height: 24px;
+    padding: 0 10px 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #616161;
+  }
+
+  .vsc-chev {
+    font-size: 10px;
+    color: #616161;
+  }
+
+  .vsc-tree-badge {
+    margin-left: auto;
+    min-width: 16px;
+    height: 15px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #e2e2e2;
+    color: #3b3b3b;
+    font-size: 9.5px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+
+  .vsc-tree-badge--amber {
+    background: #f5dfb8;
+    color: #7c4100;
+  }
+
+  .vsc-tree-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 6px 10px 6px 16px;
+    line-height: 1.25;
+  }
+
+  .vsc-tree-item.is-selected {
+    background: #e4eef8;
+    box-shadow: inset 2px 0 0 #004149;
+  }
+
+  .vsc-item-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    margin-top: 4px;
+    flex: none;
+  }
+
+  .vsc-item-dot--amber { background: #b76e00; }
+  .vsc-item-dot--ok { background: #16794c; }
+  .vsc-item-dot--muted { background: #9ca3af; }
+
+  .vsc-item-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .vsc-item-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #1f1f1f;
+  }
+
+  .vsc-item-sub {
+    font-size: 10.75px;
+    color: #616161;
+  }
+
+  .vsc-tree-file,
+  .vsc-tree-run {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 10px 4px 16px;
+    font-size: 11.75px;
+    color: #3b3b3b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .vsc-fbadge {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    font-family: var(--font-mono, monospace);
+    font-size: 9px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+
+  .vsc-fbadge--skill { background: #d6eeee; color: #004149; }
+  .vsc-fbadge--md { background: #e3ecf8; color: #1b4f8c; }
+  .vsc-fbadge--mail { background: #f2e8dc; color: #7b4e16; }
+
+  .vsc-run-ok { color: #16794c; font-weight: 800; font-size: 11px; }
+  .vsc-run-warn { color: #b76e00; font-size: 11px; }
+
+  /* Editor Area */
+  .vsc-editor {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    opacity: 1;
+    min-width: 0;
+  }
+
+  .vsc-tabs {
+    height: 36px;
+    background: #f3f3f3;
+    border-bottom: 1px solid #e5e5e5;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 8px;
+    padding-right: 8px;
+  }
+
+  .vsc-tab-list {
+    display: flex;
+    align-items: stretch;
+    min-width: 0;
+  }
+
+  .vsc-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 11px;
+    border-right: 1px solid #e5e5e5;
+    font-size: 12px;
+    color: #555555;
+    white-space: nowrap;
+  }
+
+  .vsc-tab.is-active {
+    background: #ffffff;
+    color: #1f1f1f;
+    font-weight: 500;
+    box-shadow: inset 0 2px 0 #004149;
+  }
+
+  .vsc-tab-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .vsc-tab-x {
+    color: #777777;
+    font-size: 14px;
+    line-height: 1;
+    margin-left: 2px;
+  }
+
+  .vsc-view-switch {
+    align-self: center;
+    display: inline-flex;
+    padding: 2px;
+    border-radius: 6px;
+    background: #e6e6e6;
+    border: 1px solid #d7d7d7;
+    flex: none;
+  }
+
+  .vsc-view-btn {
+    border: 0;
+    border-radius: 4px;
+    padding: 3px 9px;
+    background: transparent;
+    color: #4b4b4b;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 120ms ease, color 120ms ease;
+  }
+
+  .vsc-view-btn.is-active {
+    background: #ffffff;
+    color: #004149;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+
+  .vsc-crumbs {
+    height: 24px;
+    padding: 0 14px;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.25px;
+    color: #717171;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .vsc-crumb-sep { color: #a1a1a1; }
+  .vsc-crumb-cur { color: #1f1f1f; font-weight: 500; }
+
+  /* Appendix A3/A4 Page View */
+  .vsc-page {
+    padding: 16px 18px;
+    background: #ffffff;
+    opacity: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    flex: 1;
+  }
+
+  .vsc-page[hidden],
+  .vsc-code[hidden] {
+    display: none;
+  }
+
+  .vsc-page-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
+  .vsc-page-head h3 {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-sans, sans-serif);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #0f172a;
+  }
+
+  .vsc-page-head p {
+    margin: 3px 0 0;
+    font-size: 12px;
+    color: #5b646b;
+  }
+
+  .vsc-page-head code {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.92em;
+    background: #f1f5f9;
+    color: #004149;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  .vsc-status-badge {
+    font-size: 10.75px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #fff6ea;
+    color: #9a5300;
+    border: 1px dashed #d6a256;
+    white-space: nowrap;
+  }
+
+  .vsc-status-badge.is-approved {
+    background: #edf9f2;
+    color: #166534;
+    border: 1px solid #9dd4b5;
+  }
+
+  .vsc-status-badge.is-discarded {
+    background: #f1f4f7;
+    color: #4b5563;
+    border: 1px solid #cbd5e1;
+  }
+
+  /* Approval Banner */
+  .vsc-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    padding: 10px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+  }
+
+  .vsc-banner[hidden] {
+    display: none;
+  }
+
+  .vsc-banner--pending {
+    background: #fff8eb;
+    border: 1px solid #ebd3a3;
+    border-left: 3px solid #b76e00;
+  }
+
+  .vsc-banner--approved {
+    background: #edf9f2;
+    border: 1px solid #b3dec5;
+    border-left: 3px solid #16794c;
+  }
+
+  .vsc-banner--discarded {
+    background: #f3f5f8;
+    border: 1px solid #d4dbe3;
+    border-left: 3px solid #64748b;
+  }
+
+  .vsc-banner-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .vsc-banner--pending strong { color: #7c4100; }
+  .vsc-banner--approved strong { color: #166534; }
+  .vsc-banner--discarded strong { color: #334155; }
+  .vsc-banner-copy span { color: #4b5563; font-size: 11.5px; }
+
+  .vsc-banner-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .vsc-btn {
+    border-radius: 5px;
+    padding: 5.5px 11px;
+    font-size: 11.75px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 120ms ease, background 120ms ease;
+  }
+
+  .vsc-btn--primary {
+    border: 1px solid #004149;
+    background: #004149;
+    color: #ffffff;
+  }
+
+  .vsc-btn--primary:hover { filter: brightness(1.1); }
+
+  .vsc-btn--ghost {
+    border: 1px solid #d1d5db;
+    background: #ffffff;
+    color: #374151;
+  }
+
+  .vsc-btn--ghost:hover { background: #f3f4f6; }
+
+  .vsc-btn--reset {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f2936;
+  }
+
+  /* 5-Field Typed Metadata Bar */
+  .vsc-fields {
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 7px;
+    background: #fafbfc;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px 12px;
+  }
+
+  .vsc-fields dt {
+    font-size: 10.25px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #6b7280;
+    margin-bottom: 3px;
+  }
+
+  .vsc-fields dd {
+    margin: 0;
+    font-size: 12.25px;
+    font-weight: 600;
+    color: #111827;
+  }
+
+  .vsc-f-pill {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #e6f2f2;
+    color: #004149;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .vsc-f-urgent {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #fee2e2;
+    color: #991b1b;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  /* Live ERP Impact Table Card */
+  .vsc-erp {
+    border: 1px solid #dce3ea;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  .vsc-erp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding: 9px 12px;
+    background: #f4f7fa;
+    border-bottom: 1px solid #dce3ea;
+    font-size: 12.25px;
+    font-weight: 700;
+    color: #004149;
+  }
+
+  .vsc-erp-note {
+    font-family: var(--font-mono, monospace);
+    font-size: 10.25px;
+    font-weight: 500;
+    color: #52606d;
+  }
+
+  .vsc-erp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  .vsc-erp-table th {
+    text-align: left;
+    padding: 7px 12px;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #5b646b;
+    background: #fafbfd;
+    border-bottom: 1px solid #e5eaef;
+  }
+
+  .vsc-erp-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #eff2f5;
+    color: #1f2933;
+  }
+
+  .vsc-erp-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .vsc-erp-table .is-num {
+    text-align: right;
+  }
+
+  .vsc-erp-id {
+    font-family: var(--font-mono, monospace);
+    font-weight: 600;
+    color: #004149;
+    white-space: nowrap;
+  }
+
+  .vsc-erp-delay {
+    color: #9a5300;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .vsc-erp-amt {
+    font-family: var(--font-mono, monospace);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* Follow-up Footer */
+  .vsc-foot {
+    margin-top: auto;
+    padding-top: 4px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+  }
+
+  .vsc-foot-lbl {
+    font-size: 11.5px;
+    color: #5b646b;
+  }
+
+  .vsc-triggers {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .vsc-trigger {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 4px 10px;
+    background: #f8fafc;
+    color: #004149;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 120ms ease, border-color 120ms ease;
+  }
+
+  .vsc-trigger:hover {
+    background: #e6f2f2;
+    border-color: #9ec7c4;
+  }
+
+  .vsc-toast {
+    font-size: 11.25px;
+    color: #006a61;
+    font-weight: 600;
+  }
+
+  /* Authentic VS Code Light Modern Syntax-Highlighted Markdown View */
+  .vsc-code {
+    flex: 1;
+    padding: 12px 0;
+    background: #ffffff;
+    font-family: var(--font-mono, "JetBrains Mono", Menlo, monospace);
+    font-size: 12px;
+    line-height: 1.62;
+    overflow-x: auto;
+  }
+
+  .vsc-code-line {
+    display: flex;
+    align-items: baseline;
+    padding: 0 14px 0 0;
+    white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
 
-  .pm-wb-field-pill {
-    display: inline-block;
-    padding: 1px 7px;
-    border-radius: 999px;
-    background: #e0f2f2;
-    color: #004a3f;
-    font-size: 0.74rem;
-    font-weight: 700;
+  .vsc-code-line:hover {
+    background: #f5f9fc;
   }
 
-  .pm-wb-urgent {
-    display: inline-block;
-    padding: 1px 7px;
-    border-radius: 999px;
-    background: #fff6ea;
-    color: #7c4300;
-    border: 1px solid #e0b07a;
-    font-size: 0.74rem;
-    font-weight: 700;
+  .vsc-ln {
+    width: 42px;
+    padding-right: 12px;
+    text-align: right;
+    color: #8f9aa3;
+    user-select: none;
+    flex: none;
   }
 
-  /* Live ERP Impact Card */
-  .pm-erp-card {
-    border: 1px solid #dce4e8;
-    border-radius: 12px;
-    background: #fbfdff;
-    padding: 13px 14px;
+  .syn-delim { color: #718096; }
+  .syn-key { color: #0451a5; font-weight: 600; }
+  .syn-punc { color: #3b3b3b; }
+  .syn-str { color: #a31515; }
+  .syn-num { color: #098658; }
+  .syn-kw { color: #0000ff; font-weight: 600; }
+  .syn-h { color: #004149; font-weight: 700; }
+  .syn-com { color: #008000; font-style: italic; }
+  .syn-link { color: #006a61; text-decoration: underline; text-underline-offset: 2px; }
+  .syn-txt { color: #1f1f1f; }
+
+  /* Authentic 24px VS Code Bottom Status Bar */
+  .vsc-statusbar {
+    height: 24px;
+    padding: 0 12px;
+    background: #004149;
+    color: #ffffff;
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .vsc-sb-l,
+  .vsc-sb-r {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+  }
+
+  /* ==========================================================================
+     Tab 3: Authentic macOS Terminal (escurel ui k9s-style TUI)
+     ========================================================================== */
+  .term-win {
+    border-radius: 14px;
+    overflow: hidden;
+    background: #0b141a;
+    color: #d7e6ea;
+    font-family: var(--font-mono, "JetBrains Mono", Menlo, monospace);
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.14),
+      0 22px 54px -18px rgba(0, 0, 0, 0.62);
+  }
+
+  .term-titlebar {
+    height: 36px;
+    padding: 0 12px;
+    background: #161b22;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: grid;
+    grid-template-columns: 60px 1fr 60px;
+    align-items: center;
+  }
+
+  .term-title {
+    text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-sans, sans-serif);
+    font-size: 12.25px;
+    font-weight: 500;
+    color: #c5d1d9;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .term-title-icon {
+    font-family: var(--font-mono, monospace);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #8fe3d8;
+    padding: 1px 4px;
+    border-radius: 3px;
+    background: rgba(143, 227, 216, 0.12);
+  }
+
+  .term-canvas {
+    padding: 14px 16px 12px;
     display: flex;
     flex-direction: column;
     gap: 12px;
   }
 
-  .pm-erp-eyebrow {
-    font-family: var(--font-mono, "JetBrains Mono", monospace);
-    font-size: 0.63rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: #006a61;
-  }
-
-  .pm-erp-metrics {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px 20px;
-  }
-
-  .pm-erp-metric {
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-  }
-
-  .pm-erp-num {
-    font-family: var(--font-display, "Arvo", Georgia, serif);
-    font-size: 1.5rem;
-    font-weight: 700;
-    line-height: 1;
-    color: #004149;
-  }
-
-  .pm-erp-label {
-    font-size: 0.84rem;
-    font-weight: 600;
-    color: #40484d;
-  }
-
-  .pm-erp-divider {
-    width: 1px;
-    height: 24px;
-    background: #dce4e8;
-  }
-
-  .pm-erp-table-wrap {
-    overflow-x: auto;
-    border-radius: 8px;
-    border: 1px solid #e2e8ed;
-    background: #ffffff;
-  }
-
-  .pm-erp-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.8rem;
-  }
-
-  .pm-erp-table th {
-    text-align: left;
-    padding: 7px 10px;
-    background: #f7f9ff;
-    border-bottom: 1px solid #e2e8ed;
-    font-family: var(--font-mono, "JetBrains Mono", monospace);
-    font-size: 0.64rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #40484d;
-    white-space: nowrap;
-  }
-
-  .pm-erp-table td {
-    padding: 8px 10px;
-    border-bottom: 1px solid #eef2f6;
-    color: #091d2e;
-    vertical-align: middle;
-  }
-
-  .pm-erp-table tbody tr:last-child td {
-    border-bottom: 0;
-  }
-
-  .pm-erp-table .is-num {
-    text-align: right;
-  }
-
-  .pm-erp-id {
-    font-family: var(--font-mono, "JetBrains Mono", monospace);
-    font-size: 0.74rem;
-    font-weight: 700;
-    color: #004149;
-    white-space: nowrap;
-  }
-
-  .pm-erp-delay {
-    font-family: var(--font-mono, "JetBrains Mono", monospace);
-    font-size: 0.73rem;
-    font-weight: 700;
-    color: #7c4300;
-    white-space: nowrap;
-  }
-
-  .pm-erp-amt {
-    font-family: var(--font-mono, "JetBrains Mono", monospace);
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: #091d2e;
-    white-space: nowrap;
-  }
-
-  /* Follow-up Triggers Footer */
-  .pm-wb-foot {
-    margin-top: auto;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px 10px;
-    padding-top: 6px;
-    border-top: 1px solid #edf1f5;
-  }
-
-  .pm-wb-foot-label {
-    font-size: 0.76rem;
-    font-weight: 600;
-    color: #40484d;
-  }
-
-  .pm-wb-triggers {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .pm-wb-trigger {
-    display: inline-flex;
-    align-items: center;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: #edf4ff;
-    border: 1px solid #c9d8eb;
-    color: #004149;
-    font-size: 0.75rem;
-    font-weight: 700;
-  }
-
-  /* ==========================================================================
-     Tab 3: For Developers (VS Code & TUI)
-     ========================================================================== */
-  .pm-tui {
-    border-radius: 16px;
-    background: #071720;
-    border: 1px solid rgba(191, 233, 238, 0.22);
-    box-shadow: 0 12px 32px rgba(0, 12, 18, 0.36);
-    overflow: hidden;
-    font-family: var(--font-mono, "JetBrains Mono", monospace);
-    color: #d3f3f6;
-  }
-
-  .pm-tui-top {
+  .term-banner {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 8px 16px;
-    padding: 10px 14px;
-    background: #0b242c;
-    border-bottom: 1px solid rgba(191, 233, 238, 0.16);
-    font-size: 0.73rem;
+    gap: 8px 14px;
+    font-size: 11.5px;
+    padding-bottom: 2px;
   }
 
-  .pm-tui-top-l,
-  .pm-tui-top-r {
-    display: flex;
+  .term-banner-l,
+  .term-banner-r {
+    display: inline-flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 8px 12px;
   }
 
-  .pm-tui-brand {
-    padding: 3px 9px;
-    border-radius: 5px;
-    background: #bfe9ee;
-    color: #00262b;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    font-size: 0.69rem;
+  .term-brand {
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: #8fe3d8;
+    color: #062127;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
   }
 
-  .pm-tui-meta {
-    color: #9fcfd5;
+  .term-meta {
+    color: #8ea5af;
   }
 
-  .pm-tui-meta b {
-    color: #ffffff;
+  .term-meta b {
+    color: #e4f1f4;
     font-weight: 600;
   }
 
-  .pm-tui-ext-badge {
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: rgba(143, 227, 216, 0.14);
-    border: 1px solid rgba(143, 227, 216, 0.35);
-    color: #bfe9ee;
-    font-family: var(--font-sans, "Lato", system-ui, sans-serif);
-    font-size: 0.72rem;
-    font-weight: 600;
-  }
-
-  .pm-tui-ok {
+  .term-ok {
     color: #8fe3d8;
     font-weight: 700;
   }
 
-  .pm-tui-stat {
-    color: #bfe9ee;
+  .term-stat {
+    color: #9cb4be;
   }
 
-  .pm-tui-split {
+  .term-grid {
     display: grid;
     grid-template-columns: 230px minmax(0, 1fr);
-    min-height: 320px;
+    gap: 14px;
+    min-height: 310px;
   }
 
-  .pm-tui-left {
-    padding: 14px 12px;
-    border-right: 1px solid rgba(191, 233, 238, 0.16);
+  /* Authentic box-drawing border panels */
+  .term-box {
+    position: relative;
+    border: 1px solid #2a4752;
+    border-radius: 4px;
+    padding: 16px 12px 12px;
+    background: rgba(11, 25, 33, 0.55);
+  }
+
+  .term-box-title {
+    position: absolute;
+    top: -9px;
+    left: 10px;
+    padding: 0 6px;
+    background: #0b141a;
+    color: #8fe3d8;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    max-width: calc(100% - 20px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .term-skill-list {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
   }
 
-  .pm-tui-sec {
-    font-size: 0.66rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    color: #8fe3d8;
-    padding: 0 8px 6px;
-  }
-
-  .pm-tui-sec--sub {
-    padding: 14px 0 6px;
-  }
-
-  .pm-tui-row {
+  .term-row {
+    width: 100%;
+    border: 0;
+    border-radius: 2px;
+    background: transparent;
+    color: #bfd3da;
+    padding: 6px 8px;
+    font-family: inherit;
+    font-size: 12px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    padding: 7px 10px;
-    border: 0;
-    border-radius: 6px;
-    background: transparent;
-    color: #d3f3f6;
-    font-family: inherit;
-    font-size: 0.78rem;
+    gap: 6px;
     text-align: left;
     cursor: pointer;
-    transition: background 100ms ease, color 100ms ease;
+    transition: background 90ms ease, color 90ms ease;
   }
 
-  .pm-tui-row:hover {
-    background: rgba(191, 233, 238, 0.1);
+  .term-row:hover {
+    background: rgba(143, 227, 216, 0.12);
+    color: #ffffff;
   }
 
-  .pm-tui-row.is-active {
-    background: #bfe9ee;
-    color: #00262b;
+  .term-row.is-active {
+    background: #8fe3d8;
+    color: #051c22;
     font-weight: 700;
   }
 
-  .pm-tui-row-cnt {
-    opacity: 0.8;
-    font-size: 0.72rem;
+  .term-row-arrow {
+    width: 10px;
+    flex: none;
   }
 
-  .pm-tui-right {
-    padding: 14px 18px;
+  .term-row-name {
+    flex: 1;
   }
 
-  .pm-tui-detail[hidden] {
+  .term-row-cnt {
+    opacity: 0.85;
+    font-size: 11px;
+  }
+
+  .term-detail[hidden] {
     display: none;
   }
 
-  .pm-tui-detail .pm-tui-sec {
-    padding-left: 0;
+  .term-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
 
-  .pm-tui-kv {
+  .term-kv {
+    margin: 0;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px 18px;
-    margin: 0 0 14px;
-    padding: 10px 12px;
-    border-radius: 8px;
-    background: rgba(11, 36, 44, 0.72);
-    border: 1px solid rgba(191, 233, 238, 0.14);
-    font-size: 0.75rem;
+    gap: 7px 18px;
+    font-size: 11.75px;
   }
 
-  .pm-tui-kv-full {
+  .term-kv > div {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+  }
+
+  .term-kv-full {
     grid-column: 1 / -1;
   }
 
-  .pm-tui-kv dt {
-    display: inline;
-    color: #9fcfd5;
-    margin-right: 8px;
+  .term-kv dt {
+    color: #7c98a3;
+    min-width: 58px;
+    flex: none;
   }
 
-  .pm-tui-kv dt::after {
-    content: ":";
-  }
-
-  .pm-tui-kv dd {
-    display: inline;
+  .term-kv dd {
     margin: 0;
-    color: #ffffff;
+    color: #e4f1f4;
     overflow-wrap: anywhere;
   }
 
-  .pm-tui-mint { color: #8fe3d8 !important; font-weight: 700; }
-  .pm-tui-amber { color: #f0b46a !important; font-weight: 700; }
+  .term-mint { color: #8fe3d8; }
+  .term-amber { color: #f6c477; }
 
-  .pm-tui-excerpt {
-    font-family: var(--font-sans, "Lato", system-ui, sans-serif);
-    font-size: 0.92rem;
-    line-height: 1.56;
-    color: #e5eefc;
+  .term-excerpt {
     padding: 10px 12px;
-    border-left: 2px solid #8fe3d8;
-    background: rgba(191, 233, 238, 0.05);
-    border-radius: 0 8px 8px 0;
+    border-left: 2px solid #4fa89e;
+    background: rgba(143, 227, 216, 0.055);
+    color: #d7e6ea;
+    font-size: 12px;
+    line-height: 1.55;
   }
 
-  .pm-tui-links {
+  .term-subhead {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #8ea5af;
+    margin-top: 2px;
+  }
+
+  .term-links {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
   }
 
-  .pm-tui-link {
-    padding: 4px 9px;
-    border-radius: 6px;
-    background: rgba(191, 233, 238, 0.1);
-    border: 1px solid rgba(191, 233, 238, 0.22);
-    color: #bfe9ee;
-    font-size: 0.73rem;
-    overflow-wrap: anywhere;
+  .term-link {
+    padding: 3px 8px;
+    border: 1px solid #2a4d57;
+    border-radius: 3px;
+    background: rgba(143, 227, 216, 0.06);
+    color: #9ce6dc;
+    font-size: 11.25px;
   }
 
-  .pm-tui-keys {
+  .term-cmd {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 8px;
+    border-top: 1px solid #1d323b;
+    font-size: 11px;
+  }
+
+  .term-cmd-prompt {
+    color: #8fe3d8;
+    font-weight: 700;
+  }
+
+  .term-cmd-msg {
+    color: #93acb6;
+  }
+
+  .term-keys {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 13px;
-    padding: 10px 14px;
-    background: #051118;
-    border-top: 1px solid rgba(191, 233, 238, 0.16);
-    font-size: 0.71rem;
-    color: #9fcfd5;
+    gap: 6px 12px;
+    padding: 7px 10px;
+    background: #081016;
+    border: 1px solid #1c313a;
+    border-radius: 4px;
+    font-size: 10.75px;
+    color: #9db6c0;
   }
 
-  .pm-tui-keys kbd {
+  .term-keys kbd {
     display: inline-block;
     padding: 1px 5px;
-    border-radius: 4px;
-    background: #0b242c;
-    border: 1px solid rgba(191, 233, 238, 0.28);
+    margin-right: 3px;
+    border-radius: 3px;
+    background: #14262f;
+    border: 1px solid #2c4a56;
     color: #8fe3d8;
     font-family: inherit;
-    font-size: 0.68rem;
+    font-size: 10.25px;
     font-weight: 700;
   }
 
   /* ==========================================================================
-     Responsive Layout (down to 390px mobile)
+     Responsive (<= 52rem collapses sidebars cleanly for 390x844 mobile)
      ========================================================================== */
-  @media (max-width: 58rem) {
-    .pm-mcp-grid {
+  @media (max-width: 56rem) {
+    .pm-desktop-app {
       grid-template-columns: minmax(0, 1fr);
+      min-height: auto;
     }
 
-    .pm-wb-body {
-      grid-template-columns: minmax(0, 1fr);
+    .da-sidebar {
+      display: none;
     }
 
-    .pm-wb-side {
+    .da-topbar {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 12px;
+    }
+
+    .da-topbar-mobile-left {
+      display: inline-flex;
+    }
+
+    .da-topbar-gpt-model {
+      display: none !important;
+    }
+
+    .da-title-pill {
+      display: none;
+    }
+
+    .vsc-body {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: auto;
+    }
+
+    .vsc-activity {
+      display: none;
+    }
+
+    .vsc-sidebar {
       border-right: 0;
-      border-bottom: 1px solid #dce4e8;
-      padding: 12px 14px;
-      gap: 10px;
+      border-bottom: 1px solid #e5e5e5;
+      flex-direction: row;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      padding: 6px 10px;
     }
 
-    .pm-wb-fields {
+    .vsc-sb-title,
+    .vsc-tree-sec--desk {
+      display: none;
+    }
+
+    .vsc-tree-sec {
+      border-top: 0;
+      padding-bottom: 0;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .vsc-tree-head {
+      padding: 0 4px 0 0;
+      height: auto;
+    }
+
+    .vsc-tree-item {
+      padding: 4px 8px;
+      border-radius: 5px;
+      border: 1px solid #dce4ec;
+      background: #ffffff;
+    }
+
+    .vsc-tree-item.is-selected {
+      background: #e4eef8;
+      border-color: #9ec0df;
+      box-shadow: none;
+    }
+
+    .vsc-item-sub {
+      display: none;
+    }
+
+    .vsc-fields {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
   @media (max-width: 52rem) {
-    .pm-tui-split {
+    .term-grid {
       grid-template-columns: minmax(0, 1fr);
       min-height: auto;
     }
 
-    .pm-tui-left {
-      border-right: 0;
-      border-bottom: 1px solid rgba(191, 233, 238, 0.16);
+    .term-skill-list {
       flex-direction: row;
       flex-wrap: wrap;
-      align-items: center;
       gap: 6px;
-      padding: 10px 12px;
     }
 
-    .pm-tui-left .pm-tui-sec {
-      width: 100%;
-      padding: 0 0 2px;
-    }
-
-    .pm-tui-row {
+    .term-row {
       width: auto;
-      gap: 6px;
       padding: 5px 9px;
-      border: 1px solid rgba(191, 233, 238, 0.22);
-      font-size: 0.72rem;
+      border: 1px solid #27444f;
+      font-size: 11.25px;
     }
 
-    .pm-tui-right {
-      padding: 12px;
+    .term-row.is-active {
+      border-color: #8fe3d8;
     }
 
-    .pm-tui-kv {
+    .term-kv {
       grid-template-columns: minmax(0, 1fr);
-      font-size: 0.7rem;
     }
 
-    .pm-tui-keys {
-      font-size: 0.68rem;
-      gap: 6px 10px;
+    .term-stat--hide {
+      display: none;
+    }
+
+    .vsc-tab--inactive {
+      display: none;
+    }
+
+    .vsc-nav-arrows,
+    .vsc-tb-right {
+      display: none;
+    }
+
+    .vsc-titlebar {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .vsc-sb-hide-sm {
+      display: none;
     }
   }
 
-  @media (max-width: 34rem) {
+  @media (max-width: 36rem) {
     .pm-theater {
       border-radius: 18px;
-      padding: 14px;
+      padding: 12px;
     }
 
     .pm-tablist {
@@ -2235,101 +3680,141 @@ const erpImpactRows = [
 
     .pm-tab {
       flex: 1 1 auto;
-      padding: 8px 11px;
+      padding: 8px 10px;
       font-size: 0.78rem;
       min-height: 38px;
-      text-align: center;
     }
 
-    .pm-conn-pill {
+    .pm-subbar-note {
       display: none;
     }
 
-    .pm-prompt {
-      max-width: 96%;
+    .pm-skin-toggle {
+      width: 100%;
+      justify-content: space-between;
     }
 
-    .pm-answer-list .pm-cite {
+    .pm-skin-label {
+      display: none;
+    }
+
+    .pm-skin-btn {
+      flex: 1;
+      justify-content: center;
+      padding: 6px 8px;
+    }
+
+    .da-scroll {
+      padding: 14px 12px 10px;
+    }
+
+    .da-tool-stack,
+    .da-assistant-row,
+    .da-artifact,
+    .pm-desktop-app[data-client="chatgpt"] .da-tool-stack,
+    .pm-desktop-app[data-client="chatgpt"] .da-artifact {
+      padding-left: 0;
       margin-left: 0;
-      margin-top: 3px;
     }
 
-    .pm-wb-main {
-      padding: 14px 12px;
-    }
-
-    .pm-wb-fields {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      padding: 10px;
-    }
-
-    .pm-erp-card {
-      padding: 11px;
-    }
-
-    .pm-erp-divider {
+    .da-table thead {
       display: none;
     }
 
-    .pm-erp-table {
-      font-size: 0.73rem;
-    }
-
-    .pm-erp-table th,
-    .pm-erp-table td {
-      padding: 6px 7px;
-    }
-
-    /* Stack ERP rows cleanly on narrow screens to prevent horizontal scroll */
-    .pm-erp-table thead {
-      display: none;
-    }
-
-    .pm-erp-table tbody tr {
+    .da-table tbody tr {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
-      gap: 2px 10px;
-      padding: 8px 10px;
-      border-bottom: 1px solid #eef2f6;
+      gap: 2px 8px;
+      padding: 7px 9px;
+      border-bottom: 1px solid #f0eee8;
     }
 
-    .pm-erp-table tbody tr:last-child {
+    .da-table tbody tr:last-child {
       border-bottom: 0;
     }
 
-    .pm-erp-table td {
+    .da-table td {
       padding: 0;
       border: 0;
     }
 
-    .pm-erp-table td.pm-erp-id {
-      grid-column: 1;
+    .da-composer-wrap {
+      padding: 4px 12px 12px;
     }
 
-    .pm-erp-table td.pm-erp-amt {
+    .da-model-picker {
+      display: none;
+    }
+
+    .vsc-page {
+      padding: 12px;
+    }
+
+    .vsc-fields {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .vsc-erp-table thead {
+      display: none;
+    }
+
+    .vsc-erp-table tbody tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 2px 8px;
+      padding: 7px 10px;
+      border-bottom: 1px solid #eff2f5;
+    }
+
+    .vsc-erp-table tbody tr:last-child {
+      border-bottom: 0;
+    }
+
+    .vsc-erp-table td {
+      padding: 0;
+      border: 0;
+    }
+
+    .vsc-erp-amt {
       grid-column: 2;
       grid-row: 1;
     }
 
-    .pm-erp-table td:nth-child(2) {
-      grid-column: 1;
-      color: #40484d;
-    }
-
-    .pm-erp-table td.pm-erp-delay {
+    .vsc-erp-delay {
       grid-column: 2;
       grid-row: 2;
       text-align: right;
+    }
+
+    .vsc-tab-name {
+      max-width: 132px;
+    }
+
+    .term-titlebar {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    .term-tb-spacer {
+      display: none;
+    }
+
+    .term-title {
+      justify-content: flex-start;
+      font-size: 11px;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .pm-panel,
     .pm-tab,
-    .pm-btn,
-    .pm-harness-btn,
-    .pm-prov-toggle,
-    .pm-tui-row {
+    .pm-skin-btn,
+    .da-btn,
+    .da-tool-chev,
+    .vsc-view-btn,
+    .vsc-btn,
+    .vsc-trigger,
+    .term-row {
       animation: none !important;
       transition: none !important;
     }
@@ -2376,131 +3861,168 @@ const erpImpactRows = [
         });
       });
 
-      /* 2. Tab 1: Claude Desktop / ChatGPT Desktop Switcher + Provenance + Review Draft */
-      const mcp = root.querySelector('[data-pm-mcp]');
-      if (mcp) {
-        const harnessBtns = Array.from(mcp.querySelectorAll('[data-harness]'));
-        const avatar = mcp.querySelector('[data-mcp-avatar]');
-        const nameEl = mcp.querySelector('[data-mcp-name]');
-        const clientLabelEl = mcp.querySelector('[data-mcp-client-label]');
-
-        const harnessMeta = {
-          claude: { name: 'Claude Desktop', ini: 'C', cls: 'pm-h-avatar--claude' },
-          chatgpt: { name: 'ChatGPT Desktop', ini: 'G', cls: 'pm-h-avatar--chatgpt' },
-        };
-
-        harnessBtns.forEach((btn) => {
+      /* 2. Tab 1: Claude Desktop <-> ChatGPT Desktop Full-App Skin Toggle + Approval Card */
+      const desktop = root.querySelector('[data-pm-desktop]');
+      const skinBtns = Array.from(root.querySelectorAll('[data-client-btn]'));
+      if (desktop && skinBtns.length) {
+        skinBtns.forEach((btn) => {
           btn.addEventListener('click', () => {
-            const key = btn.getAttribute('data-harness');
-            const info = harnessMeta[key];
-            if (!info) return;
-            harnessBtns.forEach((b) => {
+            const client = btn.getAttribute('data-client-btn');
+            if (!client) return;
+            desktop.setAttribute('data-client', client);
+            skinBtns.forEach((b) => {
               const active = b === btn;
               b.classList.toggle('is-active', active);
               b.setAttribute('aria-pressed', active ? 'true' : 'false');
             });
-            if (avatar) {
-              avatar.textContent = info.ini;
-              avatar.classList.remove('pm-h-avatar--claude', 'pm-h-avatar--chatgpt');
-              avatar.classList.add(info.cls);
-            }
-            if (nameEl) nameEl.textContent = info.name;
-            if (clientLabelEl) clientLabelEl.textContent = info.name;
           });
         });
+      }
 
-        /* Collapsible "Show how I got this" provenance drawer */
-        const provToggle = mcp.querySelector('[data-mcp-prov-toggle]');
-        const provDrawer = mcp.querySelector('[data-mcp-prov-drawer]');
-        const provCaret = mcp.querySelector('[data-mcp-prov-caret]');
-        const provLabel = mcp.querySelector('[data-mcp-prov-label]');
-        if (provToggle && provDrawer) {
-          provToggle.addEventListener('click', () => {
-            const expanded = provToggle.getAttribute('aria-expanded') === 'true';
-            const next = !expanded;
-            provToggle.setAttribute('aria-expanded', next ? 'true' : 'false');
-            provDrawer.hidden = !next;
-            if (provCaret) provCaret.textContent = next ? '\u25be' : '\u25b8';
-            if (provLabel) provLabel.textContent = next ? 'Hide how I got this' : 'Show how I got this';
-          });
-        }
-
-        /* Interactive Review Draft Card */
-        const drafts = {
-          pending: mcp.querySelector('[data-mcp-draft="pending"]'),
-          approved: mcp.querySelector('[data-mcp-draft="approved"]'),
-          discarded: mcp.querySelector('[data-mcp-draft="discarded"]'),
+      if (desktop) {
+        const states = {
+          pending: desktop.querySelector('[data-mcp-state="pending"]'),
+          approved: desktop.querySelector('[data-mcp-state="approved"]'),
+          discarded: desktop.querySelector('[data-mcp-state="discarded"]'),
         };
-        const headerPill = mcp.querySelector('[data-mcp-header-pill]');
+        const statusPill = desktop.querySelector('[data-mcp-status-pill]');
+        const pausedPill = desktop.querySelector('[data-mcp-paused-pill]');
+        const stageVerb = desktop.querySelector('[data-mcp-stage-verb]');
+        const stageArg = desktop.querySelector('[data-mcp-stage-arg]');
+        const stageIcon = desktop.querySelector('[data-mcp-stage-icon]');
+        const stageDetail = desktop.querySelector('[data-mcp-stage-detail]');
 
-        const setDraftState = (state) => {
-          Object.entries(drafts).forEach(([k, el]) => {
+        const setMcpState = (state) => {
+          Object.entries(states).forEach(([k, el]) => {
             if (el) el.hidden = k !== state;
           });
-          if (headerPill) {
-            headerPill.textContent =
-              state === 'approved' ? 'Approved' : state === 'discarded' ? 'Discarded' : 'Awaiting approval';
-            headerPill.classList.toggle('pm-ctx-pill--ok', state === 'approved');
-            headerPill.classList.toggle('pm-ctx-pill--closed', state === 'discarded');
+          if (statusPill) {
+            statusPill.textContent =
+              state === 'approved' ? 'Approved & saved' : state === 'discarded' ? 'Discarded' : 'Awaiting approval';
+            statusPill.classList.toggle('is-approved', state === 'approved');
+            statusPill.classList.toggle('is-discarded', state === 'discarded');
+          }
+          if (pausedPill) {
+            pausedPill.classList.toggle('is-done', state === 'approved');
+            pausedPill.classList.toggle('is-discarded', state === 'discarded');
+          }
+          if (stageVerb) {
+            stageVerb.textContent =
+              state === 'approved' ? 'Saved draft' : state === 'discarded' ? 'Discarded draft' : 'Stage draft';
+          }
+          if (stageArg) {
+            stageArg.textContent =
+              state === 'approved'
+                ? 'Nordic Pack \u00b7 written to plain Markdown'
+                : state === 'discarded'
+                  ? 'Nordic Pack \u00b7 original file untouched'
+                  : 'Nordic Pack \u00b7 held for owner approval';
+          }
+          if (stageIcon) {
+            stageIcon.textContent =
+              state === 'approved' ? '\u2713' : state === 'discarded' ? '\u2013' : '\u275a\u275a';
+          }
+          if (stageDetail) {
+            stageDetail.textContent =
+              state === 'approved'
+                ? 'Approved change saved to nordic-pack.md and live in Claude Desktop & ChatGPT Desktop.'
+                : state === 'discarded'
+                  ? 'Draft discarded; nordic-pack.md kept unchanged.'
+                  : 'Draft staged against nordic-pack.md. Shared Markdown stays untouched until the owner approves below.';
           }
         };
 
-        mcp.querySelector('[data-mcp-approve]')?.addEventListener('click', () => setDraftState('approved'));
-        mcp.querySelector('[data-mcp-discard]')?.addEventListener('click', () => setDraftState('discarded'));
-        mcp.querySelectorAll('[data-mcp-reset]').forEach((btn) =>
-          btn.addEventListener('click', () => setDraftState('pending'))
+        desktop.querySelector('[data-mcp-approve]')?.addEventListener('click', () => setMcpState('approved'));
+        desktop.querySelector('[data-mcp-discard]')?.addEventListener('click', () => setMcpState('discarded'));
+        desktop.querySelectorAll('[data-mcp-reset]').forEach((btn) =>
+          btn.addEventListener('click', () => setMcpState('pending'))
         );
       }
 
-      /* 3. Tab 2: Today & Review Workbench */
-      const wb = root.querySelector('[data-pm-wb]');
-      if (wb) {
-        const banners = {
-          pending: wb.querySelector('[data-wb-banner="pending"]'),
-          approved: wb.querySelector('[data-wb-banner="approved"]'),
-          discarded: wb.querySelector('[data-wb-banner="discarded"]'),
+      /* 3. Tab 2: VS Code Light Modern Workbench (Page / Markdown toggle + Live Approval) */
+      const vsc = root.querySelector('[data-pm-vsc]');
+      if (vsc) {
+        const viewBtns = Array.from(vsc.querySelectorAll('[data-vsc-view-btn]'));
+        const panes = {
+          page: vsc.querySelector('[data-vsc-pane="page"]'),
+          markdown: vsc.querySelector('[data-vsc-pane="markdown"]'),
         };
-        const countBadge = wb.querySelector('[data-wb-count]');
-        const activeRow = wb.querySelector('[data-wb-row]');
-        const rowState = wb.querySelector('[data-wb-row-state]');
-        const statusPill = wb.querySelector('[data-wb-status-pill]');
+        const sbMode = vsc.querySelector('[data-vsc-sb-mode]');
+        const sbPos = vsc.querySelector('[data-vsc-sb-pos]');
 
-        const setWbState = (state) => {
+        viewBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const view = btn.getAttribute('data-vsc-view-btn');
+            if (!view) return;
+            viewBtns.forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle('is-active', active);
+              b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+            Object.entries(panes).forEach(([k, el]) => {
+              if (el) el.hidden = k !== view;
+            });
+            if (sbMode) sbMode.textContent = view === 'markdown' ? 'Markdown Source' : 'Markdown';
+            if (sbPos) sbPos.textContent = view === 'markdown' ? 'Ln 9, Col 9' : 'Ln 14, Col 1';
+          });
+        });
+
+        const banners = {
+          pending: vsc.querySelector('[data-vsc-banner="pending"]'),
+          approved: vsc.querySelector('[data-vsc-banner="approved"]'),
+          discarded: vsc.querySelector('[data-vsc-banner="discarded"]'),
+        };
+        const actBadge = vsc.querySelector('[data-vsc-badge]');
+        const treeCount = vsc.querySelector('[data-vsc-count]');
+        const rowDot = vsc.querySelector('[data-vsc-row-dot]');
+        const statusPill = vsc.querySelector('[data-vsc-status-pill]');
+        const mdReview = vsc.querySelector('[data-vsc-md-review]');
+
+        const setVscState = (state) => {
           Object.entries(banners).forEach(([k, el]) => {
             if (el) el.hidden = k !== state;
           });
-          if (countBadge) {
-            countBadge.textContent = state === 'pending' ? '2' : '1';
-          }
-          if (activeRow) {
-            activeRow.classList.toggle('pm-wb-item--active', state === 'pending');
-            activeRow.classList.toggle('pm-wb-item--done', state === 'approved');
-          }
-          if (rowState) {
-            rowState.textContent = state === 'approved' ? 'approved' : state === 'discarded' ? 'closed' : 'held';
-            rowState.classList.toggle('pm-wb-state--approved', state === 'approved');
-            rowState.classList.toggle('pm-wb-state--closed', state === 'discarded');
+          const count = state === 'pending' ? '2' : '1';
+          if (actBadge) actBadge.textContent = count;
+          if (treeCount) treeCount.textContent = count;
+          if (rowDot) {
+            rowDot.classList.remove('vsc-item-dot--amber', 'vsc-item-dot--ok', 'vsc-item-dot--muted');
+            rowDot.classList.add(
+              state === 'approved' ? 'vsc-item-dot--ok' : state === 'discarded' ? 'vsc-item-dot--muted' : 'vsc-item-dot--amber'
+            );
           }
           if (statusPill) {
             statusPill.textContent =
               state === 'approved' ? 'Approved' : state === 'discarded' ? 'Discarded' : 'Awaiting approval';
-            statusPill.classList.toggle('pm-pill-dashed--approved', state === 'approved');
-            statusPill.classList.toggle('pm-pill-dashed--closed', state === 'discarded');
+            statusPill.classList.toggle('is-approved', state === 'approved');
+            statusPill.classList.toggle('is-discarded', state === 'discarded');
+          }
+          if (mdReview) {
+            mdReview.textContent =
+              state === 'approved' ? 'approved' : state === 'discarded' ? 'discarded' : 'awaiting_approval';
           }
         };
 
-        wb.querySelector('[data-wb-approve]')?.addEventListener('click', () => setWbState('approved'));
-        wb.querySelector('[data-wb-discard]')?.addEventListener('click', () => setWbState('discarded'));
-        wb.querySelectorAll('[data-wb-reset]').forEach((btn) =>
-          btn.addEventListener('click', () => setWbState('pending'))
+        vsc.querySelector('[data-vsc-approve]')?.addEventListener('click', () => setVscState('approved'));
+        vsc.querySelector('[data-vsc-discard]')?.addEventListener('click', () => setVscState('discarded'));
+        vsc.querySelectorAll('[data-vsc-reset]').forEach((btn) =>
+          btn.addEventListener('click', () => setVscState('pending'))
         );
+
+        const toast = vsc.querySelector('[data-vsc-toast]');
+        vsc.querySelectorAll('[data-vsc-trigger]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (toast) toast.textContent = btn.getAttribute('data-vsc-trigger') || '';
+          });
+        });
       }
 
-      /* 4. Tab 3: TUI Skill Row Selector (click + j/k + ArrowUp/ArrowDown + Enter) */
+      /* 4. Tab 3: Terminal escurel ui TUI (click + j/k + ArrowUp/ArrowDown + Enter) */
       const tui = root.querySelector('[data-pm-tui]');
       if (tui) {
         const rows = Array.from(tui.querySelectorAll('[data-tui-skill]'));
         const details = Array.from(tui.querySelectorAll('[data-tui-detail]'));
+        const boxTitle = tui.querySelector('[data-tui-box-title]');
 
         const selectSkill = (idx, focus = false) => {
           const target = rows[idx];
@@ -2510,9 +4032,15 @@ const erpImpactRows = [
             const active = r === target;
             r.classList.toggle('is-active', active);
             r.setAttribute('aria-selected', active ? 'true' : 'false');
+            const arrow = r.querySelector('.term-row-arrow');
+            if (arrow) arrow.textContent = active ? '\u25b8' : ' ';
           });
           details.forEach((d) => {
-            d.hidden = d.getAttribute('data-tui-detail') !== key;
+            const match = d.getAttribute('data-tui-detail') === key;
+            d.hidden = !match;
+            if (match && boxTitle) {
+              boxTitle.textContent = 'INSTANCE \u00b7 ' + (d.getAttribute('data-tui-instance') || '');
+            }
           });
           if (focus) target.focus();
         };

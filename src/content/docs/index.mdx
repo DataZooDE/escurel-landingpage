@@ -20,44 +20,15 @@ hero:
       variant: minimal
 ---
 
+import ProofBento from "../../components/ProofBento.astro";
 import GrowthScale from "../../components/GrowthScale.astro";
 import FeatureScrolly from "../../components/FeatureScrolly.astro";
 import ProductUiMocks from "../../components/ProductUiMocks.astro";
 
 <div class="lp-root not-content">
-  <section class="lp-proof" aria-label="Core guarantees">
-    <div class="lp-proof-grid">
-      <article class="lp-proof-card">
-        <span class="lp-proof-eyebrow">WORKS EVERYWHERE</span>
-        <h3>One memory for every AI tool</h3>
-        <p>Connect Claude, ChatGPT, Codex, and Copilot to the same shared workspace — switch models anytime without losing context.</p>
-      </article>
-
-      <article class="lp-proof-card">
-        <span class="lp-proof-eyebrow">PLAIN MARKDOWN</span>
-        <h3>Files you own, never locked in</h3>
-        <p>Every rule, note, and record is a readable Markdown file stored on your laptop, OneDrive, SharePoint, S3, or Git.</p>
-      </article>
-
-      <article class="lp-proof-card">
-        <span class="lp-proof-eyebrow">SELF-DRIVEN CASCADES</span>
-        <h3>Inbox-driven cascades; people approve</h3>
-        <p>Incoming events trigger bounded agent cascades while sensitive changes wait in a clear diff queue for owner approval.</p>
-      </article>
-
-      <article class="lp-proof-card">
-        <span class="lp-proof-eyebrow">REAL-TIME CONNECTORS</span>
-        <h3>Live APIs, SQL, and SAP in real time</h3>
-        <p>Connect transactional APIs, databases, and documents directly so agents operate on live company state without fragile copies.</p>
-      </article>
-
-      <article class="lp-proof-card">
-        <span class="lp-proof-eyebrow">SAFE SYNC &amp; ACCESS</span>
-        <h3>Clean sync locally, roles at scale</h3>
-        <p>Sync across devices without corrupting files, and enforce team permissions before any AI sees a single result.</p>
-      </article>
-    </div>
-  </section>
+  <div class="lp-bleed">
+    <ProofBento />
+  </div>
 
   <div class="lp-bleed">
     <GrowthScale />

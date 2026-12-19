@@ -1,0 +1,682 @@
+---
+/**
+ * ProofBento — Asymmetric 2+3 Visual Proof Bento
+ * Replaces the old 5-card identical text strip with a high-craft Nidorel
+ * editorial bento (2 wide micro-visual anchors + 3 sculptural pillars,
+ * culminating in a deep focal-teal #004149 anchor card).
+ * Light-mode Nidorel tokens (Arvo display, Lato body, JetBrains Mono).
+ */
+---
+
+<section class="pb-section not-content" aria-label="Core architecture guarantees">
+  <div class="pb-inner">
+    <div class="pb-grid">
+      <!-- TOP ROW · WIDE ANCHOR 1 (span 3) -->
+      <article class="pb-card pb-card--wide pb-card--memory">
+        <div class="pb-stage pb-stage--blueprint" aria-hidden="true">
+          <div class="pb-flow-memory">
+            <div class="pb-harnesses">
+              <span class="pb-chip"><i class="pb-dot pb-dot--1"></i>Claude</span>
+              <span class="pb-chip"><i class="pb-dot pb-dot--2"></i>ChatGPT</span>
+              <span class="pb-chip"><i class="pb-dot pb-dot--3"></i>Codex</span>
+              <span class="pb-chip"><i class="pb-dot pb-dot--4"></i>Copilot</span>
+            </div>
+
+            <div class="pb-fork pb-fork--desktop">
+              <svg width="34" height="58" viewBox="0 0 34 58" fill="none">
+                <path d="M 0 11 C 14 11, 12 29, 30 29" stroke="#1d5962" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M 0 47 C 14 47, 12 29, 30 29" stroke="#1d5962" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M 24.5 23.5 L 30.5 29 L 24.5 34.5" stroke="#1d5962" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="pb-fork pb-fork--mobile">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M10 3V16M5.5 11.5L10 16L14.5 11.5" stroke="#1d5962" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+
+            <div class="pb-folder-badge">
+              <span class="pb-folder-icon">
+                <svg width="20" height="17" viewBox="0 0 22 18" fill="none">
+                  <path d="M1.5 3.2A1.7 1.7 0 0 1 3.2 1.5h5.2l2 2.2h8.4A1.7 1.7 0 0 1 20.5 5.4v9.4a1.7 1.7 0 0 1-1.7 1.7H3.2a1.7 1.7 0 0 1-1.7-1.7V3.2Z" fill="#bfe9ee" stroke="#004149" stroke-width="1.45" stroke-linejoin="round" />
+                  <path d="M6 9.5h10M6 12.6h6.5" stroke="#004149" stroke-width="1.2" stroke-linecap="round" />
+                </svg>
+              </span>
+              <span class="pb-folder-text">
+                <strong>Plain Markdown Folder</strong>
+                <small>OneDrive &middot; SharePoint &middot; S3 &middot; Git</small>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pb-copy">
+          <h3 class="pb-title pb-title--wide">One plain-Markdown memory for every AI tool.</h3>
+          <p class="pb-body">Switch models anytime &mdash; your skills, notes, and linked instances stay in files you own.</p>
+        </div>
+      </article>
+
+      <!-- TOP ROW · WIDE ANCHOR 2 (span 3) -->
+      <article class="pb-card pb-card--wide pb-card--cascade">
+        <div class="pb-stage pb-stage--amber" aria-hidden="true">
+          <div class="pb-cascade">
+            <span class="pb-step pb-step--event">
+              <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
+                <path d="M7.9 1.3 2.7 8h4l-.6 4.7L11.3 6h-4l.6-4.7Z" fill="#006a61" stroke="#004149" stroke-width="0.9" stroke-linejoin="round" />
+              </svg>
+              Inbox event
+            </span>
+
+            <svg class="pb-arrow" width="14" height="12" viewBox="0 0 14 12" fill="none">
+              <path d="M1 6h11M8.2 2.2 12 6 8.2 9.8" stroke="#627882" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+
+            <span class="pb-step pb-step--draft">Agent drafts</span>
+
+            <svg class="pb-arrow" width="14" height="12" viewBox="0 0 14 12" fill="none">
+              <path d="M1 6h11M8.2 2.2 12 6 8.2 9.8" stroke="#9a5300" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+
+            <span class="pb-step pb-step--approve">
+              <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
+                <path d="M2.8 7.3 5.7 10.2 11.4 3.8" stroke="#9a5300" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Owner approves
+            </span>
+
+            <svg class="pb-arrow pb-arrow--tail" width="14" height="12" viewBox="0 0 14 12" fill="none">
+              <path d="M1 6h11M8.2 2.2 12 6 8.2 9.8" stroke="#006a61" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+
+            <span class="pb-step pb-step--action">Follow-on action</span>
+          </div>
+        </div>
+
+        <div class="pb-copy">
+          <h3 class="pb-title pb-title--wide">Self-driven from the inbox. Governed by people.</h3>
+          <p class="pb-body">Incoming events drive bounded agent cascades while sensitive writes wait for one-click owner approval.</p>
+        </div>
+      </article>
+
+      <!-- BOTTOM ROW · PILLAR 3 (span 2) -->
+      <article class="pb-card pb-card--pillar pb-card--live">
+        <div class="pb-strip" aria-hidden="true">
+          <div class="pb-connectors">
+            <span class="pb-conn-chip">SQL</span>
+            <span class="pb-conn-chip">SAP</span>
+            <span class="pb-conn-chip">APIs</span>
+          </div>
+          <span class="pb-live-pill">
+            <i class="pb-live-dot"></i>
+            LIVE
+          </span>
+        </div>
+
+        <div class="pb-copy pb-copy--pillar">
+          <h3 class="pb-title">Real-time connectors, zero copies</h3>
+          <p class="pb-body">Query live databases, ERP tables, and PDFs in place with exact figures.</p>
+        </div>
+      </article>
+
+      <!-- BOTTOM ROW · PILLAR 4 (span 2) -->
+      <article class="pb-card pb-card--pillar pb-card--access">
+        <div class="pb-strip" aria-hidden="true">
+          <span class="pb-icon-tile">
+            <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+              <path d="M9 1.8 15 4v4.6c0 3.7-2.6 6.4-6 7.6-3.4-1.2-6-3.9-6-7.6V4l6-2.2Z" fill="#bfe9ee" stroke="#004149" stroke-width="1.45" stroke-linejoin="round" />
+              <path d="M6.4 9.1 8.2 10.9 11.7 7.1" stroke="#004149" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="pb-pill-mint">Permissions first</span>
+        </div>
+
+        <div class="pb-copy pb-copy--pillar">
+          <h3 class="pb-title">Access control before retrieval</h3>
+          <p class="pb-body">Role-based rules filter knowledge before any AI ever sees a search hit.</p>
+        </div>
+      </article>
+
+      <!-- BOTTOM ROW · PILLAR 5 FOCAL DEEP TEAL (span 2) -->
+      <article class="pb-card pb-card--pillar pb-card--focal">
+        <div class="pb-strip" aria-hidden="true">
+          <span class="pb-icon-tile pb-icon-tile--focal">
+            <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+              <path d="M3.2 7.2h10.5l-2.6-2.6" stroke="#8fe3d8" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M14.8 10.8H4.3l2.6 2.6" stroke="#8fe3d8" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="pb-pill-focal">Zero hidden files</span>
+        </div>
+
+        <div class="pb-copy pb-copy--pillar">
+          <h3 class="pb-title pb-title--focal">Clean sync across every device</h3>
+          <p class="pb-body pb-body--focal">Keep shared folders spotless on OneDrive or Drive &mdash; conflicts pause for review.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pb-section {
+    background: #f7f9ff;
+    padding-block: clamp(2rem, 3.8vw, 3rem);
+    border-bottom: 1px solid #dce4e8;
+    font-family: "Lato", system-ui, -apple-system, sans-serif;
+    color: #091d2e;
+  }
+
+  .pb-inner {
+    max-width: 1228px;
+    margin-inline: auto;
+    padding-inline: clamp(16px, 3vw, 24px);
+  }
+
+  .pb-grid {
+    max-width: 1180px;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  /* Base Card */
+  .pb-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    border-radius: 18px;
+    background: #ffffff;
+    border: 1.5px solid #dce4e8;
+    overflow: hidden;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.9) inset,
+      0 10px 26px -20px rgba(0, 49, 56, 0.18);
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .pb-card:hover {
+    transform: translateY(-2px);
+    border-color: #9ec8cf;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.9) inset,
+      0 16px 34px -20px rgba(0, 49, 56, 0.24);
+  }
+
+  .pb-card--wide {
+    grid-column: span 3;
+  }
+
+  .pb-card--pillar {
+    grid-column: span 2;
+    padding: 18px 20px 20px;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .pb-card--live:hover {
+    border-color: #4f8f98;
+  }
+
+  .pb-card--focal {
+    background-color: #004149;
+    background-image:
+      radial-gradient(80% 70% at 96% 8%, rgba(143, 227, 216, 0.22), transparent 65%),
+      linear-gradient(155deg, #004b54 0%, #003b43 100%);
+    border-color: #003138;
+    color: #ffffff;
+    box-shadow:
+      0 1px 0 rgba(191, 233, 238, 0.16) inset,
+      0 16px 34px -18px rgba(0, 31, 35, 0.5);
+  }
+
+  .pb-card--focal:hover {
+    border-color: #8fe3d8;
+    box-shadow:
+      0 1px 0 rgba(191, 233, 238, 0.22) inset,
+      0 20px 38px -18px rgba(0, 31, 35, 0.6);
+  }
+
+  /* Wide Card Micro-Visual Stages */
+  .pb-stage {
+    min-height: 112px;
+    padding: 18px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid #e1ebf0;
+  }
+
+  .pb-stage--blueprint {
+    background-color: #edf4ff;
+    background-image:
+      linear-gradient(to right, rgba(0, 65, 73, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 65, 73, 0.045) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .pb-stage--amber {
+    background-color: #fffaf2;
+    background-image: radial-gradient(70% 80% at 62% 50%, rgba(240, 180, 106, 0.16), transparent 72%);
+    border-bottom-color: #efe1cc;
+  }
+
+  /* Card 1 Micro-Visual: 4 Harnesses -> Plain Markdown Folder */
+  .pb-flow-memory {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .pb-harnesses {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    gap: 7px;
+    flex: 0 0 auto;
+  }
+
+  .pb-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 29px;
+    padding-inline: 10px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid #bfd7de;
+    color: #091d2e;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px -4px rgba(0, 49, 56, 0.18);
+  }
+
+  .pb-dot {
+    width: 6.5px;
+    height: 6.5px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+  }
+
+  .pb-dot--1 { background: #006a61; }
+  .pb-dot--2 { background: #1d5962; }
+  .pb-dot--3 { background: #004149; }
+  .pb-dot--4 { background: #4f8f98; }
+
+  .pb-fork {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pb-fork--mobile {
+    display: none;
+  }
+
+  .pb-folder-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    padding: 12px 15px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1.5px solid #1d5962;
+    box-shadow:
+      0 0 0 4px rgba(191, 233, 238, 0.42),
+      0 8px 18px -12px rgba(0, 49, 56, 0.25);
+  }
+
+  .pb-folder-icon {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: #e6f5f7;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pb-folder-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .pb-folder-text strong {
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: #00262b;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .pb-folder-text small {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.65rem;
+    font-weight: 500;
+    color: #1d5962;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  /* Card 2 Micro-Visual: 4-chip Inbox Cascade */
+  .pb-cascade {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 4px;
+  }
+
+  .pb-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 31px;
+    padding-inline: 8.5px;
+    border-radius: 8px;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.65rem;
+    font-weight: 600;
+    white-space: nowrap;
+    line-height: 1;
+  }
+
+  .pb-step--event {
+    background: #ffffff;
+    border: 1px solid #bfd7de;
+    color: #091d2e;
+    box-shadow: 0 2px 6px -4px rgba(0, 49, 56, 0.14);
+  }
+
+  .pb-step--draft {
+    background: #edf4ff;
+    border: 1px solid #6ea0a8;
+    color: #004149;
+  }
+
+  .pb-step--approve {
+    background: #fff6ea;
+    border: 1.5px dashed #9a5300;
+    color: #7c4200;
+    font-weight: 700;
+    box-shadow: 0 2px 8px -5px rgba(154, 83, 0, 0.3);
+  }
+
+  .pb-step--action {
+    background: #004149;
+    border: 1px solid #003138;
+    color: #e6f8fa;
+  }
+
+  .pb-arrow {
+    flex: 0 0 auto;
+    display: block;
+    width: 11px;
+    height: 10px;
+  }
+
+  /* Bottom Row Micro-Visual Strips */
+  .pb-strip {
+    min-height: 34px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .pb-connectors {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pb-conn-chip {
+    display: inline-flex;
+    align-items: center;
+    height: 27px;
+    padding-inline: 10px;
+    border-radius: 7px;
+    background: #edf4ff;
+    border: 1px solid #c3d8e2;
+    color: #004149;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .pb-live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 25px;
+    padding-inline: 9px;
+    border-radius: 999px;
+    background: #e9f9f0;
+    border: 1px solid #a7dfbe;
+    color: #0c633b;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .pb-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #14a463;
+    box-shadow: 0 0 0 0 rgba(20, 164, 99, 0.55);
+    animation: pb-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pb-pulse {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgba(20, 164, 99, 0.45);
+    }
+    55% {
+      box-shadow: 0 0 0 5px rgba(20, 164, 99, 0);
+    }
+  }
+
+  .pb-icon-tile {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: #edf4ff;
+    border: 1px solid #c6dde3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pb-icon-tile--focal {
+    background: rgba(143, 227, 216, 0.12);
+    border-color: rgba(143, 227, 216, 0.34);
+  }
+
+  .pb-pill-mint {
+    display: inline-flex;
+    align-items: center;
+    height: 25px;
+    padding-inline: 10px;
+    border-radius: 999px;
+    background: #e7f6f5;
+    border: 1px solid #b3dfd9;
+    color: #00574f;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.65rem;
+    font-weight: 600;
+  }
+
+  .pb-pill-focal {
+    display: inline-flex;
+    align-items: center;
+    height: 25px;
+    padding-inline: 10px;
+    border-radius: 999px;
+    background: rgba(143, 227, 216, 0.14);
+    border: 1px solid rgba(143, 227, 216, 0.36);
+    color: #8fe3d8;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.65rem;
+    font-weight: 600;
+  }
+
+  /* Copy */
+  .pb-copy {
+    padding: 18px 22px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .pb-copy--pillar {
+    padding: 0;
+    gap: 6px;
+  }
+
+  .pb-title {
+    margin: 0;
+    font-family: "Arvo", Georgia, serif;
+    font-weight: 700;
+    font-size: 1.02rem;
+    line-height: 1.26;
+    letter-spacing: -0.012em;
+    color: #091d2e;
+    text-wrap: balance;
+  }
+
+  .pb-title--wide {
+    font-size: 1.12rem;
+  }
+
+  .pb-title--focal {
+    color: #ffffff;
+  }
+
+  .pb-body {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #40484d;
+    text-wrap: pretty;
+  }
+
+  .pb-body--focal {
+    color: #cce8ec;
+  }
+
+  /* Tablet: smooth 2-col feel for pillars if between 56rem and 68rem */
+  @media (max-width: 68rem) and (min-width: 56.01rem) {
+    .pb-flow-memory {
+      gap: 8px;
+    }
+
+    .pb-folder-badge {
+      padding: 10px 11px;
+      gap: 8px;
+    }
+
+    .pb-folder-text small {
+      white-space: normal;
+    }
+
+    .pb-step {
+      padding-inline: 8px;
+      font-size: 0.64rem;
+    }
+  }
+
+  /* Mobile Stack (<= 56rem down to 390px) */
+  @media (max-width: 56rem) {
+    .pb-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .pb-card--wide,
+    .pb-card--pillar {
+      grid-column: 1 / -1;
+    }
+
+    .pb-stage {
+      padding: 16px;
+      min-height: 0;
+    }
+
+    .pb-flow-memory {
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pb-harnesses {
+      width: 100%;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pb-chip {
+      justify-content: center;
+    }
+
+    .pb-fork--desktop {
+      display: none;
+    }
+
+    .pb-fork--mobile {
+      display: flex;
+    }
+
+    .pb-folder-badge {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .pb-folder-text small {
+      white-space: normal;
+    }
+
+    .pb-cascade {
+      gap: 6px 5px;
+    }
+
+    .pb-step {
+      height: 30px;
+      padding-inline: 9px;
+      font-size: 0.66rem;
+    }
+
+    .pb-copy {
+      padding: 16px 18px 18px;
+    }
+
+    .pb-copy--pillar {
+      padding: 0;
+    }
+
+    .pb-card--pillar {
+      padding: 16px 18px 18px;
+      gap: 14px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pb-card {
+      transition: none;
+    }
+
+    .pb-live-dot {
+      animation: none;
+    }
+  }
+</style>

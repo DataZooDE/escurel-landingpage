@@ -54,72 +54,12 @@ html[data-has-hero] footer.sl-flex {
 }
 
 /* ==========================================================================
-   2. High-Signal Capability & Proof Strip (.lp-proof)
+   2. Root wrapper (Proof strip now lives in src/components/ProofBento.astro)
    ========================================================================== */
 
 .lp-root {
   color: var(--on-surface);
   font-family: var(--font-body);
-}
-
-.lp-proof {
-  margin-inline: calc(50% - 50vw);
-  padding-inline: calc(50vw - 50%);
-  padding-block: clamp(1.75rem, 3.2vw, 2.5rem);
-  background: #f7f9ff;
-  border-bottom: 1px solid var(--ghost-border);
-}
-
-.lp-proof-grid {
-  max-width: 72rem;
-  margin-inline: auto;
-  padding-inline: clamp(16px, 4vw, 40px);
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.lp-proof-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding: 1rem 1.05rem;
-  border-radius: 12px;
-  background: #ffffff;
-  border: 1px solid #dce4e8;
-  text-align: left;
-}
-
-.lp-proof-eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #006a61;
-  line-height: 1.25;
-}
-
-.lp-proof-card h3 {
-  font-family: var(--font-body);
-  font-weight: 900;
-  font-size: 0.95rem;
-  line-height: 1.28;
-  color: #091d2e;
-  margin: 0;
-}
-
-.lp-proof-card p {
-  margin: 0;
-  font-size: 0.84rem;
-  line-height: 1.46;
-  color: #40484d;
-}
-
-.lp-proof-card code {
-  font-family: var(--font-mono);
-  font-size: 0.78em;
-  color: #004149;
 }
 
 /* ==========================================================================
@@ -736,10 +676,6 @@ html[data-has-hero] footer.sl-flex {
    ========================================================================== */
 
 @media (max-width: 64rem) {
-  .lp-proof-grid {
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  }
-
   .lp-gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -756,10 +692,6 @@ html[data-has-hero] footer.sl-flex {
 }
 
 @media (max-width: 37.5rem) {
-  .lp-proof-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .lp-gallery,
   .lp-cards {
     grid-template-columns: minmax(0, 1fr);

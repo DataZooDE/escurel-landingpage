@@ -1,178 +1,509 @@
 ---
 /**
- * GrowthScale — Adoption Scale (Solo -> Team / Department -> Organisation)
- * 3-tier ascending Nidorel graphic with chevrons and connected SHARED FOUNDATION rail.
- * Kept strictly separate from the Three Learning Loops (Figure 1).
+ * GrowthScale — Adoption Scale Architectural Infographic
+ * Unified studio-grade visual explainer (Solo -> Team & Department -> Organisation)
+ * Part A: 3 escalating vector topology diagrams separated by architectural dividers.
+ * Part B: Continuous additive capability bars aligned to the exact 3 columns above.
  * Light-mode Nidorel design system (Arvo display, Lato body, JetBrains Mono).
  */
-interface Tier {
-  num: string;
-  key: "personal" | "group" | "org";
-  title: string;
-  scope: string;
-  cadence: string;
-  badge?: string;
-  bullets: string[];
-}
-
-const tiers: Tier[] = [
-  {
-    num: "01",
-    key: "personal",
-    title: "Solo",
-    scope: "1 person · Laptop & devices",
-    cadence: "Zero setup · Works offline",
-    bullets: [
-      "One shared memory across Claude, ChatGPT, Codex, and Copilot",
-      "Fast local search across your notes, PDFs, and Office docs",
-      "Clean OneDrive, Google Drive, or Dropbox sync — zero hidden files",
-    ],
-  },
-  {
-    num: "02",
-    key: "group",
-    title: "Team / Department",
-    scope: "2–25 people · Shared workspace",
-    cadence: "Shared playbooks",
-    badge: "Owner approval",
-    bullets: [
-      "Shared team rules where AI drafts wait for lead review",
-      "Approve changes directly from chat, Today workbench, or VS Code",
-      "Sync via cloud folder or team server — edits never silently overwrite",
-    ],
-  },
-  {
-    num: "03",
-    key: "org",
-    title: "Organisation",
-    scope: "Multi-team · Core processes",
-    cadence: "Company governance",
-    badge: "Approval · Permissions",
-    bullets: [
-      "Role-based permissions enforced before any AI retrieves a result",
-      "Curated skill packs, versioned history, and full decision provenance",
-      "Live reads from SQL & SAP data plus continuous rule improvement",
-    ],
-  },
-];
-
-const foundationItems = [
-  "Plain Markdown files you own",
-  "Works across Claude, ChatGPT, Codex & Copilot",
-  "Human approval & full history",
-];
 ---
 
 <section class="gs-section not-content" aria-labelledby="gs-heading">
   <div class="gs-inner">
     <header class="gs-header">
-      <p class="gs-eyebrow">ADOPTION SCALE · ONE FORMAT</p>
+      <p class="gs-eyebrow">ADOPTION SCALE &middot; ONE UNBROKEN ARCHITECTURE</p>
       <h2 id="gs-heading" class="gs-heading">
         Start on one laptop. <em>Scale to the whole organisation.</em>
       </h2>
       <p class="gs-intro">
-        Start solo in three minutes and grow without migrating a single file.
-        Escurel runs on the exact same plain-Markdown workspace from one laptop
-        to company-wide governance.
+        Every tier layers directly onto the same plain-Markdown files &mdash;
+        nothing is rewritten or migrated as you grow.
       </p>
     </header>
 
-    <div class="gs-tiers" role="list" aria-label="Adoption scale tiers">
-      {tiers.map((tier, idx) => (
-        <>
-          <article
-            role="listitem"
-            class={`gs-tier gs-tier--${tier.key}`}
-            data-tier={tier.key}
-          >
-            <div class="gs-cap">
-              <div class="gs-cap-top">
-                <span class="gs-num">{tier.num}</span>
-                <span class="gs-scope">{tier.scope}</span>
-              </div>
-              <h3 class="gs-title">{tier.title}</h3>
+    <div class="gs-infographic" data-gs-root>
+      <!-- Part A: Three Escalating Visual Topology Columns -->
+      <div class="gs-topology-grid" role="group" aria-label="Three adoption stages sharing one plain-Markdown architecture">
+
+        <!-- STAGE 01: SOLO -->
+        <article
+          class="gs-col gs-col--1"
+          data-gs-stage="1"
+          tabindex="0"
+          aria-pressed="false"
+          aria-label="Stage 01: Solo — 1 person. Personal memory shared across every AI app you use."
+        >
+          <div class="gs-col-head">
+            <div class="gs-col-meta">
+              <span class="gs-num">01</span>
+              <span class="gs-scope">1 person</span>
             </div>
+            <h3 class="gs-stage-title">Solo</h3>
+          </div>
 
-            <div class="gs-body">
-              <div class="gs-meta-row">
-                <span class="gs-cadence">{tier.cadence}</span>
-                {tier.badge && (
-                  <span class="gs-gov-pill">{tier.badge}</span>
-                )}
-              </div>
-
-              <ul class="gs-bullets">
-                {tier.bullets.map((bullet) => (
-                  <li>
-                    <svg
-                      class="gs-check"
-                      width="15"
-                      height="15"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M3.2 8.4L6.4 11.6L12.8 4.8"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                    <span>{bullet}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </article>
-
-          {idx < tiers.length - 1 && (
-            <div
-              class={`gs-connector gs-connector--${idx + 1}`}
-              aria-hidden="true"
+          <div class="gs-diagram-frame">
+            <svg
+              class="gs-svg gs-svg--1"
+              viewBox="0 0 320 210"
+              width="320"
+              height="210"
+              role="img"
+              aria-label="Solo topology: Claude, ChatGPT, and Codex connect to one Local Folder of plain Markdown and PDFs, synced to your devices via OneDrive or Drive with zero hidden files."
             >
-              <svg
-                class="gs-chevron"
-                width="20"
-                height="20"
-                viewBox="0 0 20 20"
-                fill="none"
-              >
-                <path
-                  d="M7.5 4.5L13 10L7.5 15.5"
-                  stroke="currentColor"
-                  stroke-width="1.9"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </div>
-          )}
-        </>
-      ))}
-    </div>
+              <defs>
+                <filter id="gs-s1-shadow" x="-15%" y="-15%" width="130%" height="145%">
+                  <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#004149" flood-opacity="0.10" />
+                </filter>
+                <marker id="gs-s1-arr" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                  <path d="M 1.5 1.8 L 8.2 5 L 1.5 8.2" fill="none" stroke="#1d5962" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </marker>
+                <marker id="gs-s1-arr-start" viewBox="0 0 10 10" refX="2.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                  <path d="M 8.5 1.8 L 1.8 5 L 8.5 8.2" fill="none" stroke="#1d5962" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </marker>
+                <radialGradient id="gs-s1-halo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#bfe9ee" stop-opacity="0.65" />
+                  <stop offset="100%" stop-color="#bfe9ee" stop-opacity="0" />
+                </radialGradient>
+              </defs>
 
-    <div class="gs-foundation-wrap">
-      <div class="gs-stems" aria-hidden="true">
-        <div class="gs-stem-col"><span class="gs-stem"></span></div>
-        <div class="gs-stem-spacer"></div>
-        <div class="gs-stem-col"><span class="gs-stem"></span></div>
-        <div class="gs-stem-spacer"></div>
-        <div class="gs-stem-col"><span class="gs-stem"></span></div>
+              <!-- Subtle mint focal aura behind Local Folder -->
+              <ellipse cx="160" cy="94" rx="116" ry="44" fill="url(#gs-s1-halo)" />
+
+              <!-- Converging flow lines: AI apps -> Local Folder -->
+              <path class="gs-flow-line" d="M 59 35 C 59 55, 126 48, 126 63" fill="none" stroke="#4f8f98" stroke-width="1.4" marker-end="url(#gs-s1-arr)" />
+              <path class="gs-flow-line" d="M 160 35 L 160 63" fill="none" stroke="#4f8f98" stroke-width="1.4" marker-end="url(#gs-s1-arr)" />
+              <path class="gs-flow-line" d="M 261 35 C 261 55, 194 48, 194 63" fill="none" stroke="#4f8f98" stroke-width="1.4" marker-end="url(#gs-s1-arr)" />
+
+              <!-- Top Row: 3 AI tool pills -->
+              <g class="gs-node">
+                <rect x="18" y="10" width="82" height="25" rx="12.5" fill="#ffffff" stroke="#a6cfd5" stroke-width="1.25" />
+                <circle cx="34" cy="22.5" r="3" fill="#006a61" />
+                <text x="64" y="26" text-anchor="middle" class="gs-svg-mono" fill="#00262b" font-size="10.2" font-weight="600">Claude</text>
+              </g>
+              <g class="gs-node">
+                <rect x="116" y="10" width="88" height="25" rx="12.5" fill="#ffffff" stroke="#a6cfd5" stroke-width="1.25" />
+                <circle cx="131" cy="22.5" r="3" fill="#1d5962" />
+                <text x="165" y="26" text-anchor="middle" class="gs-svg-mono" fill="#00262b" font-size="10.2" font-weight="600">ChatGPT</text>
+              </g>
+              <g class="gs-node">
+                <rect x="220" y="10" width="82" height="25" rx="12.5" fill="#ffffff" stroke="#a6cfd5" stroke-width="1.25" />
+                <circle cx="238" cy="22.5" r="3" fill="#004149" />
+                <text x="266" y="26" text-anchor="middle" class="gs-svg-mono" fill="#00262b" font-size="10.2" font-weight="600">Codex</text>
+              </g>
+
+              <!-- Center Focal Node: Local Folder -->
+              <g filter="url(#gs-s1-shadow)">
+                <rect x="66" y="66" width="188" height="56" rx="12" fill="#e6f5f7" stroke="#1d5962" stroke-width="1.6" />
+                <rect x="70" y="70" width="180" height="48" rx="9" fill="#ffffff" fill-opacity="0.72" />
+              </g>
+              <!-- Crisp folder icon -->
+              <g transform="translate(86, 82)">
+                <path d="M 1.5 3.5 A 2 2 0 0 1 3.5 1.5 H 9.2 L 11.4 4 H 20.5 A 2 2 0 0 1 22.5 6 V 17.5 A 2 2 0 0 1 20.5 19.5 H 3.5 A 2 2 0 0 1 1.5 17.5 Z" fill="#bfe9ee" stroke="#004149" stroke-width="1.45" stroke-linejoin="round" />
+                <line x1="6.5" y1="10" x2="17" y2="10" stroke="#004149" stroke-width="1.2" stroke-linecap="round" />
+                <line x1="6.5" y1="14" x2="13.5" y2="14" stroke="#006a61" stroke-width="1.2" stroke-linecap="round" />
+              </g>
+              <text x="122" y="91" class="gs-svg-sans" fill="#00262b" font-size="13" font-weight="700">Local Folder</text>
+              <text x="122" y="107" class="gs-svg-mono" fill="#1d5962" font-size="10" font-weight="500">Plain .md + PDFs</text>
+
+              <!-- Curved bidirectional sync arc -> OneDrive · Drive -> Laptop -->
+              <path d="M 110 123 L 110 142" fill="none" stroke="#1d5962" stroke-width="1.35" stroke-dasharray="3 2.5" marker-start="url(#gs-s1-arr-start)" marker-end="url(#gs-s1-arr)" />
+              <path class="gs-flow-dash" d="M 176 155 C 188 155, 198 155, 211 155" fill="none" stroke="#1d5962" stroke-width="1.4" marker-start="url(#gs-s1-arr-start)" marker-end="url(#gs-s1-arr)" />
+              <!-- Subtle top curved arc linking folder right edge directly to laptop -->
+              <path d="M 224 123 C 238 128, 241 131, 241 136" fill="none" stroke="#8abbc2" stroke-width="1.15" stroke-dasharray="3 2.5" />
+
+              <!-- OneDrive · Drive pill -->
+              <rect x="44" y="143" width="130" height="23" rx="11.5" fill="#edf4ff" stroke="#b9d1d9" stroke-width="1.25" />
+              <text x="109" y="158" text-anchor="middle" class="gs-svg-mono" fill="#004149" font-size="10" font-weight="600">OneDrive &middot; Drive</text>
+
+              <!-- 2nd Laptop icon -->
+              <g transform="translate(216, 139)">
+                <rect x="8" y="0" width="34" height="21" rx="2.5" fill="#ffffff" stroke="#1d5962" stroke-width="1.45" />
+                <rect x="12" y="4" width="26" height="13" rx="1" fill="#daf2f5" />
+                <path d="M 1 22 H 49 L 46 25.5 H 4 Z" fill="#1d5962" />
+              </g>
+              <text x="241" y="179" text-anchor="middle" class="gs-svg-mono" fill="#1d5962" font-size="10" font-weight="600">Your devices</text>
+
+              <!-- Quiet bottom note -->
+              <circle cx="52" cy="197.5" r="2.6" fill="#006a61" opacity="0.7" />
+              <text x="164" y="201" text-anchor="middle" class="gs-svg-mono" fill="#52626b" font-size="10" font-weight="500">Runs locally &middot; zero hidden files</text>
+            </svg>
+          </div>
+
+          <p class="gs-caption">Personal memory shared across every AI app you use.</p>
+
+          <div class="gs-spec-row">
+            <span class="gs-spec-pill">Works offline</span>
+            <span class="gs-spec-pill">Zero hidden files</span>
+          </div>
+        </article>
+
+        <!-- Vertical architectural divider 1 -> 2 (becomes horizontal on mobile) -->
+        <div class="gs-seam gs-seam--1" aria-hidden="true">
+          <span class="gs-seam-node" title="Adds team governance">
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
+              <path d="M7 2.5V11.5M2.5 7H11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="gs-mobile-step">&darr; Same files &middot; add team review</span>
+        </div>
+
+        <!-- STAGE 02: TEAM & DEPARTMENT -->
+        <article
+          class="gs-col gs-col--2"
+          data-gs-stage="2"
+          tabindex="0"
+          aria-pressed="false"
+          aria-label="Stage 02: Team and Department — 2 to 25 people. Shared team playbooks where agents draft and leads approve."
+        >
+          <div class="gs-col-head">
+            <div class="gs-col-meta">
+              <span class="gs-num">02</span>
+              <span class="gs-scope">2&ndash;25 people</span>
+            </div>
+            <h3 class="gs-stage-title">Team &amp; Department</h3>
+          </div>
+
+          <div class="gs-diagram-frame">
+            <svg
+              class="gs-svg gs-svg--2"
+              viewBox="0 0 320 210"
+              width="320"
+              height="210"
+              role="img"
+              aria-label="Team topology: Lead, Analyst, and Dev feed into Shared Skills and Instances. Draft updates route into a dashed amber Owner Approval gate to review diffs, then return confirmed into Shared Skills with conflict-safe sync."
+            >
+              <defs>
+                <filter id="gs-s2-shadow" x="-15%" y="-15%" width="130%" height="145%">
+                  <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#004149" flood-opacity="0.09" />
+                </filter>
+                <marker id="gs-s2-arr-teal" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                  <path d="M 1.5 1.8 L 8.2 5 L 1.5 8.2" fill="none" stroke="#1d5962" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </marker>
+                <marker id="gs-s2-arr-ok" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                  <path d="M 1.5 1.8 L 8.2 5 L 1.5 8.2" fill="none" stroke="#006a61" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </marker>
+                <marker id="gs-s2-arr-amber" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                  <path d="M 1.5 1.8 L 8.2 5 L 1.5 8.2" fill="none" stroke="#9a5300" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </marker>
+              </defs>
+
+              <!-- Converging lines: Lead / Analyst / Dev -> Shared Skills -->
+              <path class="gs-flow-line" d="M 55 35 C 55 52, 46 50, 46 65" fill="none" stroke="#4f8f98" stroke-width="1.35" marker-end="url(#gs-s2-arr-teal)" />
+              <path class="gs-flow-line" d="M 157 35 C 157 52, 86 48, 86 65" fill="none" stroke="#4f8f98" stroke-width="1.35" marker-end="url(#gs-s2-arr-teal)" />
+              <path class="gs-flow-line" d="M 259 35 C 259 55, 126 48, 126 65" fill="none" stroke="#4f8f98" stroke-width="1.35" marker-end="url(#gs-s2-arr-teal)" />
+
+              <!-- Top Row: 3 teammate badges -->
+              <g>
+                <rect x="16" y="10" width="78" height="25" rx="12.5" fill="#ffffff" stroke="#b5cbd3" stroke-width="1.25" />
+                <circle cx="33" cy="22.5" r="3.2" fill="#004149" />
+                <text x="61" y="26" text-anchor="middle" class="gs-svg-mono" fill="#00262b" font-size="10.2" font-weight="600">Lead</text>
+              </g>
+              <g>
+                <rect x="110" y="10" width="94" height="25" rx="12.5" fill="#ffffff" stroke="#b5cbd3" stroke-width="1.25" />
+                <circle cx="127" cy="22.5" r="3.2" fill="#1d5962" />
+                <text x="163" y="26" text-anchor="middle" class="gs-svg-mono" fill="#00262b" font-size="10.2" font-weight="600">Analyst</text>
+              </g>
+              <g>
+                <rect x="220" y="10" width="78" height="25" rx="12.5" fill="#ffffff" stroke="#b5cbd3" stroke-width="1.25" />
+                <circle cx="240" cy="22.5" r="3.2" fill="#006a61" />
+                <text x="265" y="26" text-anchor="middle" class="gs-svg-mono" fill="#00262b" font-size="10.2" font-weight="600">Dev</text>
+              </g>
+
+              <!-- Center-left: Shared Skills & Instances -->
+              <g filter="url(#gs-s2-shadow)">
+                <rect x="12" y="68" width="144" height="66" rx="12" fill="#edf4ff" stroke="#1d5962" stroke-width="1.6" />
+              </g>
+              <rect x="22" y="76" width="124" height="2.5" rx="1.25" fill="#1d5962" opacity="0.22" />
+              <text x="84" y="95" text-anchor="middle" class="gs-svg-sans" fill="#00262b" font-size="12.2" font-weight="700">Shared Skills</text>
+              <text x="84" y="110" text-anchor="middle" class="gs-svg-sans" fill="#00262b" font-size="12.2" font-weight="700">&amp; Instances</text>
+              <text x="84" y="125" text-anchor="middle" class="gs-svg-mono" fill="#1d5962" font-size="10" font-weight="500">Team workspace</text>
+
+              <!-- Right arrow: draft -> Owner Approval -->
+              <path class="gs-flow-dash" d="M 157 101 L 199 101" fill="none" stroke="#9a5300" stroke-width="1.6" stroke-dasharray="3.5 2.5" marker-end="url(#gs-s2-arr-amber)" />
+              <text x="179" y="94" text-anchor="middle" class="gs-svg-mono" fill="#9a5300" font-size="10" font-weight="700">draft</text>
+
+              <!-- Right: Warm amber dashed Owner Approval gate -->
+              <g filter="url(#gs-s2-shadow)">
+                <rect x="202" y="68" width="106" height="66" rx="12" fill="#fff6ea" stroke="#9a5300" stroke-width="1.6" stroke-dasharray="5 3.5" />
+              </g>
+              <!-- Checkmark badge inside amber gate -->
+              <circle cx="255" cy="80.5" r="6.5" fill="#f7e1c2" stroke="#9a5300" stroke-width="1.1" />
+              <path d="M 252.2 80.5 L 254.2 82.6 L 258 78.4" fill="none" stroke="#9a5300" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+              <text x="255" y="99" text-anchor="middle" class="gs-svg-sans" fill="#6b3800" font-size="11.5" font-weight="700">Owner</text>
+              <text x="255" y="112.5" text-anchor="middle" class="gs-svg-sans" fill="#6b3800" font-size="11.5" font-weight="700">Approval</text>
+              <text x="255" y="126" text-anchor="middle" class="gs-svg-mono" fill="#9a5300" font-size="10" font-weight="500">Review diff</text>
+
+              <!-- Return loop underneath: confirmed -> back into Shared Skills -->
+              <path d="M 255 135 L 255 147 Q 255 155 247 155 L 92 155 Q 84 155 84 147 L 84 137" fill="none" stroke="#006a61" stroke-width="1.5" marker-end="url(#gs-s2-arr-ok)" />
+              <rect x="131" y="146" width="76" height="18" rx="9" fill="#e6f5f4" stroke="#006a61" stroke-width="1.1" />
+              <text x="169" y="158.5" text-anchor="middle" class="gs-svg-mono" fill="#004d46" font-size="10" font-weight="700">confirmed</text>
+
+              <!-- Bottom sync bar -->
+              <rect x="10" y="177" width="300" height="26" rx="8" fill="#ffffff" stroke="#c3d7df" stroke-width="1.25" />
+              <g transform="translate(20, 185)" stroke="#006a61" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <path d="M 1 3 H 10 M 7.5 0.8 L 10 3 L 7.5 5.2" />
+                <path d="M 10 7.5 H 1 M 3.5 5.3 L 1 7.5 L 3.5 9.7" />
+              </g>
+              <text x="168" y="193.5" text-anchor="middle" class="gs-svg-mono" fill="#004149" font-size="10" font-weight="600">Conflict-safe sync &middot; cloud or team server</text>
+            </svg>
+          </div>
+
+          <p class="gs-caption">Shared team playbooks where agents draft and leads approve.</p>
+
+          <div class="gs-spec-row">
+            <span class="gs-spec-pill gs-spec-pill--amber">Owner approval</span>
+            <span class="gs-spec-pill">Conflict-safe sync</span>
+          </div>
+        </article>
+
+        <!-- Vertical architectural divider 2 -> 3 (becomes horizontal on mobile) -->
+        <div class="gs-seam gs-seam--2" aria-hidden="true">
+          <span class="gs-seam-node gs-seam-node--org" title="Adds organisation-wide automation">
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
+              <path d="M2.5 7H11.5M7.5 3L11.5 7L7.5 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="gs-mobile-step gs-mobile-step--org">&darr; Same skills &middot; add org loops</span>
+        </div>
+
+        <!-- STAGE 03: ORGANISATION (Elevated deep-teal focal wing) -->
+        <article
+          class="gs-col gs-col--3"
+          data-gs-stage="3"
+          tabindex="0"
+          aria-pressed="false"
+          aria-label="Stage 03: Organisation — Multi-team. Governed multi-team loops running on real-time company data."
+        >
+          <div class="gs-col-head">
+            <div class="gs-col-meta">
+              <span class="gs-num gs-num--org">03</span>
+              <span class="gs-scope gs-scope--org">Multi-team</span>
+            </div>
+            <h3 class="gs-stage-title gs-stage-title--org">Organisation</h3>
+          </div>
+
+          <div class="gs-diagram-frame">
+            <svg
+              class="gs-svg gs-svg--3"
+              viewBox="0 0 340 210"
+              width="340"
+              height="210"
+              role="img"
+              aria-label="Organisation topology: Ops, Finance, and Eng pass through a Role-Based Permissions bar into linked Event Inbox and Self-Driven Cascades nodes with an amber Owner Approval and KPIs gate, connected live to SQL, SAP, and APIs."
+            >
+              <defs>
+                <radialGradient id="gs-s3-glow" cx="50%" cy="46%" r="52%">
+                  <stop offset="0%" stop-color="#8fe3d8" stop-opacity="0.20" />
+                  <stop offset="68%" stop-color="#8fe3d8" stop-opacity="0.04" />
+                  <stop offset="100%" stop-color="#004149" stop-opacity="0" />
+                </radialGradient>
+                <marker id="gs-s3-arr-mint" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                  <path d="M 1.5 1.8 L 8.2 5 L 1.5 8.2" fill="none" stroke="#8fe3d8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </marker>
+                <marker id="gs-s3-arr-mint-start" viewBox="0 0 10 10" refX="2.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
+                  <path d="M 8.5 1.8 L 1.8 5 L 8.5 8.2" fill="none" stroke="#8fe3d8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </marker>
+              </defs>
+
+              <!-- Ambient radial mint aura behind center workflow -->
+              <ellipse cx="170" cy="96" rx="152" ry="52" fill="url(#gs-s3-glow)" />
+
+              <!-- Top Row: 3 department pills -->
+              <g>
+                <rect x="24" y="8" width="74" height="22" rx="11" fill="rgba(191,233,238,0.10)" stroke="rgba(191,233,238,0.38)" stroke-width="1.15" />
+                <text x="61" y="22.5" text-anchor="middle" class="gs-svg-mono" fill="#e6f8fa" font-size="10" font-weight="600">Ops</text>
+              </g>
+              <g>
+                <rect x="126" y="8" width="88" height="22" rx="11" fill="rgba(191,233,238,0.10)" stroke="rgba(191,233,238,0.38)" stroke-width="1.15" />
+                <text x="170" y="22.5" text-anchor="middle" class="gs-svg-mono" fill="#e6f8fa" font-size="10" font-weight="600">Finance</text>
+              </g>
+              <g>
+                <rect x="242" y="8" width="74" height="22" rx="11" fill="rgba(191,233,238,0.10)" stroke="rgba(191,233,238,0.38)" stroke-width="1.15" />
+                <text x="279" y="22.5" text-anchor="middle" class="gs-svg-mono" fill="#e6f8fa" font-size="10" font-weight="600">Eng</text>
+              </g>
+
+              <!-- Drop lines: Departments -> Role-Based Permissions -->
+              <line x1="61" y1="30" x2="61" y2="41" stroke="rgba(143,227,216,0.7)" stroke-width="1.3" />
+              <line x1="170" y1="30" x2="170" y2="41" stroke="rgba(143,227,216,0.7)" stroke-width="1.3" />
+              <line x1="279" y1="30" x2="279" y2="41" stroke="rgba(143,227,216,0.7)" stroke-width="1.3" />
+
+              <!-- Horizontal Security Bar: Role-Based Permissions -->
+              <rect x="14" y="42" width="312" height="22" rx="11" fill="rgba(143,227,216,0.14)" stroke="#8fe3d8" stroke-width="1.25" />
+              <!-- Shield icon -->
+              <path d="M 74 47.2 L 79 49 V 53.3 C 79 56 76.9 57.9 74 58.9 C 71.1 57.9 69 56 69 53.3 V 49 Z" fill="rgba(143,227,216,0.22)" stroke="#8fe3d8" stroke-width="1.2" stroke-linejoin="round" />
+              <text x="178" y="56.5" text-anchor="middle" class="gs-svg-mono" fill="#8fe3d8" font-size="10" font-weight="700" letter-spacing="0.06em">ROLE-BASED PERMISSIONS</text>
+
+              <!-- Permission-filtered flow arrows into Event Inbox & Cascades -->
+              <path d="M 80 64 L 80 74" fill="none" stroke="#8fe3d8" stroke-width="1.35" marker-end="url(#gs-s3-arr-mint)" />
+              <path d="M 252 64 L 252 74" fill="none" stroke="#8fe3d8" stroke-width="1.35" marker-end="url(#gs-s3-arr-mint)" />
+
+              <!-- Center Node 1: Event Inbox -->
+              <rect x="16" y="76" width="128" height="39" rx="10" fill="rgba(0, 29, 34, 0.50)" stroke="#8fe3d8" stroke-width="1.45" />
+              <text x="80" y="93" text-anchor="middle" class="gs-svg-sans" fill="#ffffff" font-size="11.8" font-weight="700">Event Inbox</text>
+              <text x="80" y="107" text-anchor="middle" class="gs-svg-mono" fill="#bfe9ee" font-size="10" font-weight="500">Triage &amp; route</text>
+
+              <!-- Cascade arrow: Event Inbox -> Self-Driven Cascades -->
+              <path class="gs-flow-dash" d="M 145 95.5 L 177 95.5" fill="none" stroke="#8fe3d8" stroke-width="1.8" marker-end="url(#gs-s3-arr-mint)" />
+
+              <!-- Center Node 2: Self-Driven Cascades -->
+              <rect x="180" y="76" width="144" height="39" rx="10" fill="rgba(143, 227, 216, 0.16)" stroke="#8fe3d8" stroke-width="1.55" />
+              <text x="252" y="92.5" text-anchor="middle" class="gs-svg-sans" fill="#ffffff" font-size="11.4" font-weight="700">Self-Driven</text>
+              <text x="252" y="106.5" text-anchor="middle" class="gs-svg-sans" fill="#8fe3d8" font-size="11.4" font-weight="700">Cascades</text>
+
+              <!-- Amber connectors into Owner Approval & KPIs -->
+              <line x1="106" y1="115" x2="106" y2="124" stroke="#f0b46a" stroke-width="1.3" stroke-dasharray="2.5 2" />
+              <line x1="234" y1="115" x2="234" y2="124" stroke="#f0b46a" stroke-width="1.3" stroke-dasharray="2.5 2" />
+
+              <!-- Warm dashed amber governance pill -->
+              <rect x="78" y="125" width="184" height="22" rx="11" fill="rgba(240, 180, 106, 0.14)" stroke="#f0b46a" stroke-width="1.4" stroke-dasharray="4.5 3" />
+              <text x="170" y="139.5" text-anchor="middle" class="gs-svg-mono" fill="#f0b46a" font-size="10" font-weight="700">Owner Approval &amp; KPIs</text>
+
+              <!-- Upward bidirectional real-time arrows from SQL / SAP / APIs -->
+              <path class="gs-flow-dash" d="M 54 164 L 54 117" fill="none" stroke="rgba(143,227,216,0.78)" stroke-width="1.35" stroke-dasharray="3 2.5" marker-start="url(#gs-s3-arr-mint-start)" marker-end="url(#gs-s3-arr-mint)" />
+              <path class="gs-flow-dash" d="M 170 164 L 170 149" fill="none" stroke="rgba(143,227,216,0.78)" stroke-width="1.35" stroke-dasharray="3 2.5" marker-start="url(#gs-s3-arr-mint-start)" marker-end="url(#gs-s3-arr-mint)" />
+              <path class="gs-flow-dash" d="M 286 164 L 286 117" fill="none" stroke="rgba(143,227,216,0.78)" stroke-width="1.35" stroke-dasharray="3 2.5" marker-start="url(#gs-s3-arr-mint-start)" marker-end="url(#gs-s3-arr-mint)" />
+
+              <!-- Bottom live data rail chips: SQL / SAP / APIs -->
+              <g>
+                <rect x="22" y="166" width="64" height="22" rx="6" fill="rgba(0, 27, 32, 0.65)" stroke="rgba(191,233,238,0.34)" stroke-width="1.2" />
+                <text x="54" y="180.5" text-anchor="middle" class="gs-svg-mono" fill="#e6f8fa" font-size="10.2" font-weight="700">SQL</text>
+              </g>
+              <g>
+                <rect x="138" y="166" width="64" height="22" rx="6" fill="rgba(0, 27, 32, 0.65)" stroke="rgba(191,233,238,0.34)" stroke-width="1.2" />
+                <text x="170" y="180.5" text-anchor="middle" class="gs-svg-mono" fill="#e6f8fa" font-size="10.2" font-weight="700">SAP</text>
+              </g>
+              <g>
+                <rect x="254" y="166" width="64" height="22" rx="6" fill="rgba(0, 27, 32, 0.65)" stroke="rgba(191,233,238,0.34)" stroke-width="1.2" />
+                <text x="286" y="180.5" text-anchor="middle" class="gs-svg-mono" fill="#e6f8fa" font-size="10.2" font-weight="700">APIs</text>
+              </g>
+
+              <!-- Quiet bottom live tag -->
+              <circle cx="64" cy="199.5" r="2.5" fill="#8fe3d8" />
+              <text x="174" y="203" text-anchor="middle" class="gs-svg-mono" fill="#bfe9ee" font-size="10" font-weight="500">Queried live in place &middot; real-time</text>
+            </svg>
+          </div>
+
+          <p class="gs-caption gs-caption--org">Governed multi-team loops running on real-time company data.</p>
+
+          <div class="gs-spec-row">
+            <span class="gs-spec-pill gs-spec-pill--org-amber">Approval &amp; KPIs</span>
+            <span class="gs-spec-pill gs-spec-pill--org">Live in place</span>
+          </div>
+        </article>
       </div>
 
-      <div class="gs-foundation" role="note" aria-label="Shared foundation across all three scales">
-        <span class="gs-foundation-pill">SHARED FOUNDATION</span>
-        <ul class="gs-foundation-list">
-          {foundationItems.map((item) => (
-            <li>{item}</li>
-          ))}
-        </ul>
+      <!-- Part B: Continuous Additive Architecture Stack -->
+      <div class="gs-stack" aria-label="Additive capabilities layered without migration">
+        <div class="gs-stack-head">
+          <span class="gs-stack-eyebrow">CAPABILITIES LAYERED WITHOUT MIGRATION</span>
+          <span class="gs-stack-hint" data-gs-hint>Hover or select a stage to spotlight its active stack</span>
+        </div>
+
+        <div class="gs-stack-grid">
+          <!-- Subtle vertical column guide lines matching Part A -->
+          <div class="gs-stack-guides" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <!-- Bar 1: spans ALL 3 columns (1 / 4) -->
+          <div class="gs-bar gs-bar--1" data-gs-bar="1">
+            <div class="gs-bar-main">
+              <span class="gs-bar-badge gs-bar-badge--1">DAY 1</span>
+              <span class="gs-bar-mobile-scope">All tiers</span>
+              <span class="gs-bar-title">Plain Markdown skills, linked instances &amp; your AI tools</span>
+            </div>
+            <span class="gs-bar-tag gs-bar-tag--1">Never rewritten &middot; zero lock-in</span>
+          </div>
+
+          <!-- Bar 2: spans Team & Organisation (2 / 4) -->
+          <div class="gs-bar gs-bar--2" data-gs-bar="2">
+            <div class="gs-bar-main">
+              <span class="gs-bar-badge gs-bar-badge--2">
+                <span class="gs-amber-dot" aria-hidden="true"></span>
+                TEAM
+              </span>
+              <span class="gs-bar-mobile-scope gs-bar-mobile-scope--dark">Team + Org</span>
+              <span class="gs-bar-title">Shared skills, owner approval diffs &amp; conflict-safe sync</span>
+            </div>
+            <span class="gs-bar-tag gs-bar-tag--2">Layered on in place</span>
+          </div>
+
+          <!-- Bar 3: spans Organisation only (3 / 4) -->
+          <div class="gs-bar gs-bar--3" data-gs-bar="3">
+            <div class="gs-bar-main">
+              <span class="gs-bar-badge gs-bar-badge--3">ORG</span>
+              <span class="gs-bar-mobile-scope gs-bar-mobile-scope--org">Org</span>
+              <span class="gs-bar-title">Role-based access, inbox cascades &amp; live SQL / SAP / APIs</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
+
+<script>
+  const roots = document.querySelectorAll<HTMLElement>("[data-gs-root]");
+
+  const hintLabels: Record<string, string> = {
+    "0": "Hover or select a stage to spotlight its active stack",
+    "1": "Solo active: 1 foundation layer — zero hidden files",
+    "2": "Team active: 2 layered capabilities — no migration",
+    "3": "Organisation active: all 3 layers running in place",
+  };
+
+  roots.forEach((root) => {
+    const stages = Array.from(root.querySelectorAll<HTMLElement>("[data-gs-stage]"));
+    const hint = root.querySelector<HTMLElement>("[data-gs-hint]");
+    let pinnedTier: string | null = null;
+
+    const applyTier = (tier: string | null) => {
+      if (tier) {
+        root.setAttribute("data-active-tier", tier);
+        if (hint) hint.textContent = hintLabels[tier] ?? hintLabels["0"];
+      } else {
+        root.removeAttribute("data-active-tier");
+        if (hint) hint.textContent = hintLabels["0"];
+      }
+      stages.forEach((el) => {
+        const isPinned = pinnedTier !== null && el.getAttribute("data-gs-stage") === pinnedTier;
+        el.setAttribute("aria-pressed", String(isPinned));
+      });
+    };
+
+    stages.forEach((el) => {
+      const tier = el.getAttribute("data-gs-stage") || "";
+
+      el.addEventListener("pointerenter", (e) => {
+        if (e.pointerType !== "mouse" || pinnedTier !== null) return;
+        applyTier(tier);
+      });
+
+      el.addEventListener("click", () => {
+        pinnedTier = pinnedTier === tier ? null : tier;
+        applyTier(pinnedTier);
+      });
+
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          pinnedTier = pinnedTier === tier ? null : tier;
+          applyTier(pinnedTier);
+        } else if (e.key === "Escape" && pinnedTier !== null) {
+          pinnedTier = null;
+          applyTier(null);
+        }
+      });
+    });
+
+    root.addEventListener("pointerleave", (e) => {
+      if (e.pointerType !== "mouse" || pinnedTier !== null) return;
+      applyTier(null);
+    });
+  });
+</script>
 
 <style>
   .gs-section {
@@ -183,32 +514,33 @@ const foundationItems = [
   }
 
   .gs-inner {
-    max-width: 72rem;
+    max-width: 1228px;
     margin-inline: auto;
-    padding-inline: clamp(16px, 4vw, 40px);
+    padding-inline: clamp(16px, 3vw, 24px);
   }
 
+  /* Section header */
   .gs-header {
-    max-width: 46rem;
-    margin-bottom: clamp(2rem, 4vw, 3rem);
+    max-width: 48rem;
+    margin-bottom: clamp(1.75rem, 3.5vw, 2.6rem);
   }
 
   .gs-eyebrow {
-    margin: 0 0 0.65rem;
+    margin: 0 0 0.6rem;
     font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.18em;
+    font-weight: 600;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: #006a61;
   }
 
   .gs-heading {
-    margin: 0 0 0.85rem;
+    margin: 0 0 0.75rem;
     font-family: "Arvo", Georgia, serif;
     font-weight: 700;
-    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-    line-height: 1.16;
+    font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+    line-height: 1.15;
     letter-spacing: -0.015em;
     color: #091d2e;
     text-wrap: balance;
@@ -221,424 +553,650 @@ const foundationItems = [
 
   .gs-intro {
     margin: 0;
-    font-size: clamp(0.98rem, 1.3vw, 1.08rem);
-    line-height: 1.6;
+    font-size: clamp(0.96rem, 1.25vw, 1.06rem);
+    line-height: 1.55;
     color: #40484d;
   }
 
-  /* Desktop 3-tier escalating grid */
-  .gs-tiers {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr) 28px minmax(0, 1fr);
-    align-items: end;
-    gap: 0;
+  /* Unified Architectural Infographic Canvas */
+  .gs-infographic {
+    max-width: 1180px;
+    margin-inline: auto;
+    border-radius: 20px;
+    border: 1.5px solid #dce4e8;
+    background-color: #ffffff;
+    background-image:
+      linear-gradient(to right, rgba(0, 65, 73, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 65, 73, 0.035) 1px, transparent 1px);
+    background-size: 32px 32px;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.9) inset,
+      0 2px 6px rgba(9, 29, 46, 0.03),
+      0 24px 48px -28px rgba(0, 49, 56, 0.18);
+    overflow: hidden;
   }
 
-  .gs-tier {
+  /* Part A: 3 Escalating Visual Topology Columns */
+  .gs-topology-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.08fr);
+    align-items: stretch;
+  }
+
+  .gs-col {
+    position: relative;
     min-width: 0;
     display: flex;
     flex-direction: column;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow:
-      0 1px 0 rgba(220, 228, 232, 0.9),
-      0 12px 28px -18px rgba(9, 29, 46, 0.18);
+    padding: 26px 24px 24px;
+    cursor: pointer;
+    outline: none;
+    transition: opacity 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
   }
 
-  /* Tier 01: Solo — #bfe9ee cap, #001f23 ink (12.1:1 AAA) */
-  .gs-tier--personal {
-    min-height: 288px;
-    background: #ffffff;
-    border: 1px solid #dce4e8;
+  .gs-col:focus-visible {
+    box-shadow: inset 0 0 0 2.5px #006a61;
   }
 
-  .gs-tier--personal .gs-cap {
-    background: #bfe9ee;
-    color: #001f23;
-    border-bottom: 1px solid #a9dde3;
+  .gs-col--1 {
+    border-right: 1px dashed #c7d5dc;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(235, 249, 250, 0.42) 100%);
   }
 
-  .gs-tier--personal .gs-num {
-    background: rgba(0, 31, 35, 0.12);
-    color: #001f23;
+  .gs-col--2 {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.50) 0%, rgba(237, 244, 255, 0.65) 100%);
   }
 
-  .gs-tier--personal .gs-scope {
-    color: #001f23;
-  }
-
-  .gs-tier--personal .gs-title {
-    color: #001f23;
-  }
-
-  .gs-tier--personal .gs-cadence {
-    background: #edf4ff;
-    color: #004149;
-    border: 1px solid #d9eaff;
-  }
-
-  .gs-tier--personal .gs-check {
-    color: #006a61;
-  }
-
-  /* Tier 02: Team / Department — #1d5962 cap, #ffffff ink (7.7:1 AAA) */
-  .gs-tier--group {
-    min-height: 314px;
-    background: linear-gradient(180deg, #ffffff 36%, #edf4ff 100%);
-    border: 1px solid #c6d9e0;
-  }
-
-  .gs-tier--group .gs-cap {
-    background: #1d5962;
-    color: #ffffff;
-    border-bottom: 1px solid #164850;
-  }
-
-  .gs-tier--group .gs-num {
-    background: rgba(255, 255, 255, 0.18);
-    color: #ffffff;
-  }
-
-  .gs-tier--group .gs-scope {
-    color: #e4f4f6;
-  }
-
-  .gs-tier--group .gs-title {
-    color: #ffffff;
-  }
-
-  .gs-tier--group .gs-cadence {
-    background: #ffffff;
-    color: #004149;
-    border: 1px solid #cfe0e6;
-  }
-
-  .gs-tier--group .gs-gov-pill {
-    border: 1.5px dashed #9a5300;
-    background: #fff6ea;
-    color: #9a5300;
-  }
-
-  .gs-tier--group .gs-check {
-    color: #006a61;
-  }
-
-  /* Tier 03: Organisation — #004149 focal card, #8fe3d8 checks, dashed #f0b46a pill */
-  .gs-tier--org {
-    min-height: 340px;
+  .gs-col--3 {
     background-color: #004149;
     background-image:
-      radial-gradient(70% 55% at 100% 0%, rgba(143, 227, 216, 0.16), transparent 72%);
-    border: 1px solid #003138;
-    color: #bfe9ee;
-    box-shadow:
-      0 2px 0 rgba(0, 31, 35, 0.4),
-      0 18px 36px -18px rgba(0, 49, 56, 0.45);
-  }
-
-  .gs-tier--org .gs-cap {
-    background: rgba(0, 29, 34, 0.36);
-    color: #ffffff;
-    border-bottom: 1px solid rgba(191, 233, 238, 0.2);
-  }
-
-  .gs-tier--org .gs-num {
-    background: rgba(143, 227, 216, 0.18);
-    color: #8fe3d8;
-  }
-
-  .gs-tier--org .gs-scope {
-    color: #bfe9ee;
-  }
-
-  .gs-tier--org .gs-title {
+      radial-gradient(85% 65% at 88% 8%, rgba(143, 227, 216, 0.18), transparent 68%),
+      linear-gradient(to right, rgba(191, 233, 238, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(191, 233, 238, 0.045) 1px, transparent 1px);
+    background-size: auto, 32px 32px, 32px 32px;
+    border-left: 1px solid #003138;
     color: #ffffff;
   }
 
-  .gs-tier--org .gs-cadence {
-    background: rgba(191, 233, 238, 0.12);
-    color: #e6f8fa;
-    border: 1px solid rgba(191, 233, 238, 0.28);
+  /* Architectural seam progression badges (positioned precisely on column seams on desktop) */
+  .gs-seam {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    z-index: 4;
+    pointer-events: none;
   }
 
-  .gs-tier--org .gs-gov-pill {
-    border: 1.5px dashed #f0b46a;
-    background: rgba(240, 180, 106, 0.12);
-    color: #f0b46a;
+  .gs-seam--1 {
+    left: calc(100% / 3.08);
   }
 
-  .gs-tier--org .gs-bullets li {
-    color: #bfe9ee;
+  .gs-seam--2 {
+    left: calc(200% / 3.08);
   }
 
-  .gs-tier--org .gs-check {
+  .gs-seam-node {
+    position: absolute;
+    top: 52%;
+    left: 0;
+    transform: translate(-50%, -50%);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border: 1.5px solid #c3d7df;
+    color: #1d5962;
+    box-shadow: 0 3px 10px -2px rgba(0, 49, 56, 0.14);
+  }
+
+  .gs-seam-node--org {
+    background: #0b535c;
+    border-color: #8fe3d8;
     color: #8fe3d8;
+    box-shadow: 0 4px 12px -2px rgba(0, 31, 35, 0.35);
   }
 
-  /* Cap & body internals */
-  .gs-cap {
-    padding: 15px 18px 14px;
+  .gs-mobile-step {
+    display: none;
   }
 
-  .gs-cap-top {
+  /* Stage headers */
+  .gs-col-head {
+    margin-bottom: 14px;
+  }
+
+  .gs-col-meta {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 8px;
+    margin-bottom: 9px;
   }
 
   .gs-num {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 28px;
+    min-width: 30px;
     height: 22px;
-    padding-inline: 7px;
+    padding-inline: 8px;
     border-radius: 999px;
+    background: #daf2f5;
+    border: 1px solid #b4dce1;
+    color: #00262b;
     font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.68rem;
     font-weight: 700;
     letter-spacing: 0.06em;
   }
 
-  .gs-scope {
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.66rem;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    text-align: right;
-    line-height: 1.25;
+  .gs-col--2 .gs-num {
+    background: #1d5962;
+    border-color: #164850;
+    color: #ffffff;
   }
 
-  .gs-title {
+  .gs-num--org {
+    background: rgba(143, 227, 216, 0.18);
+    border-color: rgba(143, 227, 216, 0.42);
+    color: #8fe3d8;
+  }
+
+  .gs-scope {
+    display: inline-flex;
+    align-items: center;
+    height: 22px;
+    padding-inline: 9px;
+    border-radius: 999px;
+    background: #edf4ff;
+    border: 1px solid #d4e3ee;
+    color: #1d5962;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .gs-col--2 .gs-scope {
+    background: #ffffff;
+    border-color: #cbdce4;
+    color: #004149;
+  }
+
+  .gs-scope--org {
+    background: rgba(191, 233, 238, 0.10);
+    border-color: rgba(191, 233, 238, 0.28);
+    color: #bfe9ee;
+  }
+
+  .gs-stage-title {
     margin: 0;
     font-family: "Arvo", Georgia, serif;
     font-weight: 700;
     font-size: 1.24rem;
     line-height: 1.2;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.012em;
+    color: #00262b;
   }
 
-  .gs-body {
+  .gs-stage-title--org {
+    color: #ffffff;
+  }
+
+  /* Bespoke SVG diagram framing */
+  .gs-diagram-frame {
     flex: 1 1 auto;
     display: flex;
-    flex-direction: column;
-    gap: 16px;
-    padding: 16px 18px 20px;
+    align-items: center;
+    justify-content: center;
+    margin-block: 4px 14px;
   }
 
-  .gs-meta-row {
+  .gs-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .gs-svg-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .gs-svg-sans {
+    font-family: "Lato", system-ui, -apple-system, sans-serif;
+  }
+
+  /* Restrained animated dash-flow for live architectural feeling */
+  .gs-flow-dash {
+    stroke-dasharray: 4 3;
+    animation: gs-dash 2.2s linear infinite;
+  }
+
+  @keyframes gs-dash {
+    from {
+      stroke-dashoffset: 14;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* 1-line caption + 2-pill spec footer */
+  .gs-caption {
+    margin: 0 0 12px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: #36454f;
+    text-wrap: pretty;
+  }
+
+  .gs-caption--org {
+    color: #d2eff2;
+  }
+
+  .gs-spec-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
+    margin-top: auto;
   }
 
-  .gs-cadence,
-  .gs-gov-pill {
+  .gs-spec-pill {
     display: inline-flex;
     align-items: center;
-    padding: 3px 8px;
+    padding: 4px 9px;
     border-radius: 999px;
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.66rem;
-    font-weight: 500;
-    line-height: 1.3;
-    letter-spacing: 0.01em;
-  }
-
-  .gs-bullets {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 11px;
-  }
-
-  .gs-bullets li {
-    display: flex;
-    align-items: flex-start;
-    gap: 9px;
-    font-size: 0.9rem;
-    line-height: 1.46;
-    color: #2b3b47;
-  }
-
-  .gs-check {
-    flex: 0 0 15px;
-    margin-top: 3px;
-  }
-
-  /* Crisp SVG chevrons between tiers */
-  .gs-connector {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    align-self: center;
-    width: 28px;
-    height: 40px;
-    margin-top: 44px;
-  }
-
-  .gs-connector--1 {
-    color: #1d5962;
-  }
-
-  .gs-connector--2 {
+    background: #ffffff;
+    border: 1px solid #cce0e6;
     color: #004149;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.65rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
   }
 
-  .gs-chevron {
-    display: block;
-    transition: transform 200ms ease;
+  .gs-spec-pill--amber {
+    background: #fff6ea;
+    border: 1.3px dashed #9a5300;
+    color: #824500;
   }
 
-  /* Connected SHARED FOUNDATION rail */
-  .gs-foundation-wrap {
-    margin-top: 0;
+  .gs-spec-pill--org {
+    background: rgba(191, 233, 238, 0.11);
+    border: 1px solid rgba(191, 233, 238, 0.30);
+    color: #e4f8fa;
   }
 
-  .gs-stems {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr) 28px minmax(0, 1fr);
-    height: 18px;
+  .gs-spec-pill--org-amber {
+    background: rgba(240, 180, 106, 0.14);
+    border: 1.3px dashed #f0b46a;
+    color: #f0b46a;
   }
 
-  .gs-stem-col {
-    display: flex;
-    justify-content: center;
-    align-items: stretch;
+  /* Part B: Continuous Additive Architecture Stack */
+  .gs-stack {
+    border-top: 1.5px solid #dce4e8;
+    background: #f5f9fe;
+    padding: 16px 20px 20px;
   }
 
-  .gs-stem {
-    display: block;
-    width: 1.5px;
-    height: 100%;
-    background: #c0c8cd;
-  }
-
-  .gs-foundation {
+  .gs-stack-head {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px 20px;
-    padding: 14px 20px;
-    border-radius: 12px;
-    border: 1.5px solid #c0c8cd;
-    background: #edf4ff;
+    gap: 6px 16px;
+    margin-bottom: 12px;
   }
 
-  .gs-foundation-pill {
-    display: inline-flex;
-    align-items: center;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: #004149;
-    color: #ffffff;
+  .gs-stack-eyebrow {
     font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.67rem;
     font-weight: 700;
     letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #006a61;
+  }
+
+  .gs-stack-hint {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.65rem;
+    font-weight: 500;
+    color: #54646d;
+    transition: color 180ms ease;
+  }
+
+  .gs-stack-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.08fr);
+    gap: 9px 10px;
+  }
+
+  /* Subtle dashed vertical guides tracing the 3 columns through the stack */
+  .gs-stack-guides {
+    position: absolute;
+    inset: -6px 0 -4px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.08fr);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .gs-stack-guides span:not(:last-child) {
+    border-right: 1px dashed rgba(0, 65, 73, 0.14);
+  }
+
+  .gs-bar {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+    min-height: 44px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    transition: opacity 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+  }
+
+  .gs-bar-main {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .gs-bar-badge {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 21px;
+    padding-inline: 8px;
+    border-radius: 999px;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
     white-space: nowrap;
   }
 
-  .gs-foundation-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 18px;
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.74rem;
-    font-weight: 500;
-    color: #091d2e;
+  .gs-bar-mobile-scope {
+    display: none;
   }
 
-  .gs-foundation-list li {
-    display: inline-flex;
-    align-items: center;
-    gap: 18px;
-  }
-
-  .gs-foundation-list li:not(:last-child)::after {
-    content: "·";
-    color: #70787d;
+  .gs-bar-title {
+    font-size: 0.85rem;
     font-weight: 700;
+    line-height: 1.28;
   }
 
-  /* Tablet / Mobile stack (<= 56rem down to 390px) */
+  .gs-bar-tag {
+    flex: 0 0 auto;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.66rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .gs-amber-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #f0b46a;
+  }
+
+  /* Bar 1: Day 1 — spans 1 / 4 */
+  .gs-bar--1 {
+    grid-column: 1 / 4;
+    background: #daf2f5;
+    border: 1.5px solid #53959e;
+    color: #00262b;
+  }
+
+  .gs-bar-badge--1 {
+    background: #004149;
+    color: #bfe9ee;
+  }
+
+  .gs-bar-tag--1 {
+    color: #0c4b53;
+  }
+
+  /* Bar 2: Team — spans 2 / 4 */
+  .gs-bar--2 {
+    grid-column: 2 / 4;
+    background: #1d5962;
+    border: 1.5px solid #164850;
+    color: #ffffff;
+  }
+
+  .gs-bar-badge--2 {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+  }
+
+  .gs-bar-tag--2 {
+    color: #d7f1f4;
+  }
+
+  /* Bar 3: Org — spans 3 / 4 */
+  .gs-bar--3 {
+    grid-column: 3 / 4;
+    background: #004149;
+    border: 1.5px solid #002b32;
+    color: #ffffff;
+  }
+
+  .gs-bar--3 .gs-bar-title {
+    font-size: 0.81rem;
+    text-wrap: balance;
+  }
+
+  .gs-bar-badge--3 {
+    background: rgba(240, 180, 106, 0.18);
+    border: 1px dashed #f0b46a;
+    color: #f0b46a;
+  }
+
+  /* Interactive Spotlight States (resting state stays 100% crisp full contrast!) */
+  .gs-infographic[data-active-tier] .gs-stack-hint {
+    color: #004149;
+  }
+
+  .gs-infographic[data-active-tier="1"] .gs-col:not([data-gs-stage="1"]),
+  .gs-infographic[data-active-tier="2"] .gs-col:not([data-gs-stage="2"]),
+  .gs-infographic[data-active-tier="3"] .gs-col:not([data-gs-stage="3"]) {
+    opacity: 0.44;
+  }
+
+  .gs-infographic[data-active-tier="1"] .gs-bar--2,
+  .gs-infographic[data-active-tier="1"] .gs-bar--3,
+  .gs-infographic[data-active-tier="2"] .gs-bar--3 {
+    opacity: 0.24;
+  }
+
+  .gs-infographic[data-active-tier="1"] .gs-bar--1,
+  .gs-infographic[data-active-tier="2"] .gs-bar--1,
+  .gs-infographic[data-active-tier="2"] .gs-bar--2,
+  .gs-infographic[data-active-tier="3"] .gs-bar--1,
+  .gs-infographic[data-active-tier="3"] .gs-bar--2,
+  .gs-infographic[data-active-tier="3"] .gs-bar--3 {
+    box-shadow: 0 6px 18px -10px rgba(0, 49, 56, 0.35);
+    transform: translateY(-1px);
+  }
+
+  .gs-infographic[data-active-tier="1"] .gs-col--1 {
+    box-shadow: inset 0 -3px 0 #1d5962;
+  }
+
+  .gs-infographic[data-active-tier="2"] .gs-col--2 {
+    box-shadow: inset 0 -3px 0 #9a5300;
+  }
+
+  .gs-infographic[data-active-tier="3"] .gs-col--3 {
+    box-shadow: inset 0 -3px 0 #8fe3d8;
+  }
+
+  /* Responsive Mobile Stack (<= 56rem, verified cleanly at 390x844) */
   @media (max-width: 56rem) {
-    .gs-tiers {
+    .gs-infographic {
+      border-radius: 16px;
+    }
+
+    .gs-topology-grid {
       grid-template-columns: minmax(0, 1fr);
-      align-items: stretch;
     }
 
-    .gs-tier--personal,
-    .gs-tier--group,
-    .gs-tier--org {
-      min-height: 0;
+    .gs-col {
+      padding: 20px 16px 20px;
     }
 
-    .gs-connector {
+    .gs-col--1 {
+      border-right: none;
+    }
+
+    .gs-col--3 {
+      border-left: none;
+    }
+
+    .gs-seam {
+      position: relative;
+      top: auto;
+      bottom: auto;
+      left: auto;
       width: 100%;
-      height: 30px;
-      margin-top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 16px;
+      border-top: 1px dashed #c8d7de;
+      border-bottom: 1px dashed #c8d7de;
+      background: #f4f8fd;
     }
 
-    .gs-chevron {
-      transform: rotate(90deg);
+    .gs-seam--2 {
+      background: linear-gradient(180deg, #eff5fc 0%, #0a4951 100%);
+      border-bottom-color: #003138;
     }
 
-    .gs-stems {
-      grid-template-columns: minmax(0, 1fr);
-      height: 16px;
-    }
-
-    .gs-stem-col:not(:first-child),
-    .gs-stem-spacer {
+    .gs-seam-node {
       display: none;
     }
 
-    .gs-foundation {
-      padding: 14px 16px;
+    .gs-mobile-step {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #c6d9e0;
+      color: #004149;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
     }
 
-    .gs-foundation-list {
+    .gs-mobile-step--org {
+      background: #00333a;
+      border-color: rgba(143, 227, 216, 0.45);
+      color: #8fe3d8;
+    }
+
+    .gs-svg {
+      max-width: 340px;
+      margin-inline: auto;
+    }
+
+    .gs-stack {
+      padding: 16px;
+    }
+
+    .gs-stack-hint {
+      display: none;
+    }
+
+    .gs-stack-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    .gs-stack-guides {
+      display: none;
+    }
+
+    .gs-bar,
+    .gs-bar--1,
+    .gs-bar--2,
+    .gs-bar--3 {
+      grid-column: 1 / -1;
       flex-direction: column;
       align-items: flex-start;
       gap: 6px;
+      padding: 11px 12px;
     }
 
-    .gs-foundation-list li {
-      gap: 0;
-    }
-
-    .gs-foundation-list li:not(:last-child)::after {
-      content: none;
-    }
-  }
-
-  @media (max-width: 30rem) {
-    .gs-cap-top {
+    .gs-bar-main {
       flex-wrap: wrap;
+      gap: 6px 8px;
     }
 
-    .gs-scope {
-      text-align: left;
+    .gs-bar-mobile-scope {
+      display: inline-flex;
+      align-items: center;
+      height: 21px;
+      padding-inline: 7px;
+      border-radius: 999px;
+      background: rgba(0, 65, 73, 0.10);
+      color: #004149;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
     }
 
-    .gs-foundation-list {
-      font-size: 0.7rem;
-      overflow-wrap: anywhere;
+    .gs-bar-mobile-scope--dark {
+      background: rgba(255, 255, 255, 0.14);
+      color: #e6f8fa;
+    }
+
+    .gs-bar-mobile-scope--org {
+      background: rgba(143, 227, 216, 0.14);
+      color: #8fe3d8;
+    }
+
+    .gs-bar-title {
+      flex-basis: 100%;
+      font-size: 0.84rem;
+    }
+
+    .gs-bar-tag {
+      font-size: 0.63rem;
+      white-space: normal;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .gs-chevron {
+    .gs-flow-dash {
+      animation: none;
+    }
+
+    .gs-col,
+    .gs-bar,
+    .gs-stack-hint {
       transition: none;
     }
   }
