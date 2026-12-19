@@ -55,6 +55,7 @@ export default defineConfig({
       },
       credits: false,
       lastUpdated: false,
+      pagefind: false,
       sidebar: [
         {
           label: "Start",
