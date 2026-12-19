@@ -1,0 +1,2538 @@
+---
+/**
+ * Interactive pure-HTML UI mocks framed in a deep-teal theater container,
+ * styled with the Nidorel deep-teal + #f7f9ff ice-paper palette (Arvo / Lato / JetBrains Mono).
+ *
+ * Grounded in real Escurel interfaces:
+ * - Tab 1 (default): Claude & ChatGPT in action (citations, provenance drawer, held draft approval)
+ * - Tab 2: Today & Review Workbench (Today planner, typed order page, live ERP impact query)
+ * - Tab 3: For Developers — interactive escurel ui terminal TUI + native VS Code extension note
+ */
+
+interface TuiSkill {
+  key: string;
+  label: string;
+  count: number;
+  instance: string;
+  version: string;
+  approval: string;
+  updated: string;
+  source: string;
+  excerpt: string;
+  backlinks: string[];
+}
+
+const tuiSkills: TuiSkill[] = [
+  {
+    key: "vendor-sla",
+    label: "vendor-sla",
+    count: 6,
+    instance: "vendor/nordic-pack",
+    version: "v2",
+    approval: "owner approval",
+    updated: "2026-12-19",
+    source: "markdown/vendor/nordic-pack.md",
+    excerpt:
+      "Primary cold-chain carton supplier (Hamburg / Malmo). Escalate delays > 24h directly to @ops-lead; credit clause triggers at 48h.",
+    backlinks: ["decision/q4-logistics-sla", "inbox/2026-12-19-correction"],
+  },
+  {
+    key: "decision",
+    label: "decision",
+    count: 18,
+    instance: "decision/q4-logistics-sla",
+    version: "v1",
+    approval: "owner approval",
+    updated: "2026-12-14",
+    source: "markdown/decision/q4-logistics-sla.md",
+    excerpt:
+      "Tightened tier-1 carrier escalation threshold from 48h to 24h for seasonal perishable lots after two missed cross-dock windows.",
+    backlinks: ["vendor/nordic-pack", "project/eu-coldchain"],
+  },
+  {
+    key: "project",
+    label: "project",
+    count: 9,
+    instance: "project/eu-coldchain",
+    version: "v1",
+    approval: "auto",
+    updated: "2026-12-18",
+    source: "markdown/project/eu-coldchain.md",
+    excerpt:
+      "Consolidate northern Europe cold-chain suppliers under unified SLA tracking with automated inbox intake for carrier delay notices.",
+    backlinks: ["decision/q4-logistics-sla", "document/carrier-audit-2026"],
+  },
+  {
+    key: "note",
+    label: "note",
+    count: 34,
+    instance: "note/ops-standup-w51",
+    version: "v1",
+    approval: "auto",
+    updated: "2026-12-19",
+    source: "markdown/note/ops-standup-w51.md",
+    excerpt:
+      "Confirmed Lot #44 re-routing via Kiel ferry. Ops lead requested vendor-sla escalation rule v2 apply across all connected AI tools.",
+    backlinks: ["vendor/nordic-pack", "project/eu-coldchain"],
+  },
+  {
+    key: "document",
+    label: "document",
+    count: 17,
+    instance: "document/carrier-audit-2026",
+    version: "v1",
+    approval: "owner approval",
+    updated: "2026-12-12",
+    source: "blobs/carrier-audit-2026.pdf -> .md",
+    excerpt:
+      "Original PDF preserved untouched in blobs/. Extracted 14 clauses covering delay penalties, temperature logs, and SLA notice windows.",
+    backlinks: ["project/eu-coldchain", "skill/vendor-sla"],
+  },
+];
+
+const erpImpactRows = [
+  {
+    order: "OD-310045",
+    customer: "Automotive OEM, plant south",
+    delay: "18d late",
+    exposure: "\u20ac81,000",
+  },
+  {
+    order: "OD-310052",
+    customer: "Tier-1 brake systems supplier",
+    delay: "13d late",
+    exposure: "\u20ac28,800",
+  },
+  {
+    order: "OD-310061",
+    customer: "Agricultural machinery OEM",
+    delay: "9d late",
+    exposure: "\u20ac10,800",
+  },
+];
+---
+
+<section class="pm-band not-content" id="product-tour" aria-labelledby="pm-heading" data-pm-root>
+  <div class="pm-inner">
+    <header class="pm-head">
+      <span class="pm-eyebrow">PRODUCT TOUR &middot; LIVE INTERFACES</span>
+      <h2 id="pm-heading">Curate where you work. <em>Zero black boxes.</em></h2>
+      <p>
+        Every interface connects to the same plain-Markdown memory &mdash; whether you chat in Claude or ChatGPT,
+        approve team changes in the workbench, or work in your terminal.
+      </p>
+    </header>
+
+    <div class="pm-theater">
+      <div class="pm-top">
+        <span class="pm-theater-label">INTERACTIVE PREVIEW</span>
+        <div class="pm-tablist" role="tablist" aria-label="Escurel product interfaces">
+          <button
+            type="button"
+            role="tab"
+            id="pm-tab-mcp"
+            class="pm-tab is-active"
+            aria-selected="true"
+            aria-controls="pm-panel-mcp"
+            tabindex="0"
+          >
+            Claude &amp; ChatGPT in action
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="pm-tab-workbench"
+            class="pm-tab"
+            aria-selected="false"
+            aria-controls="pm-panel-workbench"
+            tabindex="-1"
+          >
+            Today &amp; Review Workbench
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="pm-tab-tui"
+            class="pm-tab"
+            aria-selected="false"
+            aria-controls="pm-panel-tui"
+            tabindex="-1"
+          >
+            For Developers (VS Code &amp; TUI)
+          </button>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           TAB 1 (DEFAULT): Claude & ChatGPT in action
+           ================================================================ -->
+      <div
+        role="tabpanel"
+        id="pm-panel-mcp"
+        aria-labelledby="pm-tab-mcp"
+        class="pm-panel"
+        tabindex="0"
+      >
+        <div class="pm-mcp-grid" data-pm-mcp>
+          <!-- Left: Assistant Chat Window -->
+          <div class="pm-win pm-chat">
+            <div class="pm-chat-head">
+              <div class="pm-harness-switch" role="group" aria-label="Switch AI desktop app">
+                <button
+                  type="button"
+                  class="pm-harness-btn is-active"
+                  data-harness="claude"
+                  aria-pressed="true"
+                >
+                  <span class="pm-h-avatar pm-h-avatar--claude" aria-hidden="true">C</span>
+                  <span>Claude Desktop</span>
+                </button>
+                <button
+                  type="button"
+                  class="pm-harness-btn"
+                  data-harness="chatgpt"
+                  aria-pressed="false"
+                >
+                  <span class="pm-h-avatar pm-h-avatar--chatgpt" aria-hidden="true">G</span>
+                  <span>ChatGPT Desktop</span>
+                </button>
+              </div>
+              <div class="pm-conn-pill pm-conn-pill--sm">
+                <svg class="pm-mark" viewBox="0 0 32 32" width="13" height="13" aria-hidden="true">
+                  <rect x="2" y="2" width="13" height="13" rx="3" fill="#003a42" />
+                  <rect x="17" y="2" width="13" height="13" rx="3" fill="#0a5c63" />
+                  <rect x="2" y="17" width="13" height="13" rx="3" fill="#1b8a86" />
+                  <rect x="17" y="17" width="13" height="13" rx="3" fill="#003a42" />
+                  <circle cx="23.5" cy="23.5" r="3" fill="#8fe3d8" />
+                </svg>
+                <span>Shared Markdown</span>
+              </div>
+            </div>
+
+            <div class="pm-chat-body">
+              <div class="pm-prompt">
+                Which customer orders are at risk from supplier delays this week?
+              </div>
+
+              <div class="pm-answer">
+                <span class="pm-answer-from">
+                  <span class="pm-h-avatar pm-h-avatar--claude pm-h-avatar--xs" data-mcp-avatar aria-hidden="true">C</span>
+                  <strong data-mcp-name>Claude Desktop</strong>
+                </span>
+                <p>
+                  Two orders need attention under <span class="pm-cite">Vendor SLA v2</span>:
+                </p>
+                <ul class="pm-answer-list">
+                  <li>
+                    <strong>Hoffmann Automotive</strong> &mdash; ETA moved twice; 4 downstream orders affected
+                    <span class="pm-cite">Order 4500123</span>
+                  </li>
+                  <li>
+                    <strong>Nordic Pack (Lot #44)</strong> &mdash; delayed 30h, past the 24h escalation rule
+                    <span class="pm-cite">Nordic Pack</span>
+                  </li>
+                </ul>
+
+                <div class="pm-prov">
+                  <button
+                    type="button"
+                    class="pm-prov-toggle"
+                    data-mcp-prov-toggle
+                    aria-expanded="false"
+                    aria-controls="pm-prov-drawer"
+                  >
+                    <span class="pm-prov-caret" data-mcp-prov-caret aria-hidden="true">&#9656;</span>
+                    <span data-mcp-prov-label>Show how I got this</span>
+                  </button>
+                  <ol id="pm-prov-drawer" class="pm-prov-drawer" data-mcp-prov-drawer hidden>
+                    <li>Read <strong>Vendor SLA v2</strong> from your shared workspace rules</li>
+                    <li>Checked <strong>Order 4500123</strong> and linked supplier notes</li>
+                    <li>Queried live ERP delivery schedule (read-only)</li>
+                  </ol>
+                </div>
+              </div>
+
+              <div class="pm-prompt">
+                Add that Nordic Pack agreed to re-route Lot #44 via Kiel ferry.
+              </div>
+
+              <div class="pm-answer">
+                <p>
+                  A draft update to <span class="pm-cite">Nordic Pack</span> is waiting for your review
+                  &mdash; nothing was overwritten silently.
+                </p>
+              </div>
+            </div>
+
+            <div class="pm-chat-input">
+              <span class="pm-chat-ph">Ask across your shared notes, rules &amp; live orders&hellip;</span>
+              <span class="pm-chat-chip">Read-only by default</span>
+            </div>
+          </div>
+
+          <!-- Right: Review Draft Card -->
+          <div class="pm-win pm-context">
+            <div class="pm-titlebar pm-titlebar--compact">
+              <div class="pm-titlebar-text">Review draft &middot; Shared workspace</div>
+              <span class="pm-ctx-pill" data-mcp-header-pill>Awaiting approval</span>
+            </div>
+
+            <div class="pm-ctx-body">
+              <div class="pm-ctx-draft pm-ctx-draft--pending" data-mcp-draft="pending">
+                <div class="pm-draft-head">
+                  <div>
+                    <div class="pm-draft-kicker">HELD DRAFT</div>
+                    <div class="pm-draft-title">Nordic Pack &middot; held draft</div>
+                  </div>
+                  <span class="pm-pill-dashed">Awaiting approval</span>
+                </div>
+
+                <div class="pm-draft-diff" role="region" aria-label="Proposed update to Nordic Pack">
+                  <div class="pm-draft-line pm-draft-line--del">
+                    <span class="pm-draft-sig" aria-hidden="true">&minus;</span>
+                    <span>Status: Delayed 30h (escalation open)</span>
+                  </div>
+                  <div class="pm-draft-line pm-draft-line--add">
+                    <span class="pm-draft-sig" aria-hidden="true">+</span>
+                    <span>Status: Re-routed via Kiel ferry &middot; confirmed with carrier</span>
+                  </div>
+                </div>
+
+                <div class="pm-draft-meta">
+                  Source: your chat note &middot; file untouched until you approve
+                </div>
+
+                <div class="pm-ctx-actions">
+                  <button type="button" class="pm-btn pm-btn--primary" data-mcp-approve>
+                    Approve draft
+                  </button>
+                  <button type="button" class="pm-btn pm-btn--ghost" data-mcp-discard>
+                    Discard
+                  </button>
+                </div>
+              </div>
+
+              <div class="pm-ctx-draft pm-ctx-draft--approved" data-mcp-draft="approved" hidden>
+                <div class="pm-draft-confirm">
+                  <strong>&#10003; Approved &middot; saved to shared Markdown &amp; live in Claude + ChatGPT</strong>
+                  <span>Nordic Pack now reflects the Kiel ferry re-route across every connected AI tool.</span>
+                </div>
+                <div class="pm-ctx-actions">
+                  <button type="button" class="pm-btn pm-btn--reset" data-mcp-reset>
+                    Reset demo
+                  </button>
+                </div>
+              </div>
+
+              <div class="pm-ctx-draft pm-ctx-draft--discarded" data-mcp-draft="discarded" hidden>
+                <div class="pm-draft-discard">
+                  <strong>Draft discarded &middot; Nordic Pack kept unchanged</strong>
+                  <span>Your note stayed in chat history without changing the shared record.</span>
+                </div>
+                <div class="pm-ctx-actions">
+                  <button type="button" class="pm-btn pm-btn--reset" data-mcp-reset>
+                    Reset demo
+                  </button>
+                </div>
+              </div>
+
+              <div class="pm-ctx-summary">
+                <div class="pm-ctx-summary-kicker">LINKED CONTEXT</div>
+                <div class="pm-wiki-row">
+                  <span class="pm-cite">Vendor SLA v2</span>
+                  <span class="pm-cite">Order 4500123</span>
+                  <span class="pm-cite">Nordic Pack</span>
+                </div>
+                <p>
+                  Every citation opens the underlying plain-Markdown file or live read-only record so
+                  you can verify every fact yourself.
+                </p>
+              </div>
+
+              <div class="pm-ctx-note">
+                <span>
+                  Currently viewing via&nbsp;<strong data-mcp-client-label>Claude Desktop</strong>.
+                  Switch clients on the left &mdash; same citations, same shared memory, zero re-setup.
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           TAB 2: Today & Review Workbench
+           ================================================================ -->
+      <div
+        role="tabpanel"
+        id="pm-panel-workbench"
+        aria-labelledby="pm-tab-workbench"
+        class="pm-panel"
+        tabindex="0"
+        hidden
+      >
+        <div class="pm-win pm-wb" data-pm-wb>
+          <div class="pm-titlebar">
+            <div class="pm-dots" aria-hidden="true">
+              <span class="pm-dot pm-dot--r"></span>
+              <span class="pm-dot pm-dot--y"></span>
+              <span class="pm-dot pm-dot--g"></span>
+            </div>
+            <div class="pm-titlebar-text">Escurel Workbench &mdash; Today &amp; Order Review</div>
+            <div class="pm-conn-pill">
+              <span class="pm-live-dot" aria-hidden="true"></span>
+              <span>Live ERP read-only</span>
+            </div>
+          </div>
+
+          <div class="pm-wb-body">
+            <!-- Left Rail: Today Planner -->
+            <aside class="pm-wb-side" aria-label="Today planner">
+              <div class="pm-wb-planner-title">Today</div>
+
+              <div class="pm-wb-group">
+                <div class="pm-wb-sec">
+                  <span>DECISIONS WAITING</span>
+                  <span class="pm-badge-count pm-badge-count--amber" data-wb-count>2</span>
+                </div>
+                <div class="pm-wb-item pm-wb-item--active" data-wb-row>
+                  <div class="pm-wb-item-main">
+                    <span class="pm-wb-item-title">Order 4500123</span>
+                    <span class="pm-wb-item-sub">Hoffmann Automotive &middot; Proposed changes &middot; 3m</span>
+                  </div>
+                  <span class="pm-wb-state" data-wb-row-state>held</span>
+                </div>
+                <div class="pm-wb-item">
+                  <div class="pm-wb-item-main">
+                    <span class="pm-wb-item-title">Order 4500140</span>
+                    <span class="pm-wb-item-sub">Plan ready &middot; supplier-risk agent &middot; 1h</span>
+                  </div>
+                  <span class="pm-wb-state pm-wb-state--wait">waiting</span>
+                </div>
+              </div>
+
+              <div class="pm-wb-group">
+                <div class="pm-wb-sec">AGENT ACTIVITY</div>
+                <div class="pm-wb-quiet">
+                  <span class="pm-st pm-st--ok pm-st--sm" aria-hidden="true">&#10003;</span>
+                  <span>Running &middot; supplier-risk on order-4500152</span>
+                </div>
+              </div>
+
+              <div class="pm-wb-group">
+                <div class="pm-wb-sec">NEEDS ATTENTION</div>
+                <div class="pm-wb-warn">
+                  <span aria-hidden="true">&#9888;</span>
+                  <span>1 failed run &middot; carrier portal did not answer &middot; 2h</span>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Right Main Pane: Typed Instance Page -->
+            <div class="pm-wb-main">
+              <div class="pm-wb-page-head">
+                <div>
+                  <h3>Customer order 4500123 &mdash; Hoffmann Automotive</h3>
+                  <p class="pm-wb-page-meta">Last written by supplier-risk agent &middot; Skill: customer-order</p>
+                </div>
+                <span class="pm-pill-dashed" data-wb-status-pill>Awaiting approval</span>
+              </div>
+
+              <!-- Amber Approval Banner -->
+              <div class="pm-banner pm-banner--pending" data-wb-banner="pending">
+                <div class="pm-banner-copy">
+                  <strong>&#9888; Agent changes need your approval</strong>
+                  <span>Supplier moved ETA by 14 days &middot; impact queried live from ERP</span>
+                </div>
+                <div class="pm-banner-actions">
+                  <button type="button" class="pm-btn pm-btn--primary" data-wb-approve>
+                    Approve changes
+                  </button>
+                  <button type="button" class="pm-btn pm-btn--ghost" data-wb-discard>
+                    Discard
+                  </button>
+                </div>
+              </div>
+
+              <div class="pm-banner pm-banner--approved" data-wb-banner="approved" hidden>
+                <div class="pm-banner-copy">
+                  <strong>&#10003; Approved &amp; confirmed &middot; Updated across Claude, ChatGPT &amp; Copilot</strong>
+                  <span>Saved to plain Markdown with full decision history.</span>
+                </div>
+                <div class="pm-banner-actions">
+                  <button type="button" class="pm-btn pm-btn--reset" data-wb-reset>
+                    Reset demo
+                  </button>
+                </div>
+              </div>
+
+              <div class="pm-banner pm-banner--discarded" data-wb-banner="discarded" hidden>
+                <div class="pm-banner-copy">
+                  <strong>Changes discarded &middot; Order 4500123 kept unchanged</strong>
+                  <span>Original record untouched; agent note remains in history.</span>
+                </div>
+                <div class="pm-banner-actions">
+                  <button type="button" class="pm-btn pm-btn--reset" data-wb-reset>
+                    Reset demo
+                  </button>
+                </div>
+              </div>
+
+              <!-- Compact Typed Fields Row -->
+              <dl class="pm-wb-fields" aria-label="Order typed fields">
+                <div>
+                  <dt>Status</dt>
+                  <dd><span class="pm-wb-field-pill">open</span></dd>
+                </div>
+                <div>
+                  <dt>Customer</dt>
+                  <dd>Hoffmann Automotive</dd>
+                </div>
+                <div>
+                  <dt>Value</dt>
+                  <dd>&euro;184,200</dd>
+                </div>
+                <div>
+                  <dt>ETA</dt>
+                  <dd>2026-10-02</dd>
+                </div>
+                <div>
+                  <dt>Urgent</dt>
+                  <dd><span class="pm-wb-urgent">Yes</span></dd>
+                </div>
+              </dl>
+
+              <!-- Live ERP Impact Card -->
+              <div class="pm-erp-card">
+                <div class="pm-erp-head">
+                  <span class="pm-erp-eyebrow">
+                    IMPACT OF SUPPLIER DELAY &middot; COMPUTED BY LIVE ERP QUERY, NOT THE MODEL
+                  </span>
+                </div>
+
+                <div class="pm-erp-metrics">
+                  <div class="pm-erp-metric">
+                    <span class="pm-erp-num">4</span>
+                    <span class="pm-erp-label">orders late</span>
+                  </div>
+                  <div class="pm-erp-divider" aria-hidden="true"></div>
+                  <div class="pm-erp-metric">
+                    <span class="pm-erp-num">&euro;132,400</span>
+                    <span class="pm-erp-label">penalty exposure</span>
+                  </div>
+                </div>
+
+                <div class="pm-erp-table-wrap">
+                  <table class="pm-erp-table" aria-label="Late downstream customer orders">
+                    <thead>
+                      <tr>
+                        <th scope="col">Order</th>
+                        <th scope="col">Customer</th>
+                        <th scope="col">Delay</th>
+                        <th scope="col" class="is-num">Exposure</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {erpImpactRows.map((row) => (
+                        <tr>
+                          <td class="pm-erp-id">{row.order}</td>
+                          <td>{row.customer}</td>
+                          <td class="pm-erp-delay">{row.delay}</td>
+                          <td class="is-num pm-erp-amt">{row.exposure}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Follow-up Triggers Footer -->
+              <div class="pm-wb-foot">
+                <span class="pm-wb-foot-label">Follow-ups declared by skill:</span>
+                <div class="pm-wb-triggers">
+                  <span class="pm-wb-trigger">Reassess risk</span>
+                  <span class="pm-wb-trigger">Draft customer notice</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           TAB 3: For Developers (VS Code & TUI)
+           ================================================================ -->
+      <div
+        role="tabpanel"
+        id="pm-panel-tui"
+        aria-labelledby="pm-tab-tui"
+        class="pm-panel"
+        tabindex="0"
+        hidden
+      >
+        <div class="pm-tui" data-pm-tui>
+          <div class="pm-tui-top">
+            <div class="pm-tui-top-l">
+              <span class="pm-tui-brand">ESCUREL UI</span>
+              <span class="pm-tui-meta">workspace: <b>personal</b></span>
+              <span class="pm-tui-meta">Plain Markdown &middot; <b>Local index ready</b></span>
+            </div>
+            <div class="pm-tui-top-r">
+              <span class="pm-tui-ext-badge">Also available as a native VS Code extension</span>
+              <span class="pm-tui-ok">conflicts:0</span>
+              <span class="pm-tui-stat">12 skills &middot; 84 instances</span>
+            </div>
+          </div>
+
+          <div class="pm-tui-split">
+            <div class="pm-tui-left" role="listbox" aria-label="Skills list">
+              <div class="pm-tui-sec">SKILLS [5 of 12]</div>
+              {tuiSkills.map((sk, idx) => (
+                <button
+                  type="button"
+                  role="option"
+                  class={`pm-tui-row${idx === 0 ? " is-active" : ""}`}
+                  aria-selected={idx === 0 ? "true" : "false"}
+                  data-tui-skill={sk.key}
+                >
+                  <span class="pm-tui-row-name">{sk.label}</span>
+                  <span class="pm-tui-row-cnt">{sk.count}</span>
+                </button>
+              ))}
+            </div>
+
+            <div class="pm-tui-right">
+              {tuiSkills.map((sk, idx) => (
+                <div
+                  class="pm-tui-detail"
+                  data-tui-detail={sk.key}
+                  hidden={idx !== 0}
+                >
+                  <div class="pm-tui-sec">INSTANCE &middot; {sk.instance}</div>
+                  <dl class="pm-tui-kv">
+                    <div>
+                      <dt>skill</dt>
+                      <dd>{sk.label} &middot; <span class="pm-tui-mint">{sk.version}</span></dd>
+                    </div>
+                    <div>
+                      <dt>review</dt>
+                      <dd class={sk.approval === "owner approval" ? "pm-tui-amber" : "pm-tui-mint"}>
+                        {sk.approval}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>updated</dt>
+                      <dd>{sk.updated}</dd>
+                    </div>
+                    <div>
+                      <dt>storage</dt>
+                      <dd>Plain Markdown</dd>
+                    </div>
+                    <div class="pm-tui-kv-full">
+                      <dt>source</dt>
+                      <dd>{sk.source}</dd>
+                    </div>
+                  </dl>
+
+                  <div class="pm-tui-excerpt">{sk.excerpt}</div>
+
+                  <div class="pm-tui-sec pm-tui-sec--sub">BACKLINKS [{sk.backlinks.length}]</div>
+                  <div class="pm-tui-links">
+                    {sk.backlinks.map((bl) => (
+                      <span class="pm-tui-link">{bl}</span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="pm-tui-keys" aria-label="TUI keybindings">
+            <span><kbd>j/k</kbd> navigate</span>
+            <span><kbd>Enter</kbd> open</span>
+            <span><kbd>/</kbd> search</span>
+            <span><kbd>s</kbd> skills</span>
+            <span><kbd>c</kbd> conflicts</span>
+            <span><kbd>w</kbd> workspace</span>
+            <span><kbd>h/Esc</kbd> back</span>
+            <span><kbd>?</kbd> help</span>
+            <span><kbd>q</kbd> quit</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ==========================================================================
+     Band & Header
+     ========================================================================== */
+  .pm-band {
+    padding-block: clamp(3.25rem, 6vw, 5.25rem);
+    background: var(--surface, #f7f9ff);
+    color: var(--on-surface, #091d2e);
+  }
+
+  .pm-band *,
+  .pm-band *::before,
+  .pm-band *::after {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+
+  .pm-inner {
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: clamp(16px, 4vw, 40px);
+  }
+
+  .pm-head {
+    text-align: center;
+    max-width: 48rem;
+    margin: 0 auto clamp(2rem, 4vw, 3rem);
+  }
+
+  .pm-eyebrow {
+    display: inline-block;
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--primary-fixed, #006a61);
+    margin-bottom: 0.7rem;
+  }
+
+  .pm-head h2 {
+    font-family: var(--font-display, "Arvo", Georgia, serif);
+    font-weight: 700;
+    font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    color: var(--on-surface, #091d2e);
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  .pm-head h2 em {
+    font-style: normal;
+    color: var(--primary-fixed, #006a61);
+  }
+
+  .pm-head p {
+    margin: 0.9rem auto 0;
+    font-family: var(--font-sans, "Lato", system-ui, sans-serif);
+    font-size: 1.06rem;
+    line-height: 1.58;
+    color: var(--on-surface-variant, #40484d);
+    text-wrap: pretty;
+  }
+
+  /* ==========================================================================
+     Deep-Teal Theater Frame (.pm-theater)
+     ========================================================================== */
+  .pm-theater {
+    border-radius: 24px;
+    background:
+      linear-gradient(rgba(191, 233, 238, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(191, 233, 238, 0.045) 1px, transparent 1px),
+      linear-gradient(135deg, #004149 0%, #1d5962 100%);
+    background-size: 48px 48px, 48px 48px, 100% 100%;
+    padding: clamp(16px, 3vw, 32px);
+    color: #ffffff;
+    box-shadow: 0 20px 48px -20px rgba(9, 29, 46, 0.35);
+    overflow: hidden;
+  }
+
+  .pm-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+    margin-bottom: 18px;
+  }
+
+  .pm-theater-label {
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #cce8ec;
+  }
+
+  .pm-tablist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pm-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 15px;
+    border: 1px solid rgba(191, 233, 238, 0.24);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-family: var(--font-sans, "Lato", system-ui, sans-serif);
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.15;
+    cursor: pointer;
+    overflow: hidden;
+    transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+  }
+
+  .pm-tab code {
+    color: inherit;
+    background: rgba(255, 255, 255, 0.14);
+    border: 0;
+    padding: 0.08rem 0.35rem;
+    border-radius: 4px;
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 0.8em;
+  }
+
+  .pm-tab:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .pm-tab.is-active {
+    background: #ffffff;
+    color: #00262b;
+    border-color: #ffffff;
+  }
+
+  .pm-tab.is-active code {
+    color: #00262b;
+    background: rgba(0, 38, 43, 0.12);
+  }
+
+  .pm-tab.is-active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: #8fe3d8;
+  }
+
+  .pm-tab:focus-visible,
+  .pm-btn:focus-visible,
+  .pm-harness-btn:focus-visible,
+  .pm-prov-toggle:focus-visible,
+  .pm-tui-row:focus-visible,
+  .pm-panel:focus-visible {
+    outline: 3px solid #8fe3d8;
+    outline-offset: 2px;
+  }
+
+  .pm-panel[hidden] {
+    display: none;
+  }
+
+  .pm-panel {
+    animation: pmFadeIn 220ms ease;
+  }
+
+  @keyframes pmFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* ==========================================================================
+     Shared Crisp Window Chrome & Buttons
+     ========================================================================== */
+  .pm-win {
+    background: #ffffff;
+    color: #091d2e;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(9, 29, 46, 0.24);
+    border: 1px solid rgba(191, 233, 238, 0.24);
+    font-family: var(--font-sans, "Lato", system-ui, sans-serif);
+  }
+
+  .pm-titlebar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    padding: 6px 14px;
+    background: #091d2e;
+    color: #cce8ec;
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+
+  .pm-titlebar--compact {
+    justify-content: space-between;
+  }
+
+  .pm-titlebar-text {
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pm-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+  }
+
+  .pm-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .pm-dot--r { background: #ff6b61; }
+  .pm-dot--y { background: #f4be4f; }
+  .pm-dot--g { background: #31c46d; }
+
+  .pm-conn-pill {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #9df2e6;
+    color: #00201d;
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .pm-conn-pill--sm {
+    padding: 4px 9px;
+  }
+
+  .pm-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #006a61;
+    flex: none;
+  }
+
+  .pm-mark {
+    display: block;
+    flex: none;
+  }
+
+  .pm-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 0 13px;
+    border-radius: 8px;
+    font-family: var(--font-sans, "Lato", system-ui, sans-serif);
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 120ms ease, transform 120ms ease, border-color 120ms ease;
+  }
+
+  .pm-btn:active {
+    transform: translateY(1px);
+  }
+
+  .pm-btn--primary {
+    border: 1px solid #004149;
+    background: #004149;
+    color: #ffffff;
+  }
+
+  .pm-btn--primary:hover {
+    background: #1d5962;
+    border-color: #1d5962;
+  }
+
+  .pm-btn--ghost {
+    border: 1px solid #c0c8cd;
+    background: #ffffff;
+    color: #40484d;
+  }
+
+  .pm-btn--ghost:hover {
+    background: #edf4ff;
+    color: #091d2e;
+  }
+
+  .pm-btn--reset {
+    border: 1px solid #006a61;
+    background: #ffffff;
+    color: #004149;
+  }
+
+  .pm-btn--reset:hover {
+    background: #edf4ff;
+  }
+
+  .pm-st {
+    display: inline-grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    font-weight: 700;
+    flex: none;
+  }
+
+  .pm-st--sm {
+    width: 16px;
+    height: 16px;
+    font-size: 0.62rem;
+  }
+
+  .pm-st--ok {
+    background: #e0f2f2;
+    color: #004a3f;
+  }
+
+  .pm-pill-dashed {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1.5px dashed #9a5300;
+    background: #fff6ea;
+    color: #7c4300;
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 0.66rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .pm-pill-dashed--approved {
+    border: 1.5px solid #006a61;
+    background: #e0f2f2;
+    color: #004a3f;
+  }
+
+  .pm-pill-dashed--closed {
+    border: 1.5px solid #70787d;
+    background: #edf4ff;
+    color: #40484d;
+  }
+
+  .pm-cite {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #e6f4f2;
+    color: #004149;
+    border: 1px solid #b5ded8;
+    font-family: var(--font-sans, "Lato", system-ui, sans-serif);
+    font-size: 0.76rem;
+    font-weight: 700;
+    line-height: 1.35;
+    white-space: nowrap;
+    vertical-align: baseline;
+  }
+
+  /* ==========================================================================
+     Tab 1: Claude & ChatGPT in action
+     ========================================================================== */
+  .pm-mcp-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.92fr);
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  .pm-chat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pm-chat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #f7f9ff;
+    border-bottom: 1px solid #dce4e8;
+  }
+
+  .pm-harness-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px;
+    border-radius: 10px;
+    background: #edf4ff;
+    border: 1px solid #dce4e8;
+  }
+
+  .pm-harness-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 30px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #40484d;
+    font-family: var(--font-sans, "Lato", system-ui, sans-serif);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 120ms ease, color 120ms ease, box-shadow 120ms ease;
+  }
+
+  .pm-harness-btn.is-active {
+    background: #ffffff;
+    color: #091d2e;
+    box-shadow: 0 1px 2px rgba(9, 29, 46, 0.12);
+  }
+
+  .pm-h-avatar {
+    display: inline-grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #ffffff;
+    flex: none;
+  }
+
+  .pm-h-avatar--xs {
+    width: 18px;
+    height: 18px;
+    font-size: 0.62rem;
+  }
+
+  .pm-h-avatar--claude { background: #8a4f2d; }
+  .pm-h-avatar--chatgpt { background: #091d2e; }
+
+  .pm-chat-body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 16px 10px;
+  }
+
+  .pm-prompt {
+    align-self: flex-end;
+    max-width: 88%;
+    padding: 10px 14px;
+    border-radius: 14px 14px 4px 14px;
+    background: #d9eaff;
+    color: #091d2e;
+    font-size: 0.89rem;
+    line-height: 1.46;
+  }
+
+  .pm-answer {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.89rem;
+    line-height: 1.52;
+    color: #091d2e;
+  }
+
+  .pm-answer p {
+    margin: 0;
+  }
+
+  .pm-answer-from {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: #40484d;
+  }
+
+  .pm-answer-list {
+    margin: 0;
+    padding-left: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .pm-answer-list li {
+    line-height: 1.48;
+  }
+
+  .pm-answer-list .pm-cite {
+    margin-left: 4px;
+  }
+
+  /* Collapsible Provenance Drawer */
+  .pm-prov {
+    margin-top: 2px;
+  }
+
+  .pm-prov-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid #dce4e8;
+    background: #f7f9ff;
+    color: #004149;
+    font-family: var(--font-sans, "Lato", system-ui, sans-serif);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 120ms ease, border-color 120ms ease;
+  }
+
+  .pm-prov-toggle:hover {
+    background: #edf4ff;
+    border-color: #9dc7c2;
+  }
+
+  .pm-prov-caret {
+    display: inline-block;
+    font-size: 0.72rem;
+    color: #006a61;
+  }
+
+  .pm-prov-drawer {
+    margin: 8px 0 0;
+    padding: 10px 14px 10px 28px;
+    border-radius: 10px;
+    background: #f7f9ff;
+    border: 1px solid #dce4e8;
+    color: #2b3b47;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .pm-prov-drawer[hidden] {
+    display: none;
+  }
+
+  .pm-chat-input {
+    margin: 8px 14px 14px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #edf4ff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: #40484d;
+  }
+
+  .pm-chat-ph {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pm-chat-chip {
+    flex: none;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #dce4e8;
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 0.63rem;
+    font-weight: 700;
+    color: #004149;
+  }
+
+  /* Right Side Panel: Review Draft */
+  .pm-context {
+    background: #f7f9ff;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pm-ctx-pill {
+    flex: none;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #bfe9ee;
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 0.63rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .pm-ctx-pill--ok {
+    background: #9df2e6;
+    color: #00201d;
+  }
+
+  .pm-ctx-pill--closed {
+    background: rgba(255, 255, 255, 0.18);
+    color: #e5eefc;
+  }
+
+  .pm-ctx-body {
+    flex: 1 1 auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .pm-ctx-draft {
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .pm-ctx-draft[hidden] {
+    display: none;
+  }
+
+  .pm-ctx-draft--pending {
+    border: 1.5px dashed #9a5300;
+    background: #fff6ea;
+    color: #091d2e;
+  }
+
+  .pm-ctx-draft--approved {
+    border: 1.5px solid #006a61;
+    background: #e0f2f2;
+    color: #004a3f;
+  }
+
+  .pm-ctx-draft--discarded {
+    border: 1.5px solid #70787d;
+    background: #edf4ff;
+    color: #2b3b47;
+  }
+
+  .pm-draft-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pm-draft-kicker {
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #7c4300;
+  }
+
+  .pm-draft-title {
+    margin-top: 2px;
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #091d2e;
+  }
+
+  .pm-draft-diff {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 9px 10px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #ebd8be;
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+
+  .pm-draft-line {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    border-radius: 5px;
+    padding: 3px 6px;
+  }
+
+  .pm-draft-sig {
+    flex: none;
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-weight: 700;
+  }
+
+  .pm-draft-line--del {
+    background: #ffecec;
+    color: #8a1c1c;
+  }
+
+  .pm-draft-line--add {
+    background: #e0f5ef;
+    color: #004a3f;
+    font-weight: 600;
+  }
+
+  .pm-draft-meta {
+    font-size: 0.76rem;
+    color: #5c4b37;
+  }
+
+  .pm-draft-confirm,
+  .pm-draft-discard {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+  .pm-draft-confirm strong {
+    font-size: 0.88rem;
+    color: #003a32;
+  }
+
+  .pm-draft-discard strong {
+    font-size: 0.88rem;
+    color: #091d2e;
+  }
+
+  .pm-ctx-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pm-ctx-summary {
+    background: #ffffff;
+    border: 1px solid #dce4e8;
+    border-radius: 12px;
+    padding: 12px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .pm-ctx-summary-kicker {
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #006a61;
+  }
+
+  .pm-wiki-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pm-ctx-summary p {
+    margin: 0;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: #40484d;
+  }
+
+  .pm-ctx-note {
+    margin-top: auto;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #edf4ff;
+    font-size: 0.78rem;
+    line-height: 1.48;
+    color: #2b3b47;
+  }
+
+  /* ==========================================================================
+     Tab 2: Today & Review Workbench
+     ========================================================================== */
+  .pm-wb-body {
+    display: grid;
+    grid-template-columns: 264px minmax(0, 1fr);
+    min-height: 416px;
+  }
+
+  .pm-wb-side {
+    background: #f7f9ff;
+    border-right: 1px solid #dce4e8;
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .pm-wb-planner-title {
+    font-family: var(--font-display, "Arvo", Georgia, serif);
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #091d2e;
+    padding: 0 4px;
+  }
+
+  .pm-wb-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .pm-wb-sec {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 0 4px;
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 0.63rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    color: #40484d;
+  }
+
+  .pm-badge-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 0.68rem;
+    font-weight: 700;
+  }
+
+  .pm-badge-count--amber {
+    background: #fff6ea;
+    color: #7c4300;
+    border: 1.5px dashed #9a5300;
+  }
+
+  .pm-wb-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 10px;
+    border-radius: 9px;
+    background: #ffffff;
+    border: 1px solid #e2e8ed;
+  }
+
+  .pm-wb-item--active {
+    background: #edf4ff;
+    border-color: #9dc7c2;
+    box-shadow: inset 3px 0 0 #006a61;
+  }
+
+  .pm-wb-item--done {
+    background: #e0f2f2;
+    border-color: #8cc9c2;
+    box-shadow: inset 3px 0 0 #006a61;
+  }
+
+  .pm-wb-item-main {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .pm-wb-item-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #091d2e;
+  }
+
+  .pm-wb-item-sub {
+    font-size: 0.72rem;
+    line-height: 1.35;
+    color: #40484d;
+  }
+
+  .pm-wb-state {
+    flex: none;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #fff6ea;
+    color: #7c4300;
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 0.61rem;
+    font-weight: 700;
+  }
+
+  .pm-wb-state--wait {
+    background: #edf4ff;
+    color: #2b3b47;
+  }
+
+  .pm-wb-state--approved {
+    background: #9df2e6;
+    color: #00201d;
+  }
+
+  .pm-wb-state--closed {
+    background: #e5ebf0;
+    color: #40484d;
+  }
+
+  .pm-wb-quiet {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 7px 8px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid #e2e8ed;
+    font-size: 0.74rem;
+    line-height: 1.4;
+    color: #2b3b47;
+  }
+
+  .pm-wb-warn {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 8px 9px;
+    border-radius: 8px;
+    border: 1px dashed #9a5300;
+    background: #fff6ea;
+    color: #7c4300;
+    font-size: 0.74rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .pm-wb-main {
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: #ffffff;
+  }
+
+  .pm-wb-page-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .pm-wb-page-head h3 {
+    margin: 0;
+    font-family: var(--font-display, "Arvo", Georgia, serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #091d2e;
+  }
+
+  .pm-wb-page-meta {
+    margin: 3px 0 0;
+    font-size: 0.78rem;
+    color: #40484d;
+  }
+
+  /* Approval Banners */
+  .pm-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    padding: 12px 14px;
+    border-radius: 10px;
+  }
+
+  .pm-banner[hidden] {
+    display: none;
+  }
+
+  .pm-banner--pending {
+    border: 1.5px dashed #9a5300;
+    background: #fff6ea;
+    color: #091d2e;
+  }
+
+  .pm-banner--approved {
+    border: 1.5px solid #006a61;
+    background: #e0f2f2;
+    color: #004a3f;
+  }
+
+  .pm-banner--discarded {
+    border: 1.5px solid #70787d;
+    background: #edf4ff;
+    color: #2b3b47;
+  }
+
+  .pm-banner-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1 1 240px;
+  }
+
+  .pm-banner-copy strong {
+    font-size: 0.87rem;
+    line-height: 1.3;
+  }
+
+  .pm-banner-copy span {
+    font-size: 0.78rem;
+    color: #40484d;
+  }
+
+  .pm-banner--approved .pm-banner-copy span {
+    color: #004a3f;
+  }
+
+  .pm-banner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  /* Typed Fields Row */
+  .pm-wb-fields {
+    display: grid;
+    grid-template-columns: 0.85fr 1.6fr 1fr 1.05fr 0.72fr;
+    gap: 10px;
+    margin: 0;
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: #f7f9ff;
+    border: 1px solid #dce4e8;
+  }
+
+  .pm-wb-fields dt {
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #5c656d;
+  }
+
+  .pm-wb-fields dd {
+    margin: 3px 0 0;
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: #091d2e;
+    overflow-wrap: anywhere;
+  }
+
+  .pm-wb-field-pill {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #e0f2f2;
+    color: #004a3f;
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+
+  .pm-wb-urgent {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #fff6ea;
+    color: #7c4300;
+    border: 1px solid #e0b07a;
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+
+  /* Live ERP Impact Card */
+  .pm-erp-card {
+    border: 1px solid #dce4e8;
+    border-radius: 12px;
+    background: #fbfdff;
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .pm-erp-eyebrow {
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 0.63rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #006a61;
+  }
+
+  .pm-erp-metrics {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+  }
+
+  .pm-erp-metric {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .pm-erp-num {
+    font-family: var(--font-display, "Arvo", Georgia, serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #004149;
+  }
+
+  .pm-erp-label {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #40484d;
+  }
+
+  .pm-erp-divider {
+    width: 1px;
+    height: 24px;
+    background: #dce4e8;
+  }
+
+  .pm-erp-table-wrap {
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid #e2e8ed;
+    background: #ffffff;
+  }
+
+  .pm-erp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+
+  .pm-erp-table th {
+    text-align: left;
+    padding: 7px 10px;
+    background: #f7f9ff;
+    border-bottom: 1px solid #e2e8ed;
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #40484d;
+    white-space: nowrap;
+  }
+
+  .pm-erp-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #eef2f6;
+    color: #091d2e;
+    vertical-align: middle;
+  }
+
+  .pm-erp-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .pm-erp-table .is-num {
+    text-align: right;
+  }
+
+  .pm-erp-id {
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #004149;
+    white-space: nowrap;
+  }
+
+  .pm-erp-delay {
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: #7c4300;
+    white-space: nowrap;
+  }
+
+  .pm-erp-amt {
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #091d2e;
+    white-space: nowrap;
+  }
+
+  /* Follow-up Triggers Footer */
+  .pm-wb-foot {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    padding-top: 6px;
+    border-top: 1px solid #edf1f5;
+  }
+
+  .pm-wb-foot-label {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #40484d;
+  }
+
+  .pm-wb-triggers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pm-wb-trigger {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #edf4ff;
+    border: 1px solid #c9d8eb;
+    color: #004149;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  /* ==========================================================================
+     Tab 3: For Developers (VS Code & TUI)
+     ========================================================================== */
+  .pm-tui {
+    border-radius: 16px;
+    background: #071720;
+    border: 1px solid rgba(191, 233, 238, 0.22);
+    box-shadow: 0 12px 32px rgba(0, 12, 18, 0.36);
+    overflow: hidden;
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    color: #d3f3f6;
+  }
+
+  .pm-tui-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding: 10px 14px;
+    background: #0b242c;
+    border-bottom: 1px solid rgba(191, 233, 238, 0.16);
+    font-size: 0.73rem;
+  }
+
+  .pm-tui-top-l,
+  .pm-tui-top-r {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
+  .pm-tui-brand {
+    padding: 3px 9px;
+    border-radius: 5px;
+    background: #bfe9ee;
+    color: #00262b;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    font-size: 0.69rem;
+  }
+
+  .pm-tui-meta {
+    color: #9fcfd5;
+  }
+
+  .pm-tui-meta b {
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .pm-tui-ext-badge {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(143, 227, 216, 0.14);
+    border: 1px solid rgba(143, 227, 216, 0.35);
+    color: #bfe9ee;
+    font-family: var(--font-sans, "Lato", system-ui, sans-serif);
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+
+  .pm-tui-ok {
+    color: #8fe3d8;
+    font-weight: 700;
+  }
+
+  .pm-tui-stat {
+    color: #bfe9ee;
+  }
+
+  .pm-tui-split {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    min-height: 320px;
+  }
+
+  .pm-tui-left {
+    padding: 14px 12px;
+    border-right: 1px solid rgba(191, 233, 238, 0.16);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .pm-tui-sec {
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #8fe3d8;
+    padding: 0 8px 6px;
+  }
+
+  .pm-tui-sec--sub {
+    padding: 14px 0 6px;
+  }
+
+  .pm-tui-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #d3f3f6;
+    font-family: inherit;
+    font-size: 0.78rem;
+    text-align: left;
+    cursor: pointer;
+    transition: background 100ms ease, color 100ms ease;
+  }
+
+  .pm-tui-row:hover {
+    background: rgba(191, 233, 238, 0.1);
+  }
+
+  .pm-tui-row.is-active {
+    background: #bfe9ee;
+    color: #00262b;
+    font-weight: 700;
+  }
+
+  .pm-tui-row-cnt {
+    opacity: 0.8;
+    font-size: 0.72rem;
+  }
+
+  .pm-tui-right {
+    padding: 14px 18px;
+  }
+
+  .pm-tui-detail[hidden] {
+    display: none;
+  }
+
+  .pm-tui-detail .pm-tui-sec {
+    padding-left: 0;
+  }
+
+  .pm-tui-kv {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 18px;
+    margin: 0 0 14px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: rgba(11, 36, 44, 0.72);
+    border: 1px solid rgba(191, 233, 238, 0.14);
+    font-size: 0.75rem;
+  }
+
+  .pm-tui-kv-full {
+    grid-column: 1 / -1;
+  }
+
+  .pm-tui-kv dt {
+    display: inline;
+    color: #9fcfd5;
+    margin-right: 8px;
+  }
+
+  .pm-tui-kv dt::after {
+    content: ":";
+  }
+
+  .pm-tui-kv dd {
+    display: inline;
+    margin: 0;
+    color: #ffffff;
+    overflow-wrap: anywhere;
+  }
+
+  .pm-tui-mint { color: #8fe3d8 !important; font-weight: 700; }
+  .pm-tui-amber { color: #f0b46a !important; font-weight: 700; }
+
+  .pm-tui-excerpt {
+    font-family: var(--font-sans, "Lato", system-ui, sans-serif);
+    font-size: 0.92rem;
+    line-height: 1.56;
+    color: #e5eefc;
+    padding: 10px 12px;
+    border-left: 2px solid #8fe3d8;
+    background: rgba(191, 233, 238, 0.05);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .pm-tui-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pm-tui-link {
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: rgba(191, 233, 238, 0.1);
+    border: 1px solid rgba(191, 233, 238, 0.22);
+    color: #bfe9ee;
+    font-size: 0.73rem;
+    overflow-wrap: anywhere;
+  }
+
+  .pm-tui-keys {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 13px;
+    padding: 10px 14px;
+    background: #051118;
+    border-top: 1px solid rgba(191, 233, 238, 0.16);
+    font-size: 0.71rem;
+    color: #9fcfd5;
+  }
+
+  .pm-tui-keys kbd {
+    display: inline-block;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: #0b242c;
+    border: 1px solid rgba(191, 233, 238, 0.28);
+    color: #8fe3d8;
+    font-family: inherit;
+    font-size: 0.68rem;
+    font-weight: 700;
+  }
+
+  /* ==========================================================================
+     Responsive Layout (down to 390px mobile)
+     ========================================================================== */
+  @media (max-width: 58rem) {
+    .pm-mcp-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pm-wb-body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pm-wb-side {
+      border-right: 0;
+      border-bottom: 1px solid #dce4e8;
+      padding: 12px 14px;
+      gap: 10px;
+    }
+
+    .pm-wb-fields {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 52rem) {
+    .pm-tui-split {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: auto;
+    }
+
+    .pm-tui-left {
+      border-right: 0;
+      border-bottom: 1px solid rgba(191, 233, 238, 0.16);
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 12px;
+    }
+
+    .pm-tui-left .pm-tui-sec {
+      width: 100%;
+      padding: 0 0 2px;
+    }
+
+    .pm-tui-row {
+      width: auto;
+      gap: 6px;
+      padding: 5px 9px;
+      border: 1px solid rgba(191, 233, 238, 0.22);
+      font-size: 0.72rem;
+    }
+
+    .pm-tui-right {
+      padding: 12px;
+    }
+
+    .pm-tui-kv {
+      grid-template-columns: minmax(0, 1fr);
+      font-size: 0.7rem;
+    }
+
+    .pm-tui-keys {
+      font-size: 0.68rem;
+      gap: 6px 10px;
+    }
+  }
+
+  @media (max-width: 34rem) {
+    .pm-theater {
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .pm-tablist {
+      width: 100%;
+    }
+
+    .pm-tab {
+      flex: 1 1 auto;
+      padding: 8px 11px;
+      font-size: 0.78rem;
+      min-height: 38px;
+      text-align: center;
+    }
+
+    .pm-conn-pill {
+      display: none;
+    }
+
+    .pm-prompt {
+      max-width: 96%;
+    }
+
+    .pm-answer-list .pm-cite {
+      margin-left: 0;
+      margin-top: 3px;
+    }
+
+    .pm-wb-main {
+      padding: 14px 12px;
+    }
+
+    .pm-wb-fields {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 10px;
+    }
+
+    .pm-erp-card {
+      padding: 11px;
+    }
+
+    .pm-erp-divider {
+      display: none;
+    }
+
+    .pm-erp-table {
+      font-size: 0.73rem;
+    }
+
+    .pm-erp-table th,
+    .pm-erp-table td {
+      padding: 6px 7px;
+    }
+
+    /* Stack ERP rows cleanly on narrow screens to prevent horizontal scroll */
+    .pm-erp-table thead {
+      display: none;
+    }
+
+    .pm-erp-table tbody tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 2px 10px;
+      padding: 8px 10px;
+      border-bottom: 1px solid #eef2f6;
+    }
+
+    .pm-erp-table tbody tr:last-child {
+      border-bottom: 0;
+    }
+
+    .pm-erp-table td {
+      padding: 0;
+      border: 0;
+    }
+
+    .pm-erp-table td.pm-erp-id {
+      grid-column: 1;
+    }
+
+    .pm-erp-table td.pm-erp-amt {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .pm-erp-table td:nth-child(2) {
+      grid-column: 1;
+      color: #40484d;
+    }
+
+    .pm-erp-table td.pm-erp-delay {
+      grid-column: 2;
+      grid-row: 2;
+      text-align: right;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pm-panel,
+    .pm-tab,
+    .pm-btn,
+    .pm-harness-btn,
+    .pm-prov-toggle,
+    .pm-tui-row {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const roots = document.querySelectorAll('[data-pm-root]');
+    roots.forEach((root) => {
+      if (root.dataset.pmBound) return;
+      root.dataset.pmBound = '1';
+
+      /* 1. Outer Theater Tablist */
+      const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(root.querySelectorAll('[role="tabpanel"]'));
+
+      const selectTab = (nextTab, focus = false) => {
+        const targetId = nextTab.getAttribute('aria-controls');
+        tabs.forEach((t) => {
+          const active = t === nextTab;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.setAttribute('tabindex', active ? '0' : '-1');
+          t.classList.toggle('is-active', active);
+        });
+        panels.forEach((p) => {
+          p.hidden = p.id !== targetId;
+        });
+        if (focus) nextTab.focus();
+      };
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => selectTab(tab, false));
+        tab.addEventListener('keydown', (e) => {
+          let next = -1;
+          if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') next = 0;
+          else if (e.key === 'End') next = tabs.length - 1;
+          if (next >= 0) {
+            e.preventDefault();
+            selectTab(tabs[next], true);
+          }
+        });
+      });
+
+      /* 2. Tab 1: Claude Desktop / ChatGPT Desktop Switcher + Provenance + Review Draft */
+      const mcp = root.querySelector('[data-pm-mcp]');
+      if (mcp) {
+        const harnessBtns = Array.from(mcp.querySelectorAll('[data-harness]'));
+        const avatar = mcp.querySelector('[data-mcp-avatar]');
+        const nameEl = mcp.querySelector('[data-mcp-name]');
+        const clientLabelEl = mcp.querySelector('[data-mcp-client-label]');
+
+        const harnessMeta = {
+          claude: { name: 'Claude Desktop', ini: 'C', cls: 'pm-h-avatar--claude' },
+          chatgpt: { name: 'ChatGPT Desktop', ini: 'G', cls: 'pm-h-avatar--chatgpt' },
+        };
+
+        harnessBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-harness');
+            const info = harnessMeta[key];
+            if (!info) return;
+            harnessBtns.forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle('is-active', active);
+              b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+            if (avatar) {
+              avatar.textContent = info.ini;
+              avatar.classList.remove('pm-h-avatar--claude', 'pm-h-avatar--chatgpt');
+              avatar.classList.add(info.cls);
+            }
+            if (nameEl) nameEl.textContent = info.name;
+            if (clientLabelEl) clientLabelEl.textContent = info.name;
+          });
+        });
+
+        /* Collapsible "Show how I got this" provenance drawer */
+        const provToggle = mcp.querySelector('[data-mcp-prov-toggle]');
+        const provDrawer = mcp.querySelector('[data-mcp-prov-drawer]');
+        const provCaret = mcp.querySelector('[data-mcp-prov-caret]');
+        const provLabel = mcp.querySelector('[data-mcp-prov-label]');
+        if (provToggle && provDrawer) {
+          provToggle.addEventListener('click', () => {
+            const expanded = provToggle.getAttribute('aria-expanded') === 'true';
+            const next = !expanded;
+            provToggle.setAttribute('aria-expanded', next ? 'true' : 'false');
+            provDrawer.hidden = !next;
+            if (provCaret) provCaret.textContent = next ? '\u25be' : '\u25b8';
+            if (provLabel) provLabel.textContent = next ? 'Hide how I got this' : 'Show how I got this';
+          });
+        }
+
+        /* Interactive Review Draft Card */
+        const drafts = {
+          pending: mcp.querySelector('[data-mcp-draft="pending"]'),
+          approved: mcp.querySelector('[data-mcp-draft="approved"]'),
+          discarded: mcp.querySelector('[data-mcp-draft="discarded"]'),
+        };
+        const headerPill = mcp.querySelector('[data-mcp-header-pill]');
+
+        const setDraftState = (state) => {
+          Object.entries(drafts).forEach(([k, el]) => {
+            if (el) el.hidden = k !== state;
+          });
+          if (headerPill) {
+            headerPill.textContent =
+              state === 'approved' ? 'Approved' : state === 'discarded' ? 'Discarded' : 'Awaiting approval';
+            headerPill.classList.toggle('pm-ctx-pill--ok', state === 'approved');
+            headerPill.classList.toggle('pm-ctx-pill--closed', state === 'discarded');
+          }
+        };
+
+        mcp.querySelector('[data-mcp-approve]')?.addEventListener('click', () => setDraftState('approved'));
+        mcp.querySelector('[data-mcp-discard]')?.addEventListener('click', () => setDraftState('discarded'));
+        mcp.querySelectorAll('[data-mcp-reset]').forEach((btn) =>
+          btn.addEventListener('click', () => setDraftState('pending'))
+        );
+      }
+
+      /* 3. Tab 2: Today & Review Workbench */
+      const wb = root.querySelector('[data-pm-wb]');
+      if (wb) {
+        const banners = {
+          pending: wb.querySelector('[data-wb-banner="pending"]'),
+          approved: wb.querySelector('[data-wb-banner="approved"]'),
+          discarded: wb.querySelector('[data-wb-banner="discarded"]'),
+        };
+        const countBadge = wb.querySelector('[data-wb-count]');
+        const activeRow = wb.querySelector('[data-wb-row]');
+        const rowState = wb.querySelector('[data-wb-row-state]');
+        const statusPill = wb.querySelector('[data-wb-status-pill]');
+
+        const setWbState = (state) => {
+          Object.entries(banners).forEach(([k, el]) => {
+            if (el) el.hidden = k !== state;
+          });
+          if (countBadge) {
+            countBadge.textContent = state === 'pending' ? '2' : '1';
+          }
+          if (activeRow) {
+            activeRow.classList.toggle('pm-wb-item--active', state === 'pending');
+            activeRow.classList.toggle('pm-wb-item--done', state === 'approved');
+          }
+          if (rowState) {
+            rowState.textContent = state === 'approved' ? 'approved' : state === 'discarded' ? 'closed' : 'held';
+            rowState.classList.toggle('pm-wb-state--approved', state === 'approved');
+            rowState.classList.toggle('pm-wb-state--closed', state === 'discarded');
+          }
+          if (statusPill) {
+            statusPill.textContent =
+              state === 'approved' ? 'Approved' : state === 'discarded' ? 'Discarded' : 'Awaiting approval';
+            statusPill.classList.toggle('pm-pill-dashed--approved', state === 'approved');
+            statusPill.classList.toggle('pm-pill-dashed--closed', state === 'discarded');
+          }
+        };
+
+        wb.querySelector('[data-wb-approve]')?.addEventListener('click', () => setWbState('approved'));
+        wb.querySelector('[data-wb-discard]')?.addEventListener('click', () => setWbState('discarded'));
+        wb.querySelectorAll('[data-wb-reset]').forEach((btn) =>
+          btn.addEventListener('click', () => setWbState('pending'))
+        );
+      }
+
+      /* 4. Tab 3: TUI Skill Row Selector (click + j/k + ArrowUp/ArrowDown + Enter) */
+      const tui = root.querySelector('[data-pm-tui]');
+      if (tui) {
+        const rows = Array.from(tui.querySelectorAll('[data-tui-skill]'));
+        const details = Array.from(tui.querySelectorAll('[data-tui-detail]'));
+
+        const selectSkill = (idx, focus = false) => {
+          const target = rows[idx];
+          if (!target) return;
+          const key = target.getAttribute('data-tui-skill');
+          rows.forEach((r) => {
+            const active = r === target;
+            r.classList.toggle('is-active', active);
+            r.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          details.forEach((d) => {
+            d.hidden = d.getAttribute('data-tui-detail') !== key;
+          });
+          if (focus) target.focus();
+        };
+
+        rows.forEach((row, idx) => {
+          row.addEventListener('click', () => selectSkill(idx, false));
+          row.addEventListener('keydown', (e) => {
+            if (e.key === 'j' || e.key === 'ArrowDown') {
+              e.preventDefault();
+              selectSkill((idx + 1) % rows.length, true);
+            } else if (e.key === 'k' || e.key === 'ArrowUp') {
+              e.preventDefault();
+              selectSkill((idx - 1 + rows.length) % rows.length, true);
+            } else if (e.key === 'Enter') {
+              e.preventDefault();
+              selectSkill(idx, false);
+            }
+          });
+        });
+      }
+    });
+  })();
+</script>

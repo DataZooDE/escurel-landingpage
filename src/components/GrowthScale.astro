@@ -1,0 +1,645 @@
+---
+/**
+ * GrowthScale — Adoption Scale (Solo -> Team / Department -> Organisation)
+ * 3-tier ascending Nidorel graphic with chevrons and connected SHARED FOUNDATION rail.
+ * Kept strictly separate from the Three Learning Loops (Figure 1).
+ * Light-mode Nidorel design system (Arvo display, Lato body, JetBrains Mono).
+ */
+interface Tier {
+  num: string;
+  key: "personal" | "group" | "org";
+  title: string;
+  scope: string;
+  cadence: string;
+  badge?: string;
+  bullets: string[];
+}
+
+const tiers: Tier[] = [
+  {
+    num: "01",
+    key: "personal",
+    title: "Solo",
+    scope: "1 person · Laptop & devices",
+    cadence: "Zero setup · Works offline",
+    bullets: [
+      "One shared memory across Claude, ChatGPT, Codex, and Copilot",
+      "Fast local search across your notes, PDFs, and Office docs",
+      "Clean OneDrive, Google Drive, or Dropbox sync — zero hidden files",
+    ],
+  },
+  {
+    num: "02",
+    key: "group",
+    title: "Team / Department",
+    scope: "2–25 people · Shared workspace",
+    cadence: "Shared playbooks",
+    badge: "Owner approval",
+    bullets: [
+      "Shared team rules where AI drafts wait for lead review",
+      "Approve changes directly from chat, Today workbench, or VS Code",
+      "Sync via cloud folder or team server — edits never silently overwrite",
+    ],
+  },
+  {
+    num: "03",
+    key: "org",
+    title: "Organisation",
+    scope: "Multi-team · Core processes",
+    cadence: "Company governance",
+    badge: "Approval · Permissions",
+    bullets: [
+      "Role-based permissions enforced before any AI retrieves a result",
+      "Curated skill packs, versioned history, and full decision provenance",
+      "Live reads from SQL & SAP data plus continuous rule improvement",
+    ],
+  },
+];
+
+const foundationItems = [
+  "Plain Markdown files you own",
+  "Works across Claude, ChatGPT, Codex & Copilot",
+  "Human approval & full history",
+];
+---
+
+<section class="gs-section not-content" aria-labelledby="gs-heading">
+  <div class="gs-inner">
+    <header class="gs-header">
+      <p class="gs-eyebrow">ADOPTION SCALE · ONE FORMAT</p>
+      <h2 id="gs-heading" class="gs-heading">
+        Start on one laptop. <em>Scale to the whole organisation.</em>
+      </h2>
+      <p class="gs-intro">
+        Start solo in three minutes and grow without migrating a single file.
+        Escurel runs on the exact same plain-Markdown workspace from one laptop
+        to company-wide governance.
+      </p>
+    </header>
+
+    <div class="gs-tiers" role="list" aria-label="Adoption scale tiers">
+      {tiers.map((tier, idx) => (
+        <>
+          <article
+            role="listitem"
+            class={`gs-tier gs-tier--${tier.key}`}
+            data-tier={tier.key}
+          >
+            <div class="gs-cap">
+              <div class="gs-cap-top">
+                <span class="gs-num">{tier.num}</span>
+                <span class="gs-scope">{tier.scope}</span>
+              </div>
+              <h3 class="gs-title">{tier.title}</h3>
+            </div>
+
+            <div class="gs-body">
+              <div class="gs-meta-row">
+                <span class="gs-cadence">{tier.cadence}</span>
+                {tier.badge && (
+                  <span class="gs-gov-pill">{tier.badge}</span>
+                )}
+              </div>
+
+              <ul class="gs-bullets">
+                {tier.bullets.map((bullet) => (
+                  <li>
+                    <svg
+                      class="gs-check"
+                      width="15"
+                      height="15"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M3.2 8.4L6.4 11.6L12.8 4.8"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+
+          {idx < tiers.length - 1 && (
+            <div
+              class={`gs-connector gs-connector--${idx + 1}`}
+              aria-hidden="true"
+            >
+              <svg
+                class="gs-chevron"
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+              >
+                <path
+                  d="M7.5 4.5L13 10L7.5 15.5"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+          )}
+        </>
+      ))}
+    </div>
+
+    <div class="gs-foundation-wrap">
+      <div class="gs-stems" aria-hidden="true">
+        <div class="gs-stem-col"><span class="gs-stem"></span></div>
+        <div class="gs-stem-spacer"></div>
+        <div class="gs-stem-col"><span class="gs-stem"></span></div>
+        <div class="gs-stem-spacer"></div>
+        <div class="gs-stem-col"><span class="gs-stem"></span></div>
+      </div>
+
+      <div class="gs-foundation" role="note" aria-label="Shared foundation across all three scales">
+        <span class="gs-foundation-pill">SHARED FOUNDATION</span>
+        <ul class="gs-foundation-list">
+          {foundationItems.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .gs-section {
+    background: #f7f9ff;
+    padding-block: clamp(3.25rem, 6vw, 5.25rem);
+    color: #091d2e;
+    font-family: "Lato", system-ui, -apple-system, sans-serif;
+  }
+
+  .gs-inner {
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: clamp(16px, 4vw, 40px);
+  }
+
+  .gs-header {
+    max-width: 46rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .gs-eyebrow {
+    margin: 0 0 0.65rem;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #006a61;
+  }
+
+  .gs-heading {
+    margin: 0 0 0.85rem;
+    font-family: "Arvo", Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    line-height: 1.16;
+    letter-spacing: -0.015em;
+    color: #091d2e;
+    text-wrap: balance;
+  }
+
+  .gs-heading em {
+    font-style: normal;
+    color: #004149;
+  }
+
+  .gs-intro {
+    margin: 0;
+    font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+    line-height: 1.6;
+    color: #40484d;
+  }
+
+  /* Desktop 3-tier escalating grid */
+  .gs-tiers {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr) 28px minmax(0, 1fr);
+    align-items: end;
+    gap: 0;
+  }
+
+  .gs-tier {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow:
+      0 1px 0 rgba(220, 228, 232, 0.9),
+      0 12px 28px -18px rgba(9, 29, 46, 0.18);
+  }
+
+  /* Tier 01: Solo — #bfe9ee cap, #001f23 ink (12.1:1 AAA) */
+  .gs-tier--personal {
+    min-height: 288px;
+    background: #ffffff;
+    border: 1px solid #dce4e8;
+  }
+
+  .gs-tier--personal .gs-cap {
+    background: #bfe9ee;
+    color: #001f23;
+    border-bottom: 1px solid #a9dde3;
+  }
+
+  .gs-tier--personal .gs-num {
+    background: rgba(0, 31, 35, 0.12);
+    color: #001f23;
+  }
+
+  .gs-tier--personal .gs-scope {
+    color: #001f23;
+  }
+
+  .gs-tier--personal .gs-title {
+    color: #001f23;
+  }
+
+  .gs-tier--personal .gs-cadence {
+    background: #edf4ff;
+    color: #004149;
+    border: 1px solid #d9eaff;
+  }
+
+  .gs-tier--personal .gs-check {
+    color: #006a61;
+  }
+
+  /* Tier 02: Team / Department — #1d5962 cap, #ffffff ink (7.7:1 AAA) */
+  .gs-tier--group {
+    min-height: 314px;
+    background: linear-gradient(180deg, #ffffff 36%, #edf4ff 100%);
+    border: 1px solid #c6d9e0;
+  }
+
+  .gs-tier--group .gs-cap {
+    background: #1d5962;
+    color: #ffffff;
+    border-bottom: 1px solid #164850;
+  }
+
+  .gs-tier--group .gs-num {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+  }
+
+  .gs-tier--group .gs-scope {
+    color: #e4f4f6;
+  }
+
+  .gs-tier--group .gs-title {
+    color: #ffffff;
+  }
+
+  .gs-tier--group .gs-cadence {
+    background: #ffffff;
+    color: #004149;
+    border: 1px solid #cfe0e6;
+  }
+
+  .gs-tier--group .gs-gov-pill {
+    border: 1.5px dashed #9a5300;
+    background: #fff6ea;
+    color: #9a5300;
+  }
+
+  .gs-tier--group .gs-check {
+    color: #006a61;
+  }
+
+  /* Tier 03: Organisation — #004149 focal card, #8fe3d8 checks, dashed #f0b46a pill */
+  .gs-tier--org {
+    min-height: 340px;
+    background-color: #004149;
+    background-image:
+      radial-gradient(70% 55% at 100% 0%, rgba(143, 227, 216, 0.16), transparent 72%);
+    border: 1px solid #003138;
+    color: #bfe9ee;
+    box-shadow:
+      0 2px 0 rgba(0, 31, 35, 0.4),
+      0 18px 36px -18px rgba(0, 49, 56, 0.45);
+  }
+
+  .gs-tier--org .gs-cap {
+    background: rgba(0, 29, 34, 0.36);
+    color: #ffffff;
+    border-bottom: 1px solid rgba(191, 233, 238, 0.2);
+  }
+
+  .gs-tier--org .gs-num {
+    background: rgba(143, 227, 216, 0.18);
+    color: #8fe3d8;
+  }
+
+  .gs-tier--org .gs-scope {
+    color: #bfe9ee;
+  }
+
+  .gs-tier--org .gs-title {
+    color: #ffffff;
+  }
+
+  .gs-tier--org .gs-cadence {
+    background: rgba(191, 233, 238, 0.12);
+    color: #e6f8fa;
+    border: 1px solid rgba(191, 233, 238, 0.28);
+  }
+
+  .gs-tier--org .gs-gov-pill {
+    border: 1.5px dashed #f0b46a;
+    background: rgba(240, 180, 106, 0.12);
+    color: #f0b46a;
+  }
+
+  .gs-tier--org .gs-bullets li {
+    color: #bfe9ee;
+  }
+
+  .gs-tier--org .gs-check {
+    color: #8fe3d8;
+  }
+
+  /* Cap & body internals */
+  .gs-cap {
+    padding: 15px 18px 14px;
+  }
+
+  .gs-cap-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .gs-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 22px;
+    padding-inline: 7px;
+    border-radius: 999px;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .gs-scope {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-align: right;
+    line-height: 1.25;
+  }
+
+  .gs-title {
+    margin: 0;
+    font-family: "Arvo", Georgia, serif;
+    font-weight: 700;
+    font-size: 1.24rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .gs-body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px 18px 20px;
+  }
+
+  .gs-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .gs-cadence,
+  .gs-gov-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.66rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+  }
+
+  .gs-bullets {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 11px;
+  }
+
+  .gs-bullets li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 0.9rem;
+    line-height: 1.46;
+    color: #2b3b47;
+  }
+
+  .gs-check {
+    flex: 0 0 15px;
+    margin-top: 3px;
+  }
+
+  /* Crisp SVG chevrons between tiers */
+  .gs-connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    width: 28px;
+    height: 40px;
+    margin-top: 44px;
+  }
+
+  .gs-connector--1 {
+    color: #1d5962;
+  }
+
+  .gs-connector--2 {
+    color: #004149;
+  }
+
+  .gs-chevron {
+    display: block;
+    transition: transform 200ms ease;
+  }
+
+  /* Connected SHARED FOUNDATION rail */
+  .gs-foundation-wrap {
+    margin-top: 0;
+  }
+
+  .gs-stems {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr) 28px minmax(0, 1fr);
+    height: 18px;
+  }
+
+  .gs-stem-col {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+  }
+
+  .gs-stem {
+    display: block;
+    width: 1.5px;
+    height: 100%;
+    background: #c0c8cd;
+  }
+
+  .gs-foundation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 20px;
+    padding: 14px 20px;
+    border-radius: 12px;
+    border: 1.5px solid #c0c8cd;
+    background: #edf4ff;
+  }
+
+  .gs-foundation-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #004149;
+    color: #ffffff;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+  }
+
+  .gs-foundation-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 18px;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: #091d2e;
+  }
+
+  .gs-foundation-list li {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .gs-foundation-list li:not(:last-child)::after {
+    content: "·";
+    color: #70787d;
+    font-weight: 700;
+  }
+
+  /* Tablet / Mobile stack (<= 56rem down to 390px) */
+  @media (max-width: 56rem) {
+    .gs-tiers {
+      grid-template-columns: minmax(0, 1fr);
+      align-items: stretch;
+    }
+
+    .gs-tier--personal,
+    .gs-tier--group,
+    .gs-tier--org {
+      min-height: 0;
+    }
+
+    .gs-connector {
+      width: 100%;
+      height: 30px;
+      margin-top: 0;
+    }
+
+    .gs-chevron {
+      transform: rotate(90deg);
+    }
+
+    .gs-stems {
+      grid-template-columns: minmax(0, 1fr);
+      height: 16px;
+    }
+
+    .gs-stem-col:not(:first-child),
+    .gs-stem-spacer {
+      display: none;
+    }
+
+    .gs-foundation {
+      padding: 14px 16px;
+    }
+
+    .gs-foundation-list {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .gs-foundation-list li {
+      gap: 0;
+    }
+
+    .gs-foundation-list li:not(:last-child)::after {
+      content: none;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .gs-cap-top {
+      flex-wrap: wrap;
+    }
+
+    .gs-scope {
+      text-align: left;
+    }
+
+    .gs-foundation-list {
+      font-size: 0.7rem;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gs-chevron {
+      transition: none;
+    }
+  }
+</style>

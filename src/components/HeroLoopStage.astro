@@ -1,0 +1,965 @@
+---
+/**
+ * HeroLoopStage.astro
+ * Frameless, sculptural Pure Figure 1 — Three Interlocked Learning Loops.
+ * Floats directly on the deep-teal gridded hero surface (zero outer box/chrome).
+ */
+---
+
+<div class="hls-root not-content" data-hls-root data-loop="org" data-paused="false">
+  <!-- Minimal Nidorel Typographic Stage Rail -->
+  <div class="hls-rail-bar">
+    <div class="hls-rail-tabs" role="tablist" aria-label="Three interlocked learning loops">
+      <button
+        type="button"
+        role="tab"
+        id="hls-tab-agent"
+        class="hls-rail-tab"
+        data-loop-btn="agent"
+        aria-selected="false"
+        aria-controls="hls-narrative-agent"
+        tabindex="-1"
+      >
+        <span class="hls-tab-idx">{'01 '}</span>
+        <span class="hls-tab-long">AGENT LOOP</span>
+        <span class="hls-tab-short">AGENT</span>
+        <span class="hls-tab-underline" aria-hidden="true"></span>
+      </button>
+
+      <span class="hls-rail-arrow" aria-hidden="true">&rarr;</span>
+
+      <button
+        type="button"
+        role="tab"
+        id="hls-tab-personal"
+        class="hls-rail-tab"
+        data-loop-btn="personal"
+        aria-selected="false"
+        aria-controls="hls-narrative-personal"
+        tabindex="-1"
+      >
+        <span class="hls-tab-idx">{'02 '}</span>
+        <span class="hls-tab-long">PERSONAL LOOP</span>
+        <span class="hls-tab-short">PERSONAL</span>
+        <span class="hls-tab-underline" aria-hidden="true"></span>
+      </button>
+
+      <span class="hls-rail-arrow" aria-hidden="true">&rarr;</span>
+
+      <button
+        type="button"
+        role="tab"
+        id="hls-tab-org"
+        class="hls-rail-tab hls-rail-tab--org is-active"
+        data-loop-btn="org"
+        aria-selected="true"
+        aria-controls="hls-narrative-org"
+        tabindex="0"
+      >
+        <span class="hls-tab-idx">{'03 '}</span>
+        <span class="hls-tab-long">ORGANISATIONAL LOOP</span>
+        <span class="hls-tab-short">ORG</span>
+        <span class="hls-tab-underline" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <button
+      type="button"
+      class="hls-auto-toggle"
+      data-hls-toggle
+      aria-pressed="false"
+      aria-label="Pause automatic loop cycling"
+    >
+      <span class="hls-auto-dot" aria-hidden="true"></span>
+      <span data-hls-toggle-label>Auto</span>
+    </button>
+  </div>
+
+  <!-- Frameless Luminous Figure 1 Three-Circle SVG (Desktop) -->
+  <div class="hls-desktop-stage">
+    <svg
+      class="hls-svg"
+      viewBox="0 0 1120 304"
+      role="img"
+      aria-label="Three interlocked learning loops: Agent loop (seconds, fixes the task) and Personal loop (minutes to days, fixes one person's workflow) are single-loop learning where rules stay fixed. Organisational loop (weeks, changes shared skills, rules and processes) is double-loop learning where the slow loop holds the memory. Traces and corrections flow upward; approved skills and rules flow back down."
+    >
+      <defs>
+        <radialGradient id="hls-org-ambient" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#8fe3d8" stop-opacity="0.16" />
+          <stop offset="65%" stop-color="#8fe3d8" stop-opacity="0.04" />
+          <stop offset="100%" stop-color="#003138" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="hls-org-fill" cx="48%" cy="38%" r="62%">
+          <stop offset="0%" stop-color="#0b5c66" stop-opacity="0.78" />
+          <stop offset="100%" stop-color="#002b32" stop-opacity="0.62" />
+        </radialGradient>
+        <linearGradient id="hls-amber-mint" gradientUnits="userSpaceOnUse" x1="854" y1="160" x2="568" y2="160">
+          <stop offset="0%" stop-color="#f0b46a" />
+          <stop offset="62%" stop-color="#f0b46a" />
+          <stop offset="100%" stop-color="#8fe3d8" />
+        </linearGradient>
+        <marker id="hls-arrow-mint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+          <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#8fe3d8" />
+        </marker>
+        <marker id="hls-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+          <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#f0b46a" />
+        </marker>
+      </defs>
+
+      <!-- Soft ambient glow beneath Organisational focal circle -->
+      <circle cx="974" cy="130" r="144" fill="url(#hls-org-ambient)" pointer-events="none" />
+
+      <!-- Top flow: fast -> slow (traces / traces & corrections) -->
+      <g class="hls-flow hls-flow--up-ap">
+        <path class="hls-rail hls-rail--mint" d="M 196 100 L 392 100" marker-end="url(#hls-arrow-mint)" />
+        <path class="hls-beam hls-beam--mint" d="M 196 100 L 388 100" pathLength="100" />
+        <text class="hls-flow-label" x="294" y="88" text-anchor="middle">traces</text>
+      </g>
+
+      <g class="hls-flow hls-flow--up-po">
+        <path class="hls-rail hls-rail--mint" d="M 568 100 L 854 100" marker-end="url(#hls-arrow-mint)" />
+        <path class="hls-beam hls-beam--mint" d="M 568 100 L 850 100" pathLength="100" />
+        <text class="hls-flow-label" x="711" y="88" text-anchor="middle">traces &amp; corrections</text>
+      </g>
+
+      <!-- Bottom return flow: slow -> fast (approved skills & rules / skills) -->
+      <g class="hls-flow hls-flow--down-op">
+        <path class="hls-rail hls-rail--amber-dash" d="M 854 160 L 568 160" marker-end="url(#hls-arrow-amber)" />
+        <path class="hls-beam hls-beam--amber" d="M 854 160 L 572 160" pathLength="100" />
+        <text class="hls-flow-label hls-flow-label--amber" x="711" y="182" text-anchor="middle">approved skills &amp; rules</text>
+      </g>
+
+      <g class="hls-flow hls-flow--down-pa">
+        <path class="hls-rail hls-rail--mint-dash" d="M 392 160 L 196 160" marker-end="url(#hls-arrow-mint)" />
+        <path class="hls-beam hls-beam--mint-slow" d="M 392 160 L 200 160" pathLength="100" />
+        <text class="hls-flow-label hls-flow-label--mint" x="294" y="182" text-anchor="middle">skills</text>
+      </g>
+
+      <!-- Circle 1: Agent loop (Small, r=70, aligned left) -->
+      <g
+        class="hls-circle-group hls-circle--agent"
+        role="button"
+        tabindex="0"
+        aria-label="Inspect Agent loop"
+        data-circle-btn="agent"
+      >
+        <circle class="hls-ring-glow" cx="128" cy="130" r="76" fill="none" />
+        <circle class="hls-ring-body" cx="128" cy="130" r="70" fill="rgba(0, 30, 36, 0.36)" stroke="#8fe3d8" stroke-width="1.8" />
+        <path d="M 122.5 54.5 L 133 60 L 122.5 65.5" fill="none" stroke="#8fe3d8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        <text class="hls-c-title hls-c-title--sm" x="128" y="120" text-anchor="middle">Agent loop</text>
+        <text class="hls-c-time" x="128" y="139" text-anchor="middle">seconds</text>
+        <text class="hls-c-sub" x="128" y="158" text-anchor="middle">Fixes the task</text>
+
+        <!-- Quiet harness pill aligned flush to left margin -->
+        <rect class="hls-harness-chip" x="4" y="216" width="248" height="24" rx="12" />
+        <text class="hls-harness-chip-text" x="128" y="232" text-anchor="middle">Claude · ChatGPT · Codex · Copilot</text>
+      </g>
+
+      <!-- Circle 2: Personal loop (Medium, r=88) -->
+      <g
+        class="hls-circle-group hls-circle--personal"
+        role="button"
+        tabindex="0"
+        aria-label="Inspect Personal loop"
+        data-circle-btn="personal"
+      >
+        <circle class="hls-ring-glow" cx="480" cy="130" r="94" fill="none" />
+        <circle class="hls-ring-body" cx="480" cy="130" r="88" fill="rgba(191, 233, 238, 0.08)" stroke="#bfe9ee" stroke-width="2" />
+        <path d="M 474.5 36.5 L 485 42 L 474.5 47.5" fill="none" stroke="#bfe9ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        <text class="hls-c-title hls-c-title--md" x="480" y="112" text-anchor="middle">Personal loop</text>
+        <text class="hls-c-time" x="480" y="133" text-anchor="middle">minutes to days</text>
+        <text class="hls-c-sub" x="480" y="153" text-anchor="middle">Fixes one person’s</text>
+        <text class="hls-c-sub" x="480" y="169" text-anchor="middle">workflow</text>
+      </g>
+
+      <!-- Circle 3: Organisational loop (Large focal, r=108 + amber dashed halo r=118, aligned right) -->
+      <g
+        class="hls-circle-group hls-circle--org"
+        role="button"
+        tabindex="0"
+        aria-label="Inspect Organisational loop"
+        data-circle-btn="org"
+      >
+        <circle class="hls-halo-amber" cx="974" cy="130" r="118" fill="none" stroke="#f0b46a" stroke-width="1.8" stroke-dasharray="7 5" />
+        <circle class="hls-ring-body" cx="974" cy="130" r="108" fill="url(#hls-org-fill)" stroke="#8fe3d8" stroke-width="2.2" />
+        <path d="M 968.5 16.5 L 979 22 L 968.5 27.5" fill="none" stroke="#8fe3d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <text class="hls-c-title hls-c-title--lg" x="974" y="98" text-anchor="middle">Organisational</text>
+        <text class="hls-c-title hls-c-title--lg" x="974" y="120" text-anchor="middle">loop</text>
+        <text class="hls-c-time hls-c-time--amber" x="974" y="142" text-anchor="middle">weeks</text>
+        <text class="hls-c-sub hls-c-sub--bright" x="974" y="163" text-anchor="middle">Changes shared skills,</text>
+        <text class="hls-c-sub hls-c-sub--bright" x="974" y="179" text-anchor="middle">rules &amp; processes</text>
+        <text class="hls-c-memory" x="974" y="200" text-anchor="middle">Slow loop holds the memory</text>
+      </g>
+
+      <!-- Bottom 2-Part Figure 1 Bracket Bar (Edge-to-Edge) -->
+      <g class="hls-brackets" aria-hidden="true">
+        <path d="M 4 262 L 4 270 L 568 270 L 568 262" fill="none" stroke="rgba(191, 233, 238, 0.45)" stroke-width="1.2" />
+        <text class="hls-bracket-label" x="286" y="290" text-anchor="middle">Single-loop learning · rules stay fixed</text>
+
+        <path d="M 856 262 L 856 270 L 1092 270 L 1092 262" fill="none" stroke="#f0b46a" stroke-width="1.6" />
+        <text class="hls-bracket-label hls-bracket-label--amber" x="974" y="290" text-anchor="middle">Double-loop learning · rules can change</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Frameless Vertical Stack (Mobile <= 48rem) -->
+  <div class="hls-mobile-stage">
+    <button type="button" class="hls-mcard hls-mcard--agent" data-loop-btn-mob="agent">
+      <span class="hls-mcard-head">
+        <strong>Agent loop</strong>
+        <span class="hls-mcard-time">seconds</span>
+      </span>
+      <span class="hls-mcard-sub">Fixes the task · Claude, ChatGPT, Codex &amp; Copilot</span>
+      <span class="hls-mcard-tag">Single-loop · rules stay fixed</span>
+    </button>
+
+    <div class="hls-mflow" aria-hidden="true">
+      <span>↓ traces</span>
+      <span class="hls-mflow-sep">&middot;</span>
+      <span>↑ skills</span>
+    </div>
+
+    <button type="button" class="hls-mcard hls-mcard--personal" data-loop-btn-mob="personal">
+      <span class="hls-mcard-head">
+        <strong>Personal loop</strong>
+        <span class="hls-mcard-time">minutes to days</span>
+      </span>
+      <span class="hls-mcard-sub">Fixes one person’s workflow</span>
+      <span class="hls-mcard-tag">Single-loop · rules stay fixed</span>
+    </button>
+
+    <div class="hls-mflow" aria-hidden="true">
+      <span>↓ traces &amp; corrections</span>
+      <span class="hls-mflow-sep">&middot;</span>
+      <span class="hls-mflow-amber">↑ approved skills &amp; rules</span>
+    </div>
+
+    <button type="button" class="hls-mcard hls-mcard--org" data-loop-btn-mob="org">
+      <span class="hls-mcard-head">
+        <strong>Organisational loop</strong>
+        <span class="hls-mcard-time hls-mcard-time--amber">weeks</span>
+      </span>
+      <span class="hls-mcard-sub">Changes shared skills, rules &amp; processes</span>
+      <span class="hls-mcard-tag hls-mcard-tag--amber">Double-loop · Slow loop holds the memory</span>
+    </button>
+  </div>
+
+  <!-- Single Calm Left-Aligned Narrative Line Directly on the Teal Grid -->
+  <div class="hls-narrative" aria-live="polite">
+    <p class="hls-narrative-item" id="hls-narrative-agent" data-for="agent" hidden>
+      <strong>Agent loop (seconds):</strong> Task traces are checked immediately to fix one task &mdash; rules stay fixed and context resets next run.
+    </p>
+    <p class="hls-narrative-item" id="hls-narrative-personal" data-for="personal" hidden>
+      <strong>Personal loop (minutes to days):</strong> Your corrections improve your personal skills and workflow &mdash; still single-loop, staying in one person&rsquo;s head.
+    </p>
+    <p class="hls-narrative-item" id="hls-narrative-org" data-for="org">
+      <strong>Organisational loop (weeks):</strong> Team traces and corrections are evaluated against KPIs &mdash; approved skills and rules return to every AI tool.
+    </p>
+  </div>
+</div>
+
+<style>
+  .hls-root {
+    --hls-cycle-ms: 5500ms;
+    width: 100%;
+    font-family: var(--font-body, "Lato", system-ui, sans-serif);
+    color: #ffffff;
+    text-align: left;
+  }
+
+  .hls-root *,
+  .hls-root *::before,
+  .hls-root *::after {
+    box-sizing: border-box;
+  }
+
+  /* ------------------------------------------------------------------
+     Minimal Nidorel Typographic Stage Rail (Borderless, Hairline Below)
+     ------------------------------------------------------------------ */
+  .hls-rail-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.72rem;
+    border-bottom: 1px solid rgba(191, 233, 238, 0.14);
+  }
+
+  .hls-rail-tabs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.9rem;
+    min-width: 0;
+  }
+
+  .hls-rail-tab {
+    position: relative;
+    appearance: none;
+    background: transparent;
+    border: 0;
+    padding: 0.25rem 0 0.42rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: #7cb7be;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 180ms ease;
+  }
+
+  .hls-rail-tab:hover {
+    color: #bfe9ee;
+  }
+
+  .hls-rail-tab.is-active {
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  .hls-rail-tab--org.is-active {
+    color: #ffd7a6;
+  }
+
+  .hls-rail-tab:focus-visible,
+  .hls-auto-toggle:focus-visible,
+  .hls-circle-group:focus-visible,
+  .hls-mcard:focus-visible {
+    outline: 2px solid #8fe3d8;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .hls-tab-short {
+    display: none;
+  }
+
+  .hls-tab-underline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: #8fe3d8;
+    transform: scaleX(0);
+    transform-origin: left center;
+    opacity: 0;
+  }
+
+  .hls-rail-tab--org .hls-tab-underline {
+    background: #f0b46a;
+  }
+
+  .hls-rail-tab.is-active .hls-tab-underline {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  .hls-root[data-paused="false"] .hls-rail-tab.is-active .hls-tab-underline {
+    animation: hls-progress var(--hls-cycle-ms) linear forwards;
+  }
+
+  .hls-root[data-paused="false"][data-hover-paused="true"] .hls-rail-tab.is-active .hls-tab-underline {
+    animation-play-state: paused;
+  }
+
+  .hls-rail-arrow {
+    color: rgba(191, 233, 238, 0.5);
+    font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+    font-size: 0.88rem;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .hls-auto-toggle {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    padding: 0.25rem 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: #9fcfd5;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: color 180ms ease;
+  }
+
+  .hls-auto-toggle:hover {
+    color: #ffffff;
+  }
+
+  .hls-auto-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #8fe3d8;
+    animation: hls-dot-pulse 2s ease-out infinite;
+  }
+
+  .hls-root[data-paused="true"] .hls-auto-dot {
+    background: #f0b46a;
+    animation: none;
+  }
+
+  /* ------------------------------------------------------------------
+     Frameless Figure 1 SVG Stage
+     ------------------------------------------------------------------ */
+  .hls-desktop-stage {
+    padding-top: 1.15rem;
+  }
+
+  .hls-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .hls-circle-group {
+    cursor: pointer;
+    transition: opacity 260ms ease;
+  }
+
+  .hls-ring-glow {
+    stroke: #8fe3d8;
+    stroke-width: 7px;
+    opacity: 0;
+    transition: opacity 260ms ease;
+  }
+
+  .hls-ring-body {
+    transition: stroke-width 260ms ease;
+  }
+
+  .hls-halo-amber {
+    transform-origin: 974px 130px;
+    opacity: 0.78;
+    transition: opacity 260ms ease, stroke-width 260ms ease;
+  }
+
+  .hls-c-title {
+    font-family: var(--font-display, "Arvo", Georgia, serif);
+    font-weight: 700;
+    fill: #ffffff;
+  }
+
+  .hls-c-title--sm { font-size: 16.5px; }
+  .hls-c-title--md { font-size: 18px; }
+  .hls-c-title--lg { font-size: 20px; }
+
+  .hls-c-time {
+    font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+    font-size: 11px;
+    font-weight: 500;
+    fill: #8fe3d8;
+  }
+
+  .hls-c-time--amber {
+    fill: #f0b46a;
+    font-weight: 600;
+  }
+
+  .hls-c-sub {
+    font-family: var(--font-body, "Lato", system-ui, sans-serif);
+    font-size: 12.5px;
+    fill: #bfe9ee;
+  }
+
+  .hls-c-sub--bright {
+    font-size: 13px;
+    fill: #f2fbfc;
+  }
+
+  .hls-c-memory {
+    font-family: var(--font-body, "Lato", system-ui, sans-serif);
+    font-size: 10.5px;
+    font-style: italic;
+    fill: #8fe3d8;
+  }
+
+  .hls-harness-chip {
+    fill: rgba(0, 30, 36, 0.42);
+    stroke: rgba(191, 233, 238, 0.24);
+    stroke-width: 1;
+  }
+
+  .hls-harness-chip-text {
+    font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+    font-size: 10px;
+    fill: #a9d6dc;
+  }
+
+  /* Flow channels */
+  .hls-rail {
+    fill: none;
+    stroke-width: 1.5px;
+  }
+
+  .hls-rail--mint {
+    stroke: rgba(143, 227, 216, 0.44);
+  }
+
+  .hls-rail--mint-dash {
+    stroke: rgba(143, 227, 216, 0.40);
+    stroke-dasharray: 5 4;
+  }
+
+  .hls-rail--amber-dash {
+    stroke: rgba(240, 180, 106, 0.56);
+    stroke-dasharray: 5 4;
+  }
+
+  .hls-beam {
+    fill: none;
+    stroke-linecap: round;
+    stroke-width: 2.75px;
+    stroke-dasharray: 22 78;
+    opacity: 0.72;
+    transition: opacity 260ms ease, stroke-width 260ms ease;
+  }
+
+  .hls-beam--mint {
+    stroke: #8fe3d8;
+    animation: hls-flow 2.3s linear infinite;
+  }
+
+  .hls-beam--mint-slow {
+    stroke: #8fe3d8;
+    animation: hls-flow 2.6s linear infinite;
+  }
+
+  .hls-beam--amber {
+    stroke: url(#hls-amber-mint);
+    animation: hls-flow 2.4s linear infinite;
+  }
+
+  .hls-flow-label {
+    font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+    font-size: 11px;
+    font-weight: 500;
+    fill: #cfeef2;
+  }
+
+  .hls-flow-label--amber {
+    fill: #f0b46a;
+  }
+
+  .hls-flow-label--mint {
+    fill: #8fe3d8;
+  }
+
+  .hls-bracket-label {
+    font-family: var(--font-body, "Lato", system-ui, sans-serif);
+    font-size: 12.5px;
+    fill: #bfe9ee;
+  }
+
+  .hls-bracket-label--amber {
+    font-weight: 700;
+    fill: #f0b46a;
+  }
+
+  /* Active loop emphasis */
+  .hls-root[data-loop="agent"] .hls-circle--personal,
+  .hls-root[data-loop="agent"] .hls-circle--org,
+  .hls-root[data-loop="personal"] .hls-circle--agent,
+  .hls-root[data-loop="personal"] .hls-circle--org,
+  .hls-root[data-loop="org"] .hls-circle--agent,
+  .hls-root[data-loop="org"] .hls-circle--personal {
+    opacity: 0.72;
+  }
+
+  .hls-root[data-loop="agent"] .hls-circle--agent .hls-ring-glow,
+  .hls-root[data-loop="personal"] .hls-circle--personal .hls-ring-glow {
+    opacity: 0.24;
+  }
+
+  .hls-root[data-loop="agent"] .hls-circle--agent .hls-ring-body,
+  .hls-root[data-loop="personal"] .hls-circle--personal .hls-ring-body {
+    stroke-width: 2.6px;
+  }
+
+  .hls-root[data-loop="org"] .hls-circle--org .hls-halo-amber {
+    opacity: 1;
+    stroke-width: 2.1px;
+    animation: hls-halo-spin 28s linear infinite;
+  }
+
+  .hls-root[data-loop="agent"] .hls-flow--up-ap .hls-beam,
+  .hls-root[data-loop="personal"] .hls-flow--up-po .hls-beam,
+  .hls-root[data-loop="personal"] .hls-flow--down-pa .hls-beam,
+  .hls-root[data-loop="org"] .hls-flow--down-op .hls-beam,
+  .hls-root[data-loop="org"] .hls-flow--down-pa .hls-beam {
+    opacity: 1;
+    stroke-width: 3.1px;
+  }
+
+  /* ------------------------------------------------------------------
+     Single Calm Left-Aligned Narrative Line on Teal Grid
+     ------------------------------------------------------------------ */
+  .hls-narrative {
+    margin-top: 1.05rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(191, 233, 238, 0.12);
+    min-height: 2.4rem;
+  }
+
+  .hls-narrative-item {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #d8f1f3;
+  }
+
+  .hls-narrative-item[hidden] {
+    display: none;
+  }
+
+  .hls-narrative-item strong {
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  .hls-root[data-loop="org"] .hls-narrative-item strong {
+    color: #ffd7a6;
+  }
+
+  /* ------------------------------------------------------------------
+     Mobile Frameless Vertical Stack (<= 48rem)
+     ------------------------------------------------------------------ */
+  .hls-mobile-stage {
+    display: none;
+  }
+
+  @media (max-width: 48rem) {
+    .hls-rail-bar {
+      gap: 0.5rem;
+    }
+
+    .hls-rail-tabs {
+      gap: 0.35rem 0.5rem;
+    }
+
+    .hls-tab-long {
+      display: none;
+    }
+
+    .hls-tab-short {
+      display: inline;
+    }
+
+    .hls-desktop-stage {
+      display: none;
+    }
+
+    .hls-mobile-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      padding-top: 1rem;
+    }
+
+    .hls-mcard {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      background: rgba(0, 30, 36, 0.34);
+      border: 1px solid rgba(191, 233, 238, 0.24);
+      color: #ffffff;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .hls-mcard--org {
+      background: rgba(6, 56, 64, 0.54);
+      border: 1.5px dashed rgba(240, 180, 106, 0.78);
+    }
+
+    .hls-root[data-loop="agent"] .hls-mcard--agent,
+    .hls-root[data-loop="personal"] .hls-mcard--personal {
+      border-color: #8fe3d8;
+      background: rgba(14, 66, 74, 0.62);
+    }
+
+    .hls-root[data-loop="org"] .hls-mcard--org {
+      border-color: #f0b46a;
+    }
+
+    .hls-mcard-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .hls-mcard-head strong {
+      font-family: var(--font-display, "Arvo", Georgia, serif);
+      font-size: 1rem;
+      color: #ffffff;
+    }
+
+    .hls-mcard-time {
+      font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+      font-size: 0.68rem;
+      color: #8fe3d8;
+      white-space: nowrap;
+    }
+
+    .hls-mcard-time--amber {
+      color: #f0b46a;
+    }
+
+    .hls-mcard-sub {
+      font-size: 0.82rem;
+      color: #bfe9ee;
+      line-height: 1.35;
+    }
+
+    .hls-mcard-tag {
+      font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+      font-size: 0.66rem;
+      color: #9fcfd5;
+      margin-top: 0.1rem;
+    }
+
+    .hls-mcard-tag--amber {
+      color: #f0b46a;
+    }
+
+    .hls-mflow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+      font-size: 0.68rem;
+      color: #8fe3d8;
+      padding-block: 0.15rem;
+    }
+
+    .hls-mflow-sep {
+      color: rgba(191, 233, 238, 0.32);
+    }
+
+    .hls-mflow-amber {
+      color: #f0b46a;
+    }
+
+    .hls-narrative-item {
+      font-size: 0.88rem;
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Keyframes & Reduced Motion
+     ------------------------------------------------------------------ */
+  @keyframes hls-progress {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+
+  @keyframes hls-flow {
+    from { stroke-dashoffset: 0; }
+    to   { stroke-dashoffset: -100; }
+  }
+
+  @keyframes hls-halo-spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  @keyframes hls-dot-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(143, 227, 216, 0.55); }
+    65%      { box-shadow: 0 0 0 5px rgba(143, 227, 216, 0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hls-beam,
+    .hls-halo-amber,
+    .hls-tab-underline,
+    .hls-auto-dot {
+      animation: none !important;
+    }
+
+    .hls-beam {
+      stroke-dasharray: none;
+      opacity: 0.72;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const order = ['agent', 'personal', 'org'];
+    const CYCLE_MS = 5500;
+    const prefersReduced =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    document.querySelectorAll('[data-hls-root]').forEach((root) => {
+      if (root.dataset.hlsBound) return;
+      root.dataset.hlsBound = '1';
+
+      const tabs = Array.from(root.querySelectorAll('[data-loop-btn]'));
+      const circles = Array.from(root.querySelectorAll('[data-circle-btn]'));
+      const mobileCards = Array.from(root.querySelectorAll('[data-loop-btn-mob]'));
+      const narrativeItems = Array.from(root.querySelectorAll('.hls-narrative-item'));
+      const toggleBtn = root.querySelector('[data-hls-toggle]');
+      const toggleLabel = root.querySelector('[data-hls-toggle-label]');
+
+      let currentLoop = root.getAttribute('data-loop') || 'org';
+      let manualPause = prefersReduced;
+      let hoverPause = false;
+      let timer = null;
+
+      const syncPauseUi = () => {
+        root.setAttribute('data-paused', manualPause ? 'true' : 'false');
+        root.setAttribute('data-hover-paused', hoverPause ? 'true' : 'false');
+        if (toggleBtn && toggleLabel) {
+          toggleBtn.setAttribute('aria-pressed', manualPause ? 'true' : 'false');
+          toggleBtn.setAttribute(
+            'aria-label',
+            manualPause ? 'Resume automatic loop cycling' : 'Pause automatic loop cycling'
+          );
+          toggleLabel.textContent = manualPause ? 'Paused' : 'Auto';
+        }
+      };
+
+      const stopTimer = () => {
+        if (timer !== null) {
+          window.clearInterval(timer);
+          timer = null;
+        }
+      };
+
+      const restartProgress = (activeTab) => {
+        const bar = activeTab.querySelector('.hls-tab-underline');
+        if (!bar) return;
+        bar.style.animation = 'none';
+        void bar.offsetWidth;
+        bar.style.animation = '';
+      };
+
+      const setLoop = (nextLoop, focusTab = false) => {
+        currentLoop = nextLoop;
+        root.setAttribute('data-loop', nextLoop);
+
+        tabs.forEach((tab) => {
+          const active = tab.dataset.loopBtn === nextLoop;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+          tab.setAttribute('tabindex', active ? '0' : '-1');
+          if (active) {
+            restartProgress(tab);
+            if (focusTab) tab.focus();
+          }
+        });
+
+        narrativeItems.forEach((item) => {
+          item.hidden = item.dataset.for !== nextLoop;
+        });
+      };
+
+      const startTimer = () => {
+        stopTimer();
+        if (manualPause || hoverPause || prefersReduced) return;
+        timer = window.setInterval(() => {
+          const idx = order.indexOf(currentLoop);
+          setLoop(order[(idx + 1) % order.length], false);
+        }, CYCLE_MS);
+      };
+
+      const selectManually = (nextLoop, focusTab = false) => {
+        manualPause = true;
+        setLoop(nextLoop, focusTab);
+        syncPauseUi();
+        stopTimer();
+      };
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => selectManually(tab.dataset.loopBtn || 'org', false));
+        tab.addEventListener('keydown', (e) => {
+          let targetIdx = -1;
+          if (e.key === 'ArrowRight') targetIdx = (idx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') targetIdx = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') targetIdx = 0;
+          else if (e.key === 'End') targetIdx = tabs.length - 1;
+          if (targetIdx === -1) return;
+          e.preventDefault();
+          selectManually(tabs[targetIdx].dataset.loopBtn || 'org', true);
+        });
+      });
+
+      circles.forEach((g) => {
+        g.addEventListener('click', () => selectManually(g.dataset.circleBtn || 'org', false));
+        g.addEventListener('keydown', (e) => {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          e.preventDefault();
+          selectManually(g.dataset.circleBtn || 'org', false);
+        });
+      });
+
+      mobileCards.forEach((btn) => {
+        btn.addEventListener('click', () => selectManually(btn.dataset.loopBtnMob || 'org', false));
+      });
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          manualPause = !manualPause;
+          syncPauseUi();
+          if (manualPause) {
+            stopTimer();
+          } else {
+            const activeTab = tabs.find((t) => t.dataset.loopBtn === currentLoop);
+            if (activeTab) restartProgress(activeTab);
+            startTimer();
+          }
+        });
+      }
+
+      root.addEventListener('pointerenter', () => {
+        hoverPause = true;
+        syncPauseUi();
+        stopTimer();
+      });
+
+      root.addEventListener('pointerleave', () => {
+        if (root.matches(':focus-within')) return;
+        hoverPause = false;
+        syncPauseUi();
+        startTimer();
+      });
+
+      root.addEventListener('focusin', () => {
+        hoverPause = true;
+        syncPauseUi();
+        stopTimer();
+      });
+
+      root.addEventListener('focusout', () => {
+        window.setTimeout(() => {
+          if (root.matches(':focus-within') || root.matches(':hover')) return;
+          hoverPause = false;
+          syncPauseUi();
+          startTimer();
+        }, 0);
+      });
+
+      syncPauseUi();
+      startTimer();
+    });
+  })();
+</script>

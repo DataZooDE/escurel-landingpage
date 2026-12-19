@@ -23,7 +23,7 @@ export default defineConfig({
       logo: { src: "./src/assets/logo.svg" },
       favicon: "/favicon.svg",
       description:
-        "Plain Markdown knowledge base for Claude & AI agents on DuckDB DuckIR. Run a <8 KB MCP memory server locally; scale to organisational learning loops.",
+        "Every chat starts from zero. Escurel gives Claude, ChatGPT, Codex, and Copilot one plain-Markdown memory you own — agents draft, owners approve.",
       head: [
         { tag: "link", attrs: { rel: "preconnect", href: "https://fonts.googleapis.com" } },
         {
@@ -53,6 +53,7 @@ export default defineConfig({
         Footer: "./src/components/Footer.astro",
         Head: "./src/components/Head.astro",
         Header: "./src/components/Header.astro",
+        Hero: "./src/components/Hero.astro",
         ThemeProvider: "./src/components/ThemeProvider.astro",
         ThemeSelect: "./src/components/ThemeSelect.astro",
       },

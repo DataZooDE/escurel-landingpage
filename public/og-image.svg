@@ -1,17 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Escurel — Simple Markdown knowledge that learns with you. Plain Markdown, DuckDB 2.0.1 + DuckIR, under 8 KB MCP.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Escurel — Every chat starts from zero. Make your organisation learn. Plain-Markdown memory you own — agents draft, owners approve.">
   <defs>
     <linearGradient id="og-bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#003a42"/>
       <stop offset="52%" stop-color="#004149"/>
       <stop offset="100%" stop-color="#1d5962"/>
     </linearGradient>
-    <radialGradient id="og-glow" cx="78%" cy="32%" r="50%">
-      <stop offset="0%" stop-color="#8fe3d8" stop-opacity="0.22"/>
+    <radialGradient id="og-glow" cx="76%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#8fe3d8" stop-opacity="0.20"/>
       <stop offset="100%" stop-color="#004149" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="og-org-fill" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#0c5e68"/>
+      <stop offset="100%" stop-color="#003138"/>
+    </radialGradient>
+    <linearGradient id="og-return" gradientUnits="userSpaceOnUse" x1="362" y1="0" x2="82" y2="0">
+      <stop offset="0%" stop-color="#f0b46a"/>
+      <stop offset="68%" stop-color="#f0b46a"/>
+      <stop offset="100%" stop-color="#8fe3d8"/>
+    </linearGradient>
     <pattern id="og-grid" width="48" height="48" patternUnits="userSpaceOnUse">
       <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#bfe9ee" stroke-opacity="0.085" stroke-width="1"/>
     </pattern>
+    <marker id="og-arrow-mint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#8fe3d8"/>
+    </marker>
+    <marker id="og-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#f0b46a"/>
+    </marker>
   </defs>
 
   <!-- Background -->
@@ -20,8 +35,7 @@
   <rect width="1200" height="630" fill="url(#og-glow)"/>
 
   <!-- Top Left Brand Bar -->
-  <g transform="translate(72, 68)">
-    <!-- Escurel 4-tile geometric mark (44x44) -->
+  <g transform="translate(68, 66)">
     <rect x="0" y="0" width="44" height="44" rx="10" fill="rgba(255,255,255,0.10)" stroke="rgba(191,233,238,0.28)" stroke-width="1"/>
     <g transform="translate(6, 6)">
       <rect x="2" y="2" width="13" height="13" rx="3" fill="#5fd0c3"/>
@@ -31,62 +45,74 @@
       <path d="M12.5 8.5h7M8.5 12.5v7M23.5 12.5v7M12.5 23.5h7" stroke="#003a42" stroke-width="1.6" stroke-linecap="round"/>
       <circle cx="23.5" cy="23.5" r="3" fill="#8fe3d8"/>
     </g>
-    <text x="60" y="31" font-family="Arvo, Georgia, serif" font-size="28" font-weight="700" fill="#ffffff">Escurel</text>
-    <rect x="184" y="8" width="118" height="28" rx="14" fill="rgba(143,227,216,0.14)" stroke="rgba(143,227,216,0.38)" stroke-width="1"/>
-    <text x="243" y="27" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13.5" font-weight="500" fill="#8fe3d8">escurel.io</text>
+    <text x="58" y="31" font-family="Arvo, Georgia, serif" font-size="28" font-weight="700" fill="#ffffff">Escurel</text>
+    <rect x="180" y="8" width="118" height="28" rx="14" fill="rgba(143,227,216,0.14)" stroke="rgba(143,227,216,0.40)" stroke-width="1"/>
+    <text x="239" y="27" text-anchor="middle" font-family="JetBrains Mono, JetBrainsMono Nerd Font Mono, ui-monospace, monospace" font-size="13.5" font-weight="500" fill="#8fe3d8">escurel.io</text>
   </g>
 
-  <!-- Main Headline -->
-  <text x="72" y="232" font-family="Arvo, Georgia, serif" font-size="60" font-weight="700" fill="#ffffff" letter-spacing="-1">Simple Markdown</text>
-  <text x="72" y="302" font-family="Arvo, Georgia, serif" font-size="60" font-weight="700" fill="#ffffff" letter-spacing="-1">knowledge <tspan fill="#8fe3d8">that</tspan></text>
-  <text x="72" y="372" font-family="Arvo, Georgia, serif" font-size="60" font-weight="700" fill="#8fe3d8" letter-spacing="-1">learns with you.</text>
+  <!-- Eyebrow -->
+  <text x="68" y="168" font-family="JetBrains Mono, JetBrainsMono Nerd Font Mono, ui-monospace, monospace" font-size="12.5" font-weight="600" letter-spacing="1.6" fill="#8fe3d8">CLAUDE · CHATGPT · CODEX · COPILOT  ·  OWNED MARKDOWN</text>
+
+  <!-- Headline -->
+  <text x="68" y="242" font-family="Arvo, Georgia, serif" font-size="52" font-weight="700" fill="#ffffff" letter-spacing="-1">Every chat starts</text>
+  <text x="68" y="302" font-family="Arvo, Georgia, serif" font-size="52" font-weight="700" fill="#ffffff" letter-spacing="-1">from zero.</text>
+  <text x="68" y="376" font-family="Arvo, Georgia, serif" font-size="52" font-weight="700" fill="#8fe3d8" letter-spacing="-1">Make your</text>
+  <text x="68" y="436" font-family="Arvo, Georgia, serif" font-size="52" font-weight="700" fill="#8fe3d8" letter-spacing="-1">organisation learn.</text>
 
   <!-- Subcopy -->
-  <text x="72" y="434" font-family="Lato, system-ui, sans-serif" font-size="22" font-weight="400" fill="#bfe9ee">Local memory for Claude in 3 minutes — scaling cleanly</text>
-  <text x="72" y="464" font-family="Lato, system-ui, sans-serif" font-size="22" font-weight="400" fill="#bfe9ee">to governed organisational learning loops.</text>
+  <text x="68" y="484" font-family="Lato, system-ui, sans-serif" font-size="20" font-weight="400" fill="#bfe9ee">Plain-Markdown memory you own —</text>
+  <text x="68" y="512" font-family="Lato, system-ui, sans-serif" font-size="20" font-weight="400" fill="#bfe9ee">agents draft, owners approve.</text>
 
   <!-- Bottom Meta Strip -->
-  <line x1="72" y1="518" x2="720" y2="518" stroke="rgba(191,233,238,0.22)" stroke-width="1"/>
-  <text x="72" y="556" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="16" font-weight="500" letter-spacing="1.4" fill="#bfe9ee">PLAIN MARKDOWN  ·  DUCKDB 2.0.1 + DUCKIR  ·  &lt; 8 KB MCP</text>
+  <line x1="68" y1="542" x2="1132" y2="542" stroke="rgba(191,233,238,0.20)" stroke-width="1"/>
+  <text x="68" y="582" font-family="JetBrains Mono, JetBrainsMono Nerd Font Mono, ui-monospace, monospace" font-size="15.5" font-weight="500" letter-spacing="0.2" fill="#bfe9ee">Agent loop · Personal loop · Organisational loop · Plain Markdown · <tspan fill="#8fe3d8">escurel.io</tspan></text>
 
-  <!-- Right Column: Stacked Glass Card Composition -->
-  <!-- Card 1: Terminal pill -->
-  <g transform="translate(768, 92)">
-    <rect width="360" height="96" rx="16" fill="#06151c" stroke="rgba(191,233,238,0.28)" stroke-width="1.2"/>
-    <circle cx="24" cy="24" r="4.5" fill="#4f8f98"/>
-    <circle cx="40" cy="24" r="4.5" fill="#1b8a86"/>
-    <circle cx="56" cy="24" r="4.5" fill="#8fe3d8"/>
-    <text x="76" y="28" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" fill="#bfe9ee">terminal · zero Docker</text>
-    <text x="24" y="58" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13.5" fill="#8fe3d8">$ <tspan fill="#e5eefc">escurel init --pack personal-kb</tspan></text>
-    <text x="24" y="79" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" fill="#bfe9ee">✓ 127.0.0.1:8080/w/personal/mcp</text>
-  </g>
+  <!-- Right Column: Figure 1 Three-Circle Motif -->
+  <g transform="translate(636, 98)">
+    <rect width="496" height="404" rx="20" fill="rgba(3,22,28,0.72)" stroke="rgba(191,233,238,0.24)" stroke-width="1.2"/>
 
-  <!-- Card 2: Mini 3-loop diagram -->
-  <g transform="translate(768, 210)">
-    <rect width="360" height="232" rx="18" fill="rgba(255,255,255,0.08)" stroke="rgba(191,233,238,0.32)" stroke-width="1.2"/>
-    <text x="22" y="31" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="500" letter-spacing="1.4" fill="#8fe3d8">3 INTERLOCKED LOOPS</text>
+    <!-- Top header strip -->
+    <text x="24" y="32" font-family="JetBrains Mono, JetBrainsMono Nerd Font Mono, ui-monospace, monospace" font-size="11" font-weight="600" letter-spacing="1.4" fill="#8fe3d8">THREE INTERLOCKED LEARNING LOOPS</text>
+    <line x1="24" y1="48" x2="472" y2="48" stroke="rgba(191,233,238,0.14)" stroke-width="1"/>
 
-    <!-- Org Loop -->
-    <rect x="22" y="46" width="316" height="164" rx="14" fill="#0d2f38" stroke="#5fd0c3" stroke-opacity="0.5" stroke-width="1.3"/>
-    <text x="38" y="70" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#8fe3d8">03 · ORGANISATIONAL</text>
-    <text x="320" y="70" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" fill="#bfe9ee">quarters</text>
+    <!-- Top flow: fast -> slow -->
+    <path d="M 118 168 L 154 168" fill="none" stroke="#8fe3d8" stroke-width="1.8" marker-end="url(#og-arrow-mint)"/>
+    <path d="M 276 168 L 308 168" fill="none" stroke="#8fe3d8" stroke-width="1.8" marker-end="url(#og-arrow-mint)"/>
+    <text x="220" y="96" text-anchor="middle" font-family="JetBrains Mono, JetBrainsMono Nerd Font Mono, ui-monospace, monospace" font-size="10.5" fill="#bfe9ee">traces &amp; corrections →</text>
+    <path d="M 80 128 C 120 104, 300 104, 360 112" fill="none" stroke="#8fe3d8" stroke-opacity="0.45" stroke-width="1.5" marker-end="url(#og-arrow-mint)"/>
 
-    <!-- Personal Loop -->
-    <rect x="38" y="84" width="284" height="110" rx="12" fill="#134a52" stroke="#1b8a86" stroke-width="1.3"/>
-    <text x="54" y="108" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#d3f3f6">02 · PERSONAL MARKDOWN</text>
-    <text x="306" y="108" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" fill="#bfe9ee">days</text>
+    <!-- Bottom return flow: slow -> fast -->
+    <path d="M 310 212 L 278 212" fill="none" stroke="#f0b46a" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#og-arrow-amber)"/>
+    <path d="M 156 212 L 120 212" fill="none" stroke="#8fe3d8" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#og-arrow-mint)"/>
+    <path d="M 362 284 C 300 302, 126 302, 82 254" fill="none" stroke="url(#og-return)" stroke-opacity="0.82" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#og-arrow-mint)"/>
+    <text x="224" y="315" text-anchor="middle" font-family="JetBrains Mono, JetBrainsMono Nerd Font Mono, ui-monospace, monospace" font-size="10.5" fill="#f0b46a">← approved skills &amp; rules</text>
 
-    <!-- Agent Loop -->
-    <rect x="54" y="122" width="252" height="56" rx="10" fill="#5fd0c3"/>
-    <text x="70" y="146" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#00262b">01 · AGENT LOOP</text>
-    <text x="290" y="146" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" fill="#003a42">seconds</text>
-    <text x="70" y="166" font-family="Lato, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#00262b">Task → search/expand → Act → Trace</text>
-  </g>
+    <!-- Circle 1: Agent (r=42) -->
+    <circle cx="72" cy="190" r="42" fill="rgba(14,62,70,0.68)" stroke="#8fe3d8" stroke-width="1.8"/>
+    <path d="M 68 143.5 L 76 148 L 68 152.5" fill="none" stroke="#8fe3d8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="72" y="187" text-anchor="middle" font-family="Arvo, Georgia, serif" font-size="14" font-weight="700" fill="#ffffff">Agent</text>
+    <text x="72" y="206" text-anchor="middle" font-family="JetBrains Mono, JetBrainsMono Nerd Font Mono, ui-monospace, monospace" font-size="10" fill="#8fe3d8">seconds</text>
 
-  <!-- Card 3: Dashed amber governance badge -->
-  <g transform="translate(768, 464)">
-    <rect width="360" height="72" rx="14" fill="#2a2117" fill-opacity="0.92" stroke="#f0b46a" stroke-width="2" stroke-dasharray="7 5"/>
-    <text x="24" y="31" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="500" letter-spacing="1.0" fill="#f0b46a">AUTONOMY: REVIEW  ·  10 MCP TOOLS</text>
-    <text x="24" y="53" font-family="Lato, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#e5eefc">Agents propose · People approve · Zero lock-in</text>
+    <!-- Circle 2: Personal (r=56) -->
+    <circle cx="216" cy="190" r="56" fill="rgba(191,233,238,0.16)" stroke="#bfe9ee" stroke-width="2"/>
+    <path d="M 212 129.5 L 220 134 L 212 138.5" fill="none" stroke="#bfe9ee" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="216" y="185" text-anchor="middle" font-family="Arvo, Georgia, serif" font-size="15.5" font-weight="700" fill="#ffffff">Personal</text>
+    <text x="216" y="206" text-anchor="middle" font-family="JetBrains Mono, JetBrainsMono Nerd Font Mono, ui-monospace, monospace" font-size="10" fill="#8fe3d8">days</text>
+
+    <!-- Circle 3: Organisational (r=74 + amber dashed halo r=82) -->
+    <circle cx="394" cy="190" r="82" fill="none" stroke="#f0b46a" stroke-width="1.8" stroke-dasharray="6 4"/>
+    <circle cx="394" cy="190" r="74" fill="url(#og-org-fill)" stroke="#8fe3d8" stroke-width="2.2"/>
+    <path d="M 389 111.5 L 398 116 L 389 120.5" fill="none" stroke="#8fe3d8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="394" y="176" text-anchor="middle" font-family="Arvo, Georgia, serif" font-size="15" font-weight="700" fill="#ffffff">Organisational</text>
+    <text x="394" y="196" text-anchor="middle" font-family="JetBrains Mono, JetBrainsMono Nerd Font Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#f0b46a">weeks</text>
+    <text x="394" y="216" text-anchor="middle" font-family="Lato, system-ui, sans-serif" font-size="10.5" fill="#bfe9ee">Slow loop holds</text>
+    <text x="394" y="230" text-anchor="middle" font-family="Lato, system-ui, sans-serif" font-size="10.5" fill="#bfe9ee">the memory</text>
+
+    <!-- Bottom 2-Part Bracket Bar -->
+    <path d="M 30 342 L 30 350 L 272 350 L 272 342" fill="none" stroke="rgba(191,233,238,0.52)" stroke-width="1.4"/>
+    <text x="151" y="374" text-anchor="middle" font-family="Lato, system-ui, sans-serif" font-size="13" fill="#bfe9ee">Single-loop</text>
+
+    <path d="M 312 342 L 312 350 L 474 350 L 474 342" fill="none" stroke="#f0b46a" stroke-width="1.8"/>
+    <text x="393" y="374" text-anchor="middle" font-family="Lato, system-ui, sans-serif" font-size="13" font-weight="700" fill="#f0b46a">Double-loop · rules change</text>
   </g>
 </svg>

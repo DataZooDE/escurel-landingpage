@@ -3,10 +3,10 @@ const { head, entry, id } = Astro.locals.starlightRoute;
 
 const SITE_URL = "https://escurel.io";
 const DEFAULT_DESCRIPTION =
-  "Plain Markdown knowledge base for Claude & AI agents on DuckDB DuckIR. Run a <8 KB MCP memory server locally; scale to organisational learning loops.";
+  "Every chat starts from zero. Escurel gives Claude, ChatGPT, Codex, and Copilot one plain-Markdown memory you own — agents draft, owners approve.";
 const OG_IMAGE = `${SITE_URL}/og-image.png`;
 const OG_IMAGE_ALT =
-  "Escurel — Simple Markdown knowledge that learns with you. Plain Markdown, DuckDB 2.0.1 + DuckIR, < 8 KB MCP.";
+  "Escurel — Every chat starts from zero. Make your organisation learn. Plain-Markdown memory you own — agents draft, owners approve.";
 
 const normalizedPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 const isNotFound = id === "404" || Astro.response.status === 404;
@@ -18,7 +18,7 @@ const isLegal =
 
 const rawTitle = entry.data.title || "Escurel";
 const pageTitle = isHome
-  ? "Escurel — Markdown Knowledge Base & MCP Memory for AI Agents"
+  ? "Escurel — Every chat starts from zero. Make your organisation learn."
   : `${rawTitle} | Escurel`;
 const description = entry.data.description || DEFAULT_DESCRIPTION;
 
@@ -94,7 +94,7 @@ const websiteNode = {
   name: "Escurel",
   url: `${SITE_URL}/`,
   description:
-    "Persistent, typed, token-efficient Markdown knowledge base and MCP memory server for AI agents.",
+    "Every chat starts from zero. Plain-Markdown memory you own across Claude, ChatGPT, Codex, and Copilot — agents draft, owners approve.",
   publisher: { "@id": `${SITE_URL}/#organization` },
   inLanguage: "en",
 };
@@ -107,18 +107,18 @@ const softwareNode = {
   operatingSystem: "macOS, Linux, Windows",
   softwareVersion: "latest",
   description:
-    "Plain Markdown knowledge base and <8 KB 10-tool MCP memory server powered by DuckDB 2.0.1 and DuckIR, scaling from solo laptops to governed organisational learning loops.",
+    "Every chat starts from zero. Escurel gives Claude, ChatGPT, Codex, and Copilot one plain-Markdown memory you own — turning daily fixes into approved, compounding team rules.",
   url: `${SITE_URL}/`,
   downloadUrl: "https://github.com/DataZooDE/escurel/releases",
   codeRepository: "https://github.com/DataZooDE/escurel",
   license: "https://github.com/DataZooDE/escurel/blob/main/LICENSE",
   featureList: [
-    "Plain canonical Markdown with typed YAML frontmatter and [[wikilinks]]",
-    "Token-efficient <8 KB 10-tool personal MCP profile",
-    "DuckDB 2.0.1 with DuckIR vector + BM25 hybrid search and $0 offline fallback",
-    "PDF, DOCX, PPTX, XLSX, and Markdown batch ingestion",
-    "Clean OneDrive/Google Drive synced folders and ownerless PeerMirror API sync",
-    "Multi-tenant OIDC RBAC, Loro CRDT co-editing, and autonomy: review draft approval",
+    "Plain canonical Markdown you own across laptops, OneDrive, SharePoint, S3, or Git",
+    "Three interlocked learning loops: Agent, Personal, and Organisational",
+    "Human approval queues with clear diffs before shared rules change",
+    "Cited answers from PDFs, Office decks, and notes without fragile copies",
+    "Live read-only queries against SQL and SAP data in place",
+    "Role-based permissions enforced before any AI retrieves a result",
   ],
   author: { "@id": `${SITE_URL}/#organization` },
   publisher: { "@id": `${SITE_URL}/#organization` },
