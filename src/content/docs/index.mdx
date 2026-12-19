@@ -25,6 +25,7 @@ import GrowthScale from "../../components/GrowthScale.astro";
 import FeatureScrolly from "../../components/FeatureScrolly.astro";
 import ProductUiMocks from "../../components/ProductUiMocks.astro";
 import WorkflowGallery from "../../components/WorkflowGallery.astro";
+import SovereigntyBand from "../../components/SovereigntyBand.astro";
 
 <div class="lp-root not-content">
   <div class="lp-bleed">
@@ -47,37 +48,9 @@ import WorkflowGallery from "../../components/WorkflowGallery.astro";
     <WorkflowGallery />
   </div>
 
-  <section class="lp-band">
-    <div class="lp-band-inner">
-      <div class="lp-band-head">
-        <h2>Built to outlast <em>every AI vendor.</em></h2>
-        <p>AI models and agent frameworks change every quarter. Your institutional knowledge shouldn&rsquo;t be locked inside someone else&rsquo;s proprietary vector store or chat history.</p>
-      </div>
-
-      <div class="lp-cards">
-        <article class="lp-pcard">
-          <h3>Markdown is the source of truth</h3>
-          <p>Every skill and fact is a readable Markdown file you can inspect, version, or move anytime. Search indexes are purely derived and rebuild automatically.</p>
-        </article>
-
-        <article class="lp-pcard">
-          <h3>Skills act as clear data contracts</h3>
-          <p>Each skill declares required fields, allowed values, and links &mdash; catching malformed agent edits before they ever pollute your team&rsquo;s memory.</p>
-        </article>
-
-        <article class="lp-pcard lp-pcard--review">
-          <span class="lp-pcard-badge">Owner approval</span>
-          <h3>Agents propose; people approve</h3>
-          <p>Mark sensitive skills for review so agents stage clear drafts instead of overwriting truth silently. Owners approve diffs and keep full decision history.</p>
-        </article>
-
-        <article class="lp-pcard">
-          <h3>Permissions apply before AI sees a result</h3>
-          <p>Access rules filter knowledge before a single search hit is ranked, so one shared system safely serves multiple teams without copies.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+  <div class="lp-bleed">
+    <SovereigntyBand />
+  </div>
 
   <section class="lp-cta-wrap">
     <div class="lp-band-inner">

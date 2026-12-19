@@ -1502,6 +1502,8 @@ const claudeRecents = [
 
     display: grid;
     grid-template-columns: 212px minmax(0, 1fr);
+    height: 676px;
+    max-height: 676px;
     min-height: 0;
     border-radius: 14px;
     overflow: hidden;
@@ -1519,6 +1521,8 @@ const claudeRecents = [
     border-right: 1px solid var(--da-sb-border);
     display: flex;
     flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
     padding: 0 8px 10px;
     font-size: 12.5px;
     color: var(--da-sb-ink);
@@ -1587,6 +1591,7 @@ const claudeRecents = [
 
   .da-sb-scroll {
     flex: 1;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     gap: 1px;
@@ -1668,9 +1673,12 @@ const claudeRecents = [
     flex-direction: column;
     background: var(--da-bg);
     min-width: 0;
+    min-height: 0;
+    overflow: hidden;
   }
 
   .da-topbar {
+    flex: none;
     height: 44px;
     padding: 0 14px;
     background: var(--da-topbar-bg);
@@ -1729,8 +1737,9 @@ const claudeRecents = [
   /* Conversation Area */
   .da-scroll {
     flex: 1;
+    min-height: 0;
     padding: 14px 20px 8px;
-    overflow: hidden;
+    overflow-y: auto;
   }
 
   .da-thread {
@@ -2184,6 +2193,7 @@ const claudeRecents = [
 
   /* Bottom Composer */
   .da-composer-wrap {
+    flex: none;
     padding: 4px 20px 12px;
   }
 
@@ -2278,6 +2288,10 @@ const claudeRecents = [
      Tab 2: Hyper-Authentic VS Code (Light Modern) + Escurel Workbench
      ========================================================================== */
   .vsc-win {
+    height: 676px;
+    max-height: 676px;
+    display: flex;
+    flex-direction: column;
     border-radius: 14px;
     overflow: hidden;
     background: #ffffff;
@@ -2290,6 +2304,7 @@ const claudeRecents = [
   }
 
   .vsc-titlebar {
+    flex: none;
     height: 36px;
     padding: 0 12px;
     background: #f8f8f8;
@@ -2344,9 +2359,11 @@ const claudeRecents = [
   }
 
   .vsc-body {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
     display: grid;
     grid-template-columns: 46px 190px minmax(0, 1fr) 226px;
-    min-height: 500px;
   }
 
   /* 46px Activity Bar */
@@ -2404,6 +2421,8 @@ const claudeRecents = [
     border-right: 1px solid #e5e5e5;
     display: flex;
     flex-direction: column;
+    min-height: 0;
+    overflow-y: auto;
     font-size: 12px;
     color: #3b3b3b;
   }
@@ -2570,9 +2589,12 @@ const claudeRecents = [
     background: #ffffff;
     opacity: 1;
     min-width: 0;
+    min-height: 0;
+    overflow: hidden;
   }
 
   .vsc-tabs {
+    flex: none;
     height: 36px;
     background: #f3f3f3;
     border-bottom: 1px solid #e5e5e5;
@@ -2657,6 +2679,7 @@ const claudeRecents = [
   }
 
   .vsc-crumbs {
+    flex: none;
     height: 24px;
     padding: 0 14px;
     border-bottom: 1px solid #f0f0f0;
@@ -2681,6 +2704,8 @@ const claudeRecents = [
     flex-direction: column;
     gap: 9px;
     flex: 1;
+    min-height: 0;
+    overflow-y: auto;
   }
 
   .vsc-page[hidden],
@@ -3153,7 +3178,7 @@ const claudeRecents = [
   /* Authentic VS Code Light Modern Syntax-Highlighted Markdown View */
   .vsc-code {
     flex: 1;
-    max-height: 365px;
+    min-height: 0;
     overflow-y: auto;
     padding: 10px 0;
     background: #ffffff;
@@ -3197,6 +3222,9 @@ const claudeRecents = [
 
   /* Bottom VS Code Panel: Execution Protocol & Trace / Changeset Path */
   .vsc-panel {
+    flex: none;
+    height: 146px;
+    overflow: hidden;
     background: #f8f8f8;
     border-top: 1px solid #e5e5e5;
     display: flex;
@@ -3205,6 +3233,7 @@ const claudeRecents = [
   }
 
   .vsc-panel-tabs {
+    flex: none;
     height: 30px;
     padding: 0 12px;
     display: flex;
@@ -3263,6 +3292,9 @@ const claudeRecents = [
   }
 
   .vsc-panel-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
     padding: 9px 12px 10px;
     background: #ffffff;
     display: flex;
@@ -3438,6 +3470,8 @@ const claudeRecents = [
     display: flex;
     flex-direction: column;
     min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
     padding-bottom: 10px;
   }
 
@@ -3655,6 +3689,7 @@ const claudeRecents = [
 
   /* Authentic 24px VS Code Bottom Status Bar */
   .vsc-statusbar {
+    flex: none;
     height: 24px;
     padding: 0 12px;
     background: #004149;
@@ -3679,6 +3714,10 @@ const claudeRecents = [
      Tab 3: Authentic macOS Terminal (escurel ui k9s-style TUI)
      ========================================================================== */
   .term-win {
+    height: 676px;
+    max-height: 676px;
+    display: flex;
+    flex-direction: column;
     border-radius: 14px;
     overflow: hidden;
     background: #0b141a;
@@ -3690,6 +3729,7 @@ const claudeRecents = [
   }
 
   .term-titlebar {
+    flex: none;
     height: 36px;
     padding: 0 12px;
     background: #161b22;
@@ -3725,6 +3765,9 @@ const claudeRecents = [
   }
 
   .term-canvas {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
     padding: 14px 16px 12px;
     display: flex;
     flex-direction: column;
@@ -3732,6 +3775,7 @@ const claudeRecents = [
   }
 
   .term-banner {
+    flex: none;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -3778,15 +3822,18 @@ const claudeRecents = [
   }
 
   .term-grid {
+    flex: 1;
+    min-height: 0;
     display: grid;
     grid-template-columns: 230px minmax(0, 1fr);
     gap: 14px;
-    min-height: 310px;
   }
 
   /* Authentic box-drawing border panels */
   .term-box {
     position: relative;
+    min-height: 0;
+    overflow-y: auto;
     border: 1px solid #2a4752;
     border-radius: 4px;
     padding: 16px 12px 12px;
@@ -3933,6 +3980,7 @@ const claudeRecents = [
   }
 
   .term-cmd {
+    flex: none;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -3951,6 +3999,7 @@ const claudeRecents = [
   }
 
   .term-keys {
+    flex: none;
     display: flex;
     flex-wrap: wrap;
     gap: 6px 12px;
@@ -3981,7 +4030,44 @@ const claudeRecents = [
   @media (max-width: 56rem) {
     .pm-desktop-app {
       grid-template-columns: minmax(0, 1fr);
+      height: auto;
+      max-height: none;
       min-height: auto;
+    }
+
+    .da-scroll {
+      overflow-y: visible;
+    }
+
+    .vsc-win,
+    .term-win {
+      height: auto;
+      max-height: none;
+    }
+
+    .vsc-code {
+      max-height: 365px;
+    }
+
+    .vsc-panel {
+      height: auto;
+      overflow: visible;
+    }
+
+    .vsc-panel-body {
+      overflow-y: visible;
+    }
+
+    .vsc-page {
+      overflow-y: visible;
+    }
+
+    .term-canvas {
+      overflow: visible;
+    }
+
+    .term-box {
+      overflow-y: visible;
     }
 
     .da-sidebar {
@@ -4005,6 +4091,7 @@ const claudeRecents = [
     .vsc-body {
       grid-template-columns: minmax(0, 1fr);
       min-height: auto;
+      overflow: visible;
     }
 
     .vsc-activity {

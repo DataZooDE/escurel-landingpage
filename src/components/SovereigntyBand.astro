@@ -1,0 +1,913 @@
+---
+/**
+ * SovereigntyBand — Executive Strategic Sovereignty Section
+ * Full-bleed dark slate-ink band (#091d2e -> #0d2738) breaking the light-mode
+ * rhythm to frame the strategic sovereignty argument: fast-churn AI runtimes
+ * you rent vs. compounding institutional memory you own forever.
+ */
+
+const invariants = [
+  {
+    index: "01",
+    title: "Plain Markdown you own.",
+    desc: "Stored in your own S3, SharePoint, OneDrive, or Git — search indexes are disposable.",
+    accent: "mint",
+  },
+  {
+    index: "02",
+    title: "Portable skills & evals.",
+    desc: "Typed process rules, traces, and evaluation sets stay intact when frontier models change.",
+    accent: "mint",
+  },
+  {
+    index: "03",
+    title: "Agents propose; people approve.",
+    desc: "Held drafts with full decision history keep human authority in charge.",
+    accent: "amber",
+  },
+  {
+    index: "04",
+    title: "Permissions before AI sees a token.",
+    desc: "Fail-closed access rules filter knowledge before retrieval ever runs.",
+    accent: "mint",
+  },
+] as const;
+
+const harnesses = ["Claude", "ChatGPT", "Codex", "Copilot"] as const;
+---
+
+<section class="sv-band not-content" id="sovereignty" aria-labelledby="sv-heading">
+  <div class="sv-inner">
+    <!-- Left Column: Executive Thesis + 4 Numbered Sovereignty Invariants -->
+    <div class="sv-thesis">
+      <p class="sv-eyebrow">
+        <span class="sv-eyebrow-dot" aria-hidden="true"></span>
+        STRATEGIC SOVEREIGNTY &middot; ZERO VENDOR LOCK-IN
+      </p>
+
+      <h2 id="sv-heading" class="sv-heading">
+        Built to outlast<br /><em>every AI vendor.</em>
+      </h2>
+
+      <p class="sv-lead">
+        Models and chat apps rotate every quarter. If your skills, traces, and operating memory sit inside a vendor&rsquo;s cloud, switching models means starting over &mdash; and giving away your learning curve.
+      </p>
+
+      <ol class="sv-invariants">
+        {invariants.map((item) => (
+          <li class:list={["sv-inv", item.accent === "amber" && "sv-inv--amber"]}>
+            <span class="sv-inv-idx" aria-hidden="true">{item.index}</span>
+            <div class="sv-inv-copy">
+              <strong class="sv-inv-title">{item.title}</strong>
+              <span class="sv-inv-desc">{item.desc}</span>
+            </div>
+            {item.accent === "amber" && (
+              <span class="sv-inv-tag">Human gate</span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <!-- Right Column: Half-Life Strata Diagram (Rent vs. Own) -->
+    <figure class="sv-diagram" aria-label="Architecture diagram comparing fast-churn rented AI runtimes above the Escurel Open Boundary against durable institutional memory owned permanently below.">
+      <!-- Top Stratum Label -->
+      <div class="sv-stratum-caption">
+        <span class="sv-stratum-tag sv-stratum-tag--rent">FAST-CHURN LAYER &middot; YOU RENT THIS</span>
+        <span class="sv-halflife sv-halflife--short" aria-hidden="true">
+          <i class="sv-hl-bar sv-hl-bar--short"></i>
+          short half-life
+        </span>
+      </div>
+
+      <!-- TOP STRATUM: Ephemeral Runtimes -->
+      <div class="sv-stratum sv-stratum--rent">
+        <div class="sv-stratum-head">
+          <span class="sv-mono-label sv-mono-label--muted">EPHEMERAL RUNTIMES</span>
+          <span class="sv-pill sv-pill--rent">6&ndash;12 month turnover</span>
+        </div>
+
+        <div class="sv-harness-row">
+          <div class="sv-harnesses" role="list" aria-label="Swappable AI harnesses">
+            {harnesses.map((name) => (
+              <span class="sv-harness" role="listitem">
+                <i class="sv-harness-dot" aria-hidden="true"></i>
+                {name}
+              </span>
+            ))}
+          </div>
+          <span class="sv-swap-pill">
+            <svg width="13" height="11" viewBox="0 0 13 11" fill="none" aria-hidden="true">
+              <path d="M1 3.3h10.2M8.7 1 11.2 3.3 8.7 5.6M12 7.7H1.8M4.3 5.4 1.8 7.7 4.3 10" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            Swap anytime
+          </span>
+        </div>
+      </div>
+
+      <!-- CENTER SOVEREIGNTY BOUNDARY -->
+      <div class="sv-boundary">
+        <div class="sv-flow-rails" aria-hidden="true">
+          <svg class="sv-flow-svg" viewBox="0 0 160 28" fill="none">
+            <line x1="40" y1="0" x2="40" y2="28" stroke="rgba(143, 227, 216, 0.34)" stroke-width="1.25" stroke-dasharray="3 3" />
+            <path d="M36 16l4 4.5 4-4.5" stroke="#8fe3d8" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" class="sv-pulse-down" />
+            <line x1="120" y1="0" x2="120" y2="28" stroke="rgba(143, 227, 216, 0.34)" stroke-width="1.25" stroke-dasharray="3 3" />
+            <path d="M116 12l4-4.5 4 4.5" stroke="#8fe3d8" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" class="sv-pulse-up" />
+          </svg>
+        </div>
+
+        <div class="sv-gate-track">
+          <span class="sv-gate-line" aria-hidden="true"></span>
+          <div class="sv-gate-pill">
+            <span class="sv-shield-wrap" aria-hidden="true">
+              <svg width="14" height="15" viewBox="0 0 14 15" fill="none">
+                <path d="M7 1.25 12 3.1v4.05c0 3.05-2.06 5.64-5 6.6-2.94-.96-5-3.55-5-6.6V3.1L7 1.25Z" fill="rgba(143, 227, 216, 0.14)" stroke="#8fe3d8" stroke-width="1.25" stroke-linejoin="round" />
+                <circle cx="7" cy="7.2" r="1.9" fill="#f0b46a" />
+              </svg>
+            </span>
+            <span class="sv-gate-text">
+              <strong>Escurel Open Boundary</strong>
+              <span class="sv-gate-sep" aria-hidden="true">&middot;</span>
+              <span class="sv-gate-sub">Permissions &amp; owner approval</span>
+            </span>
+          </div>
+          <span class="sv-gate-line" aria-hidden="true"></span>
+        </div>
+
+        <p class="sv-boundary-note">
+          Models call across the boundary &mdash; they never own what lives below.
+        </p>
+
+        <div class="sv-flow-rails sv-flow-rails--lower" aria-hidden="true">
+          <svg class="sv-flow-svg" viewBox="0 0 160 22" fill="none">
+            <line x1="40" y1="0" x2="40" y2="22" stroke="rgba(143, 227, 216, 0.42)" stroke-width="1.35" />
+            <circle cx="40" cy="20" r="2.2" fill="#8fe3d8" />
+            <line x1="120" y1="0" x2="120" y2="22" stroke="rgba(143, 227, 216, 0.42)" stroke-width="1.35" />
+            <circle cx="120" cy="20" r="2.2" fill="#8fe3d8" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Bottom Stratum Label -->
+      <div class="sv-stratum-caption">
+        <span class="sv-stratum-tag sv-stratum-tag--own">DURABLE ASSET LAYER &middot; YOU OWN THIS FOREVER</span>
+        <span class="sv-halflife sv-halflife--long" aria-hidden="true">
+          <i class="sv-hl-bar sv-hl-bar--long"></i>
+          compounds
+        </span>
+      </div>
+
+      <!-- BOTTOM STRATUM: Durable Institutional Memory -->
+      <div class="sv-stratum sv-stratum--own">
+        <div class="sv-stratum-head sv-stratum-head--own">
+          <span class="sv-mono-label sv-mono-label--mint">COMPOUNDING INSTITUTIONAL MEMORY</span>
+          <span class="sv-pill sv-pill--durability">5&ndash;10+ yr durability</span>
+        </div>
+
+        <div class="sv-assets">
+          <div class="sv-asset">
+            <span class="sv-asset-ico" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                <rect x="2" y="2.2" width="12" height="11.6" rx="2.4" stroke="#8fe3d8" stroke-width="1.3" />
+                <path d="M5 6h6M5 9h4M5 11.4h2.5" stroke="#8fe3d8" stroke-width="1.25" stroke-linecap="round" />
+              </svg>
+            </span>
+            <div class="sv-asset-copy">
+              <strong>Typed Skills</strong>
+              <span>Processes &amp; rules</span>
+            </div>
+          </div>
+
+          <div class="sv-asset">
+            <span class="sv-asset-ico" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                <circle cx="4.2" cy="8" r="2" stroke="#8fe3d8" stroke-width="1.3" />
+                <circle cx="11.8" cy="4.2" r="2" stroke="#8fe3d8" stroke-width="1.3" />
+                <circle cx="11.8" cy="11.8" r="2" stroke="#8fe3d8" stroke-width="1.3" />
+                <path d="M6 7.1 10 5.1M6 8.9l4 2" stroke="#8fe3d8" stroke-width="1.2" stroke-linecap="round" />
+              </svg>
+            </span>
+            <div class="sv-asset-copy">
+              <strong>Linked Instances</strong>
+              <span>Living company state</span>
+            </div>
+          </div>
+
+          <div class="sv-asset">
+            <span class="sv-asset-ico sv-asset-ico--amber" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                <path d="M2.5 11.5 6 8l2.5 2.5L13.5 5" stroke="#f0b46a" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M10.5 5h3v3" stroke="#f0b46a" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M2.5 13.4h11" stroke="rgba(240, 180, 106, 0.45)" stroke-width="1.15" stroke-linecap="round" />
+              </svg>
+            </span>
+            <div class="sv-asset-copy">
+              <strong>Traces &amp; Evals</strong>
+              <span>Self-learning proof</span>
+            </div>
+          </div>
+
+          <div class="sv-asset">
+            <span class="sv-asset-ico" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                <path d="M2 4.3A1.5 1.5 0 0 1 3.5 2.8h3.3l1.4 1.6h4.3A1.5 1.5 0 0 1 14 5.9v5.8a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.7V4.3Z" stroke="#8fe3d8" stroke-width="1.3" stroke-linejoin="round" />
+                <path d="M5.2 8.4h5.6" stroke="#8fe3d8" stroke-width="1.2" stroke-linecap="round" />
+              </svg>
+            </span>
+            <div class="sv-asset-copy">
+              <strong>Your Storage</strong>
+              <span>OneDrive &middot; SharePoint &middot; Git</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtle architectural bedrock hairline strata -->
+        <div class="sv-bedrock-lines" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+
+      <!-- Quiet Footer Strip -->
+      <figcaption class="sv-diagram-foot">
+        <span class="sv-foot-dot" aria-hidden="true"></span>
+        Zero proprietary vector lock-in &middot; Plain Markdown files &middot; Exportable anytime
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .sv-band,
+  .sv-band * {
+    box-sizing: border-box;
+  }
+
+  .sv-band {
+    position: relative;
+    width: 100%;
+    overflow-x: clip;
+    padding: clamp(4.5rem, 7.5vw, 6.25rem) 0;
+    color: #eef5f8;
+    background-color: #091d2e;
+    background-image:
+      radial-gradient(60% 70% at 78% 82%, rgba(27, 138, 134, 0.14) 0%, transparent 65%),
+      radial-gradient(45% 55% at 14% 18%, rgba(143, 227, 216, 0.055) 0%, transparent 60%),
+      radial-gradient(rgba(191, 233, 238, 0.045) 1px, transparent 1px),
+      linear-gradient(180deg, #091d2e 0%, #0d2738 100%);
+    background-size: 100% 100%, 100% 100%, 28px 28px, 100% 100%;
+    border-top: 1px solid rgba(191, 233, 238, 0.14);
+    border-bottom: 1px solid rgba(191, 233, 238, 0.14);
+    font-family: var(--font-body, "Lato", system-ui, sans-serif);
+  }
+
+  .sv-inner {
+    max-width: 1180px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 3.5rem);
+    align-items: center;
+  }
+
+  @media (min-width: 58rem) {
+    .sv-inner {
+      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+      gap: clamp(2.25rem, 5vw, 4.25rem);
+    }
+  }
+
+  /* ==========================================================================
+     Left Column — Executive Thesis + Numbered Invariants
+     ========================================================================== */
+
+  .sv-thesis {
+    min-width: 0;
+  }
+
+  .sv-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 1.05rem;
+    font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #f0b46a;
+  }
+
+  .sv-eyebrow-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #f0b46a;
+    box-shadow: 0 0 0 3px rgba(240, 180, 106, 0.18);
+    flex: 0 0 auto;
+  }
+
+  .sv-heading {
+    margin: 0 0 1.1rem;
+    font-family: var(--font-display, "Arvo", Georgia, serif);
+    font-weight: 700;
+    font-size: clamp(2rem, 3.2vw, 2.85rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    color: #ffffff;
+  }
+
+  .sv-heading em {
+    font-style: normal;
+    color: #8fe3d8;
+  }
+
+  .sv-lead {
+    margin: 0 0 2rem;
+    max-width: 34rem;
+    font-size: 1rem;
+    line-height: 1.62;
+    color: #c5dbe4;
+  }
+
+  .sv-invariants {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid rgba(191, 233, 238, 0.12);
+  }
+
+  .sv-inv {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.85rem;
+    padding: 0.98rem 0.15rem;
+    border-bottom: 1px solid rgba(191, 233, 238, 0.12);
+    transition: border-color 160ms ease;
+  }
+
+  .sv-inv--amber {
+    border-bottom-color: rgba(240, 180, 106, 0.28);
+  }
+
+  .sv-inv-idx {
+    font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.55;
+    letter-spacing: 0.04em;
+    color: #8fe3d8;
+  }
+
+  .sv-inv--amber .sv-inv-idx {
+    color: #f0b46a;
+  }
+
+  .sv-inv-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+
+  .sv-inv-title {
+    font-family: var(--font-body, "Lato", system-ui, sans-serif);
+    font-size: 0.98rem;
+    font-weight: 900;
+    line-height: 1.3;
+    color: #f4f9fb;
+  }
+
+  .sv-inv--amber .sv-inv-title {
+    color: #ffdfb3;
+  }
+
+  .sv-inv-desc {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #a9c4cf;
+  }
+
+  .sv-inv-tag {
+    align-self: center;
+    padding: 0.18rem 0.48rem;
+    border-radius: 999px;
+    border: 1px dashed rgba(240, 180, 106, 0.55);
+    background: rgba(240, 180, 106, 0.08);
+    font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #f0b46a;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 28rem) {
+    .sv-inv {
+      grid-template-columns: 1.85rem minmax(0, 1fr);
+    }
+
+    .sv-inv-tag {
+      grid-column: 2;
+      justify-self: start;
+      margin-top: 0.15rem;
+    }
+  }
+
+  /* ==========================================================================
+     Right Column — Half-Life Strata Diagram
+     ========================================================================== */
+
+  .sv-diagram {
+    position: relative;
+    margin: 0;
+    padding: 22px;
+    border-radius: 20px;
+    border: 1px solid rgba(191, 233, 238, 0.18);
+    background-color: #0c2233;
+    background-image:
+      radial-gradient(85% 58% at 50% 102%, rgba(27, 138, 134, 0.24) 0%, rgba(143, 227, 216, 0.08) 38%, transparent 72%),
+      linear-gradient(rgba(191, 233, 238, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(191, 233, 238, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 24px 24px, 24px 24px;
+    box-shadow:
+      0 28px 60px -28px rgba(0, 0, 0, 0.65),
+      inset 0 1px 0 rgba(191, 233, 238, 0.08);
+    min-width: 0;
+  }
+
+  .sv-stratum-caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem 0.75rem;
+    margin-bottom: 8px;
+    padding-inline: 2px;
+  }
+
+  .sv-stratum-tag {
+    font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .sv-stratum-tag--rent {
+    color: #96b2be;
+  }
+
+  .sv-stratum-tag--own {
+    color: #8fe3d8;
+  }
+
+  .sv-halflife {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+    font-size: 9.5px;
+    letter-spacing: 0.04em;
+    color: #7e9ca9;
+  }
+
+  .sv-halflife--long {
+    color: #bfe9ee;
+  }
+
+  .sv-hl-bar {
+    display: inline-block;
+    height: 3px;
+    border-radius: 999px;
+  }
+
+  .sv-hl-bar--short {
+    width: 18px;
+    background: linear-gradient(90deg, rgba(159, 188, 199, 0.65), rgba(159, 188, 199, 0.14));
+  }
+
+  .sv-hl-bar--long {
+    width: 44px;
+    background: linear-gradient(90deg, rgba(143, 227, 216, 0.35), #8fe3d8 65%, #f0b46a);
+  }
+
+  /* Stratum Shared Head */
+  .sv-stratum-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 0.75rem;
+    margin-bottom: 14px;
+  }
+
+  .sv-stratum-head--own {
+    margin-bottom: 15px;
+  }
+
+  .sv-mono-label {
+    font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+
+  .sv-mono-label--muted {
+    color: #8eaab6;
+  }
+
+  .sv-mono-label--mint {
+    color: #8fe3d8;
+  }
+
+  .sv-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.58rem;
+    border-radius: 999px;
+    font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .sv-pill--rent {
+    color: #9fbcc7;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px dashed rgba(159, 188, 199, 0.34);
+  }
+
+  .sv-pill--durability {
+    color: #f0b46a;
+    background: rgba(240, 180, 106, 0.1);
+    border: 1px dashed rgba(240, 180, 106, 0.62);
+  }
+
+  /* Top Stratum — Fast-Churn (Rent) */
+  .sv-stratum--rent {
+    padding: 16px;
+    border-radius: 14px;
+    border: 1px dashed rgba(191, 233, 238, 0.22);
+    background: rgba(255, 255, 255, 0.035);
+  }
+
+  .sv-harness-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 0.75rem;
+  }
+
+  .sv-harnesses {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .sv-harness {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.34rem 0.66rem;
+    border-radius: 8px;
+    border: 1px dashed rgba(191, 233, 238, 0.26);
+    background: rgba(9, 29, 46, 0.5);
+    font-family: var(--font-body, "Lato", system-ui, sans-serif);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #d6e6ed;
+    white-space: nowrap;
+  }
+
+  .sv-harness-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 999px;
+    background: #6c8e9c;
+  }
+
+  .sv-swap-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.28rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(191, 233, 238, 0.08);
+    border: 1px solid rgba(191, 233, 238, 0.22);
+    font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+    font-size: 10px;
+    font-weight: 500;
+    color: #bfe9ee;
+    white-space: nowrap;
+  }
+
+  /* Center Sovereignty Boundary */
+  .sv-boundary {
+    position: relative;
+    padding: 2px 0 4px;
+    text-align: center;
+  }
+
+  .sv-flow-rails {
+    display: flex;
+    justify-content: center;
+    height: 26px;
+  }
+
+  .sv-flow-rails--lower {
+    height: 20px;
+  }
+
+  .sv-flow-svg {
+    width: 160px;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .sv-pulse-down {
+    animation: svFloatDown 2.8s ease-in-out infinite;
+  }
+
+  .sv-pulse-up {
+    animation: svFloatUp 2.8s ease-in-out infinite;
+  }
+
+  @keyframes svFloatDown {
+    0%, 100% {
+      transform: translateY(-2px);
+      opacity: 0.65;
+    }
+    50% {
+      transform: translateY(2px);
+      opacity: 1;
+    }
+  }
+
+  @keyframes svFloatUp {
+    0%, 100% {
+      transform: translateY(2px);
+      opacity: 0.65;
+    }
+    50% {
+      transform: translateY(-2px);
+      opacity: 1;
+    }
+  }
+
+  .sv-gate-track {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    width: 100%;
+  }
+
+  .sv-gate-line {
+    flex: 1 1 12px;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(143, 227, 216, 0.08), rgba(143, 227, 216, 0.55));
+  }
+
+  .sv-gate-line:last-child {
+    background: linear-gradient(90deg, rgba(143, 227, 216, 0.55), rgba(143, 227, 216, 0.08));
+  }
+
+  .sv-gate-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.52rem;
+    max-width: 100%;
+    padding: 0.48rem 0.9rem;
+    border-radius: 999px;
+    background: #061a24;
+    border: 1.2px solid #8fe3d8;
+    box-shadow:
+      0 0 0 4px rgba(143, 227, 216, 0.075),
+      0 0 22px rgba(143, 227, 216, 0.18);
+  }
+
+  .sv-shield-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+  }
+
+  .sv-gate-text {
+    font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+    font-size: 10.5px;
+    line-height: 1.35;
+    color: #dff7f4;
+    text-align: left;
+  }
+
+  .sv-gate-text strong {
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  .sv-gate-sep {
+    margin-inline: 0.25rem;
+    color: #8fe3d8;
+  }
+
+  .sv-gate-sub {
+    color: #b7e4df;
+  }
+
+  .sv-boundary-note {
+    margin: 7px auto 0;
+    font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+    font-size: 10.5px;
+    line-height: 1.4;
+    color: #8bb8c4;
+  }
+
+  /* Bottom Stratum — Durable Asset Layer (Own Forever) */
+  .sv-stratum--own {
+    position: relative;
+    overflow: hidden;
+    padding: 18px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #004149 0%, #063138 100%);
+    border: 1.5px solid rgba(143, 227, 216, 0.45);
+    box-shadow:
+      0 18px 38px -18px rgba(0, 0, 0, 0.65),
+      0 0 0 1px rgba(143, 227, 216, 0.1),
+      inset 0 1px 0 rgba(191, 233, 238, 0.2);
+  }
+
+  .sv-assets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .sv-asset {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.78rem 0.85rem;
+    border-radius: 10px;
+    background: rgba(6, 26, 36, 0.42);
+    border: 1px solid rgba(143, 227, 216, 0.2);
+  }
+
+  .sv-asset-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: rgba(143, 227, 216, 0.1);
+    border: 1px solid rgba(143, 227, 216, 0.2);
+    flex: 0 0 auto;
+    margin-top: 1px;
+  }
+
+  .sv-asset-ico--amber {
+    background: rgba(240, 180, 106, 0.12);
+    border-color: rgba(240, 180, 106, 0.3);
+  }
+
+  .sv-asset-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .sv-asset-copy strong {
+    font-family: var(--font-body, "Lato", system-ui, sans-serif);
+    font-size: 0.9rem;
+    font-weight: 900;
+    line-height: 1.25;
+    color: #ffffff;
+  }
+
+  .sv-asset-copy span {
+    font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+    font-size: 10px;
+    line-height: 1.38;
+    color: #bfe9ee;
+  }
+
+  .sv-bedrock-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 12px;
+    opacity: 0.55;
+  }
+
+  .sv-bedrock-lines span {
+    display: block;
+    height: 1px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(143, 227, 216, 0.08), rgba(143, 227, 216, 0.48), rgba(143, 227, 216, 0.08));
+  }
+
+  .sv-bedrock-lines span:last-child {
+    width: 72%;
+    margin-inline: auto;
+    background: linear-gradient(90deg, transparent, rgba(240, 180, 106, 0.45), transparent);
+  }
+
+  /* Quiet Diagram Footer */
+  .sv-diagram-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    margin: 14px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid rgba(191, 233, 238, 0.1);
+    font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+    font-size: 10px;
+    line-height: 1.4;
+    letter-spacing: 0.03em;
+    color: #8bb8c4;
+    text-align: center;
+  }
+
+  .sv-foot-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 999px;
+    background: #8fe3d8;
+    flex: 0 0 auto;
+  }
+
+  /* ==========================================================================
+     Mobile Responsiveness (<= 58rem, 390x844 safe)
+     ========================================================================== */
+
+  @media (max-width: 40rem) {
+    .sv-diagram {
+      padding: 16px;
+      border-radius: 16px;
+    }
+
+    .sv-gate-track {
+      gap: 0;
+    }
+
+    .sv-gate-line {
+      display: none;
+    }
+
+    .sv-gate-pill {
+      width: 100%;
+      border-radius: 12px;
+      padding: 0.55rem 0.72rem;
+      justify-content: flex-start;
+    }
+
+    .sv-gate-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .sv-gate-sep {
+      display: none;
+    }
+
+    .sv-stratum--rent {
+      padding: 14px;
+    }
+
+    .sv-stratum--own {
+      padding: 14px;
+    }
+  }
+
+  @media (max-width: 26rem) {
+    .sv-assets {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sv-harness-row {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sv-pulse-down,
+    .sv-pulse-up {
+      animation: none;
+    }
+  }
+</style>

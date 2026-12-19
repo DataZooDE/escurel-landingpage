@@ -407,72 +407,11 @@ html[data-has-hero] footer.sl-flex {
 }
 
 /* ==========================================================================
-   4. Design Principles Strip (.lp-cards)
-   ========================================================================== */
-
-.lp-cards {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.1rem;
-}
-
-.lp-pcard {
-  padding: 1.35rem;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--ghost-border);
-  background: var(--surface-container-lowest);
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
-
-.lp-pcard--review {
-  border: 1.5px dashed var(--warning);
-  background: var(--warning-soft);
-}
-
-.lp-pcard-badge {
-  align-self: flex-start;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 0.16rem 0.5rem;
-  border-radius: 999px;
-  border: 1px dashed var(--warning);
-  color: var(--warning);
-  background: var(--surface-container-lowest);
-}
-
-.lp-pcard h3 {
-  font-family: var(--font-body);
-  font-weight: 900;
-  font-size: 1.06rem;
-  line-height: 1.28;
-  color: var(--on-surface);
-  margin: 0;
-}
-
-.lp-pcard p {
-  margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.56;
-  color: var(--on-surface-variant);
-}
-
-.lp-pcard code {
-  font-family: var(--font-mono);
-  font-size: 0.82em;
-  color: var(--on-surface);
-}
-
-/* ==========================================================================
    6. Bottom CTA Banner (.lp-cta)
    ========================================================================== */
 
 .lp-cta-wrap {
-  padding-block: clamp(1rem, 2vw, 2rem) clamp(3.5rem, 6vw, 5rem);
+  padding-block: clamp(3rem, 5.5vw, 4.75rem) clamp(3.5rem, 6vw, 5rem);
 }
 
 .lp-cta {
@@ -580,12 +519,6 @@ html[data-has-hero] footer.sl-flex {
    Responsive Breakpoints
    ========================================================================== */
 
-@media (max-width: 64rem) {
-  .lp-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 50rem) {
   .lp-panel-kv {
     grid-template-columns: minmax(0, 1fr);
@@ -593,10 +526,6 @@ html[data-has-hero] footer.sl-flex {
 }
 
 @media (max-width: 37.5rem) {
-  .lp-cards {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .lp-cta-actions {
     flex-direction: column;
     align-items: stretch;
