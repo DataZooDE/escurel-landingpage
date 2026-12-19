@@ -1,0 +1,15 @@
+{/* Light-only theme lock: runs inline before paint to avoid FOUC. */}
+<script is:inline>
+	window.StarlightThemeProvider = (() => {
+		try {
+			if (typeof localStorage !== 'undefined') {
+				localStorage.removeItem('starlight-theme');
+			}
+		} catch {}
+		document.documentElement.dataset.theme = 'light';
+		document.documentElement.style.colorScheme = 'light';
+		return {
+			updatePickers() {},
+		};
+	})();
+</script>
