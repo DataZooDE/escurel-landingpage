@@ -3,7 +3,7 @@
  * FeatureScrolly — Full-viewport pinned 4-step scrollytelling stage ("How Escurel Works")
  * matching Nidorel's monumental pinned runway architecture:
  *   01 Beyond prompt-only skills (Standard Skill vs Escurel Skill comparison)
- *   02 Self-driven via the inbox (Animated 740x400 Figure 2 Knowledge Model SVG)
+ *   02 Self-driven via the inbox (Frameless floating 4-card cascade & return loop)
  *   03 Real-time APIs & databases (Animated 3-column in-place connector architecture)
  *   04 Built to self-learn faster (Animated 2x2 double-loop self-learning flywheel)
  *
@@ -243,258 +243,227 @@ const steps: ScrollyStep[] = [
             </div>
           </div>
 
-          <!-- PANEL 1: MASSIVE Animated Pure Figure 2 Knowledge Model (740 x 400) -->
+          <!-- PANEL 1: Frameless Floating 4-Card Inbox Cascade & Return Loop -->
           <div
             class="fs-panel"
             id="fs-panel-1"
             role="region"
-            aria-label="Step 2: Five-node knowledge model with animated event cascade"
+            aria-label="Step 2: Self-driven inbox event cascade with owner approval and follow-on loop"
             data-fs-panel="1"
             aria-hidden="true"
           >
             <div class="fs-visual-node" data-fs-visual="1">
-              <div class="fs-fig2-card">
-                <svg
-                  class="fs-fig2-svg"
-                  viewBox="0 0 740 400"
-                  role="img"
-                  aria-label="Knowledge model: Skill at top declares type and instructions for Inbox events, Agent, Approval gate, and Instance typed fact. Confirmed writes emit follow-on events back to the Inbox."
-                >
-                  <defs>
-                    <marker
-                      id="fs-fig2-arrow-teal"
-                      viewBox="0 0 10 10"
-                      refX="8.5"
-                      refY="5"
-                      markerWidth="6.5"
-                      markerHeight="6.5"
-                      orient="auto-start-reverse"
-                    >
-                      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#004149" />
-                    </marker>
-                    <marker
-                      id="fs-fig2-arrow-mint"
-                      viewBox="0 0 10 10"
-                      refX="8.5"
-                      refY="5"
-                      markerWidth="6.5"
-                      markerHeight="6.5"
-                      orient="auto-start-reverse"
-                    >
-                      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#006a61" />
-                    </marker>
-                    <marker
-                      id="fs-fig2-arrow-amber"
-                      viewBox="0 0 10 10"
-                      refX="8.5"
-                      refY="5"
-                      markerWidth="6.5"
-                      markerHeight="6.5"
-                      orient="auto-start-reverse"
-                    >
-                      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#9a5300" />
-                    </marker>
-                  </defs>
-
-                  <!-- Soft structural reference curves from Skill -->
-                  <path
-                    d="M 318 92 Q 186 108 98 172"
-                    fill="none"
-                    stroke="#8ba8b2"
-                    stroke-width="1.5"
-                    stroke-dasharray="4.5 4.5"
-                  />
-                  <text x="184" y="99" text-anchor="middle" class="fs-svg-note">
-                    event names its skill
-                  </text>
-
-                  <line
-                    x1="342"
-                    y1="126"
-                    x2="270"
-                    y2="202"
-                    stroke="#004149"
-                    stroke-width="1.75"
-                    marker-end="url(#fs-fig2-arrow-teal)"
-                  />
-                  <text x="319" y="166" text-anchor="start" class="fs-svg-note fs-svg-note--teal">
-                    instructions
-                  </text>
-
-                  <path
-                    d="M 422 92 Q 554 108 640 174"
-                    fill="none"
-                    stroke="#8ba8b2"
-                    stroke-width="1.5"
-                    stroke-dasharray="4.5 4.5"
-                  />
-                  <text x="556" y="99" text-anchor="middle" class="fs-svg-note">
-                    declares the type
-                  </text>
-
-                  <!-- Top-right callout: organisational loop -->
-                  <path
-                    d="M 518 32 Q 466 36 424 60"
-                    fill="none"
-                    stroke="#9a5300"
-                    stroke-width="1.65"
-                    stroke-dasharray="4.5 3.5"
-                    marker-end="url(#fs-fig2-arrow-amber)"
-                  />
-                  <text x="528" y="29" class="fs-svg-note fs-svg-note--amber">changed only via</text>
-                  <text x="528" y="45" class="fs-svg-note fs-svg-note--amber">organisational loop</text>
-
-                  <!-- Node 1 (Top): Skill circle with gentle ring halo -->
-                  <circle cx="370" cy="78" r="61" fill="none" stroke="rgba(0, 106, 97, 0.2)" stroke-width="1.5" class="fs-svg-halo" />
-                  <circle cx="370" cy="78" r="54" fill="#004149" stroke="#002b30" stroke-width="1.6" />
-                  <text x="370" y="66" text-anchor="middle" class="fs-svg-skill-title">Skill</text>
-                  <text x="370" y="83" text-anchor="middle" class="fs-svg-skill-sub">type + instructions</text>
-                  <text x="370" y="99" text-anchor="middle" class="fs-svg-skill-sub">autonomy, follow-ups</text>
-
-                  <!-- Node 2: Inbox (immutable events) -->
-                  <rect
-                    x="16"
-                    y="176"
-                    width="146"
-                    height="120"
-                    rx="14"
-                    fill="#edf4ff"
-                    stroke="#1d5962"
-                    stroke-width="1.75"
-                  />
-                  <text x="89" y="198" text-anchor="middle" class="fs-svg-node-title">Inbox</text>
-                  <text x="89" y="212" text-anchor="middle" class="fs-svg-caption">immutable events</text>
-                  <rect x="28" y="220" width="122" height="20" rx="6" fill="#ffffff" stroke="#c3d7df" stroke-width="1.1" />
-                  <text x="89" y="234" text-anchor="middle" class="fs-svg-chip">Event</text>
-                  <rect x="28" y="244" width="122" height="20" rx="6" fill="#ffffff" stroke="#c3d7df" stroke-width="1.1" />
-                  <text x="89" y="258" text-anchor="middle" class="fs-svg-chip">Event</text>
-                  <rect x="28" y="268" width="122" height="20" rx="6" fill="#bfe9ee" stroke="#5da8b2" stroke-width="1.2" />
-                  <text x="89" y="282" text-anchor="middle" class="fs-svg-chip fs-svg-chip--strong">Follow-on event</text>
-
-                  <!-- Flow 1: Inbox -> Agent (base + animated comet) -->
-                  <line x1="164" y1="236" x2="195" y2="236" stroke="#9ec0c5" stroke-width="2" />
-                  <line
-                    x1="164"
-                    y1="236"
-                    x2="195"
-                    y2="236"
-                    stroke="#004149"
-                    stroke-width="2.2"
-                    marker-end="url(#fs-fig2-arrow-teal)"
-                    class="fs-comet fs-comet--1"
-                    pathLength="100"
-                  />
-
-                  <!-- Node 3: Agent pill -->
-                  <rect
-                    x="200"
-                    y="206"
-                    width="120"
-                    height="60"
-                    rx="30"
-                    fill="#ffffff"
-                    stroke="#004149"
-                    stroke-width="2"
-                  />
-                  <text x="260" y="232" text-anchor="middle" class="fs-svg-node-title">Agent</text>
-                  <text x="260" y="249" text-anchor="middle" class="fs-svg-node-sub">applies the skill</text>
-
-                  <!-- Flow 2: Agent -> Approval (76px wide gap + animated amber comet) -->
-                  <line x1="322" y1="236" x2="393" y2="236" stroke="#dfb988" stroke-width="2" />
-                  <line
-                    x1="322"
-                    y1="236"
-                    x2="393"
-                    y2="236"
-                    stroke="#9a5300"
-                    stroke-width="2.3"
-                    marker-end="url(#fs-fig2-arrow-amber)"
-                    class="fs-comet fs-comet--2"
-                    pathLength="100"
-                  />
-                  <text x="359" y="222" text-anchor="middle" class="fs-svg-flow fs-svg-flow--amber">held write</text>
-
-                  <!-- Node 4: Approval pill (amber dashed) -->
-                  <rect
-                    x="398"
-                    y="206"
-                    width="126"
-                    height="60"
-                    rx="30"
-                    fill="#fff6ea"
-                    stroke="#9a5300"
-                    stroke-width="1.9"
-                    stroke-dasharray="6 3.5"
-                  />
-                  <text x="461" y="232" text-anchor="middle" class="fs-svg-node-title fs-svg-node-title--amber">Approval</text>
-                  <text x="461" y="249" text-anchor="middle" class="fs-svg-node-sub fs-svg-node-sub--amber">owner decides</text>
-
-                  <!-- Flow 3: Approval -> Instance (70px wide gap + animated mint comet) -->
-                  <line x1="526" y1="236" x2="591" y2="236" stroke="#9ad1c9" stroke-width="2" />
-                  <line
-                    x1="526"
-                    y1="236"
-                    x2="591"
-                    y2="236"
-                    stroke="#006a61"
-                    stroke-width="2.3"
-                    marker-end="url(#fs-fig2-arrow-mint)"
-                    class="fs-comet fs-comet--3"
-                    pathLength="100"
-                  />
-                  <text x="560" y="222" text-anchor="middle" class="fs-svg-flow fs-svg-flow--teal">confirmed</text>
-
-                  <!-- Node 5: Instance circle -->
-                  <circle
-                    cx="654"
-                    cy="236"
-                    r="58"
-                    fill="#bfe9ee"
-                    stroke="#004149"
-                    stroke-width="2.1"
-                  />
-                  <text x="654" y="224" text-anchor="middle" class="fs-svg-inst-title">Instance</text>
-                  <text x="654" y="241" text-anchor="middle" class="fs-svg-inst-sub">typed fact</text>
-                  <text x="654" y="256" text-anchor="middle" class="fs-svg-inst-sub">state = its thread</text>
-
-                  <!-- Bottom arc 1: Thread binding -->
-                  <path
-                    d="M 612 280 Q 370 338 162 286"
-                    fill="none"
-                    stroke="#6d9ba3"
-                    stroke-width="1.4"
-                    stroke-dasharray="4.5 4.5"
-                  />
-                  <rect x="228" y="299" width="284" height="22" rx="11" fill="#ffffff" stroke="#e4eef2" stroke-width="1" />
-                  <text x="370" y="314" text-anchor="middle" class="fs-svg-arc-label">
-                    thread: all events bound to this instance
-                  </text>
-
-                  <!-- Bottom arc 2: Follow-on event return arrow with live flowing comet -->
-                  <path
-                    d="M 638 292 Q 370 406 102 318 Q 89 313 89 299"
-                    fill="none"
-                    stroke="#a8d8d2"
-                    stroke-width="2.2"
-                  />
-                  <path
-                    d="M 638 292 Q 370 406 102 318 Q 89 313 89 299"
-                    fill="none"
-                    stroke="#006a61"
-                    stroke-width="2.4"
-                    marker-end="url(#fs-fig2-arrow-mint)"
-                    class="fs-comet fs-comet--return"
-                    pathLength="100"
-                  />
-                  <rect x="222" y="344" width="296" height="24" rx="12" fill="#ffffff" stroke="#cde7e4" stroke-width="1.1" />
-                  <text x="370" y="360" text-anchor="middle" class="fs-svg-arc-label fs-svg-arc-label--teal">
-                    confirmed write emits a follow-on event
-                  </text>
-                </svg>
-                <div class="fs-fig2-foot">
-                  <span class="fs-pill-mint">5-node knowledge model</span>
-                  <span class="fs-foot-note">Plain Markdown · full event history</span>
+              <div class="fs-s2">
+                <!-- Top Centered Focal Card: Skill -->
+                <div class="fs-s2-skill">
+                  <div class="fs-s2-skill-main">
+                    <span class="fs-s2-skill-icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path
+                          d="M5 3h7l3 3v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M7 9.5h6M7 12.5h4.2"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                          stroke-linecap="round"
+                        />
+                        <circle cx="13.5" cy="12.5" r="1.1" fill="currentColor" />
+                      </svg>
+                    </span>
+                    <div class="fs-s2-skill-text">
+                      <strong class="fs-s2-skill-title">Skill</strong>
+                      <span class="fs-s2-skill-sub">Type, instructions, approval &amp; follow-ups</span>
+                    </div>
+                  </div>
+                  <span class="fs-s2-skill-pill">Updated via org loop</span>
                 </div>
+
+                <!-- Clean Centered Vertical Connector -->
+                <div class="fs-s2-vconn" aria-hidden="true">
+                  <svg class="fs-s2-vconn-svg" width="20" height="36" viewBox="0 0 20 36" fill="none">
+                    <path d="M10 0v30" stroke="#9fc5c9" stroke-width="2" stroke-linecap="round" />
+                    <path
+                      d="M10 0v30"
+                      stroke="#006a61"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      class="fs-s2-pulse fs-s2-pulse--v"
+                      pathLength="100"
+                    />
+                    <path
+                      d="M5.2 25.5L10 31.5L14.8 25.5"
+                      stroke="#006a61"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  <span class="fs-s2-vconn-pill">guides &amp; types</span>
+                </div>
+
+                <!-- Main 3-Card Horizontal Cascade Row -->
+                <div class="fs-s2-row">
+                  <!-- Card 1: Inbox -->
+                  <div class="fs-s2-card fs-s2-card--inbox">
+                    <span class="fs-s2-eyebrow">01 · INBOX</span>
+                    <strong class="fs-s2-title">Event arrives</strong>
+                    <span class="fs-s2-chip fs-s2-chip--event">
+                      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path
+                          d="M9.2 1.8L3.6 8.9h4.1l-.9 5.3 5.6-7.1H8.3l.9-5.3z"
+                          fill="#006a61"
+                        />
+                      </svg>
+                      Supplier delay
+                    </span>
+                    <span class="fs-s2-note">Immutable log</span>
+                  </div>
+
+                  <!-- Animated Connector 1 -> 2 -->
+                  <div class="fs-s2-hconn" aria-hidden="true">
+                    <svg class="fs-s2-hconn-svg" width="28" height="20" viewBox="0 0 28 20" fill="none">
+                      <path d="M1 10h21" stroke="#a6cbd0" stroke-width="2" stroke-linecap="round" />
+                      <path
+                        d="M1 10h21"
+                        stroke="#006a61"
+                        stroke-width="2.4"
+                        stroke-linecap="round"
+                        class="fs-s2-pulse fs-s2-pulse--1"
+                        pathLength="100"
+                      />
+                      <path
+                        d="M18 5l5.5 5L18 15"
+                        stroke="#006a61"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    <svg class="fs-s2-hconn-mob" width="20" height="28" viewBox="0 0 20 28" fill="none">
+                      <path d="M10 1v21" stroke="#a6cbd0" stroke-width="2" stroke-linecap="round" />
+                      <path
+                        d="M10 1v21"
+                        stroke="#006a61"
+                        stroke-width="2.4"
+                        stroke-linecap="round"
+                        class="fs-s2-pulse fs-s2-pulse--1"
+                        pathLength="100"
+                      />
+                      <path
+                        d="M5 18l5 5.5 5-5.5"
+                        stroke="#006a61"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </div>
+
+                  <!-- Card 2: Agent + Review (Amber Dashed Governance Card) -->
+                  <div class="fs-s2-card fs-s2-card--amber">
+                    <span class="fs-s2-eyebrow fs-s2-eyebrow--amber">02 · AGENT + REVIEW</span>
+                    <strong class="fs-s2-title">Draft held for owner</strong>
+                    <span class="fs-s2-chip fs-s2-chip--approve">
+                      <span aria-hidden="true">✓</span>
+                      Owner approves
+                    </span>
+                    <span class="fs-s2-note fs-s2-note--amber">Zero silent overwrites</span>
+                  </div>
+
+                  <!-- Animated Connector 2 -> 3 -->
+                  <div class="fs-s2-hconn" aria-hidden="true">
+                    <svg class="fs-s2-hconn-svg" width="28" height="20" viewBox="0 0 28 20" fill="none">
+                      <defs>
+                        <linearGradient id="fs-s2-grad-23" x1="1" y1="10" x2="23" y2="10" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#9a5300" />
+                          <stop offset="100%" stop-color="#006a61" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M1 10h21" stroke="#c8d6d4" stroke-width="2" stroke-linecap="round" />
+                      <path
+                        d="M1 10h21"
+                        stroke="url(#fs-s2-grad-23)"
+                        stroke-width="2.4"
+                        stroke-linecap="round"
+                        class="fs-s2-pulse fs-s2-pulse--2"
+                        pathLength="100"
+                      />
+                      <path
+                        d="M18 5l5.5 5L18 15"
+                        stroke="#006a61"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    <svg class="fs-s2-hconn-mob" width="20" height="28" viewBox="0 0 20 28" fill="none">
+                      <defs>
+                        <linearGradient id="fs-s2-grad-23-m" x1="10" y1="1" x2="10" y2="23" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#9a5300" />
+                          <stop offset="100%" stop-color="#006a61" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M10 1v21" stroke="#c8d6d4" stroke-width="2" stroke-linecap="round" />
+                      <path
+                        d="M10 1v21"
+                        stroke="url(#fs-s2-grad-23-m)"
+                        stroke-width="2.4"
+                        stroke-linecap="round"
+                        class="fs-s2-pulse fs-s2-pulse--2"
+                        pathLength="100"
+                      />
+                      <path
+                        d="M5 18l5 5.5 5-5.5"
+                        stroke="#006a61"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </div>
+
+                  <!-- Card 3: Instance -->
+                  <div class="fs-s2-card fs-s2-card--instance">
+                    <span class="fs-s2-eyebrow">03 · INSTANCE</span>
+                    <strong class="fs-s2-title">Linked fact updated</strong>
+                    <span class="fs-s2-chip fs-s2-chip--instance">Order 4500123</span>
+                    <span class="fs-s2-note">Full event thread kept</span>
+                  </div>
+                </div>
+
+                <!-- Single Clean Animated Return Loop -->
+                <div class="fs-s2-return" aria-hidden="true">
+                  <svg class="fs-s2-return-svg" viewBox="0 0 720 48" fill="none">
+                    <path
+                      d="M 620 0 L 620 14 Q 620 26 608 26 L 112 26 Q 100 26 100 14 L 100 5"
+                      stroke="#b5dcd7"
+                      stroke-width="2"
+                    />
+                    <path
+                      d="M 620 0 L 620 14 Q 620 26 608 26 L 112 26 Q 100 26 100 14 L 100 5"
+                      stroke="#006a61"
+                      stroke-width="2.5"
+                      class="fs-comet fs-comet--return fs-s2-return-comet"
+                      pathLength="100"
+                    />
+                    <path
+                      d="M 94 11 L 100 4 L 106 11"
+                      stroke="#006a61"
+                      stroke-width="2.1"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  <span class="fs-s2-return-pill">↻ Confirmed update emits a follow-on event</span>
+                </div>
+
+                <p class="fs-s2-caption">
+                  One input becomes a self-driven cascade — in plain Markdown
+                </p>
               </div>
             </div>
           </div>
@@ -1474,140 +1443,320 @@ const steps: ScrollyStep[] = [
   }
 
   /* =========================================================================
-   * VISUAL 2: MASSIVE Animated Pure Figure 2 Knowledge Model (740 x 400)
+   * VISUAL 2: Frameless Floating 4-Card Inbox Cascade & Return Loop
    * ========================================================================= */
-  .fs-fig2-card {
-    background: #ffffff;
-    border: 1px solid #dce6ec;
-    border-radius: 22px;
-    padding: 20px 22px 16px;
-    box-shadow:
-      0 26px 60px -26px rgba(9, 29, 46, 0.2),
-      0 2px 8px rgba(9, 29, 46, 0.04);
-  }
-
-  .fs-fig2-svg {
+  .fs-s2 {
+    max-width: 720px;
     width: 100%;
-    height: auto;
-    display: block;
-    overflow: visible;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
-  .fs-svg-skill-title {
+  .fs-s2-skill {
+    width: min(100%, 560px);
+    background: linear-gradient(155deg, #00353d 0%, #00464f 56%, #0c5f68 100%);
+    border: 1px solid rgba(143, 227, 216, 0.28);
+    border-radius: 16px;
+    padding: 16px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    box-shadow:
+      0 26px 56px -22px rgba(0, 65, 73, 0.48),
+      0 0 0 1px rgba(143, 227, 216, 0.1);
+  }
+
+  .fs-s2-skill-main {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+  }
+
+  .fs-s2-skill-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    flex: 0 0 38px;
+    display: grid;
+    place-items: center;
+    background: rgba(143, 227, 216, 0.16);
+    border: 1px solid rgba(143, 227, 216, 0.3);
+    color: #a8f0e6;
+  }
+
+  .fs-s2-skill-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .fs-s2-skill-title {
     font-family: "Arvo", Georgia, serif;
     font-size: 17px;
     font-weight: 700;
-    fill: #ffffff;
-  }
-  .fs-svg-skill-sub {
-    font-family: "Lato", system-ui, sans-serif;
-    font-size: 10.5px;
-    fill: #cdeef2;
+    line-height: 1.15;
+    color: #ffffff;
   }
 
-  .fs-svg-node-title {
-    font-family: "Arvo", Georgia, serif;
-    font-size: 15px;
-    font-weight: 700;
-    fill: #091d2e;
-  }
-  .fs-svg-node-title--amber {
-    fill: #844500;
+  .fs-s2-skill-sub {
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: #cce8ec;
   }
 
-  .fs-svg-node-sub {
-    font-family: "Lato", system-ui, sans-serif;
-    font-size: 11px;
-    fill: #465a66;
-  }
-  .fs-svg-node-sub--amber {
-    fill: #8a4b00;
-  }
-
-  .fs-svg-inst-title {
-    font-family: "Arvo", Georgia, serif;
-    font-size: 16.5px;
-    font-weight: 700;
-    fill: #002328;
-  }
-  .fs-svg-inst-sub {
-    font-family: "Lato", system-ui, sans-serif;
-    font-size: 11px;
-    fill: #13454c;
-  }
-
-  .fs-svg-caption {
+  .fs-s2-skill-pill {
+    flex: 0 0 auto;
     font-family: "JetBrains Mono", ui-monospace, monospace;
-    font-size: 9px;
+    font-size: 0.65rem;
+    font-weight: 600;
     letter-spacing: 0.02em;
-    fill: #4b6770;
+    color: #f0b46a;
+    border: 1px dashed #f0b46a;
+    background: rgba(240, 180, 106, 0.08);
+    padding: 0.28rem 0.68rem;
+    border-radius: 999px;
+    white-space: nowrap;
   }
 
-  .fs-svg-chip {
-    font-family: "Lato", system-ui, sans-serif;
-    font-size: 10.5px;
-    font-weight: 600;
-    fill: #324a54;
-  }
-  .fs-svg-chip--strong {
-    fill: #00343b;
-    font-weight: 700;
+  /* Centered Vertical Connector */
+  .fs-s2-vconn {
+    position: relative;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
-  .fs-svg-note {
-    font-family: "Lato", system-ui, sans-serif;
-    font-size: 11.5px;
-    font-weight: 600;
-    fill: #546d78;
-  }
-  .fs-svg-note--teal {
-    fill: #004149;
-    font-weight: 700;
-  }
-  .fs-svg-note--amber {
-    fill: #9a5300;
-    font-weight: 700;
+  .fs-s2-vconn-svg {
+    display: block;
+    height: 36px;
+    width: 20px;
   }
 
-  .fs-svg-flow {
+  .fs-s2-vconn-pill {
+    position: absolute;
+    left: calc(50% + 14px);
+    top: 46%;
+    transform: translateY(-50%);
     font-family: "JetBrains Mono", ui-monospace, monospace;
-    font-size: 9.8px;
-    font-weight: 700;
-  }
-  .fs-svg-flow--amber {
-    fill: #9a5300;
-  }
-  .fs-svg-flow--teal {
-    fill: #006a61;
-  }
-
-  .fs-svg-arc-label {
-    font-family: "Lato", system-ui, sans-serif;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 600;
-    fill: #4d6770;
-  }
-  .fs-svg-arc-label--teal {
-    fill: #005b54;
-    font-weight: 700;
+    color: #005b54;
+    background: #ffffff;
+    border: 1px solid #cce6e4;
+    padding: 0.14rem 0.56rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    box-shadow: 0 6px 14px -8px rgba(0, 65, 73, 0.2);
   }
 
-  .fs-svg-halo {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: fs-halo-pulse 3.2s ease-in-out infinite;
+  /* Main 3-Card Cascade Row */
+  .fs-s2-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr auto 1.1fr auto 1fr;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .fs-s2-card {
+    border-radius: 16px;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .fs-s2-card--inbox {
+    background: #ffffff;
+    border: 1px solid #dce4e8;
+    box-shadow:
+      0 20px 44px -24px rgba(9, 29, 46, 0.18),
+      0 2px 6px rgba(9, 29, 46, 0.04);
+  }
+
+  .fs-s2-card--amber {
+    background: #fffaf2;
+    border: 1.5px dashed #9a5300;
+    box-shadow:
+      0 20px 44px -24px rgba(154, 83, 0, 0.22),
+      0 0 0 4px rgba(255, 200, 120, 0.16);
+    animation: fs-amber-card-glow 3s ease-in-out infinite;
+  }
+
+  .fs-s2-card--instance {
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #8fe3d8;
+    box-shadow:
+      0 20px 44px -24px rgba(0, 106, 97, 0.22),
+      0 2px 6px rgba(9, 29, 46, 0.04);
+  }
+
+  .fs-s2-card--instance::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3.5px;
+    background: linear-gradient(90deg, #006a61 0%, #8fe3d8 100%);
+  }
+
+  .fs-s2-eyebrow {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #006a61;
+    line-height: 1.2;
+  }
+
+  .fs-s2-eyebrow--amber {
+    color: #9a5300;
+  }
+
+  .fs-s2-title {
+    font-family: "Arvo", Georgia, serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.22;
+    color: #091d2e;
+  }
+
+  .fs-s2-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    padding: 0.34rem 0.72rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .fs-s2-chip--event {
+    background: #edf4ff;
+    border: 1px solid #d1e2f5;
+    color: #091d2e;
+  }
+
+  .fs-s2-chip--approve {
+    background: #004149;
+    color: #ffffff;
+    box-shadow: 0 6px 14px -8px rgba(0, 65, 73, 0.5);
+  }
+
+  .fs-s2-chip--instance {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 11.5px;
+    background: #e0f2f2;
+    border: 1px solid #b8e3de;
+    color: #004149;
+  }
+
+  .fs-s2-note {
+    margin-top: auto;
+    font-size: 11.5px;
+    line-height: 1.3;
+    color: #5a6266;
+  }
+
+  .fs-s2-note--amber {
+    color: #7a4708;
+  }
+
+  /* Horizontal Connectors 1->2 & 2->3 */
+  .fs-s2-hconn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+  }
+
+  .fs-s2-hconn-svg {
+    display: block;
+    width: 28px;
+    height: 20px;
+  }
+
+  .fs-s2-hconn-mob {
+    display: none;
+  }
+
+  .fs-s2-pulse {
+    stroke-dasharray: 28 72;
+    animation: fs-dash-move 2.1s linear infinite;
+  }
+
+  .fs-s2-pulse--v {
+    stroke-dasharray: 30 70;
+    animation-duration: 2.2s;
+  }
+
+  .fs-s2-pulse--2 {
+    animation-delay: -0.75s;
+  }
+
+  /* Bottom Return Loop */
+  .fs-s2-return {
+    position: relative;
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .fs-s2-return-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .fs-s2-return-comet {
+    filter: drop-shadow(0 0 3px rgba(0, 106, 97, 0.42));
+  }
+
+  .fs-s2-return-pill {
+    position: absolute;
+    left: 50%;
+    top: 54.2%;
+    transform: translate(-50%, -50%);
+    background: #ffffff;
+    border: 1px solid #bfe9ee;
+    color: #004149;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    padding: 0.28rem 0.85rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    box-shadow: 0 10px 24px -12px rgba(0, 65, 73, 0.25);
+  }
+
+  .fs-s2-caption {
+    margin: 0.75rem 0 0;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    color: #40484d;
+    text-align: center;
   }
 
   .fs-comet {
     stroke-linecap: round;
     stroke-dasharray: 28 72;
     animation: fs-dash-move 2.4s linear infinite;
-  }
-  .fs-comet--2 {
-    animation-delay: -0.7s;
-  }
-  .fs-comet--3 {
-    animation-delay: -1.3s;
   }
   .fs-comet--return {
     stroke-dasharray: 18 82;
@@ -1616,34 +1765,6 @@ const steps: ScrollyStep[] = [
   .fs-comet--amber-slow {
     stroke-dasharray: 18 82;
     animation: fs-dash-move 3.2s linear infinite;
-  }
-
-  .fs-fig2-foot {
-    margin-top: 10px;
-    padding-top: 12px;
-    border-top: 1px solid #e6eff3;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .fs-pill-mint {
-    font-family: "JetBrains Mono", ui-monospace, monospace;
-    font-size: 0.7rem;
-    font-weight: 700;
-    color: #004149;
-    background: #dff3f1;
-    border: 1px solid #b5dfd9;
-    padding: 0.24rem 0.7rem;
-    border-radius: 999px;
-  }
-
-  .fs-foot-note {
-    font-family: "JetBrains Mono", ui-monospace, monospace;
-    font-size: 0.7rem;
-    color: #5d727e;
   }
 
   /* =========================================================================
@@ -2108,18 +2229,6 @@ const steps: ScrollyStep[] = [
     }
   }
 
-  @keyframes fs-halo-pulse {
-    0%,
-    100% {
-      opacity: 0.35;
-      transform: scale(1);
-    }
-    50% {
-      opacity: 0.85;
-      transform: scale(1.06);
-    }
-  }
-
   @keyframes fs-live-ping {
     0%,
     100% {
@@ -2141,6 +2250,37 @@ const steps: ScrollyStep[] = [
 
     .fs-cmp-card {
       padding: 20px 18px;
+    }
+
+    .fs-s2-skill {
+      width: 100%;
+      padding: 14px 16px;
+      gap: 10px;
+    }
+
+    .fs-s2-row {
+      gap: 6px;
+    }
+
+    .fs-s2-card {
+      padding: 15px 12px;
+    }
+
+    .fs-s2-title {
+      font-size: 14.5px;
+    }
+
+    .fs-s2-chip {
+      font-size: 11px;
+      padding: 0.3rem 0.6rem;
+    }
+
+    .fs-s2-hconn {
+      width: 22px;
+    }
+
+    .fs-s2-hconn-svg {
+      width: 22px;
     }
 
     .fs-conn {
@@ -2264,9 +2404,55 @@ const steps: ScrollyStep[] = [
       height: 18px;
     }
 
-    .fs-fig2-card {
-      padding: 12px 10px 12px;
-      border-radius: 16px;
+    .fs-s2-skill {
+      padding: 15px 16px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .fs-s2-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+    }
+
+    .fs-s2-card {
+      padding: 16px 16px;
+    }
+
+    .fs-s2-hconn {
+      width: 100%;
+      height: 28px;
+    }
+
+    .fs-s2-hconn-svg {
+      display: none;
+    }
+
+    .fs-s2-hconn-mob {
+      display: block;
+    }
+
+    .fs-s2-return {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .fs-s2-return-svg {
+      display: none;
+    }
+
+    .fs-s2-return-pill {
+      position: static;
+      transform: none;
+      white-space: normal;
+      text-align: center;
+    }
+
+    .fs-s2-caption {
+      margin-top: 0.65rem;
+      font-size: 11.5px;
     }
 
     .fs-conn {
@@ -2330,7 +2516,8 @@ const steps: ScrollyStep[] = [
     .fs-flow-dash,
     .fs-comet,
     .fs-rail-pulse,
-    .fs-svg-halo,
+    .fs-s2-pulse,
+    .fs-s2-card--amber,
     .fs-cmp-row--amber,
     .fs-fly-card--amber,
     .fs-live-badge i {
@@ -2339,7 +2526,8 @@ const steps: ScrollyStep[] = [
 
     .fs-flow-dash,
     .fs-comet,
-    .fs-rail-pulse {
+    .fs-rail-pulse,
+    .fs-s2-pulse {
       stroke-dasharray: 4 4;
       stroke-dashoffset: 0;
     }

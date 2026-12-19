@@ -2,7 +2,7 @@
 /**
  * High-fidelity interactive HTML/CSS recreations of the real original software
  * inside a Nidorel deep-teal theater container:
- * - Tab 1 (default): Authentic macOS Claude Desktop with live ChatGPT Desktop full-app skin toggle
+ * - Tab 1 (default): Authentic macOS Claude Desktop
  * - Tab 2: Authentic macOS VS Code (Light Modern) + Escurel Workbench (Appendix A2/A3/A4) with Page / Markdown toggle
  * - Tab 3: Authentic macOS dark Terminal running `escurel ui` (k9s-style TUI)
  *
@@ -124,10 +124,9 @@ const claudeRecents = [
   <div class="pm-inner">
     <header class="pm-head">
       <span class="pm-eyebrow">PRODUCT TOUR &middot; REAL INTERFACES</span>
-      <h2 id="pm-heading">Curate where you work. <em>Zero black boxes.</em></h2>
+      <h2 id="pm-heading">Curate where you work.<br /><em>Zero black boxes.</em></h2>
       <p>
-        Every interface connects to the same plain-Markdown memory &mdash; whether you chat in Claude Desktop
-        or ChatGPT Desktop, review agent drafts in VS Code, or browse your workspace in the terminal.
+        Connect Claude Desktop, ChatGPT, Codex, or Copilot &mdash; or review drafts in VS Code and the terminal.
       </p>
     </header>
 
@@ -144,7 +143,7 @@ const claudeRecents = [
             aria-controls="pm-panel-mcp"
             tabindex="0"
           >
-            Claude Desktop &amp; ChatGPT
+            Claude Desktop
           </button>
           <button
             type="button"
@@ -172,7 +171,7 @@ const claudeRecents = [
       </div>
 
       <!-- ================================================================
-           TAB 1 (DEFAULT): Authentic macOS Claude Desktop / ChatGPT Desktop
+           TAB 1 (DEFAULT): Authentic macOS Claude Desktop
            ================================================================ -->
       <div
         role="tabpanel"
@@ -181,35 +180,8 @@ const claudeRecents = [
         class="pm-panel"
         tabindex="0"
       >
-        <div class="pm-subbar">
-          <span class="pm-subbar-note">
-            Same plain-Markdown memory &amp; approval card &mdash; switch desktop app live
-          </span>
-          <div class="pm-skin-toggle" role="group" aria-label="View in desktop app">
-            <span class="pm-skin-label">View in:</span>
-            <button
-              type="button"
-              class="pm-skin-btn is-active"
-              data-client-btn="claude"
-              aria-pressed="true"
-            >
-              <span class="pm-skin-dot pm-skin-dot--claude" aria-hidden="true"></span>
-              <span>Claude Desktop</span>
-            </button>
-            <button
-              type="button"
-              class="pm-skin-btn"
-              data-client-btn="chatgpt"
-              aria-pressed="false"
-            >
-              <span class="pm-skin-dot pm-skin-dot--chatgpt" aria-hidden="true"></span>
-              <span>ChatGPT Desktop</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="pm-desktop-app" data-pm-desktop data-client="claude">
-          <!-- Left Sidebar (Claude #F5F4EE / ChatGPT #F9F9F9) -->
+        <div class="pm-desktop-app" data-pm-desktop>
+          <!-- Left Sidebar (Claude #F5F4EE) -->
           <aside class="da-sidebar" aria-label="Conversation history">
             <div class="da-sb-traffic">
               <div class="mac-lights" aria-hidden="true">
@@ -233,15 +205,6 @@ const claudeRecents = [
                   <line x1="3" y1="8" x2="13" y2="8" />
                 </svg>
               </span>
-              <span>New chat</span>
-            </div>
-
-            <!-- ChatGPT New Chat Action -->
-            <div class="da-new-chatgpt">
-              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M10.5 2.5l3 3-7 7H3.5v-3l7-7z" />
-                <path d="M9.5 3.5l3 3" />
-              </svg>
               <span>New chat</span>
             </div>
 
@@ -270,16 +233,14 @@ const claudeRecents = [
               </span>
             </nav>
 
-            <!-- Recents List (Claude shows single Recents heading; ChatGPT shows Today / Previous 7 Days) -->
+            <!-- Recents List -->
             <div class="da-sb-scroll">
               <div class="da-sb-group-claude">Recents</div>
-              <div class="da-sb-group-gpt">Today</div>
               {claudeRecents.filter((r) => r.group === "today").map((item) => (
                 <div class={`da-recent${item.active ? " is-active" : ""}`}>
                   <span>{item.title}</span>
                 </div>
               ))}
-              <div class="da-sb-group-gpt da-sb-group-gpt--spaced">Previous 7 Days</div>
               {claudeRecents.filter((r) => r.group === "prev").map((item) => (
                 <div class="da-recent">
                   <span>{item.title}</span>
@@ -292,8 +253,7 @@ const claudeRecents = [
               <span class="da-user-av" aria-hidden="true">JR</span>
               <div class="da-user-meta">
                 <span class="da-user-name">Joachim</span>
-                <span class="da-user-plan" data-client-plan-claude>Pro</span>
-                <span class="da-user-plan-gpt" data-client-plan-gpt>Plus</span>
+                <span class="da-user-plan">Pro</span>
               </div>
               <svg class="da-user-chev" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M3 4.5 6 7.5 9 4.5" />
@@ -313,15 +273,7 @@ const claudeRecents = [
                 </div>
                 <span class="da-mobile-app-tag">
                   <span class="da-mobile-app-claude">Claude</span>
-                  <span class="da-mobile-app-gpt">ChatGPT</span>
                 </span>
-              </div>
-
-              <div class="da-topbar-gpt-model">
-                <span>ChatGPT 5.2</span>
-                <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M3 4.5 6 7.5 9 4.5" />
-                </svg>
               </div>
 
               <div class="da-title-pill">
@@ -429,14 +381,8 @@ const claudeRecents = [
                   </details>
                 </div>
 
-                <!-- Turn 1: Assistant Answer (Claude Serif / ChatGPT Sans + OpenAI Knot) -->
+                <!-- Turn 1: Assistant Answer -->
                 <div class="da-assistant-row">
-                  <div class="da-gpt-badge" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 3.2c2.1 0 3.9 1.2 4.7 3 .8-.1 1.7.1 2.5.6 1.8 1 2.6 3.1 2.1 5 .7 1.3.7 2.9 0 4.2-.8 1.8-2.8 2.9-4.7 2.6-.9 1.5-2.6 2.4-4.6 2.2-2.1 0-3.9-1.2-4.7-3-.8.1-1.7-.1-2.5-.6-1.8-1-2.6-3.1-2.1-5-.7-1.3-.7-2.9 0-4.2.8-1.8 2.8-2.9 4.7-2.6.9-1.5 2.6-2.4 4.6-2.2Z" />
-                      <circle cx="12" cy="12" r="2.6" />
-                    </svg>
-                  </div>
                   <div class="da-answer">
                     <p>
                       Two customer orders need attention under your
@@ -570,7 +516,7 @@ const claudeRecents = [
 
                   <div class="da-artifact-body da-artifact-body--done" data-mcp-state="approved" hidden>
                     <div class="da-done-msg da-done-msg--ok">
-                      <strong>&#10003; Approved &amp; saved to plain Markdown &mdash; live in Claude &amp; ChatGPT</strong>
+                      <strong>&#10003; Approved &amp; saved to plain Markdown &mdash; live across every connected AI tool</strong>
                       <span>Nordic Pack now reflects the Kiel ferry re-route across every connected tool.</span>
                     </div>
                     <button type="button" class="da-btn da-btn--reset" data-mcp-reset>Reset</button>
@@ -592,7 +538,6 @@ const claudeRecents = [
               <div class="da-composer">
                 <div class="da-composer-input">
                   <span class="da-ph-claude">Reply to Claude...</span>
-                  <span class="da-ph-gpt">Ask anything</span>
                 </div>
                 <div class="da-composer-bar">
                   <div class="da-composer-l">
@@ -601,28 +546,12 @@ const claudeRecents = [
                       <span class="da-teal-dot" aria-hidden="true"></span>
                       <span>Escurel</span>
                     </span>
-                    <span class="da-c-chip-gpt">
-                      <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <line x1="2.5" y1="5" x2="13.5" y2="5" />
-                        <circle cx="5.5" cy="5" r="1.5" fill="currentColor" stroke="none" />
-                        <line x1="2.5" y1="11" x2="13.5" y2="11" />
-                        <circle cx="10.5" cy="11" r="1.5" fill="currentColor" stroke="none" />
-                      </svg>
-                      <span>Tools</span>
-                    </span>
                   </div>
                   <div class="da-composer-r">
                     <span class="da-model-picker">
                       <span>Claude Sonnet 4.6</span>
                       <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M3 4.5 6 7.5 9 4.5" />
-                      </svg>
-                    </span>
-                    <span class="da-gpt-mic" aria-hidden="true">
-                      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="6" y="2" width="4" height="7" rx="2" />
-                        <path d="M3.5 7.5a4.5 4.5 0 0 0 9 0" />
-                        <line x1="8" y1="12" x2="8" y2="14" />
                       </svg>
                     </span>
                     <span class="da-send-btn" aria-hidden="true">
@@ -681,19 +610,22 @@ const claudeRecents = [
               <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2" y="2.5" width="12" height="11" rx="1.5" />
                 <line x1="5.8" y1="2.5" x2="5.8" y2="13.5" />
+                <rect x="2.6" y="3.1" width="3.2" height="9.8" fill="currentColor" opacity="0.22" stroke="none" />
               </svg>
               <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2" y="2.5" width="12" height="11" rx="1.5" />
                 <line x1="2" y1="9.8" x2="14" y2="9.8" />
+                <rect x="2.6" y="9.8" width="10.8" height="3.1" fill="currentColor" opacity="0.22" stroke="none" />
               </svg>
-              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="vsc-tb-icon--active" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2" y="2.5" width="12" height="11" rx="1.5" />
                 <line x1="10.2" y1="2.5" x2="10.2" y2="13.5" />
+                <rect x="10.2" y="3.1" width="3.2" height="9.8" fill="currentColor" opacity="0.32" stroke="none" />
               </svg>
             </div>
           </header>
 
-          <!-- 3-Part VS Code Body -->
+          <!-- 4-Region VS Code Body -->
           <div class="vsc-body">
             <!-- 46px Activity Bar (#F3F3F3) -->
             <div class="vsc-activity" aria-hidden="true">
@@ -754,7 +686,7 @@ const claudeRecents = [
               </div>
             </div>
 
-            <!-- 215px Primary Side Bar (#F8F8F8) -->
+            <!-- 190px Primary Side Bar (#F8F8F8) -->
             <aside class="vsc-sidebar" aria-label="Escurel workbench explorer">
               <div class="vsc-sb-title">
                 <span>ESCUREL: TEAM-KB</span>
@@ -767,20 +699,20 @@ const claudeRecents = [
                   <span>AWAITING APPROVAL</span>
                   <span class="vsc-tree-badge vsc-tree-badge--amber" data-vsc-count>2</span>
                 </div>
-                <div class="vsc-tree-item is-selected" data-vsc-row>
-                  <span class="vsc-item-dot vsc-item-dot--amber" data-vsc-row-dot aria-hidden="true"></span>
+                <button type="button" class="vsc-tree-btn vsc-tree-item is-selected" data-vsc-open="order-4500123" data-vsc-row="order-4500123">
+                  <span class="vsc-item-dot vsc-item-dot--amber" data-vsc-row-dot="order-4500123" aria-hidden="true"></span>
                   <div class="vsc-item-copy">
                     <span class="vsc-item-name">Order 4500123</span>
                     <span class="vsc-item-sub">Hoffmann &middot; 3m</span>
                   </div>
-                </div>
-                <div class="vsc-tree-item">
-                  <span class="vsc-item-dot vsc-item-dot--muted" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="vsc-tree-btn vsc-tree-item" data-vsc-open="order-4500140" data-vsc-row="order-4500140">
+                  <span class="vsc-item-dot vsc-item-dot--amber" data-vsc-row-dot="order-4500140" aria-hidden="true"></span>
                   <div class="vsc-item-copy">
                     <span class="vsc-item-name">Order 4500140</span>
-                    <span class="vsc-item-sub">Plan ready &middot; 1h</span>
+                    <span class="vsc-item-sub">Stahlbau &middot; 1h</span>
                   </div>
-                </div>
+                </button>
               </div>
 
               <div class="vsc-tree-sec vsc-tree-sec--desk">
@@ -788,18 +720,18 @@ const claudeRecents = [
                   <span class="vsc-chev">&#9662;</span>
                   <span>KNOWLEDGE</span>
                 </div>
-                <div class="vsc-tree-file">
+                <button type="button" class="vsc-tree-btn vsc-tree-file" data-vsc-open="vendor-sla">
                   <span class="vsc-fbadge vsc-fbadge--skill">S</span>
                   <span>vendor-sla.md</span>
-                </div>
-                <div class="vsc-tree-file">
+                </button>
+                <button type="button" class="vsc-tree-btn vsc-tree-file" data-vsc-open="customer-order">
                   <span class="vsc-fbadge vsc-fbadge--skill">S</span>
                   <span>customer-order.md</span>
-                </div>
-                <div class="vsc-tree-file">
+                </button>
+                <button type="button" class="vsc-tree-btn vsc-tree-file" data-vsc-open="nordic-pack">
                   <span class="vsc-fbadge vsc-fbadge--md">M</span>
                   <span>nordic-pack.md</span>
-                </div>
+                </button>
               </div>
 
               <div class="vsc-tree-sec vsc-tree-sec--desk">
@@ -808,14 +740,14 @@ const claudeRecents = [
                   <span>INBOX</span>
                   <span class="vsc-tree-badge">4</span>
                 </div>
-                <div class="vsc-tree-file">
+                <button type="button" class="vsc-tree-btn vsc-tree-file" data-vsc-open="supplier-delay">
                   <span class="vsc-fbadge vsc-fbadge--mail">@</span>
                   <span>supplier-delay-4500123.eml</span>
-                </div>
-                <div class="vsc-tree-file">
+                </button>
+                <button type="button" class="vsc-tree-btn vsc-tree-file" data-vsc-open="kiel-reroute">
                   <span class="vsc-fbadge vsc-fbadge--md">M</span>
                   <span>kiel-reroute-note.md</span>
-                </div>
+                </button>
               </div>
 
               <div class="vsc-tree-sec vsc-tree-sec--desk">
@@ -823,14 +755,14 @@ const claudeRecents = [
                   <span class="vsc-chev">&#9662;</span>
                   <span>AGENT RUNS</span>
                 </div>
-                <div class="vsc-tree-run">
+                <button type="button" class="vsc-tree-btn vsc-tree-run" data-vsc-open="run-supplier-risk">
                   <span class="vsc-run-ok" aria-hidden="true">&#10003;</span>
                   <span>supplier-risk (12s)</span>
-                </div>
-                <div class="vsc-tree-run">
+                </button>
+                <button type="button" class="vsc-tree-btn vsc-tree-run" data-vsc-open="run-delivery-check">
                   <span class="vsc-run-warn" aria-hidden="true">&#9888;</span>
                   <span>delivery-check (failed)</span>
-                </div>
+                </button>
               </div>
             </aside>
 
@@ -839,7 +771,7 @@ const claudeRecents = [
               <!-- Editor Tab Strip -->
               <div class="vsc-tabs">
                 <div class="vsc-tab-list">
-                  <div class="vsc-tab is-active">
+                  <button type="button" class="vsc-tab is-active" data-vsc-tab-primary data-vsc-open="order-4500123">
                     <svg class="pm-mark" viewBox="0 0 32 32" width="13" height="13" aria-hidden="true">
                       <rect x="2" y="2" width="13" height="13" rx="3" fill="#003a42" />
                       <rect x="17" y="2" width="13" height="13" rx="3" fill="#0a5c63" />
@@ -847,12 +779,12 @@ const claudeRecents = [
                       <rect x="17" y="17" width="13" height="13" rx="3" fill="#003a42" />
                       <circle cx="23.5" cy="23.5" r="3" fill="#8fe3d8" />
                     </svg>
-                    <span class="vsc-tab-name">Order 4500123 &mdash; Hoffmann Automotive</span>
+                    <span class="vsc-tab-name" data-vsc-tab-primary-name>Order 4500123 &mdash; Hoffmann Automotive</span>
                     <span class="vsc-tab-x" aria-hidden="true">&times;</span>
-                  </div>
-                  <div class="vsc-tab vsc-tab--inactive">
+                  </button>
+                  <button type="button" class="vsc-tab vsc-tab--inactive" data-vsc-tab-secondary data-vsc-open="vendor-sla">
                     <span class="vsc-tab-name">vendor-sla.md</span>
-                  </div>
+                  </button>
                 </div>
 
                 <div class="vsc-view-switch" role="group" aria-label="Editor view mode">
@@ -876,7 +808,7 @@ const claudeRecents = [
               </div>
 
               <!-- Breadcrumbs -->
-              <div class="vsc-crumbs">
+              <div class="vsc-crumbs" data-vsc-crumbs>
                 <span>team-kb</span>
                 <span class="vsc-crumb-sep">&rsaquo;</span>
                 <span>instances</span>
@@ -886,12 +818,16 @@ const claudeRecents = [
                 <span class="vsc-crumb-cur">4500123.md</span>
               </div>
 
-              <!-- View A: Real Appendix A3/A4 Page View -->
+              <!-- View A: Real Appendix A3/A4 Page View (Order 4500123 default) -->
               <div class="vsc-page" data-vsc-pane="page">
                 <div class="vsc-page-head">
                   <div>
                     <h3>Customer order 4500123 &mdash; Hoffmann Automotive</h3>
-                    <p>Last written by <code>supplier-risk</code> agent &middot; Skill: <code>customer-order</code></p>
+                    <p>
+                      Last run: <button type="button" class="vsc-ilink" data-vsc-open="run-supplier-risk">supplier-risk</button>
+                      &middot; Skill: <button type="button" class="vsc-ilink vsc-ilink--skill" data-vsc-open="customer-order">customer-order</button>
+                      &middot; From: <button type="button" class="vsc-ilink" data-vsc-open="supplier-delay">supplier-delay-4500123.eml</button>
+                    </p>
                   </div>
                   <span class="vsc-status-badge" data-vsc-status-pill>Awaiting approval</span>
                 </div>
@@ -987,9 +923,11 @@ const claudeRecents = [
                   </div>
                 </div>
 
-                <!-- Follow-up Triggers Footer -->
+                <!-- Follow-up Triggers Footer + Linked Vendor -->
                 <div class="vsc-foot">
-                  <span class="vsc-foot-lbl">Follow-ups declared by skill:</span>
+                  <span class="vsc-foot-lbl">Linked:</span>
+                  <button type="button" class="vsc-ilink vsc-ilink--chip" data-vsc-open="nordic-pack">nordic-pack.md</button>
+                  <button type="button" class="vsc-ilink vsc-ilink--chip vsc-ilink--skill" data-vsc-open="vendor-sla">vendor-sla.md</button>
                   <div class="vsc-triggers">
                     <button type="button" class="vsc-trigger" data-vsc-trigger="Reassess risk queued (read-only dry run).">
                       Reassess risk
@@ -1002,35 +940,186 @@ const claudeRecents = [
                 </div>
               </div>
 
+              <!-- Dynamic View Slot for Linked Workbench Docs (populated via openVscDoc) -->
+              <div class="vsc-page vsc-page--dyn" data-vsc-pane="dyn" hidden></div>
+
               <!-- View B: Authentic VS Code Light Modern Markdown Source View -->
               <div class="vsc-code" data-vsc-pane="markdown" hidden>
-                <div class="vsc-code-line"><span class="vsc-ln">1</span><span class="syn-delim">---</span></div>
-                <div class="vsc-code-line"><span class="vsc-ln">2</span><span class="syn-key">id</span><span class="syn-punc">:</span> <span class="syn-str">4500123</span></div>
-                <div class="vsc-code-line"><span class="vsc-ln">3</span><span class="syn-key">skill</span><span class="syn-punc">:</span> <span class="syn-str">customer-order</span></div>
-                <div class="vsc-code-line"><span class="vsc-ln">4</span><span class="syn-key">status</span><span class="syn-punc">:</span> <span class="syn-str">open</span></div>
-                <div class="vsc-code-line"><span class="vsc-ln">5</span><span class="syn-key">customer</span><span class="syn-punc">:</span> <span class="syn-str">"Hoffmann Automotive"</span></div>
-                <div class="vsc-code-line"><span class="vsc-ln">6</span><span class="syn-key">value_eur</span><span class="syn-punc">:</span> <span class="syn-num">184200</span></div>
-                <div class="vsc-code-line"><span class="vsc-ln">7</span><span class="syn-key">eta</span><span class="syn-punc">:</span> <span class="syn-str">2026-10-02</span></div>
-                <div class="vsc-code-line"><span class="vsc-ln">8</span><span class="syn-key">urgent</span><span class="syn-punc">:</span> <span class="syn-kw">true</span></div>
-                <div class="vsc-code-line"><span class="vsc-ln">9</span><span class="syn-key">review</span><span class="syn-punc">:</span> <span class="syn-str" data-vsc-md-review>awaiting_approval</span></div>
-                <div class="vsc-code-line"><span class="vsc-ln">10</span><span class="syn-delim">---</span></div>
-                <div class="vsc-code-line"><span class="vsc-ln">11</span><span>&nbsp;</span></div>
-                <div class="vsc-code-line"><span class="vsc-ln">12</span><span class="syn-h"># Customer order 4500123 &mdash; Hoffmann Automotive</span></div>
-                <div class="vsc-code-line"><span class="vsc-ln">13</span><span>&nbsp;</span></div>
-                <div class="vsc-code-line"><span class="vsc-ln">14</span><span class="syn-txt">Supplier moved ETA by 14 days. Escalation governed by </span><span class="syn-link">[[vendor-sla]]</span><span class="syn-txt"> (v2).</span></div>
-                <div class="vsc-code-line"><span class="vsc-ln">15</span><span>&nbsp;</span></div>
-                <div class="vsc-code-line"><span class="vsc-ln">16</span><span class="syn-h">## Live impact query</span></div>
-                <div class="vsc-code-line"><span class="vsc-ln">17</span><span class="syn-com">&lt;!-- Read-only ERP query executed on view; model never invents numbers --&gt;</span></div>
-                <div class="vsc-code-line"><span class="vsc-ln">18</span><span class="syn-delim">```escurel-query</span></div>
-                <div class="vsc-code-line"><span class="vsc-ln">19</span><span class="syn-key">source</span><span class="syn-punc">:</span> <span class="syn-str">erp.downstream_orders</span></div>
-                <div class="vsc-code-line"><span class="vsc-ln">20</span><span class="syn-key">where</span><span class="syn-punc">:</span> <span class="syn-str">customer_order == "4500123"</span></div>
-                <div class="vsc-code-line"><span class="vsc-ln">21</span><span class="syn-delim">```</span></div>
-                <div class="vsc-code-line"><span class="vsc-ln">22</span><span>&nbsp;</span></div>
-                <div class="vsc-code-line"><span class="vsc-ln">23</span><span class="syn-h">## Linked records</span></div>
-                <div class="vsc-code-line"><span class="vsc-ln">24</span><span class="syn-txt">- </span><span class="syn-link">[[nordic-pack]]</span><span class="syn-txt"> &mdash; Lot #44 carrier notice</span></div>
-                <div class="vsc-code-line"><span class="vsc-ln">25</span><span class="syn-txt">- </span><span class="syn-link">[[decision/q4-logistics-sla]]</span><span class="syn-txt"> &mdash; 24h threshold</span></div>
+                <div data-vsc-md-static>
+                  <div class="vsc-code-line"><span class="vsc-ln">1</span><span class="syn-delim">---</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">2</span><span class="syn-key">id</span><span class="syn-punc">:</span> <span class="syn-str">4500123</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">3</span><span class="syn-key">skill</span><span class="syn-punc">:</span> <span class="syn-str">customer-order</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">4</span><span class="syn-key">status</span><span class="syn-punc">:</span> <span class="syn-str">open</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">5</span><span class="syn-key">customer</span><span class="syn-punc">:</span> <span class="syn-str">"Hoffmann Automotive"</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">6</span><span class="syn-key">value_eur</span><span class="syn-punc">:</span> <span class="syn-num">184200</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">7</span><span class="syn-key">eta</span><span class="syn-punc">:</span> <span class="syn-str">2026-10-02</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">8</span><span class="syn-key">urgent</span><span class="syn-punc">:</span> <span class="syn-kw">true</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">9</span><span class="syn-key">review</span><span class="syn-punc">:</span> <span class="syn-str" data-vsc-md-review>awaiting_approval</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">10</span><span class="syn-delim">---</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">11</span><span>&nbsp;</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">12</span><span class="syn-h"># Customer order 4500123 &mdash; Hoffmann Automotive</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">13</span><span>&nbsp;</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">14</span><span class="syn-txt">Supplier moved ETA by 14 days. Escalation governed by </span><span class="syn-link">[[vendor-sla]]</span><span class="syn-txt"> (v2).</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">15</span><span>&nbsp;</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">16</span><span class="syn-h">## Live impact query</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">17</span><span class="syn-com">&lt;!-- Read-only ERP query executed on view; model never invents numbers --&gt;</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">18</span><span class="syn-delim">```escurel-query</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">19</span><span class="syn-key">source</span><span class="syn-punc">:</span> <span class="syn-str">erp.downstream_orders</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">20</span><span class="syn-key">where</span><span class="syn-punc">:</span> <span class="syn-str">customer_order == "4500123"</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">21</span><span class="syn-delim">```</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">22</span><span>&nbsp;</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">23</span><span class="syn-h">## Linked records</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">24</span><span class="syn-txt">- </span><span class="syn-link">[[nordic-pack]]</span><span class="syn-txt"> &mdash; Lot #44 carrier notice</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">25</span><span class="syn-txt">- </span><span class="syn-link">[[decision/q4-logistics-sla]]</span><span class="syn-txt"> &mdash; 24h threshold</span></div>
+                </div>
+                <div data-vsc-md-dyn hidden></div>
               </div>
+
+              <!-- Bottom VS Code Panel: Execution Protocol & Trace / Changeset Path -->
+              <section class="vsc-panel" aria-label="Execution protocol and changeset trace">
+                <div class="vsc-panel-tabs">
+                  <div class="vsc-ptab-group" role="tablist" aria-label="Workbench bottom panel">
+                    <button
+                      type="button"
+                      role="tab"
+                      class="vsc-ptab is-active"
+                      data-vsc-ptab="trace"
+                      aria-selected="true"
+                    >
+                      EXECUTION PROTOCOL &amp; TRACE
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      class="vsc-ptab"
+                      data-vsc-ptab="changeset"
+                      aria-selected="false"
+                    >
+                      CHANGESET PATH
+                    </button>
+                  </div>
+                  <span class="vsc-trace-meta" data-vsc-trace-meta>Trace 01a0eb &middot; 1.6s &middot; held</span>
+                </div>
+
+                <!-- Panel View A: Execution Protocol & Trace Waterfall -->
+                <div class="vsc-panel-body" data-vsc-ppane="trace">
+                  <div class="vsc-path-strip" aria-label="Execution path">
+                    <button type="button" class="vsc-path-node vsc-path-btn" data-vsc-open="supplier-delay">inbox/supplier-delay-4500123.eml</button>
+                    <span class="vsc-path-arr" aria-hidden="true">&rarr;</span>
+                    <button type="button" class="vsc-path-node vsc-path-node--skill vsc-path-btn" data-vsc-open="run-supplier-risk">skill:supplier-risk</button>
+                    <span class="vsc-path-arr" aria-hidden="true">&rarr;</span>
+                    <button type="button" class="vsc-path-node vsc-path-node--inst vsc-path-btn" data-vsc-open="order-4500123">order-4500123.md</button>
+                  </div>
+
+                  <div class="vsc-wf">
+                    <div class="vsc-wf-row">
+                      <span class="vsc-wf-step">1. Read order-4500123.md</span>
+                      <span class="vsc-wf-stat vsc-wf-stat--ok">&#10003; ok</span>
+                      <span class="vsc-wf-time">12 ms</span>
+                      <span class="vsc-wf-track" aria-hidden="true">
+                        <i class="vsc-wf-bar vsc-wf-bar--ok" style="left: 0%; width: 10%;"></i>
+                      </span>
+                    </div>
+                    <div class="vsc-wf-row">
+                      <span class="vsc-wf-step">2. Query live ERP schedule</span>
+                      <span class="vsc-wf-stat vsc-wf-stat--ok">&#10003; ok</span>
+                      <span class="vsc-wf-time">380 ms</span>
+                      <span class="vsc-wf-track" aria-hidden="true">
+                        <i class="vsc-wf-bar vsc-wf-bar--teal" style="left: 8%; width: 28%;"></i>
+                      </span>
+                    </div>
+                    <div class="vsc-wf-row">
+                      <span class="vsc-wf-step">3. Stage draft (owner approval)</span>
+                      <span class="vsc-wf-stat vsc-wf-stat--held" data-vsc-wf-stat>&#9208; held</span>
+                      <span class="vsc-wf-time">1.2 s</span>
+                      <span class="vsc-wf-track" aria-hidden="true">
+                        <i class="vsc-wf-bar vsc-wf-bar--held" data-vsc-wf-bar style="left: 34%; width: 64%;"></i>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Panel View B: Changeset Path -->
+                <div class="vsc-panel-body vsc-panel-body--cs" data-vsc-ppane="changeset" hidden>
+                  <div class="vsc-cs-flow">
+                    <button type="button" class="vsc-cs-node vsc-cs-node--ev vsc-path-btn" data-vsc-open="supplier-delay">&#9889; supplier-risk (event)</button>
+                    <span class="vsc-path-arr" aria-hidden="true">&rarr;</span>
+                    <button type="button" class="vsc-cs-node vsc-cs-node--held vsc-path-btn" data-vsc-cs-node data-vsc-open="run-supplier-risk">&#9654; changeset 000001 (held &middot; 2 drafts)</button>
+                    <span class="vsc-path-arr" aria-hidden="true">&rarr;</span>
+                    <button type="button" class="vsc-cs-node vsc-path-btn" data-vsc-open="order-4500123">order-4500123.md + supplier-risk-analysis.md</button>
+                    <span class="vsc-path-arr" aria-hidden="true">&rarr;</span>
+                    <button type="button" class="vsc-cs-node vsc-cs-node--follow vsc-path-btn" data-vsc-open="customer-order">follow-up: customer-notice</button>
+                  </div>
+                  <p class="vsc-cs-note">
+                    Typed contract validated before staging &middot; source email hash bound in changeset manifest.
+                  </p>
+                </div>
+              </section>
             </div>
+
+            <!-- 226px Right Secondary Side Bar: Harness Control -->
+            <aside class="vsc-right" aria-label="Harness control panel">
+              <div class="vsc-rh-head">
+                <span class="vsc-rh-title">HARNESS CONTROL</span>
+                <span class="vsc-rh-ready"><i aria-hidden="true"></i>Ready</span>
+              </div>
+
+              <div class="vsc-rh-harnesses" role="group" aria-label="Active execution harness">
+                <button
+                  type="button"
+                  class="vsc-hbtn is-active"
+                  data-vsc-harness="claude"
+                  aria-pressed="true"
+                >
+                  Claude Code
+                </button>
+                <button
+                  type="button"
+                  class="vsc-hbtn"
+                  data-vsc-harness="codex"
+                  aria-pressed="false"
+                >
+                  Codex
+                </button>
+                <button
+                  type="button"
+                  class="vsc-hbtn"
+                  data-vsc-harness="copilot"
+                  aria-pressed="false"
+                >
+                  Copilot
+                </button>
+              </div>
+
+              <div class="vsc-rh-thread" data-vsc-rh-thread>
+                <div class="vsc-rh-msg vsc-rh-msg--user">
+                  <span class="vsc-rh-role">You</span>
+                  <p>&ldquo;Check downstream delay impact on 4500123&rdquo;</p>
+                </div>
+                <div class="vsc-rh-msg vsc-rh-msg--agent">
+                  <span class="vsc-rh-role vsc-rh-role--teal" data-vsc-rh-role>Claude Code</span>
+                  <p data-vsc-rh-reply>&ldquo;4 orders late (&euro;132,400). Staged changeset #000001 for owner approval.&rdquo;</p>
+                </div>
+                <div class="vsc-rh-queued" data-vsc-rh-queued hidden></div>
+              </div>
+
+              <div class="vsc-rh-guards" aria-label="Active guardrails">
+                <span class="vsc-guard vsc-guard--amber" data-vsc-guard-write>Writes: Held for review</span>
+                <span class="vsc-guard">ERP: Read-only</span>
+                <span class="vsc-guard" data-vsc-guard-scope>Scope: order-4500123</span>
+              </div>
+
+              <form class="vsc-rh-form" data-vsc-rh-form>
+                <input
+                  type="text"
+                  class="vsc-rh-input"
+                  data-vsc-rh-input
+                  placeholder="Instruct harness on 4500123..."
+                  aria-label="Instruct harness on order 4500123"
+                />
+                <button type="submit" class="vsc-rh-send" aria-label="Run harness instruction">&#9654;</button>
+              </form>
+            </aside>
           </div>
 
           <!-- Authentic 24px VS Code Bottom Status Bar (#004149) -->
@@ -1207,7 +1296,7 @@ const claudeRecents = [
 
   .pm-head {
     text-align: center;
-    max-width: 48rem;
+    max-width: 56rem;
     margin: 0 auto clamp(2rem, 4vw, 2.75rem);
   }
 
@@ -1229,7 +1318,6 @@ const claudeRecents = [
     line-height: 1.12;
     letter-spacing: -0.015em;
     color: var(--on-surface, #091d2e);
-    text-wrap: balance;
     margin: 0;
   }
 
@@ -1239,6 +1327,7 @@ const claudeRecents = [
   }
 
   .pm-head p {
+    max-width: 46rem;
     margin: 0.9rem auto 0;
     font-family: var(--font-sans, "Lato", system-ui, sans-serif);
     font-size: 1.05rem;
@@ -1339,7 +1428,6 @@ const claudeRecents = [
 
   .pm-tab:focus-visible,
   .pm-panel:focus-visible,
-  .pm-skin-btn:focus-visible,
   .da-btn:focus-visible,
   .da-tool-pill summary:focus-visible,
   .vsc-view-btn:focus-visible,
@@ -1383,81 +1471,7 @@ const claudeRecents = [
   .mac-light--max { background: #28c840; }
 
   /* ==========================================================================
-     Tab 1 Sub-bar (Claude Desktop | ChatGPT Desktop Full-App Toggle)
-     ========================================================================== */
-  .pm-subbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px 14px;
-    margin-bottom: 12px;
-  }
-
-  .pm-subbar-note {
-    font-family: var(--font-sans, "Lato", system-ui, sans-serif);
-    font-size: 0.82rem;
-    color: #d6eef1;
-  }
-
-  .pm-skin-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px;
-    border-radius: 999px;
-    background: rgba(4, 34, 39, 0.58);
-    border: 1px solid rgba(191, 233, 238, 0.28);
-  }
-
-  .pm-skin-label {
-    font-family: var(--font-mono, "JetBrains Mono", monospace);
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: #cce8ec;
-    padding-left: 8px;
-    padding-right: 2px;
-  }
-
-  .pm-skin-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 11px;
-    border: 0;
-    border-radius: 999px;
-    background: transparent;
-    color: #eaf8fa;
-    font-family: var(--font-sans, "Lato", system-ui, sans-serif);
-    font-size: 0.77rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background 140ms ease, color 140ms ease;
-  }
-
-  .pm-skin-btn:hover {
-    background: rgba(255, 255, 255, 0.12);
-  }
-
-  .pm-skin-btn.is-active {
-    background: #ffffff;
-    color: #091d2e;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
-  }
-
-  .pm-skin-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    flex: none;
-  }
-
-  .pm-skin-dot--claude { background: #d97757; }
-  .pm-skin-dot--chatgpt { background: #10a37f; }
-
-  /* ==========================================================================
-     Tab 1: Authentic macOS Claude Desktop (default) + ChatGPT Desktop Skin
+     Tab 1: Authentic macOS Claude Desktop
      ========================================================================== */
   .pm-desktop-app {
     /* Claude Desktop warm parchment design tokens */
@@ -1499,35 +1513,6 @@ const claudeRecents = [
       0 22px 54px -18px rgba(0, 0, 0, 0.55);
     transition: background 180ms ease;
   }
-
-  /* ChatGPT Desktop full-app skin transform */
-  .pm-desktop-app[data-client="chatgpt"] {
-    --da-bg: #ffffff;
-    --da-sb-bg: #f9f9f9;
-    --da-sb-border: #ececec;
-    --da-sb-active: #ebebeb;
-    --da-sb-ink: #0d0d0d;
-    --da-sb-muted: #6e6e6e;
-    --da-topbar-bg: #ffffff;
-    --da-topbar-border: #f0f0f0;
-    --da-ink: #0d0d0d;
-    --da-muted: #5d5d5d;
-    --da-user-bg: #f4f4f4;
-    --da-user-radius: 20px;
-    --da-tool-bg: #ffffff;
-    --da-tool-border: #e5e5e5;
-    --da-tool-radius: 12px;
-    --da-card-border: #e5e5e5;
-    --da-answer-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-sans, "Lato", sans-serif);
-    --da-answer-size: 14px;
-    --da-composer-radius: 26px;
-    --da-composer-border: #e2e2e2;
-    --da-send-bg: #111111;
-    --da-send-radius: 999px;
-    --da-av-bg: #1f2937;
-    --da-av-ink: #ffffff;
-  }
-
   /* Left Sidebar */
   .da-sidebar {
     background: var(--da-sb-bg);
@@ -1559,7 +1544,7 @@ const claudeRecents = [
     cursor: default;
   }
 
-  /* Claude vs ChatGPT new chat button */
+  /* Claude new chat button */
   .da-new-claude {
     display: flex;
     align-items: center;
@@ -1583,30 +1568,11 @@ const claudeRecents = [
     flex: none;
   }
 
-  .da-new-chatgpt {
-    display: none;
-    align-items: center;
-    gap: 8px;
-    padding: 7px 10px;
-    margin: 2px 0 8px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 600;
-    color: #0d0d0d;
-  }
-
-  .pm-desktop-app[data-client="chatgpt"] .da-new-claude { display: none; }
-  .pm-desktop-app[data-client="chatgpt"] .da-new-chatgpt { display: flex; }
-
   .da-sb-nav {
     display: flex;
     flex-direction: column;
     gap: 1px;
     margin-bottom: 12px;
-  }
-
-  .pm-desktop-app[data-client="chatgpt"] .da-sb-nav {
-    display: none;
   }
 
   .da-sb-link {
@@ -1634,21 +1600,6 @@ const claudeRecents = [
     padding: 4px 8px 3px;
   }
 
-  .da-sb-group-gpt {
-    display: none;
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--da-sb-muted);
-    padding: 4px 10px 3px;
-  }
-
-  .da-sb-group-gpt--spaced {
-    margin-top: 10px;
-  }
-
-  .pm-desktop-app[data-client="chatgpt"] .da-sb-group-claude { display: none; }
-  .pm-desktop-app[data-client="chatgpt"] .da-sb-group-gpt { display: block; }
-
   .da-recent {
     padding: 6px 8px;
     border-radius: 7px;
@@ -1658,12 +1609,6 @@ const claudeRecents = [
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-  }
-
-  .pm-desktop-app[data-client="chatgpt"] .da-recent {
-    padding: 6px 10px;
-    border-radius: 8px;
-    color: #212121;
   }
 
   .da-recent.is-active {
@@ -1707,15 +1652,10 @@ const claudeRecents = [
     color: var(--da-sb-ink);
   }
 
-  .da-user-plan,
-  .da-user-plan-gpt {
+  .da-user-plan {
     font-size: 11px;
     color: var(--da-sb-muted);
   }
-
-  .da-user-plan-gpt { display: none; }
-  .pm-desktop-app[data-client="chatgpt"] .da-user-plan { display: none; }
-  .pm-desktop-app[data-client="chatgpt"] .da-user-plan-gpt { display: inline; }
 
   .da-user-chev {
     color: var(--da-sb-muted);
@@ -1753,23 +1693,6 @@ const claudeRecents = [
     color: var(--da-ink);
   }
 
-  .da-mobile-app-gpt { display: none; }
-  .pm-desktop-app[data-client="chatgpt"] .da-mobile-app-claude { display: none; }
-  .pm-desktop-app[data-client="chatgpt"] .da-mobile-app-gpt { display: inline; }
-
-  .da-topbar-gpt-model {
-    display: none;
-    align-items: center;
-    gap: 4px;
-    font-size: 14px;
-    font-weight: 600;
-    color: #0d0d0d;
-  }
-
-  .pm-desktop-app[data-client="chatgpt"] .da-topbar-gpt-model {
-    display: inline-flex;
-  }
-
   .da-title-pill {
     grid-column: 2;
     display: inline-flex;
@@ -1781,12 +1704,6 @@ const claudeRecents = [
     font-weight: 600;
     color: var(--da-ink);
     white-space: nowrap;
-  }
-
-  .pm-desktop-app[data-client="chatgpt"] .da-title-pill {
-    font-weight: 500;
-    color: #5d5d5d;
-    font-size: 12.5px;
   }
 
   .da-topbar-right {
@@ -1830,10 +1747,6 @@ const claudeRecents = [
     gap: 9px;
   }
 
-  .pm-desktop-app[data-client="chatgpt"] .da-user-row {
-    justify-content: flex-end;
-  }
-
   .da-prompt-av {
     width: 24px;
     height: 24px;
@@ -1848,10 +1761,6 @@ const claudeRecents = [
     margin-top: 5px;
   }
 
-  .pm-desktop-app[data-client="chatgpt"] .da-prompt-av {
-    display: none;
-  }
-
   .da-user-bubble {
     background: var(--da-user-bg);
     color: var(--da-ink);
@@ -1862,21 +1771,12 @@ const claudeRecents = [
     max-width: 90%;
   }
 
-  .pm-desktop-app[data-client="chatgpt"] .da-user-bubble {
-    max-width: 78%;
-    padding: 10px 16px;
-  }
-
   /* Authentic Claude MCP Tool-Call Pills (<details>) */
   .da-tool-stack {
     display: flex;
     flex-direction: column;
     gap: 5px;
     padding-left: 33px;
-  }
-
-  .pm-desktop-app[data-client="chatgpt"] .da-tool-stack {
-    padding-left: 34px;
   }
 
   .da-tool-pill {
@@ -1953,11 +1853,6 @@ const claudeRecents = [
     background: #f2f0ea;
   }
 
-  .pm-desktop-app[data-client="chatgpt"] .da-tool-srv {
-    background: #f3f3f3;
-    color: #5d5d5d;
-  }
-
   .da-tool-ok {
     font-size: 11px;
     font-weight: 800;
@@ -2018,27 +1913,6 @@ const claudeRecents = [
     padding-left: 33px;
   }
 
-  .pm-desktop-app[data-client="chatgpt"] .da-assistant-row {
-    padding-left: 0;
-  }
-
-  .da-gpt-badge {
-    display: none;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    border: 1px solid #e5e5e5;
-    background: #ffffff;
-    color: #0d0d0d;
-    place-items: center;
-    flex: none;
-    margin-top: 1px;
-  }
-
-  .pm-desktop-app[data-client="chatgpt"] .da-gpt-badge {
-    display: grid;
-  }
-
   .da-answer {
     flex: 1;
     min-width: 0;
@@ -2087,11 +1961,6 @@ const claudeRecents = [
     font-weight: 600;
     font-size: 11.25px;
     border-bottom: 1px solid var(--da-card-border);
-  }
-
-  .pm-desktop-app[data-client="chatgpt"] .da-table th {
-    background: #f7f7f7;
-    color: #444444;
   }
 
   .da-table td {
@@ -2145,10 +2014,6 @@ const claudeRecents = [
     background: #ffffff;
     overflow: hidden;
     box-shadow: 0 2px 10px rgba(43, 42, 39, 0.045);
-  }
-
-  .pm-desktop-app[data-client="chatgpt"] .da-artifact {
-    margin-left: 34px;
   }
 
   .da-artifact-head {
@@ -2317,7 +2182,7 @@ const claudeRecents = [
   .da-done-msg--muted strong { color: #334155; }
   .da-done-msg--muted span { color: #64748b; font-size: 11.5px; }
 
-  /* Bottom Composer (Claude card / ChatGPT pill) */
+  /* Bottom Composer */
   .da-composer-wrap {
     padding: 4px 20px 12px;
   }
@@ -2335,46 +2200,17 @@ const claudeRecents = [
     gap: 7px;
   }
 
-  .pm-desktop-app[data-client="chatgpt"] .da-composer {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    padding: 7px 8px 7px 14px;
-    gap: 8px;
-  }
-
   .da-composer-input {
     font-size: 13.5px;
     color: #8f8c83;
     flex: 1;
   }
 
-  .da-ph-gpt { display: none; }
-  .pm-desktop-app[data-client="chatgpt"] .da-ph-claude { display: none; }
-  .pm-desktop-app[data-client="chatgpt"] .da-ph-gpt { display: inline; color: #7a7a7a; }
-
   .da-composer-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-  }
-
-  .pm-desktop-app[data-client="chatgpt"] .da-composer-input {
-    order: 2;
-    padding-left: 2px;
-  }
-
-  .pm-desktop-app[data-client="chatgpt"] .da-composer-bar {
-    display: contents;
-  }
-
-  .pm-desktop-app[data-client="chatgpt"] .da-composer-l {
-    order: 1;
-  }
-
-  .pm-desktop-app[data-client="chatgpt"] .da-composer-r {
-    order: 3;
   }
 
   .da-composer-l,
@@ -2394,13 +2230,6 @@ const claudeRecents = [
     font-size: 16px;
     line-height: 1;
     color: #5a574f;
-  }
-
-  .pm-desktop-app[data-client="chatgpt"] .da-c-icon-btn {
-    border: 0;
-    border-radius: 50%;
-    color: #111111;
-    background: transparent;
   }
 
   .da-c-chip-claude {
@@ -2423,20 +2252,6 @@ const claudeRecents = [
     background: #0d9488;
   }
 
-  .da-c-chip-gpt {
-    display: none;
-    align-items: center;
-    gap: 4px;
-    padding: 4px 8px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 500;
-    color: #424242;
-  }
-
-  .pm-desktop-app[data-client="chatgpt"] .da-c-chip-claude { display: none; }
-  .pm-desktop-app[data-client="chatgpt"] .da-c-chip-gpt { display: inline-flex; }
-
   .da-model-picker {
     display: inline-flex;
     align-items: center;
@@ -2446,22 +2261,6 @@ const claudeRecents = [
     color: #6c6960;
     padding: 4px 6px;
     border-radius: 6px;
-  }
-
-  .pm-desktop-app[data-client="chatgpt"] .da-model-picker {
-    display: none;
-  }
-
-  .da-gpt-mic {
-    display: none;
-    width: 28px;
-    height: 28px;
-    place-items: center;
-    color: #444444;
-  }
-
-  .pm-desktop-app[data-client="chatgpt"] .da-gpt-mic {
-    display: grid;
   }
 
   .da-send-btn {
@@ -2540,10 +2339,14 @@ const claudeRecents = [
     color: #616161;
   }
 
+  .vsc-tb-icon--active {
+    color: #004149;
+  }
+
   .vsc-body {
     display: grid;
-    grid-template-columns: 46px 215px minmax(0, 1fr);
-    min-height: 510px;
+    grid-template-columns: 46px 190px minmax(0, 1fr) 226px;
+    min-height: 500px;
   }
 
   /* 46px Activity Bar */
@@ -2595,7 +2398,7 @@ const claudeRecents = [
     line-height: 1;
   }
 
-  /* 215px Primary Side Bar */
+  /* 190px Primary Side Bar */
   .vsc-sidebar {
     background: #f8f8f8;
     border-right: 1px solid #e5e5e5;
@@ -2663,6 +2466,21 @@ const claudeRecents = [
     color: #7c4100;
   }
 
+  .vsc-tree-btn {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    transition: background 110ms ease;
+  }
+
+  .vsc-tree-btn:hover {
+    background: #eceff2;
+  }
+
   .vsc-tree-item {
     display: flex;
     align-items: flex-start;
@@ -2718,6 +2536,14 @@ const claudeRecents = [
     text-overflow: ellipsis;
   }
 
+  .vsc-tree-file.is-selected,
+  .vsc-tree-run.is-selected {
+    background: #e4eef8;
+    box-shadow: inset 2px 0 0 #004149;
+    font-weight: 600;
+    color: #091d2e;
+  }
+
   .vsc-fbadge {
     width: 14px;
     height: 14px;
@@ -2768,10 +2594,19 @@ const claudeRecents = [
     align-items: center;
     gap: 6px;
     padding: 0 11px;
+    border: 0;
     border-right: 1px solid #e5e5e5;
+    background: transparent;
+    font: inherit;
     font-size: 12px;
     color: #555555;
     white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .vsc-tab:hover:not(.is-active) {
+    background: #eaeaea;
+    color: #1f1f1f;
   }
 
   .vsc-tab.is-active {
@@ -2839,12 +2674,12 @@ const claudeRecents = [
 
   /* Appendix A3/A4 Page View */
   .vsc-page {
-    padding: 16px 18px;
+    padding: 12px 15px;
     background: #ffffff;
     opacity: 1;
     display: flex;
     flex-direction: column;
-    gap: 13px;
+    gap: 9px;
     flex: 1;
   }
 
@@ -2852,6 +2687,159 @@ const claudeRecents = [
   .vsc-code[hidden] {
     display: none;
   }
+
+  /* Inline Cross-Link Chips & Path Buttons */
+  .vsc-ilink {
+    border: 0;
+    background: none;
+    padding: 0;
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 11px;
+    font-weight: 600;
+    color: #006a61;
+    text-decoration: underline;
+    text-decoration-color: rgba(0, 106, 97, 0.38);
+    text-underline-offset: 2px;
+    cursor: pointer;
+  }
+
+  .vsc-ilink:hover {
+    color: #004149;
+    text-decoration-color: #004149;
+  }
+
+  .vsc-ilink--skill {
+    color: #004149;
+  }
+
+  .vsc-ilink--chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: #edf4ff;
+    border: 1px solid #cde0f5;
+    text-decoration: none;
+    color: #091d2e;
+    font-size: 10.75px;
+  }
+
+  .vsc-ilink--chip:hover {
+    background: #dfecfd;
+    border-color: #9ec1ea;
+  }
+
+  .vsc-ilink--chip.vsc-ilink--skill {
+    background: #e6f4f3;
+    border-color: #b4dcd8;
+    color: #004149;
+  }
+
+  .vsc-ilink--chip.vsc-ilink--skill:hover {
+    background: #d3ece9;
+    border-color: #7cc1ba;
+  }
+
+  .vsc-ilink--run {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #334155;
+  }
+
+  .vsc-path-btn {
+    cursor: pointer;
+    font: inherit;
+    transition: filter 110ms ease, border-color 110ms ease;
+  }
+
+  .vsc-path-btn:hover {
+    filter: brightness(0.95);
+    border-color: #006a61;
+  }
+
+  /* Dynamic Workbench Doc Elements */
+  .vsc-dyn-raw {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 7px;
+    background: #f8fafc;
+    border: 1px solid #dce3ea;
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 11px;
+    line-height: 1.5;
+    color: #1f2933;
+    white-space: pre-wrap;
+  }
+
+  .vsc-dyn-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .vsc-dyn-list li {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 11.75px;
+    color: #1f2933;
+  }
+
+  .vsc-dyn-list li.is-fail {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #991b1b;
+  }
+
+  .vsc-dyn-list li.is-held {
+    background: #fff8eb;
+    border-color: #f3d299;
+    color: #844500;
+  }
+
+  .vsc-dyn-badge-fail {
+    font-family: var(--font-mono, monospace);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #991b1b;
+    background: #fee2e2;
+    border: 1px solid #fca5a5;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .vsc-dyn-badge-imm {
+    font-family: var(--font-mono, monospace);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #334155;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .vsc-dyn-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 4px;
+  }
+
+  .vsc-wf-bar--fail { background: #dc2626; }
+  .vsc-wf-stat--fail { color: #b91c1c; }
 
   .vsc-page-head {
     display: flex;
@@ -3075,8 +3063,8 @@ const claudeRecents = [
 
   .vsc-erp-table th {
     text-align: left;
-    padding: 7px 12px;
-    font-size: 10.5px;
+    padding: 5px 10px;
+    font-size: 10px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -3086,7 +3074,7 @@ const claudeRecents = [
   }
 
   .vsc-erp-table td {
-    padding: 8px 12px;
+    padding: 5.5px 10px;
     border-bottom: 1px solid #eff2f5;
     color: #1f2933;
   }
@@ -3165,11 +3153,13 @@ const claudeRecents = [
   /* Authentic VS Code Light Modern Syntax-Highlighted Markdown View */
   .vsc-code {
     flex: 1;
-    padding: 12px 0;
+    max-height: 365px;
+    overflow-y: auto;
+    padding: 10px 0;
     background: #ffffff;
     font-family: var(--font-mono, "JetBrains Mono", Menlo, monospace);
-    font-size: 12px;
-    line-height: 1.62;
+    font-size: 11.75px;
+    line-height: 1.56;
     overflow-x: auto;
   }
 
@@ -3204,6 +3194,464 @@ const claudeRecents = [
   .syn-com { color: #008000; font-style: italic; }
   .syn-link { color: #006a61; text-decoration: underline; text-underline-offset: 2px; }
   .syn-txt { color: #1f1f1f; }
+
+  /* Bottom VS Code Panel: Execution Protocol & Trace / Changeset Path */
+  .vsc-panel {
+    background: #f8f8f8;
+    border-top: 1px solid #e5e5e5;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .vsc-panel-tabs {
+    height: 30px;
+    padding: 0 12px;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1px solid #e8e8e8;
+    background: #f8f8f8;
+  }
+
+  .vsc-ptab-group {
+    display: flex;
+    align-items: stretch;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .vsc-ptab {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    font-family: var(--font-sans, "Lato", system-ui, sans-serif);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #6b7280;
+    cursor: pointer;
+    position: relative;
+    white-space: nowrap;
+  }
+
+  .vsc-ptab:hover {
+    color: #1f2933;
+  }
+
+  .vsc-ptab.is-active {
+    color: #004149;
+  }
+
+  .vsc-ptab.is-active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: #004149;
+  }
+
+  .vsc-trace-meta {
+    align-self: center;
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 10.25px;
+    color: #616b73;
+    white-space: nowrap;
+  }
+
+  .vsc-panel-body {
+    padding: 9px 12px 10px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .vsc-panel-body[hidden] {
+    display: none;
+  }
+
+  .vsc-path-strip {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 10px;
+    color: #4b5563;
+  }
+
+  .vsc-path-node {
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    color: #1e293b;
+  }
+
+  .vsc-path-node--skill {
+    background: #e6f4f3;
+    border-color: #b7dedb;
+    color: #004149;
+    font-weight: 600;
+  }
+
+  .vsc-path-node--inst {
+    background: #edf4ff;
+    border-color: #c8dcf5;
+    color: #091d2e;
+    font-weight: 600;
+  }
+
+  .vsc-path-arr {
+    color: #94a3b8;
+    font-size: 11px;
+  }
+
+  .vsc-wf {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .vsc-wf-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) 80px 48px minmax(90px, 1fr);
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 10.5px;
+    line-height: 1.25;
+  }
+
+  .vsc-wf-step {
+    color: #1f2933;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .vsc-wf-stat {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .vsc-wf-stat--ok { color: #006a61; }
+  .vsc-wf-stat--held { color: #9a5300; }
+  .vsc-wf-stat--muted { color: #64748b; }
+
+  .vsc-wf-time {
+    text-align: right;
+    color: #616b73;
+    white-space: nowrap;
+  }
+
+  .vsc-wf-track {
+    position: relative;
+    height: 7px;
+    border-radius: 999px;
+    background: #eef2f6;
+    overflow: hidden;
+  }
+
+  .vsc-wf-bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: 999px;
+  }
+
+  .vsc-wf-bar--ok { background: #16a34a; }
+  .vsc-wf-bar--teal { background: #006a61; }
+  .vsc-wf-bar--held { background: #d9822b; }
+  .vsc-wf-bar--muted { background: #94a3b8; }
+
+  .vsc-panel-body--cs {
+    padding-block: 11px;
+  }
+
+  .vsc-cs-flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 10px;
+  }
+
+  .vsc-cs-node {
+    padding: 3px 7px;
+    border-radius: 5px;
+    background: #f1f5f9;
+    border: 1px solid #d8e2eb;
+    color: #1f2933;
+  }
+
+  .vsc-cs-node--ev {
+    background: #edf4ff;
+    border-color: #c6daf2;
+    color: #091d2e;
+    font-weight: 600;
+  }
+
+  .vsc-cs-node--held {
+    background: #fff6ea;
+    border: 1px dashed #c07a21;
+    color: #844500;
+    font-weight: 700;
+  }
+
+  .vsc-cs-node--ok {
+    background: #e6f6f2;
+    border: 1px solid #8fd2c9;
+    color: #004149;
+    font-weight: 700;
+  }
+
+  .vsc-cs-node--muted {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+    font-weight: 600;
+  }
+
+  .vsc-cs-node--follow {
+    background: #e6f4f3;
+    border-color: #b7dedb;
+    color: #004149;
+    font-weight: 600;
+  }
+
+  .vsc-cs-note {
+    margin: 0;
+    font-size: 11px;
+    color: #5b646b;
+  }
+
+  /* 226px Right Secondary Side Bar: Harness Control */
+  .vsc-right {
+    background: #f8f8f8;
+    border-left: 1px solid #e5e5e5;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding-bottom: 10px;
+  }
+
+  .vsc-rh-head {
+    height: 36px;
+    padding: 0 11px;
+    border-bottom: 1px solid #e5e5e5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .vsc-rh-title {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #3b3b3b;
+  }
+
+  .vsc-rh-ready {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-mono, monospace);
+    font-size: 9.75px;
+    font-weight: 600;
+    color: #047857;
+    background: #dcfce7;
+    border: 1px solid #bbf7d0;
+    padding: 1px 6px;
+    border-radius: 999px;
+  }
+
+  .vsc-rh-ready i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #10b981;
+  }
+
+  .vsc-rh-harnesses {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    padding: 9px 10px 8px;
+    border-bottom: 1px solid #ececec;
+  }
+
+  .vsc-hbtn {
+    border: 1px solid #d7dde3;
+    background: #ffffff;
+    color: #4b5563;
+    border-radius: 5px;
+    padding: 4px 3px;
+    font-size: 9.75px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+
+  .vsc-hbtn:hover {
+    border-color: #9ec7c4;
+    color: #004149;
+  }
+
+  .vsc-hbtn.is-active {
+    background: #004149;
+    border-color: #004149;
+    color: #ffffff;
+  }
+
+  .vsc-rh-thread {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .vsc-rh-msg {
+    border-radius: 7px;
+    padding: 7px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .vsc-rh-msg p {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.42;
+    color: #1f2933;
+  }
+
+  .vsc-rh-msg--user {
+    background: #edf4ff;
+    border: 1px solid #d4e3f5;
+  }
+
+  .vsc-rh-msg--agent {
+    background: #ffffff;
+    border: 1px solid #dde5ec;
+    box-shadow: 0 1px 2px rgba(9, 29, 46, 0.04);
+  }
+
+  .vsc-rh-role {
+    font-family: var(--font-mono, monospace);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #475569;
+  }
+
+  .vsc-rh-role--teal {
+    color: #006a61;
+  }
+
+  .vsc-rh-queued {
+    font-family: var(--font-mono, monospace);
+    font-size: 9.75px;
+    line-height: 1.35;
+    color: #004149;
+    background: #e6f4f3;
+    border: 1px solid #b7dedb;
+    border-radius: 6px;
+    padding: 5px 8px;
+  }
+
+  .vsc-rh-guards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 8px 10px 9px;
+    border-top: 1px solid #ececec;
+  }
+
+  .vsc-guard {
+    font-family: var(--font-mono, monospace);
+    font-size: 9.5px;
+    font-weight: 600;
+    color: #334155;
+    background: #eef2f6;
+    border: 1px solid #dbe2ea;
+    border-radius: 999px;
+    padding: 2px 6px;
+    white-space: nowrap;
+  }
+
+  .vsc-guard--amber {
+    color: #844500;
+    background: #fff4e5;
+    border-color: #ecc48d;
+  }
+
+  .vsc-guard--ok {
+    color: #004149;
+    background: #e0f2f2;
+    border-color: #9ad1c9;
+  }
+
+  .vsc-rh-form {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0 10px;
+    padding: 4px 4px 4px 9px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid #cfd8e0;
+  }
+
+  .vsc-rh-form:focus-within {
+    border-color: #006a61;
+    box-shadow: 0 0 0 2px rgba(0, 106, 97, 0.14);
+  }
+
+  .vsc-rh-input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    padding: 3px 0;
+    font-size: 11px;
+    color: #1f2933;
+    outline: none;
+  }
+
+  .vsc-rh-input::placeholder {
+    color: #7c8792;
+  }
+
+  .vsc-rh-send {
+    width: 24px;
+    height: 24px;
+    border: 0;
+    border-radius: 6px;
+    background: #004149;
+    color: #ffffff;
+    font-size: 10px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex: none;
+    transition: background 120ms ease;
+  }
+
+  .vsc-rh-send:hover {
+    background: #006a61;
+  }
 
   /* Authentic 24px VS Code Bottom Status Bar */
   .vsc-statusbar {
@@ -3550,10 +3998,6 @@ const claudeRecents = [
       display: inline-flex;
     }
 
-    .da-topbar-gpt-model {
-      display: none !important;
-    }
-
     .da-title-pill {
       display: none;
     }
@@ -3577,6 +4021,32 @@ const claudeRecents = [
       padding: 6px 10px;
     }
 
+    .vsc-right {
+      border-left: 0;
+      border-top: 1px solid #e5e5e5;
+    }
+
+    .vsc-panel-tabs {
+      height: auto;
+      min-height: 30px;
+      flex-wrap: wrap;
+      padding: 6px 10px;
+    }
+
+    .vsc-ptab-group {
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+
+    .vsc-wf-row {
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 4px 8px;
+    }
+
+    .vsc-wf-track {
+      grid-column: 1 / -1;
+    }
+
     .vsc-sb-title,
     .vsc-tree-sec--desk {
       display: none;
@@ -3595,6 +4065,10 @@ const claudeRecents = [
     .vsc-tree-head {
       padding: 0 4px 0 0;
       height: auto;
+    }
+
+    .vsc-tree-btn {
+      width: auto;
     }
 
     .vsc-tree-item {
@@ -3685,34 +4159,13 @@ const claudeRecents = [
       min-height: 38px;
     }
 
-    .pm-subbar-note {
-      display: none;
-    }
-
-    .pm-skin-toggle {
-      width: 100%;
-      justify-content: space-between;
-    }
-
-    .pm-skin-label {
-      display: none;
-    }
-
-    .pm-skin-btn {
-      flex: 1;
-      justify-content: center;
-      padding: 6px 8px;
-    }
-
     .da-scroll {
       padding: 14px 12px 10px;
     }
 
     .da-tool-stack,
     .da-assistant-row,
-    .da-artifact,
-    .pm-desktop-app[data-client="chatgpt"] .da-tool-stack,
-    .pm-desktop-app[data-client="chatgpt"] .da-artifact {
+    .da-artifact {
       padding-left: 0;
       margin-left: 0;
     }
@@ -3807,16 +4260,497 @@ const claudeRecents = [
 
   @media (prefers-reduced-motion: reduce) {
     .pm-panel,
+
     .pm-tab,
-    .pm-skin-btn,
+
     .da-btn,
+
     .da-tool-chev,
+
     .vsc-view-btn,
+
     .vsc-btn,
+
     .vsc-trigger,
+
     .term-row {
       animation: none !important;
       transition: none !important;
+    }
+  }
+
+  /* ==========================================================================
+     Dynamic JS-injected VS Code Workbench Views (Astro scoped-CSS :global fix)
+     ========================================================================== */
+  .vsc-crumbs :global(.vsc-crumb-sep) { color: #a1a1a1; }
+  .vsc-crumbs :global(.vsc-crumb-cur) { color: #1f1f1f; font-weight: 500; }
+
+  .vsc-code :global(.vsc-code-line) {
+    display: flex;
+    align-items: baseline;
+    padding: 0 14px 0 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .vsc-code :global(.vsc-code-line:hover) { background: #f5f9fc; }
+  .vsc-code :global(.vsc-ln) {
+    width: 42px;
+    padding-right: 12px;
+    text-align: right;
+    color: #8f9aa3;
+    user-select: none;
+    flex: none;
+  }
+  .vsc-code :global(.syn-delim) { color: #718096; }
+  .vsc-code :global(.syn-key) { color: #0451a5; font-weight: 600; }
+  .vsc-code :global(.syn-punc) { color: #3b3b3b; }
+  .vsc-code :global(.syn-str) { color: #a31515; }
+  .vsc-code :global(.syn-num) { color: #098658; }
+  .vsc-code :global(.syn-kw) { color: #0000ff; font-weight: 600; }
+  .vsc-code :global(.syn-h) { color: #004149; font-weight: 700; }
+  .vsc-code :global(.syn-com) { color: #008000; font-style: italic; }
+  .vsc-code :global(.syn-link) { color: #006a61; text-decoration: underline; text-underline-offset: 2px; }
+  .vsc-code :global(.syn-txt) { color: #1f1f1f; }
+
+  .vsc-page--dyn :global(.vsc-page-head) {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+  .vsc-page--dyn :global(.vsc-page-head h3) {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-sans, sans-serif);
+    font-size: 16.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #0f172a;
+  }
+  .vsc-page--dyn :global(.vsc-page-head p) {
+    margin: 3px 0 0;
+    font-size: 12px;
+    color: #5b646b;
+  }
+  .vsc-page--dyn :global(.vsc-page-head code),
+  .vsc-page--dyn :global(code) {
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 0.9em;
+    background: #f1f5f9;
+    color: #004149;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  .vsc-page--dyn :global(.vsc-status-badge) {
+    font-size: 10.75px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #fff6ea;
+    color: #9a5300;
+    border: 1px dashed #d6a256;
+    white-space: nowrap;
+  }
+  .vsc-page--dyn :global(.vsc-status-badge.is-approved) {
+    background: #edf9f2;
+    color: #166534;
+    border: 1px solid #9dd4b5;
+  }
+  .vsc-page--dyn :global(.vsc-status-badge.is-discarded) {
+    background: #f1f4f7;
+    color: #4b5563;
+    border: 1px solid #cbd5e1;
+  }
+  .vsc-page--dyn :global(.vsc-dyn-badge-fail) {
+    font-family: var(--font-mono, monospace);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #991b1b;
+    background: #fee2e2;
+    border: 1px solid #fca5a5;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .vsc-page--dyn :global(.vsc-dyn-badge-imm) {
+    font-family: var(--font-mono, monospace);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #334155;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Banners & Buttons inside dynamic docs */
+  .vsc-page--dyn :global(.vsc-banner) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    padding: 9px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+  }
+  .vsc-page--dyn :global(.vsc-banner--pending) {
+    background: #fff8eb;
+    border: 1px solid #ebd3a3;
+    border-left: 3px solid #b76e00;
+  }
+  .vsc-page--dyn :global(.vsc-banner--approved) {
+    background: #edf9f2;
+    border: 1px solid #b3dec5;
+    border-left: 3px solid #16794c;
+  }
+  .vsc-page--dyn :global(.vsc-banner--discarded) {
+    background: #f3f5f8;
+    border: 1px solid #d4dbe3;
+    border-left: 3px solid #64748b;
+  }
+  .vsc-page--dyn :global(.vsc-banner-copy) {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .vsc-page--dyn :global(.vsc-banner--pending strong) { color: #7c4100; }
+  .vsc-page--dyn :global(.vsc-banner--approved strong) { color: #166534; }
+  .vsc-page--dyn :global(.vsc-banner--discarded strong) { color: #334155; }
+  .vsc-page--dyn :global(.vsc-banner-copy span) { color: #4b5563; font-size: 11.5px; }
+  .vsc-page--dyn :global(.vsc-banner-actions) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .vsc-page--dyn :global(.vsc-btn) {
+    border-radius: 5px;
+    padding: 5.5px 11px;
+    font-size: 11.75px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 120ms ease, background 120ms ease;
+  }
+  .vsc-page--dyn :global(.vsc-btn--primary) {
+    border: 1px solid #004149;
+    background: #004149;
+    color: #ffffff;
+  }
+  .vsc-page--dyn :global(.vsc-btn--primary:hover) { filter: brightness(1.1); }
+  .vsc-page--dyn :global(.vsc-btn--ghost) {
+    border: 1px solid #d1d5db;
+    background: #ffffff;
+    color: #374151;
+  }
+  .vsc-page--dyn :global(.vsc-btn--ghost:hover) { background: #f3f4f6; }
+  .vsc-page--dyn :global(.vsc-btn--reset) {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f2936;
+  }
+
+  /* 5-Field Typed Metadata Bar */
+  .vsc-page--dyn :global(.vsc-fields) {
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 7px;
+    background: #fafbfc;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px 12px;
+  }
+  .vsc-page--dyn :global(.vsc-fields dt) {
+    font-size: 10.25px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #6b7280;
+    margin-bottom: 3px;
+  }
+  .vsc-page--dyn :global(.vsc-fields dd) {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: #111827;
+  }
+  .vsc-page--dyn :global(.vsc-f-pill) {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #e6f2f2;
+    color: #004149;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .vsc-page--dyn :global(.vsc-f-urgent) {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #fee2e2;
+    color: #991b1b;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  /* Live ERP Impact Card inside dynamic Order 4500140 */
+  .vsc-page--dyn :global(.vsc-erp) {
+    border: 1px solid #dce3ea;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .vsc-page--dyn :global(.vsc-erp-head) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding: 8px 11px;
+    background: #f4f7fa;
+    border-bottom: 1px solid #dce3ea;
+    font-size: 12px;
+    font-weight: 700;
+    color: #004149;
+  }
+  .vsc-page--dyn :global(.vsc-erp-note) {
+    font-family: var(--font-mono, monospace);
+    font-size: 10px;
+    font-weight: 500;
+    color: #52606d;
+  }
+  .vsc-page--dyn :global(.vsc-erp-table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .vsc-page--dyn :global(.vsc-erp-table th) {
+    text-align: left;
+    padding: 5px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #5b646b;
+    background: #fafbfd;
+    border-bottom: 1px solid #e5eaef;
+  }
+  .vsc-page--dyn :global(.vsc-erp-table td) {
+    padding: 5.5px 10px;
+    border-bottom: 1px solid #eff2f5;
+    color: #1f2933;
+  }
+  .vsc-page--dyn :global(.vsc-erp-table tbody tr:last-child td) { border-bottom: 0; }
+  .vsc-page--dyn :global(.vsc-erp-table .is-num) { text-align: right; }
+  .vsc-page--dyn :global(.vsc-erp-id) { font-family: var(--font-mono, monospace); font-weight: 600; color: #004149; white-space: nowrap; }
+  .vsc-page--dyn :global(.vsc-erp-delay) { color: #9a5300; font-weight: 600; white-space: nowrap; }
+  .vsc-page--dyn :global(.vsc-erp-amt) { font-family: var(--font-mono, monospace); font-weight: 600; white-space: nowrap; }
+
+  /* Skill Contract Lists & Raw Notes */
+  .vsc-page--dyn :global(.vsc-dyn-list) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .vsc-page--dyn :global(.vsc-dyn-list li) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 11px;
+    border-radius: 7px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 12px;
+    color: #1f2933;
+  }
+  .vsc-page--dyn :global(.vsc-dyn-raw) {
+    margin: 0;
+    padding: 11px 13px;
+    border-radius: 8px;
+    background: #f7f9ff;
+    border: 1px solid #d7e2f0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #1f2933;
+  }
+
+  /* Crisp Inbox Email / Captured Note Card */
+  .vsc-page--dyn :global(.vsc-email-card) {
+    border: 1px solid #d5e1ef;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #f7f9ff;
+  }
+  .vsc-page--dyn :global(.vsc-email-head) {
+    margin: 0;
+    padding: 9px 13px;
+    background: #eef4fb;
+    border-bottom: 1px solid #d5e1ef;
+    display: grid;
+    grid-template-columns: 62px minmax(0, 1fr);
+    gap: 4px 10px;
+    font-size: 11.75px;
+  }
+  .vsc-page--dyn :global(.vsc-email-head dt) {
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #5b6e82;
+    align-self: baseline;
+  }
+  .vsc-page--dyn :global(.vsc-email-head dd) {
+    margin: 0;
+    color: #0f172a;
+    overflow-wrap: anywhere;
+  }
+  .vsc-page--dyn :global(.vsc-email-body) {
+    margin: 0;
+    padding: 12px 13px;
+    font-size: 12.25px;
+    line-height: 1.55;
+    color: #1f2933;
+  }
+
+  /* Crisp Run Protocol Timing Waterfall (matches bottom Trace Panel!) */
+  .vsc-page--dyn :global(.vsc-proto-wf) {
+    border: 1px solid #dce3ea;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .vsc-page--dyn :global(.vsc-proto-row) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) 78px 52px minmax(100px, 1fr);
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-bottom: 1px solid #eff2f5;
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 11px;
+    color: #1f2933;
+  }
+  .vsc-page--dyn :global(.vsc-proto-row:last-child) { border-bottom: 0; }
+  .vsc-page--dyn :global(.vsc-proto-row.is-held) { background: #fffaf2; }
+  .vsc-page--dyn :global(.vsc-proto-row.is-fail) { background: #fef2f2; }
+  .vsc-page--dyn :global(.vsc-proto-step) {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .vsc-page--dyn :global(.vsc-wf-stat) { font-weight: 700; white-space: nowrap; }
+  .vsc-page--dyn :global(.vsc-wf-stat--ok) { color: #006a61; }
+  .vsc-page--dyn :global(.vsc-wf-stat--held) { color: #9a5300; }
+  .vsc-page--dyn :global(.vsc-wf-stat--fail) { color: #b91c1c; }
+  .vsc-page--dyn :global(.vsc-wf-stat--muted) { color: #64748b; }
+  .vsc-page--dyn :global(.vsc-wf-time) { text-align: right; color: #616b73; white-space: nowrap; }
+  .vsc-page--dyn :global(.vsc-wf-track) {
+    position: relative;
+    height: 8px;
+    border-radius: 999px;
+    background: #eef2f6;
+    overflow: hidden;
+  }
+  .vsc-page--dyn :global(.vsc-wf-bar) {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: 999px;
+  }
+  .vsc-page--dyn :global(.vsc-wf-bar--ok) { background: #16a34a; }
+  .vsc-page--dyn :global(.vsc-wf-bar--teal) { background: #006a61; }
+  .vsc-page--dyn :global(.vsc-wf-bar--held) { background: #d9822b; }
+  .vsc-page--dyn :global(.vsc-wf-bar--fail) { background: #dc2626; }
+
+  /* Inline Cross-Link Buttons & Linked Footer Chips */
+  .vsc-page--dyn :global(.vsc-dyn-links) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 6px;
+  }
+  .vsc-page--dyn :global(.vsc-foot-lbl) {
+    font-size: 11.5px;
+    color: #5b646b;
+  }
+  .vsc-page--dyn :global(.vsc-path-arr) {
+    color: #94a3b8;
+    font-size: 11px;
+  }
+  .vsc-page--dyn :global(.vsc-ilink) {
+    border: 0;
+    background: none;
+    padding: 0;
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 11px;
+    font-weight: 600;
+    color: #006a61;
+    text-decoration: underline;
+    text-decoration-color: rgba(0, 106, 97, 0.38);
+    text-underline-offset: 2px;
+    cursor: pointer;
+  }
+  .vsc-page--dyn :global(.vsc-ilink:hover) {
+    color: #004149;
+    text-decoration-color: #004149;
+  }
+  .vsc-page--dyn :global(.vsc-ilink--skill) { color: #004149; }
+  .vsc-page--dyn :global(.vsc-ilink--chip) {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3.5px 9px;
+    border-radius: 5px;
+    background: #edf4ff;
+    border: 1px solid #cde0f5;
+    text-decoration: none;
+    color: #091d2e;
+    font-size: 10.75px;
+    font-weight: 600;
+    transition: background 110ms ease, border-color 110ms ease;
+  }
+  .vsc-page--dyn :global(.vsc-ilink--chip:hover) {
+    background: #dfecfd;
+    border-color: #9ec1ea;
+  }
+  .vsc-page--dyn :global(.vsc-ilink--chip.vsc-ilink--skill) {
+    background: #e6f4f3;
+    border-color: #b4dcd8;
+    color: #004149;
+  }
+  .vsc-page--dyn :global(.vsc-ilink--chip.vsc-ilink--skill:hover) {
+    background: #d3ece9;
+    border-color: #7cc1ba;
+  }
+  .vsc-page--dyn :global(.vsc-ilink--chip.vsc-ilink--run) {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #334155;
+  }
+  .vsc-page--dyn :global(.vsc-ilink--chip.vsc-ilink--run:hover) {
+    background: #e2e8f0;
+    border-color: #94a3b8;
+  }
+
+  @media (max-width: 62rem) {
+    .vsc-page--dyn :global(.vsc-fields) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .vsc-page--dyn :global(.vsc-proto-row) {
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 4px 8px;
+    }
+    .vsc-page--dyn :global(.vsc-wf-track) {
+      grid-column: 1 / -1;
     }
   }
 </style>
@@ -3861,23 +4795,8 @@ const claudeRecents = [
         });
       });
 
-      /* 2. Tab 1: Claude Desktop <-> ChatGPT Desktop Full-App Skin Toggle + Approval Card */
+      /* 2. Tab 1: Claude Desktop Approval Card */
       const desktop = root.querySelector('[data-pm-desktop]');
-      const skinBtns = Array.from(root.querySelectorAll('[data-client-btn]'));
-      if (desktop && skinBtns.length) {
-        skinBtns.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const client = btn.getAttribute('data-client-btn');
-            if (!client) return;
-            desktop.setAttribute('data-client', client);
-            skinBtns.forEach((b) => {
-              const active = b === btn;
-              b.classList.toggle('is-active', active);
-              b.setAttribute('aria-pressed', active ? 'true' : 'false');
-            });
-          });
-        });
-      }
 
       if (desktop) {
         const states = {
@@ -3925,7 +4844,7 @@ const claudeRecents = [
           if (stageDetail) {
             stageDetail.textContent =
               state === 'approved'
-                ? 'Approved change saved to nordic-pack.md and live in Claude Desktop & ChatGPT Desktop.'
+                ? 'Approved change saved to nordic-pack.md and live across every connected AI tool.'
                 : state === 'discarded'
                   ? 'Draft discarded; nordic-pack.md kept unchanged.'
                   : 'Draft staged against nordic-pack.md. Shared Markdown stays untouched until the owner approves below.';
@@ -3939,58 +4858,187 @@ const claudeRecents = [
         );
       }
 
-      /* 3. Tab 2: VS Code Light Modern Workbench (Page / Markdown toggle + Live Approval) */
+      /* 3. Tab 2: VS Code Light Modern 4-Region Workbench (All 9 Linked Docs) */
       const vsc = root.querySelector('[data-pm-vsc]');
       if (vsc) {
+        const orderState = { 'order-4500123': 'pending', 'order-4500140': 'pending' };
+        let currentDoc = 'order-4500123';
+        let currentView = 'page';
+
         const viewBtns = Array.from(vsc.querySelectorAll('[data-vsc-view-btn]'));
-        const panes = {
-          page: vsc.querySelector('[data-vsc-pane="page"]'),
-          markdown: vsc.querySelector('[data-vsc-pane="markdown"]'),
-        };
+        const pageStatic = vsc.querySelector('[data-vsc-pane="page"]');
+        const pageDyn = vsc.querySelector('[data-vsc-pane="dyn"]');
+        const mdPane = vsc.querySelector('[data-vsc-pane="markdown"]');
+        const mdStatic = vsc.querySelector('[data-vsc-md-static]');
+        const mdDyn = vsc.querySelector('[data-vsc-md-dyn]');
+        const crumbsEl = vsc.querySelector('[data-vsc-crumbs]');
+        const tabPrimary = vsc.querySelector('[data-vsc-tab-primary]');
+        const tabPrimaryName = vsc.querySelector('[data-vsc-tab-primary-name]');
+        const tabSecondary = vsc.querySelector('[data-vsc-tab-secondary]');
         const sbMode = vsc.querySelector('[data-vsc-sb-mode]');
         const sbPos = vsc.querySelector('[data-vsc-sb-pos]');
-
-        viewBtns.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const view = btn.getAttribute('data-vsc-view-btn');
-            if (!view) return;
-            viewBtns.forEach((b) => {
-              const active = b === btn;
-              b.classList.toggle('is-active', active);
-              b.setAttribute('aria-pressed', active ? 'true' : 'false');
-            });
-            Object.entries(panes).forEach(([k, el]) => {
-              if (el) el.hidden = k !== view;
-            });
-            if (sbMode) sbMode.textContent = view === 'markdown' ? 'Markdown Source' : 'Markdown';
-            if (sbPos) sbPos.textContent = view === 'markdown' ? 'Ln 9, Col 9' : 'Ln 14, Col 1';
-          });
-        });
-
-        const banners = {
-          pending: vsc.querySelector('[data-vsc-banner="pending"]'),
-          approved: vsc.querySelector('[data-vsc-banner="approved"]'),
-          discarded: vsc.querySelector('[data-vsc-banner="discarded"]'),
-        };
         const actBadge = vsc.querySelector('[data-vsc-badge]');
         const treeCount = vsc.querySelector('[data-vsc-count]');
-        const rowDot = vsc.querySelector('[data-vsc-row-dot]');
         const statusPill = vsc.querySelector('[data-vsc-status-pill]');
         const mdReview = vsc.querySelector('[data-vsc-md-review]');
+        const traceMeta = vsc.querySelector('[data-vsc-trace-meta]');
+        const wfStat = vsc.querySelector('[data-vsc-wf-stat]');
+        const wfBar = vsc.querySelector('[data-vsc-wf-bar]');
+        const csNode = vsc.querySelector('[data-vsc-cs-node]');
+        const guardWrite = vsc.querySelector('[data-vsc-guard-write]');
+        const guardScope = vsc.querySelector('[data-vsc-guard-scope]');
+        const rhInput = vsc.querySelector('[data-vsc-rh-input]');
 
-        const setVscState = (state) => {
+        const escHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const renderMd = (lines) =>
+          lines
+            .map((line, i) => {
+              let html = '';
+              if (line === '---' || line.startsWith('```')) html = `<span class="syn-delim">${escHtml(line)}</span>`;
+              else if (line.startsWith('#')) html = `<span class="syn-h">${escHtml(line)}</span>`;
+              else if (line.startsWith('<!--')) html = `<span class="syn-com">${escHtml(line)}</span>`;
+              else if (/^[a-z_]+:\s/.test(line)) {
+                const idx = line.indexOf(':');
+                html = `<span class="syn-key">${escHtml(line.slice(0, idx))}</span><span class="syn-punc">:</span> <span class="syn-str">${escHtml(line.slice(idx + 2))}</span>`;
+              } else {
+                html = `<span class="syn-txt">${escHtml(line).replace(/(\[\[[^\]]+\]\])/g, '<span class="syn-link">$1</span>')}</span>`;
+              }
+              return `<div class="vsc-code-line"><span class="vsc-ln">${i + 1}</span>${html || '<span>&nbsp;</span>'}</div>`;
+            })
+            .join('');
+
+        const chip = (id, label, kind = '') =>
+          `<button type="button" class="vsc-ilink vsc-ilink--chip${kind ? ' vsc-ilink--' + kind : ''}" data-vsc-open="${id}">${escHtml(label)}</button>`;
+
+        const vscDocs = {
+          'order-4500123': {
+            tab: 'Order 4500123 \u2014 Hoffmann Automotive',
+            crumbs: ['team-kb', 'instances', 'customer-order', '4500123.md'],
+            scope: 'order-4500123',
+          },
+          'order-4500140': {
+            tab: 'Order 4500140 \u2014 Stahlbau Weber',
+            crumbs: ['team-kb', 'instances', 'customer-order', '4500140.md'],
+            scope: 'order-4500140',
+            md: () => [
+              '---', 'id: 4500140', 'skill: customer-order', 'status: open', 'customer: "Stahlbau Weber"',
+              'value_eur: 96500', 'eta: 2026-10-08', `review: ${orderState['order-4500140'] === 'pending' ? 'awaiting_approval' : orderState['order-4500140']}`,
+              '---', '', '# Customer order 4500140 \u2014 Stahlbau Weber', '',
+              'Downstream delivery impacted by [[supplier-delay-4500123]]. Governed by [[customer-order]].',
+            ],
+            render: () => {
+              const st = orderState['order-4500140'];
+              const badgeCls = st === 'approved' ? ' is-approved' : st === 'discarded' ? ' is-discarded' : '';
+              const badgeTxt = st === 'approved' ? 'Approved' : st === 'discarded' ? 'Discarded' : 'Awaiting approval';
+              const banner =
+                st === 'pending'
+                  ? `<div class="vsc-banner vsc-banner--pending"><div class="vsc-banner-copy"><strong>&#9888; Agent changes need your approval</strong><span>Re-slot suggested after Hoffmann delay &middot; ERP live check</span></div><div class="vsc-banner-actions"><button type="button" class="vsc-btn vsc-btn--primary" data-vsc-dyn-approve="order-4500140">Approve changes</button><button type="button" class="vsc-btn vsc-btn--ghost" data-vsc-dyn-discard="order-4500140">Discard</button></div></div>`
+                  : `<div class="vsc-banner ${st === 'approved' ? 'vsc-banner--approved' : 'vsc-banner--discarded'}"><div class="vsc-banner-copy"><strong>${st === 'approved' ? '&#10003; Approved &amp; saved to plain Markdown' : 'Changes discarded \u2014 kept unchanged'}</strong><span>Approval queue updated immediately across the workbench.</span></div><div class="vsc-banner-actions"><button type="button" class="vsc-btn vsc-btn--reset" data-vsc-dyn-reset="order-4500140">Reset</button></div></div>`;
+              return `<div class="vsc-page-head"><div><h3>Customer order 4500140 &mdash; Stahlbau Weber</h3><p>Skill: <button type="button" class="vsc-ilink vsc-ilink--skill" data-vsc-open="customer-order">customer-order</button> &middot; Run: <button type="button" class="vsc-ilink" data-vsc-open="run-supplier-risk">supplier-risk</button></p></div><span class="vsc-status-badge${badgeCls}">${badgeTxt}</span></div>${banner}<dl class="vsc-fields"><div><dt>Status</dt><dd><span class="vsc-f-pill">open</span></dd></div><div><dt>Customer</dt><dd>Stahlbau Weber</dd></div><div><dt>Value</dt><dd>&euro;96,500</dd></div><div><dt>ETA</dt><dd>2026-10-08</dd></div><div><dt>Urgent</dt><dd>Normal</dd></div></dl><div class="vsc-erp"><div class="vsc-erp-head"><span>2 orders late &nbsp;|&nbsp; &euro;41,200 penalty exposure</span><span class="vsc-erp-note">live ERP query, not the model</span></div><table class="vsc-erp-table"><thead><tr><th>Order</th><th>Customer</th><th>Delay</th><th class="is-num">Exposure</th></tr></thead><tbody><tr><td class="vsc-erp-id">OD-310088</td><td>Stahlbau Weber, hall 2</td><td class="vsc-erp-delay">6d late</td><td class="is-num vsc-erp-amt">&euro;26,400</td></tr><tr><td class="vsc-erp-id">OD-310094</td><td>Machinery assembly west</td><td class="vsc-erp-delay">4d late</td><td class="is-num vsc-erp-amt">&euro;14,800</td></tr></tbody></table></div><div class="vsc-dyn-links"><span class="vsc-foot-lbl">Linked:</span>${chip('customer-order', 'customer-order.md', 'skill')}${chip('order-4500123', 'order-4500123.md')}</div>`;
+            },
+          },
+          'vendor-sla': {
+            tab: 'vendor-sla.md',
+            crumbs: ['team-kb', 'skills', 'vendor-sla.md'],
+            scope: 'skill:vendor-sla',
+            md: () => [
+              '---', 'skill: vendor-sla', 'version: v2', 'agent_changes: wait_for_owner_approval',
+              'delay_threshold: 24h', 'escalation_owner: "@ops-lead"', '---', '',
+              '# Skill: vendor-sla (v2)', '', 'Typed contract governing carrier and supplier delay escalation.',
+              '- Follow-up: notify [[ops-lead]] at >24h', '- Linked: [[nordic-pack]], [[order-4500123]]',
+            ],
+            render: () => `<div class="vsc-page-head"><div><h3>Skill: vendor-sla (v2)</h3><p>Markdown contract &middot; shared across Claude, ChatGPT, Codex &amp; Copilot</p></div><span class="vsc-status-badge is-approved">Active contract</span></div><dl class="vsc-fields"><div><dt>Vendor</dt><dd>required</dd></div><div><dt>Threshold</dt><dd>24h delay</dd></div><div><dt>Credit clause</dt><dd>48h</dd></div><div><dt>Owner</dt><dd>@ops-lead</dd></div><div><dt>Writes</dt><dd><span class="vsc-f-urgent">Wait for approval</span></dd></div></dl><ul class="vsc-dyn-list"><li><strong>Agent changes:</strong> wait for your approval (zero silent overwrites)</li><li><strong>Follow-ups declared:</strong> escalate to @ops-lead &middot; draft carrier credit claim</li><li><strong>Evals linked:</strong> 14 historical SLA cases &middot; 98% pass rate</li></ul><div class="vsc-dyn-links"><span class="vsc-foot-lbl">Linked instances:</span>${chip('nordic-pack', 'nordic-pack.md')}${chip('order-4500123', 'order-4500123.md')}${chip('kiel-reroute', 'kiel-reroute-note.md', 'run')}</div>`,
+          },
+          'customer-order': {
+            tab: 'customer-order.md',
+            crumbs: ['team-kb', 'skills', 'customer-order.md'],
+            scope: 'skill:customer-order',
+            md: () => [
+              '---', 'skill: customer-order', 'version: v1', 'data_source: live_sql_sap_table',
+              'agent_changes: wait_for_owner_approval', 'fields: [customer, status, value_eur, eta]', '---', '',
+              '# Skill: customer-order', '', 'Reads live ERP delivery schedules in place; model never guesses exposure.',
+              '- Linked instances: [[order-4500123]], [[order-4500140]]',
+            ],
+            render: () => `<div class="vsc-page-head"><div><h3>Skill: customer-order (v1)</h3><p>Data from: Live SQL / SAP table &middot; read-only ERP connector</p></div><span class="vsc-status-badge is-approved">Live connector</span></div><dl class="vsc-fields"><div><dt>Customer</dt><dd>text (req)</dd></div><div><dt>Status</dt><dd><span class="vsc-f-pill">open | closed</span></dd></div><div><dt>Value</dt><dd>EUR number</dd></div><div><dt>ETA</dt><dd>ISO date</dd></div><div><dt>Writes</dt><dd><span class="vsc-f-urgent">Wait for approval</span></dd></div></dl><ul class="vsc-dyn-list"><li><strong>Connector:</strong> erp.downstream_orders (real-time read-only query)</li><li><strong>Follow-ups:</strong> Reassess risk &middot; Draft customer notice</li><li><strong>Guardrail:</strong> Owner signs off every ETA or urgency update</li></ul><div class="vsc-dyn-links"><span class="vsc-foot-lbl">Linked instances:</span>${chip('order-4500123', 'order-4500123.md')}${chip('order-4500140', 'order-4500140.md')}${chip('run-supplier-risk', 'run: supplier-risk', 'run')}</div>`,
+          },
+          'nordic-pack': {
+            tab: 'nordic-pack.md',
+            crumbs: ['team-kb', 'instances', 'vendor', 'nordic-pack.md'],
+            scope: 'vendor/nordic-pack',
+            md: () => [
+              '---', 'id: vendor/nordic-pack', 'skill: vendor-sla', 'route: "Hamburg / Malmo"',
+              'active_lot: "Lot #44 (Kiel ferry reroute)"', 'delay_hours: 30', '---', '',
+              '# Nordic Pack &mdash; Cold-chain supplier', '',
+              'Primary carton supplier. Lot #44 rerouted via Kiel ferry per [[kiel-reroute-note]].',
+              'Governed by [[vendor-sla]]. Impacts [[order-4500123]].',
+            ],
+            render: () => `<div class="vsc-page-head"><div><h3>Vendor: Nordic Pack (Hamburg / Malmo)</h3><p>Cold-chain cartons &middot; Skill: <button type="button" class="vsc-ilink vsc-ilink--skill" data-vsc-open="vendor-sla">vendor-sla</button></p></div><span class="vsc-status-badge">30h delay</span></div><dl class="vsc-fields"><div><dt>Corridor</dt><dd>Hamburg / Malmo</dd></div><div><dt>Active lot</dt><dd>Lot #44</dd></div><div><dt>Routing</dt><dd>Kiel ferry</dd></div><div><dt>Delay</dt><dd><span class="vsc-f-urgent">30h (&gt; 24h)</span></dd></div><div><dt>Owner</dt><dd>@ops-lead</dd></div></dl><div class="vsc-dyn-raw">Latest event: Carrier rerouted Lot #44 via Kiel ferry due to port congestion. Escalation triggered under vendor-sla v2 (&gt;24h threshold).</div><div class="vsc-dyn-links"><span class="vsc-foot-lbl">Linked:</span>${chip('vendor-sla', 'Skill: vendor-sla', 'skill')}${chip('order-4500123', 'Order 4500123')}${chip('kiel-reroute', 'kiel-reroute-note.md', 'run')}</div>`,
+          },
+          'supplier-delay': {
+            tab: 'supplier-delay-4500123.eml',
+            crumbs: ['team-kb', 'inbox', 'supplier-delay-4500123.eml'],
+            scope: 'inbox/supplier-delay',
+            md: () => [
+              '---', 'event: supplier-delay-4500123', 'skill: customer-order', 'immutable: true',
+              'captured: 2026-09-18T08:14Z', '---', '',
+              'From: dispatch@nordic-supplier.example', 'Subject: Revised ETA for PO 4500123 (+14 days)', '',
+              'Due to vessel rescheduling, confirmed ETA shifts from 2026-09-18 to 2026-10-02.',
+            ],
+            render: () => `<div class="vsc-page-head"><div><h3>Inbox event: supplier-delay-4500123.eml</h3><p>Captured once &middot; hash-bound provenance for downstream drafts</p></div><span class="vsc-dyn-badge-imm">Immutable &middot; captured once</span></div><div class="vsc-email-card"><dl class="vsc-email-head"><dt>From</dt><dd>dispatch@nordic-supplier.example</dd><dt>To</dt><dd>supply-chain@team.local</dd><dt>Subject</dt><dd><strong>Revised ETA for PO 4500123 (+14 days)</strong></dd></dl><p class="vsc-email-body">Due to vessel rescheduling, confirmed delivery shifts from <strong>2026-09-18</strong> to <strong>2026-10-02</strong>.<br />Please review and notify affected downstream customer schedules.</p></div><div class="vsc-dyn-links"><span class="vsc-foot-lbl">Event thread:</span>${chip('customer-order', 'Skill: customer-order', 'skill')}<span class="vsc-path-arr">&rarr;</span>${chip('run-supplier-risk', 'Run: supplier-risk', 'run')}<span class="vsc-path-arr">&rarr;</span>${chip('order-4500123', 'Order 4500123')}</div>`,
+          },
+          'kiel-reroute': {
+            tab: 'kiel-reroute-note.md',
+            crumbs: ['team-kb', 'inbox', 'kiel-reroute-note.md'],
+            scope: 'inbox/kiel-reroute',
+            md: () => [
+              '---', 'event: kiel-reroute-note', 'skill: vendor-sla', 'immutable: true',
+              'source: ops-standup-w51', '---', '',
+              '# Lot #44 Kiel ferry reroute', '',
+              'Ops lead confirmed Nordic Pack Lot #44 moved onto Kiel ferry (+30h total transit).',
+              'Bound to [[nordic-pack]] and [[vendor-sla]].',
+            ],
+            render: () => `<div class="vsc-page-head"><div><h3>Inbox note: kiel-reroute-note.md</h3><p>Captured chat note &middot; immutable event log entry</p></div><span class="vsc-dyn-badge-imm">Immutable &middot; captured once</span></div><div class="vsc-email-card"><dl class="vsc-email-head"><dt>From</dt><dd>#ops-standup (week 51)</dd><dt>Linked</dt><dd>Nordic Pack &middot; Lot #44</dd><dt>Subject</dt><dd><strong>Kiel ferry reroute (+30h transit)</strong></dd></dl><p class="vsc-email-body">Confirmed Lot #44 rerouting via Kiel ferry to avoid terminal backlog. Notify <strong>@ops-lead</strong> per <code>vendor-sla</code> v2 threshold (&gt; 24h delay).</p></div><div class="vsc-dyn-links"><span class="vsc-foot-lbl">Linked:</span>${chip('vendor-sla', 'Skill: vendor-sla', 'skill')}<span class="vsc-path-arr">&rarr;</span>${chip('nordic-pack', 'Vendor: Nordic Pack')}</div>`,
+          },
+          'run-supplier-risk': {
+            tab: 'run: supplier-risk (12s)',
+            crumbs: ['team-kb', 'runs', 'supplier-risk-01a0eb'],
+            scope: 'run:supplier-risk',
+            md: () => [
+              '---', 'run_id: 01a0eb', 'skill: supplier-risk', 'status: held_for_owner',
+              'duration_ms: 1592', 'input: inbox/supplier-delay-4500123.eml', '---', '',
+              '# Execution protocol: supplier-risk', '',
+              '1. [ok] Read order-4500123.md (12 ms)',
+              '2. [ok] Query live ERP schedule (380 ms)',
+              '3. [held] Stage draft for owner approval (1.2 s)',
+            ],
+            render: () => `<div class="vsc-page-head"><div><h3>Run protocol: supplier-risk (01a0eb)</h3><p>Duration: 1.6s &middot; Harness: Claude Code &middot; 1 held changeset</p></div><span class="vsc-status-badge">Held for owner</span></div><div class="vsc-proto-wf"><div class="vsc-proto-row"><span class="vsc-proto-step">1. Read target page <code>order-4500123.md</code></span><span class="vsc-wf-stat vsc-wf-stat--ok">&#10003; ok</span><span class="vsc-wf-time">12 ms</span><span class="vsc-wf-track"><i class="vsc-wf-bar vsc-wf-bar--ok" style="left:0%;width:10%"></i></span></div><div class="vsc-proto-row"><span class="vsc-proto-step">2. Query live ERP (4 late &middot; &euro;132,400)</span><span class="vsc-wf-stat vsc-wf-stat--ok">&#10003; ok</span><span class="vsc-wf-time">380 ms</span><span class="vsc-wf-track"><i class="vsc-wf-bar vsc-wf-bar--teal" style="left:8%;width:28%"></i></span></div><div class="vsc-proto-row is-held"><span class="vsc-proto-step">3. Stage held draft (changeset #000001)</span><span class="vsc-wf-stat vsc-wf-stat--held">&#9208; held</span><span class="vsc-wf-time">1.2 s</span><span class="vsc-wf-track"><i class="vsc-wf-bar vsc-wf-bar--held" style="left:34%;width:64%"></i></span></div></div><div class="vsc-dyn-links"><span class="vsc-foot-lbl">Provenance:</span>${chip('supplier-delay', 'Input: supplier-delay-4500123.eml', 'run')}<span class="vsc-path-arr">&rarr;</span>${chip('customer-order', 'Skill: customer-order', 'skill')}<span class="vsc-path-arr">&rarr;</span>${chip('order-4500123', 'Draft: Order 4500123')}</div>`,
+          },
+          'run-delivery-check': {
+            tab: 'run: delivery-check (failed)',
+            crumbs: ['team-kb', 'runs', 'delivery-check-01a0d4'],
+            scope: 'run:delivery-check',
+            md: () => [
+              '---', 'run_id: 01a0d4', 'skill: delivery-check', 'status: failed',
+              'error: "carrier portal did not answer (HTTP 504)"', 'target: order-4500118', '---', '',
+              '# Execution protocol: delivery-check (FAILED)', '',
+              '1. [ok] Read order-4500118 (9 ms)',
+              '2. [failed] Fetch carrier ETA API (8.0 s timeout)',
+              '<!-- Shared Markdown left untouched; failure surfaced transparently -->',
+            ],
+            render: () => `<div class="vsc-page-head"><div><h3>Run protocol: delivery-check (failed)</h3><p>Failures pause transparently &mdash; never guessed or silently overwritten</p></div><span class="vsc-dyn-badge-fail">&#10007; Failed</span></div><div class="vsc-proto-wf"><div class="vsc-proto-row"><span class="vsc-proto-step">1. Read target record <code>order-4500118</code></span><span class="vsc-wf-stat vsc-wf-stat--ok">&#10003; ok</span><span class="vsc-wf-time">9 ms</span><span class="vsc-wf-track"><i class="vsc-wf-bar vsc-wf-bar--ok" style="left:0%;width:7%"></i></span></div><div class="vsc-proto-row is-fail"><span class="vsc-proto-step">2. Carrier portal did not answer (HTTP 504)</span><span class="vsc-wf-stat vsc-wf-stat--fail">&#10007; failed</span><span class="vsc-wf-time">8.0 s</span><span class="vsc-wf-track"><i class="vsc-wf-bar vsc-wf-bar--fail" style="left:6%;width:90%"></i></span></div><div class="vsc-proto-row"><span class="vsc-proto-step">3. Write skipped &mdash; Markdown untouched</span><span class="vsc-wf-stat vsc-wf-stat--muted">&ndash; skipped</span><span class="vsc-wf-time">0 ms</span><span class="vsc-wf-track"></span></div></div><div class="vsc-dyn-links"><span class="vsc-foot-lbl">Context:</span>${chip('customer-order', 'Skill: customer-order', 'skill')}${chip('order-4500123', 'Active Order 4500123')}</div>`,
+          },
+        };
+
+        const syncOrder4500123Ui = () => {
+          const state = orderState['order-4500123'];
+          const banners = {
+            pending: vsc.querySelector('[data-vsc-banner="pending"]'),
+            approved: vsc.querySelector('[data-vsc-banner="approved"]'),
+            discarded: vsc.querySelector('[data-vsc-banner="discarded"]'),
+          };
           Object.entries(banners).forEach(([k, el]) => {
             if (el) el.hidden = k !== state;
           });
-          const count = state === 'pending' ? '2' : '1';
-          if (actBadge) actBadge.textContent = count;
-          if (treeCount) treeCount.textContent = count;
-          if (rowDot) {
-            rowDot.classList.remove('vsc-item-dot--amber', 'vsc-item-dot--ok', 'vsc-item-dot--muted');
-            rowDot.classList.add(
-              state === 'approved' ? 'vsc-item-dot--ok' : state === 'discarded' ? 'vsc-item-dot--muted' : 'vsc-item-dot--amber'
-            );
-          }
           if (statusPill) {
             statusPill.textContent =
               state === 'approved' ? 'Approved' : state === 'discarded' ? 'Discarded' : 'Awaiting approval';
@@ -4001,13 +5049,264 @@ const claudeRecents = [
             mdReview.textContent =
               state === 'approved' ? 'approved' : state === 'discarded' ? 'discarded' : 'awaiting_approval';
           }
+          if (traceMeta) {
+            traceMeta.textContent =
+              state === 'approved'
+                ? 'Trace 01a0eb \u00b7 1.6s \u00b7 approved'
+                : state === 'discarded'
+                  ? 'Trace 01a0eb \u00b7 1.6s \u00b7 discarded'
+                  : 'Trace 01a0eb \u00b7 1.6s \u00b7 held';
+          }
+          if (wfStat) {
+            wfStat.classList.remove('vsc-wf-stat--held', 'vsc-wf-stat--ok', 'vsc-wf-stat--muted');
+            if (state === 'approved') {
+              wfStat.textContent = '\u2713 approved';
+              wfStat.classList.add('vsc-wf-stat--ok');
+            } else if (state === 'discarded') {
+              wfStat.textContent = '\u2013 discarded';
+              wfStat.classList.add('vsc-wf-stat--muted');
+            } else {
+              wfStat.textContent = '\u23f8 held';
+              wfStat.classList.add('vsc-wf-stat--held');
+            }
+          }
+          if (wfBar) {
+            wfBar.classList.remove('vsc-wf-bar--held', 'vsc-wf-bar--ok', 'vsc-wf-bar--muted');
+            wfBar.classList.add(
+              state === 'approved' ? 'vsc-wf-bar--ok' : state === 'discarded' ? 'vsc-wf-bar--muted' : 'vsc-wf-bar--held'
+            );
+          }
+          if (csNode) {
+            csNode.classList.remove('vsc-cs-node--held', 'vsc-cs-node--ok', 'vsc-cs-node--muted');
+            if (state === 'approved') {
+              csNode.textContent = '\u2713 changeset 000001 (approved \u00b7 saved)';
+              csNode.classList.add('vsc-cs-node--ok');
+            } else if (state === 'discarded') {
+              csNode.textContent = '\u2013 changeset 000001 (discarded \u00b7 kept)';
+              csNode.classList.add('vsc-cs-node--muted');
+            } else {
+              csNode.textContent = '\u25b6 changeset 000001 (held \u00b7 2 drafts)';
+              csNode.classList.add('vsc-cs-node--held');
+            }
+          }
+          if (guardWrite) {
+            guardWrite.classList.remove('vsc-guard--amber', 'vsc-guard--ok');
+            if (state === 'approved') {
+              guardWrite.textContent = 'Writes: Approved & saved';
+              guardWrite.classList.add('vsc-guard--ok');
+            } else if (state === 'discarded') {
+              guardWrite.textContent = 'Writes: Draft discarded';
+            } else {
+              guardWrite.textContent = 'Writes: Held for review';
+              guardWrite.classList.add('vsc-guard--amber');
+            }
+          }
         };
 
-        vsc.querySelector('[data-vsc-approve]')?.addEventListener('click', () => setVscState('approved'));
-        vsc.querySelector('[data-vsc-discard]')?.addEventListener('click', () => setVscState('discarded'));
+        const updateApprovalBadges = () => {
+          const pendingCount = Object.values(orderState).filter((s) => s === 'pending').length;
+          if (actBadge) actBadge.textContent = String(pendingCount);
+          if (treeCount) treeCount.textContent = String(pendingCount);
+          Object.entries(orderState).forEach(([id, st]) => {
+            const dot = vsc.querySelector(`[data-vsc-row-dot="${id}"]`);
+            if (!dot) return;
+            dot.classList.remove('vsc-item-dot--amber', 'vsc-item-dot--ok', 'vsc-item-dot--muted');
+            dot.classList.add(
+              st === 'approved' ? 'vsc-item-dot--ok' : st === 'discarded' ? 'vsc-item-dot--muted' : 'vsc-item-dot--amber'
+            );
+          });
+        };
+
+        const syncVisiblePane = () => {
+          const isDefault = currentDoc === 'order-4500123';
+          if (currentView === 'markdown') {
+            if (pageStatic) pageStatic.hidden = true;
+            if (pageDyn) pageDyn.hidden = true;
+            if (mdPane) mdPane.hidden = false;
+            if (mdStatic) mdStatic.hidden = !isDefault;
+            if (mdDyn) mdDyn.hidden = isDefault;
+            if (sbMode) sbMode.textContent = 'Markdown Source';
+            if (sbPos) sbPos.textContent = 'Ln 9, Col 9';
+          } else {
+            if (mdPane) mdPane.hidden = true;
+            if (pageStatic) pageStatic.hidden = !isDefault;
+            if (pageDyn) pageDyn.hidden = isDefault;
+            if (sbMode) sbMode.textContent = 'Markdown';
+            if (sbPos) sbPos.textContent = 'Ln 14, Col 1';
+          }
+        };
+
+        const openVscDoc = (docId) => {
+          const doc = vscDocs[docId];
+          if (!doc) return;
+          currentDoc = docId;
+
+          // Update sidebar active state
+          vsc.querySelectorAll('.vsc-tree-btn').forEach((btn) => {
+            btn.classList.toggle('is-selected', btn.getAttribute('data-vsc-open') === docId);
+          });
+
+          // Update tabs (secondary tab is always vendor-sla.md)
+          if (docId === 'vendor-sla') {
+            tabPrimary?.classList.remove('is-active');
+            tabSecondary?.classList.add('is-active');
+            tabSecondary?.classList.remove('vsc-tab--inactive');
+          } else {
+            tabPrimary?.classList.add('is-active');
+            tabSecondary?.classList.remove('is-active');
+            tabSecondary?.classList.add('vsc-tab--inactive');
+            tabPrimary?.setAttribute('data-vsc-open', docId);
+            if (tabPrimaryName) tabPrimaryName.textContent = doc.tab;
+          }
+
+          // Update breadcrumbs
+          if (crumbsEl) {
+            crumbsEl.innerHTML = doc.crumbs
+              .map((c, i) =>
+                i === doc.crumbs.length - 1
+                  ? `<span class="vsc-crumb-cur">${escHtml(c)}</span>`
+                  : `<span>${escHtml(c)}</span><span class="vsc-crumb-sep">&rsaquo;</span>`
+              )
+              .join('');
+          }
+
+          // Update right Harness Control scope
+          if (guardScope) guardScope.textContent = `Scope: ${doc.scope}`;
+          if (rhInput) rhInput.placeholder = `Instruct harness on ${doc.scope}...`;
+
+          // Render dynamic HTML & Markdown if not default order-4500123
+          if (docId !== 'order-4500123') {
+            if (pageDyn && doc.render) pageDyn.innerHTML = doc.render();
+            if (mdDyn && doc.md) mdDyn.innerHTML = renderMd(doc.md());
+          } else {
+            syncOrder4500123Ui();
+          }
+
+          syncVisiblePane();
+        };
+
+        const setVscState = (id, state) => {
+          if (!(id in orderState)) return;
+          orderState[id] = state;
+          updateApprovalBadges();
+          if (id === 'order-4500123') syncOrder4500123Ui();
+          if (currentDoc === id && id !== 'order-4500123') {
+            openVscDoc(id);
+          }
+        };
+
+        viewBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const view = btn.getAttribute('data-vsc-view-btn');
+            if (!view) return;
+            currentView = view;
+            viewBtns.forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle('is-active', active);
+              b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+            syncVisiblePane();
+          });
+        });
+
+        // Delegated click handler for all linked items, tabs, chips & dynamic buttons
+        vsc.addEventListener('click', (e) => {
+          const target = e.target;
+          if (!(target instanceof Element)) return;
+
+          const openBtn = target.closest('[data-vsc-open]');
+          if (openBtn && vsc.contains(openBtn)) {
+            const id = openBtn.getAttribute('data-vsc-open');
+            if (id && vscDocs[id]) {
+              openVscDoc(id);
+              return;
+            }
+          }
+
+          const dynApp = target.closest('[data-vsc-dyn-approve]');
+          if (dynApp) { setVscState(dynApp.getAttribute('data-vsc-dyn-approve'), 'approved'); return; }
+          const dynDis = target.closest('[data-vsc-dyn-discard]');
+          if (dynDis) { setVscState(dynDis.getAttribute('data-vsc-dyn-discard'), 'discarded'); return; }
+          const dynRes = target.closest('[data-vsc-dyn-reset]');
+          if (dynRes) { setVscState(dynRes.getAttribute('data-vsc-dyn-reset'), 'pending'); return; }
+        });
+
+        vsc.querySelector('[data-vsc-approve]')?.addEventListener('click', () => setVscState('order-4500123', 'approved'));
+        vsc.querySelector('[data-vsc-discard]')?.addEventListener('click', () => setVscState('order-4500123', 'discarded'));
         vsc.querySelectorAll('[data-vsc-reset]').forEach((btn) =>
-          btn.addEventListener('click', () => setVscState('pending'))
+          btn.addEventListener('click', () => setVscState('order-4500123', 'pending'))
         );
+
+        /* Bottom panel tabs: Execution Protocol & Trace | Changeset Path */
+        const ptabs = Array.from(vsc.querySelectorAll('[data-vsc-ptab]'));
+        const ppanes = {
+          trace: vsc.querySelector('[data-vsc-ppane="trace"]'),
+          changeset: vsc.querySelector('[data-vsc-ppane="changeset"]'),
+        };
+        ptabs.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = btn.getAttribute('data-vsc-ptab');
+            if (!target) return;
+            ptabs.forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle('is-active', active);
+              b.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            Object.entries(ppanes).forEach(([k, el]) => {
+              if (el) el.hidden = k !== target;
+            });
+          });
+        });
+
+        /* Right panel: Harness Control switcher + prompt preview */
+        const harnessCopy = {
+          claude: {
+            label: 'Claude Code',
+            reply: '\u201c4 orders late (\u20ac132,400). Staged changeset #000001 for owner approval.\u201d',
+          },
+          codex: {
+            label: 'Codex',
+            reply: '\u201cMatched 4 late orders (\u20ac132,400) via read-only ERP. Changeset #000001 waiting on owner.\u201d',
+          },
+          copilot: {
+            label: 'Copilot',
+            reply: '\u201cFound 4 delayed deliveries (\u20ac132,400). Held changeset #000001 for your sign-off.\u201d',
+          },
+        };
+        let activeHarness = 'claude';
+        const hBtns = Array.from(vsc.querySelectorAll('[data-vsc-harness]'));
+        const rhRole = vsc.querySelector('[data-vsc-rh-role]');
+        const rhReply = vsc.querySelector('[data-vsc-rh-reply]');
+        hBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-vsc-harness');
+            if (!id || !harnessCopy[id]) return;
+            activeHarness = id;
+            hBtns.forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle('is-active', active);
+              b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+            if (rhRole) rhRole.textContent = harnessCopy[id].label;
+            if (rhReply) rhReply.textContent = harnessCopy[id].reply;
+          });
+        });
+
+        const rhForm = vsc.querySelector('[data-vsc-rh-form]');
+        const rhQueued = vsc.querySelector('[data-vsc-rh-queued]');
+        rhForm?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = (rhInput?.value || '').trim();
+          const label = harnessCopy[activeHarness]?.label || 'Claude Code';
+          const scope = vscDocs[currentDoc]?.scope || 'order-4500123';
+          if (rhQueued) {
+            rhQueued.hidden = false;
+            rhQueued.textContent = val
+              ? `Preview queued (${label} \u00b7 ${scope}): \u201c${val}\u201d \u2014 read-only demo.`
+              : `Enter an instruction for ${label} on ${scope}.`;
+          }
+          if (rhInput && val) rhInput.value = '';
+        });
 
         const toast = vsc.querySelector('[data-vsc-toast]');
         vsc.querySelectorAll('[data-vsc-trigger]').forEach((btn) => {

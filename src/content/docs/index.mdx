@@ -24,6 +24,7 @@ import ProofBento from "../../components/ProofBento.astro";
 import GrowthScale from "../../components/GrowthScale.astro";
 import FeatureScrolly from "../../components/FeatureScrolly.astro";
 import ProductUiMocks from "../../components/ProductUiMocks.astro";
+import WorkflowGallery from "../../components/WorkflowGallery.astro";
 
 <div class="lp-root not-content">
   <div class="lp-bleed">
@@ -42,76 +43,9 @@ import ProductUiMocks from "../../components/ProductUiMocks.astro";
     <ProductUiMocks />
   </div>
 
-  <section class="lp-band lp-band--tinted">
-    <div class="lp-band-inner">
-      <div class="lp-band-head">
-        <h2>One open format, <em>six real workflows.</em></h2>
-        <p>Whether you are organising your own research notes or governing AI agents on live core business processes, the underlying contract stays plain Markdown.</p>
-      </div>
-
-      <div class="lp-gallery">
-        <article class="lp-gcard">
-          <span class="lp-gcard-tag">PERSONAL KNOWLEDGE</span>
-          <h3>Your notes, decisions, and projects &mdash; always in reach</h3>
-          <p>Save a decision or project note once and recall exact cited passages across Claude, ChatGPT, and Codex &mdash; without re-explaining your context every morning.</p>
-          <div class="lp-gcard-foot">
-            <span class="lp-gcard-pill">Personal &middot; 3-min setup</span>
-            <a class="lp-gcard-link" href="/model/personal-kb/">Explore pack &rarr;</a>
-          </div>
-        </article>
-
-        <article class="lp-gcard">
-          <span class="lp-gcard-tag">MAINTENANCE &amp; OPERATIONS</span>
-          <h3>Turn technician fixes into better plant procedures</h3>
-          <p>Technicians spot an outdated manual or redundant check while using Copilot or local agents. Weekly reviews test the fix against first-time fix rate, and once approved, the procedure updates for everyone.</p>
-          <div class="lp-gcard-foot">
-            <span class="lp-gcard-pill">Ops &middot; Double-loop</span>
-            <a class="lp-gcard-link" href="/start/why-loops/">Why loops &rarr;</a>
-          </div>
-        </article>
-
-        <article class="lp-gcard">
-          <span class="lp-gcard-tag">SMALL TEAM &middot; 2&ndash;25 PEOPLE</span>
-          <h3>Shared team memory on OneDrive or Google Drive</h3>
-          <p>Point a shared workspace at your team&rsquo;s cloud folder with zero server setup. Everyone gets fast local search while conflicting edits surface cleanly for review.</p>
-          <div class="lp-gcard-foot">
-            <span class="lp-gcard-pill">Team &middot; Zero ops</span>
-            <a class="lp-gcard-link" href="/guides/workspaces-and-sync/">Sync guide &rarr;</a>
-          </div>
-        </article>
-
-        <article class="lp-gcard">
-          <span class="lp-gcard-tag">DOCUMENT ARCHIVE</span>
-          <h3>Turn PDFs, slide decks, and spreadsheets into cited answers</h3>
-          <p>Drop reports, specs, and decks into your workspace. Original files stay untouched while AI tools retrieve exact paragraphs and figures with full source links.</p>
-          <div class="lp-gcard-foot">
-            <span class="lp-gcard-pill">Documents &middot; Cited</span>
-            <a class="lp-gcard-link" href="/guides/document-ingestion/">Ingestion docs &rarr;</a>
-          </div>
-        </article>
-
-        <article class="lp-gcard">
-          <span class="lp-gcard-tag">CROSS-TOOL AI MEMORY</span>
-          <h3>One shared memory for Claude, ChatGPT, Codex &amp; Copilot</h3>
-          <p>Stop copying prompts and rules between AI apps. Connect every tool your team uses to the same structured Markdown rules &mdash; with automatic validation on every edit.</p>
-          <div class="lp-gcard-foot">
-            <span class="lp-gcard-pill">Multi-AI &middot; Portable</span>
-            <a class="lp-gcard-link" href="/guides/mcp-and-clients/">Connect clients &rarr;</a>
-          </div>
-        </article>
-
-        <article class="lp-gcard">
-          <span class="lp-gcard-tag">ENTERPRISE GOVERNANCE</span>
-          <h3>Governed agents over Markdown, live SQL, and SAP</h3>
-          <p>Enforce role-based permissions before retrieval, hold sensitive updates for owner approval, co-edit live across departments, and query ERP tables in place.</p>
-          <div class="lp-gcard-foot">
-            <span class="lp-gcard-pill">Enterprise &middot; Governed</span>
-            <a class="lp-gcard-link" href="/deploy/server-mode/">Server mode &rarr;</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
+  <div class="lp-bleed">
+    <WorkflowGallery />
+  </div>
 
   <section class="lp-band">
     <div class="lp-band-inner">
@@ -149,7 +83,7 @@ import ProductUiMocks from "../../components/ProductUiMocks.astro";
     <div class="lp-band-inner">
       <div class="lp-cta" data-hero>
         <span class="lp-eyebrow">OPEN SOURCE-AVAILABLE &middot; BSL-1.1 &rarr; MPL-2.0</span>
-        <h2>Start simple. <em>Scale when you&rsquo;re ready.</em></h2>
+        <h2>Start simple.<br /><em>Scale when you&rsquo;re ready.</em></h2>
         <p>Run Escurel locally in three minutes on macOS, Windows, or Linux &mdash; or talk to DataZoo about deploying governed learning loops for your organisation.</p>
         <div class="lp-cta-actions">
           <a class="lp-btn lp-btn--primary" href="/start/quickstart/">Start in 3 minutes &rarr;</a>

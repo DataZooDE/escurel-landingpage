@@ -1,0 +1,474 @@
+---
+/**
+ * WorkflowGallery — 4-Workflow 2×2 Architectural Gallery
+ * Replaces the old 6-card text gallery with four real-world Escurel workflows
+ * grounded in workshop lifecycles, the CRM demo, supplier risk analysis,
+ * and S&OP forecasting.
+ */
+
+interface FlowChip {
+  label: string;
+  variant: "neutral" | "event" | "live" | "approve";
+}
+
+interface WorkflowCard {
+  eyebrow: string;
+  title: string;
+  description: string;
+  skills: string;
+  linkLabel: string;
+  linkHref: string;
+  stageTone: "blueprint" | "amber";
+  flow: [FlowChip, FlowChip, FlowChip];
+}
+
+const workflows: WorkflowCard[] = [
+  {
+    eyebrow: "01 · WORKSHOP LIFECYCLE",
+    title: "Workshop preparation, execution & post-processing",
+    description:
+      "Before a session, agents assemble attendee briefs, past decisions, and open questions from linked instances. Live notes and captures land in the inbox to draft structured decisions and owner follow-ups — held for facilitator sign-off so nothing rots in slide decks.",
+    skills: "workshop · decision · action",
+    linkLabel: "Skills & instances",
+    linkHref: "/model/skills-and-instances/",
+    stageTone: "blueprint",
+    flow: [
+      { label: "Prep & briefs", variant: "neutral" },
+      { label: "Live inbox notes", variant: "event" },
+      { label: "Approved decisions & actions", variant: "approve" },
+    ],
+  },
+  {
+    eyebrow: "02 · SKILL-BASED CRM",
+    title: "Continuous CRM from first touch to renewal",
+    description:
+      "Model every customer as one connected chain of typed Markdown instances — from engagement and qualified lead through opportunity, project, change order, and renewal linked to live ERP orders. Emails and call notes trigger drafts while account owners approve stage updates.",
+    skills: "customer · opportunity · renewal",
+    linkLabel: "Project memory",
+    linkHref: "/model/project-memory/",
+    stageTone: "blueprint",
+    flow: [
+      { label: "Lead & Opportunity", variant: "neutral" },
+      { label: "Linked ERP orders", variant: "live" },
+      { label: "Owner approves renewal", variant: "approve" },
+    ],
+  },
+  {
+    eyebrow: "03 · SUPPLIER RISK ANALYSIS",
+    title: "Lead-time drift, safety stock & penalty exposure",
+    description:
+      "Track supplier reliability and lead-time variance against live purchase-order receipts. When a vendor moves an ETA or slips SLA, an inbox event computes downstream late orders, safety-stock cost, and penalty exposure in place — staging escalations for owner approval.",
+    skills: "supplier · po-receipt · risk",
+    linkLabel: "Review & loops",
+    linkHref: "/model/review-and-loops/",
+    stageTone: "amber",
+    flow: [
+      { label: "Lead-time drift", variant: "event" },
+      { label: "Live PO & stock SQL", variant: "live" },
+      { label: "Escalation draft", variant: "approve" },
+    ],
+  },
+  {
+    eyebrow: "04 · S&OP FORECASTING",
+    title: "Demand forecasts, stockouts & weekly replenishment",
+    description:
+      "Tie rolling SKU demand forecasts, four-week stockout projections, and constrained weekly replenishment or line schedules directly to your operating playbooks. When forecast accuracy drifts or stock tightens, Escurel surfaces the trade-offs and holds revised order plans for planner approval.",
+    skills: "forecast · stock-twin · order-plan",
+    linkLabel: "Live integrations",
+    linkHref: "/deploy/integrations/",
+    stageTone: "amber",
+    flow: [
+      { label: "Forecast & twin", variant: "live" },
+      { label: "Shortage alert", variant: "event" },
+      { label: "Planner approves", variant: "approve" },
+    ],
+  },
+];
+---
+
+<section class="wg-band not-content" aria-labelledby="wg-heading">
+  <div class="wg-inner">
+    <header class="wg-head">
+      <span class="wg-eyebrow">REAL-WORLD WORKFLOWS &middot; FOUR EXAMPLES</span>
+      <h2 id="wg-heading" class="wg-title">
+        One open format,<br /><em>four real workflows.</em>
+      </h2>
+      <p class="wg-intro">
+        From running a single customer workshop to governing real-time CRM, supplier risk, and S&amp;OP loops &mdash; every workflow runs on the same plain-Markdown skills, linked instances, and inbox cascades.
+      </p>
+    </header>
+
+    <div class="wg-grid">
+      {workflows.map((wf) => (
+        <article class="wg-card">
+          <div class:list={["wg-stage", `wg-stage--${wf.stageTone}`]} aria-hidden="true">
+            <div class="wg-flow">
+              {wf.flow.map((chip, idx) => (
+                <>
+                  {idx > 0 && (
+                    <svg
+                      class:list={[
+                        "wg-arrow",
+                        chip.variant === "approve" && "wg-arrow--amber",
+                      ]}
+                      width="12"
+                      height="10"
+                      viewBox="0 0 12 10"
+                      fill="none"
+                    >
+                      <path
+                        d="M1 5h9.5M7 1.7 10.5 5 7 8.3"
+                        stroke="currentColor"
+                        stroke-width="1.45"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  )}
+                  <span class:list={["wg-chip", `wg-chip--${chip.variant}`]}>
+                    {chip.variant === "event" && (
+                      <svg class="wg-chip-icon" width="11" height="11" viewBox="0 0 14 14" fill="none">
+                        <path
+                          d="M7.9 1.3 2.7 8h4l-.6 4.7L11.3 6h-4l.6-4.7Z"
+                          fill="#006a61"
+                          stroke="#004149"
+                          stroke-width="0.9"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    )}
+                    {chip.variant === "approve" && (
+                      <svg class="wg-chip-icon" width="11" height="11" viewBox="0 0 14 14" fill="none">
+                        <path
+                          d="M2.8 7.3 5.7 10.2 11.4 3.8"
+                          stroke="#9a5300"
+                          stroke-width="1.95"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    )}
+                    <span>{chip.label}</span>
+                  </span>
+                </>
+              ))}
+            </div>
+          </div>
+
+          <div class="wg-body">
+            <span class="wg-card-eyebrow">{wf.eyebrow}</span>
+            <h3 class="wg-card-title">{wf.title}</h3>
+            <p class="wg-card-copy">{wf.description}</p>
+          </div>
+
+          <footer class="wg-foot">
+            <span class="wg-skill-pill">{wf.skills}</span>
+            <a class="wg-link" href={wf.linkHref}>
+              {wf.linkLabel} &rarr;
+            </a>
+          </footer>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .wg-band {
+    width: 100%;
+    background: #edf4ff;
+    border-top: 1px solid #dce4e8;
+    border-bottom: 1px solid #dce4e8;
+    padding: clamp(4rem, 7vw, 5.5rem) 0;
+    color: #091d2e;
+    font-family: "Lato", system-ui, -apple-system, sans-serif;
+  }
+
+  .wg-inner {
+    max-width: 1180px;
+    margin-inline: auto;
+    padding-inline: clamp(16px, 3vw, 28px);
+  }
+
+  /* Header */
+  .wg-head {
+    text-align: center;
+    max-width: 52rem;
+    margin: 0 auto clamp(2.25rem, 4vw, 3.25rem);
+  }
+
+  .wg-eyebrow {
+    display: inline-block;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    color: #006a61;
+    margin-bottom: 0.65rem;
+  }
+
+  .wg-title {
+    font-family: "Arvo", Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(1.9rem, 3.7vw, 2.75rem);
+    line-height: 1.14;
+    letter-spacing: -0.015em;
+    color: #091d2e;
+    margin: 0;
+  }
+
+  .wg-title em {
+    font-style: normal;
+    color: #006a61;
+  }
+
+  .wg-intro {
+    max-width: 47rem;
+    margin: 0.95rem auto 0;
+    font-size: 1.04rem;
+    line-height: 1.6;
+    color: #40484d;
+  }
+
+  /* 2x2 Architectural Grid */
+  .wg-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .wg-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #ffffff;
+    border: 1.5px solid #dce4e8;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow:
+      0 1px 0 rgba(9, 29, 46, 0.03),
+      0 10px 26px -18px rgba(9, 29, 46, 0.16);
+    transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .wg-card:hover {
+    transform: translateY(-2px);
+    border-color: #006a61;
+    box-shadow:
+      0 2px 0 rgba(0, 106, 97, 0.08),
+      0 16px 34px -20px rgba(0, 65, 73, 0.24);
+  }
+
+  /* Layer 1: Top Visual Flow Strip */
+  .wg-stage {
+    padding: 16px 18px;
+    border-bottom: 1px solid #edf2f6;
+  }
+
+  .wg-stage--blueprint {
+    background-color: #f7f9ff;
+    background-image:
+      linear-gradient(to right, rgba(0, 65, 73, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 65, 73, 0.04) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .wg-stage--amber {
+    background-color: #fffaf2;
+    background-image:
+      radial-gradient(65% 90% at 82% 50%, rgba(240, 180, 106, 0.14), transparent 72%),
+      linear-gradient(to right, rgba(154, 83, 0, 0.032) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(154, 83, 0, 0.032) 1px, transparent 1px);
+    background-size: 100% 100%, 20px 20px, 20px 20px;
+    border-bottom-color: #f1e6d6;
+  }
+
+  .wg-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 5px;
+    min-width: 0;
+  }
+
+  .wg-arrow {
+    flex: 0 0 auto;
+    color: #627882;
+  }
+
+  .wg-arrow--amber {
+    color: #9a5300;
+  }
+
+  .wg-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 28px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.635rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    max-width: 100%;
+  }
+
+  .wg-chip-icon {
+    flex: 0 0 auto;
+  }
+
+  .wg-chip--neutral {
+    background: #ffffff;
+    border: 1px solid #c5d7df;
+    color: #091d2e;
+    box-shadow: 0 2px 5px -4px rgba(0, 49, 56, 0.16);
+  }
+
+  .wg-chip--event {
+    background: #ffffff;
+    border: 1px solid #96bec5;
+    color: #003a42;
+    box-shadow: 0 2px 5px -4px rgba(0, 65, 73, 0.18);
+  }
+
+  .wg-chip--live {
+    background: #edf4ff;
+    border: 1px solid #7ea9b1;
+    color: #004149;
+  }
+
+  .wg-chip--approve {
+    background: #fff6ea;
+    border: 1.5px dashed #9a5300;
+    color: #7c4200;
+    font-weight: 700;
+    box-shadow: 0 2px 8px -6px rgba(154, 83, 0, 0.34);
+  }
+
+  /* Layer 2: Card Body */
+  .wg-body {
+    flex: 1 1 auto;
+    padding: 22px 24px 18px;
+  }
+
+  .wg-card-eyebrow {
+    display: block;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #006a61;
+    margin-bottom: 0.55rem;
+  }
+
+  .wg-card-title {
+    font-family: "Arvo", Georgia, serif;
+    font-weight: 700;
+    font-size: 1.22rem;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: #091d2e;
+    margin: 0 0 0.7rem;
+  }
+
+  .wg-card-copy {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: #40484d;
+  }
+
+  /* Layer 3: Clean 1-Line Footer */
+  .wg-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 12px;
+    padding: 14px 24px 18px;
+    border-top: 1px solid #eef3f7;
+  }
+
+  .wg-skill-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #edf4ff;
+    border: 1px solid #d7e5ef;
+    color: #1d5962;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .wg-link {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #006a61;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .wg-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .wg-link:focus-visible {
+    outline: 2px solid #006a61;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Tablet / Mobile Breakpoint */
+  @media (max-width: 52rem) {
+    .wg-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .wg-stage {
+      padding: 14px 18px;
+    }
+
+    .wg-body {
+      padding: 20px 20px 16px;
+    }
+
+    .wg-foot {
+      padding: 13px 20px 16px;
+    }
+  }
+
+  @media (max-width: 26rem) {
+    .wg-stage {
+      padding: 13px 15px;
+    }
+
+    .wg-chip {
+      font-size: 0.65rem;
+      padding: 4px 7.5px;
+    }
+
+    .wg-body {
+      padding: 18px 18px 15px;
+    }
+
+    .wg-foot {
+      padding: 12px 18px 15px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wg-card {
+      transition: none;
+    }
+  }
+</style>

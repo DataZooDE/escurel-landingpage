@@ -70,13 +70,6 @@ html[data-has-hero] footer.sl-flex {
   padding-block: clamp(3.25rem, 6vw, 5.25rem);
 }
 
-.lp-band--tinted {
-  margin-inline: calc(50% - 50vw);
-  padding-inline: calc(50vw - 50%);
-  background: var(--surface-container-low);
-  border-block: 1px solid var(--ghost-border);
-}
-
 .lp-band-inner {
   max-width: 72rem;
   margin-inline: auto;
@@ -85,7 +78,7 @@ html[data-has-hero] footer.sl-flex {
 
 .lp-band-head {
   text-align: center;
-  max-width: 46rem;
+  max-width: 56rem;
   margin: 0 auto clamp(2.5rem, 4.5vw, 3.75rem);
 }
 
@@ -96,7 +89,6 @@ html[data-has-hero] footer.sl-flex {
   line-height: 1.12;
   letter-spacing: -0.015em;
   color: var(--on-surface);
-  text-wrap: balance;
   margin: 0;
 }
 
@@ -106,6 +98,7 @@ html[data-has-hero] footer.sl-flex {
 }
 
 .lp-band-head p {
+  max-width: 46rem;
   margin: 0.9rem auto 0;
   font-size: 1.08rem;
   line-height: 1.58;
@@ -414,95 +407,7 @@ html[data-has-hero] footer.sl-flex {
 }
 
 /* ==========================================================================
-   4. Use-Case Gallery (.lp-gallery)
-   ========================================================================== */
-
-.lp-gallery {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
-}
-
-.lp-gcard {
-  display: flex;
-  flex-direction: column;
-  padding: 1.4rem;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--ghost-border);
-  background: var(--surface-container-lowest);
-  transition: transform 150ms ease, border-color 150ms ease;
-}
-
-.lp-gcard:hover {
-  transform: translateY(-2px);
-  border-color: var(--primary-fixed);
-}
-
-.lp-gcard-tag {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--primary-fixed);
-  margin-bottom: 0.55rem;
-}
-
-.lp-gcard h3 {
-  font-family: var(--font-body);
-  font-weight: 900;
-  font-size: 1.12rem;
-  line-height: 1.28;
-  color: var(--on-surface);
-  margin: 0 0 0.65rem;
-}
-
-.lp-gcard p {
-  margin: 0 0 1.1rem;
-  font-size: 0.94rem;
-  line-height: 1.56;
-  color: var(--on-surface-variant);
-  flex: 1 1 auto;
-}
-
-.lp-gcard-foot {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding-top: 0.85rem;
-  border-top: 1px solid var(--ghost-border);
-  white-space: nowrap;
-}
-
-.lp-gcard-pill {
-  font-family: var(--font-mono);
-  font-size: 0.69rem;
-  padding: 0.18rem 0.48rem;
-  border-radius: 6px;
-  background: var(--surface-container-low);
-  border: 1px solid var(--ghost-border);
-  color: var(--on-surface);
-  white-space: nowrap;
-}
-
-.lp-gcard-link {
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: var(--primary-fixed);
-  text-decoration: none;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.lp-gcard-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-/* ==========================================================================
-   5. Design Principles Strip (.lp-cards)
+   4. Design Principles Strip (.lp-cards)
    ========================================================================== */
 
 .lp-cards {
@@ -676,10 +581,6 @@ html[data-has-hero] footer.sl-flex {
    ========================================================================== */
 
 @media (max-width: 64rem) {
-  .lp-gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .lp-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -692,7 +593,6 @@ html[data-has-hero] footer.sl-flex {
 }
 
 @media (max-width: 37.5rem) {
-  .lp-gallery,
   .lp-cards {
     grid-template-columns: minmax(0, 1fr);
   }
