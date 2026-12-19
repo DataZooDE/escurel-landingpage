@@ -44,7 +44,8 @@ html[data-has-hero] .sl-markdown-content {
 }
 
 /* Remove Starlight default footer gap on splash */
-html[data-has-hero] footer.sl-flex {
+html[data-has-hero] footer.sl-flex,
+html[data-has-hero] footer.esc-footer--splash {
   margin-top: 0;
 }
 
@@ -411,7 +412,7 @@ html[data-has-hero] footer.sl-flex {
    ========================================================================== */
 
 .lp-cta-wrap {
-  padding-block: clamp(3rem, 5.5vw, 4.75rem) clamp(3.5rem, 6vw, 5rem);
+  padding-block: clamp(3rem, 5.5vw, 4.75rem) clamp(3rem, 5vw, 4.25rem);
 }
 
 .lp-cta {
