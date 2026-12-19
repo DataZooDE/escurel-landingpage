@@ -1,0 +1,110 @@
+import { defineConfig, passthroughImageService } from "astro/config";
+import sitemap from "@astrojs/sitemap";
+import starlight from "@astrojs/starlight";
+
+const base = process.env.SITE_BASE ?? "/";
+
+export default defineConfig({
+  site: "https://escurel.io",
+  base,
+  trailingSlash: "always",
+  devToolbar: { enabled: false },
+  image: { service: passthroughImageService() },
+  integrations: [
+    sitemap({
+      filter: (page) =>
+        !page.endsWith("/404/") &&
+        !page.includes("/404.html") &&
+        !page.endsWith("/imprint/") &&
+        !page.endsWith("/privacy/"),
+    }),
+    starlight({
+      title: "Escurel",
+      logo: { src: "./src/assets/logo.svg" },
+      favicon: "/favicon.svg",
+      description:
+        "Plain Markdown knowledge base for Claude & AI agents on DuckDB DuckIR. Run a <8 KB MCP memory server locally; scale to organisational learning loops.",
+      head: [
+        { tag: "link", attrs: { rel: "preconnect", href: "https://fonts.googleapis.com" } },
+        {
+          tag: "link",
+          attrs: { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" },
+        },
+        {
+          tag: "link",
+          attrs: {
+            rel: "stylesheet",
+            href: "https://fonts.googleapis.com/css2?family=Arvo:wght@700&family=JetBrains+Mono:wght@400;500&family=Lato:wght@400;700;900&display=swap",
+          },
+        },
+      ],
+      social: [
+        { icon: "github", label: "GitHub", href: "https://github.com/DataZooDE/escurel" },
+      ],
+      editLink: {
+        baseUrl: "https://github.com/DataZooDE/escurel-landingpage/edit/main/",
+      },
+      customCss: [
+        "./src/styles/nidorel-tokens.css",
+        "./src/styles/theme.css",
+        "./src/styles/landing.css",
+      ],
+      components: {
+        Footer: "./src/components/Footer.astro",
+        Head: "./src/components/Head.astro",
+      },
+      credits: false,
+      lastUpdated: false,
+      sidebar: [
+        {
+          label: "Start",
+          items: [
+            { label: "Overview", slug: "start/overview" },
+            { label: "Why learning loops", slug: "start/why-loops" },
+            { label: "Install", slug: "start/install" },
+            { label: "3-minute quickstart", slug: "start/quickstart" },
+          ],
+        },
+        {
+          label: "Guides",
+          items: [
+            { label: "Claude Code plugin", slug: "guides/claude-code-plugin" },
+            { label: "MCP & clients", slug: "guides/mcp-and-clients" },
+            { label: "Workspaces & sync", slug: "guides/workspaces-and-sync" },
+            { label: "Embeddings & search", slug: "guides/embeddings-and-search" },
+            { label: "Document ingestion", slug: "guides/document-ingestion" },
+            { label: "Backups & recovery", slug: "guides/backups-and-recovery" },
+          ],
+        },
+        {
+          label: "Model",
+          items: [
+            { label: "Skills & instances", slug: "model/skills-and-instances" },
+            { label: "Personal KB pack", slug: "model/personal-kb" },
+            { label: "Project memory", slug: "model/project-memory" },
+            { label: "Review & loops", slug: "model/review-and-loops" },
+          ],
+        },
+        {
+          label: "Deploy",
+          items: [
+            { label: "Which mode to run", slug: "deploy" },
+            { label: "Local mode", slug: "deploy/local-mode", badge: { text: "Local", variant: "success" } },
+            { label: "Server mode", slug: "deploy/server-mode", badge: { text: "Team", variant: "note" } },
+            { label: "VS Code & TUI", slug: "deploy/vscode-and-tui" },
+            { label: "Integrations", slug: "deploy/integrations", badge: { text: "Enterprise", variant: "tip" } },
+          ],
+        },
+        {
+          label: "Reference",
+          items: [
+            { label: "CLI reference", slug: "reference/cli" },
+            { label: "MCP tools", slug: "reference/mcp-tools" },
+            { label: "Environment & config", slug: "reference/env" },
+            { label: "FAQ & troubleshooting", slug: "reference/faq" },
+          ],
+        },
+      ],
+    }),
+  ],
+});

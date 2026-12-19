@@ -1,0 +1,81 @@
+---
+title: MCP Tool Profiles & Reference
+description: "Compare Escurel's personal (<8 KB, 10 tools), knowledge (15 tools), agent, and full (60+ tools) MCP profiles with input schemas and non-widening caps."
+---
+
+Large MCP tool catalogues quietly consume thousands of prompt tokens on every single turn. Escurel solves this with four strictly nested **tool profiles** (`Personal < Knowledge < Agent < Full`) enforced in `crates/escurel-server/src/mcp/profile.rs`.
+
+## Profile Comparison
+
+| Profile | Tools Exposed | Discovery Payload | Target Audience |
+|---|---|---|---|
+| **`personal`** *(local default)* | **10 tools** | **`< 8 KB`** (CI-tested `< 8192` bytes; strips `outputSchema` and verbose prose while keeping call-critical parameter docs) | Claude Code, Claude Desktop, solo & daily team recall |
+| **`knowledge`** | **15 tools** | Compact | Knowledge authoring, stored queries, blob download, validation, inbox capture |
+| **`agent`** | **52 tools** (all `agent`-scope) | Medium | Autonomous background agents (`escurel-runner`), draft reviews, Loro CRDT sessions, chat logs |
+| **`full`** *(server default)* | **110 tools** (52 `agent` + 58 `admin`) | Full | Platform operators, tenant administration, skill-pack publishing, CI pipelines |
+
+### Non-Widening Security Guarantee
+
+Set the server's ceiling with `ESCUREL_MCP_TOOL_PROFILE` (or `--profile` on `escurel mcp` / `escurel connect`). Any client request may **narrow** the profile per call via:
+
+- Query parameter: `POST /mcp?profile=personal`
+- HTTP header: `X-Escurel-Profile: knowledge`
+
+**Per-request selectors can only narrow, never widen**, the server's configured profile ceiling. Role checks and ACLs always apply on top: an agent-role token never receives `admin`-scope tools even under `full`.
+
+## The 10 Core Tools in `personal` (`< 8 KB`)
+
+| Tool | Purpose | Key Parameters Preserved |
+|---|---|---|
+| `list_skills` | List knowledge-base types (skills) and their typed fields | *(none)* |
+| `list_instances` | List pages of a skill with optional cursor pagination or frontmatter equality filter | `skill_id`, `cursor` (`null` means done) |
+| `search` | Hybrid vector + BM25 full-text search across indexed pages and documents | `q` (single query) **or** `queries` (2–8 variants fused by RRF) |
+| `resolve` | Resolve a `[[skill::id]]` wikilink to its target page | `wikilink` |
+| `expand` | Read a page's frontmatter, body, blocks, and outbound wikilinks | `page_id` (`markdown/instances/<skill>/<slug>.md`), `full` (all document chunks) |
+| `neighbours` | Traverse inbound or outbound wikilinks around a page | `page_id`, `direction` (`in` \| `out` \| `both`) |
+| `update_page` | Create or overwrite a Markdown page (`autonomy: review\|confirm` returns `held_for_review`) | `page_id`, `base_sha256` (from `expand`; `""` to create) |
+| `delete_page` | Archive (soft-delete) a Markdown page | `page_id` |
+| `ingest_upload` | Upload base64 file bytes (PDF, DOCX, PPTX, XLSX, MD, TXT) to extract and index a document | `content_type`, `bytes_b64`, `event_id` (idempotency key) |
+| `provenance_ancestry` | Trace multi-hop provenance links up/down or check reachability to `to_page` | `page_id` (plus `to_page`, `direction`, `relations`, `max_hops`) |
+
+For token efficiency, use the **`search → resolve → expand`** recall pattern: run `search` for compact hits, inspect only the matching passages, and call `expand` (or `expand` with `full: true`) only when you genuinely need the full document.
+
+## The +5 Tools Added in `knowledge` (15 Total)
+
+Includes all 10 `personal` tools plus:
+
+| Tool | Purpose |
+|---|---|
+| `fetch_blob` | Fetch original uploaded file bytes (or a run transcript via `run_id`) |
+| `validate` | Dry-run frontmatter, enum, and wikilink contract validation without writing |
+| `capture_event` | Record a new immutable event into the inbox (`label_skill`) |
+| `list_events` | Query event history by label, time range, or instance |
+| `query_instance` | Execute a stored query page |
+
+## Agent Surface (`agent`, 52 Tools)
+
+Includes all 15 `knowledge` tools plus the remaining 37 `agent`-scope tools:
+
+- **Identity & runs:** `whoami`, `start_operation`, `get_operation`, `list_lineage`, `get_run_tool_calls`, `put_run_transcript`, `report_progress`, `report_runner_status`, `list_runtimes`, `mint_agent_token`
+- **Provenance reports:** `provenance_report` (`kind: "drift"` for `expectation_drift` and `kind: "abandoned"` for `abandoned_paths`)
+- **Drafts, changesets & branches:** `create_draft`, `list_drafts`, `get_draft`, `diff_draft`, `promote_draft`, `discard_draft`, `list_changesets`, `promote_changeset`, `discard_changeset`, `create_branch`, `list_branches`, `merge_branch`, `abandon_branch`
+- **Events & chat logs:** `list_inbox`, `assign_event`, `append_message`, `list_messages`
+- **Live Loro CRDT & pages:** `open_session`, `apply_op`, `close_session`, `move_page`, `write_instance`, `list_snapshots`, `list_op_authors`
+- **Remote store proposals:** `file_store_proposal`, `store_restore_page`
+
+## Full Operator Surface (`full`, 110 Total Tools)
+
+Adds the **58 `admin`-scope tools** (gated by the `escurel:admin` role, except narrowly granted service roles such as `escurel:runner` for `claim_event` / `renew_claim` / `mint_run_token` and `escurel:bridge` for `mint_user_token`):
+
+- **Tenancy & packs:** `tenant_create`, `tenant_list`, `tenant_get`, `tenant_update`, `tenant_delete`, `tenant_export`, `tenant_import`, `export_pack`, `import_pack`, `list_packs`, `unsubscribe_pack`, `rebase_pack`, `submit_promotion`
+- **Auth & groups:** `mint_run_token`, `mint_user_token`, `issue_agent_token`, `revoke_agent_tokens`, `add_group_member`, `remove_group_member`, `list_group_members`
+- **Event & runner ops:** `claim_event`, `renew_claim`, `admin_purge_events`, `admin_delete_chat_history`, `admin_webhook_deliveries`
+- **Index, storage & migration:** `purge_page`, `rebuild`, `compact_lanes`, `migrate_kind`, `publish_snapshot`, `embedding_reload`, `attach_external`, `admin_quota`, `admin_audit`, `admin_index_query`, `usage_report`, `admin_list_lanes`, `admin_lane_keys`, `admin_lane_blob`
+- **External connectors & credentials:** `register_credential`, `list_credentials`, `delete_credential`, `validate_bindings`, `create_sql_instance`, `register_endpoint`, `list_endpoints`, `delete_endpoint`, `validate_endpoints`, `describe_endpoint`, `create_remote_instance`
+- **Remote store mirror controls:** `store_status`, `store_sync`, `store_seed`, `store_resume`, `store_adopt`, `store_take_over`, `store_original_ack`, `store_detach`
+
+## Next Steps
+
+- Connect clients with the right profile in [Connect Claude Desktop, VS Code & MCP Clients](/guides/mcp-and-clients/).
+- Try the dual-mode [Claude Code Plugin & Slash Commands](/guides/claude-code-plugin/).
+- Learn how `provenance_ancestry` and `provenance_report` work in [Data Science Project Memory & Provenance](/model/project-memory/).

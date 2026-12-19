@@ -1,0 +1,19 @@
+{
+  "name": "escurel-landingpage",
+  "private": true,
+  "type": "module",
+  "description": "The Escurel landing page and documentation site (https://escurel.io), built with Astro and Starlight.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check:links": "node scripts/check-links.mjs",
+    "check:seo": "node scripts/check-seo.mjs",
+    "check": "npm run build && npm run check:links && npm run check:seo"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.6.0",
+    "@astrojs/starlight": "0.42.10",
+    "astro": "7.4.7"
+  }
+}

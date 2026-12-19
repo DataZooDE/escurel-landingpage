@@ -1,0 +1,413 @@
+---
+title: "Escurel — Markdown Knowledge Base & MCP Memory for AI Agents"
+description: "Plain Markdown knowledge base for Claude & AI agents on DuckDB DuckIR. Run a <8 KB MCP memory server locally; scale to organisational learning loops."
+template: splash
+editUrl: false
+hero:
+  title: 'Simple Markdown knowledge <em>that learns with you.</em>'
+  tagline: 'Start with a folder of notes and PDFs on your laptop — give Claude a <strong>&lt; 8 KB 10-tool memory</strong> in 3 minutes. When your team grows, the exact same typed Markdown skills and files scale into governed <strong>organisational learning loops</strong>.'
+  actions:
+    - text: "Start in 3 minutes"
+      link: /start/quickstart/
+      icon: right-arrow
+      variant: primary
+    - text: "Claude Code plugin"
+      link: /guides/claude-code-plugin/
+      variant: secondary
+    - text: "Star on GitHub"
+      link: https://github.com/DataZooDE/escurel
+      icon: github
+      variant: minimal
+---
+
+import McpProfileTabs from "../../components/McpProfileTabs.astro";
+import SyncModeTabs from "../../components/SyncModeTabs.astro";
+
+import loopsLight from "../../assets/diagrams/loops-light.svg";
+import loopsDark from "../../assets/diagrams/loops-dark.svg";
+import triadLight from "../../assets/diagrams/triad-light.svg";
+import triadDark from "../../assets/diagrams/triad-dark.svg";
+import stepInitLight from "../../assets/diagrams/step-init-light.svg";
+import stepInitDark from "../../assets/diagrams/step-init-dark.svg";
+import stepIngestLight from "../../assets/diagrams/step-ingest-light.svg";
+import stepIngestDark from "../../assets/diagrams/step-ingest-dark.svg";
+import stepSyncLight from "../../assets/diagrams/step-sync-light.svg";
+import stepSyncDark from "../../assets/diagrams/step-sync-dark.svg";
+import provenanceLight from "../../assets/diagrams/provenance-light.svg";
+import provenanceDark from "../../assets/diagrams/provenance-dark.svg";
+
+<div class="lp-stage-band not-content" data-hero>
+  <div class="lp-stage-inner">
+    <div class="lp-stage">
+      <div class="lp-card lp-c1" aria-hidden="true">
+        <div class="lp-card-head">
+          <span><span class="lp-dots"><span></span><span></span><span></span></span>decision/adopt-duckir.md</span>
+          <span>YAML</span>
+        </div>
+        <pre><code>{`---
+kind: instance
+skill: decision
+at: 2026-10-14T09:30:00Z
+title: Adopt DuckDB 2.0.1 + DuckIR
+status: active
+project: "[[project::atlas-kb]]"
+justified_by: "[[document::q4-eval]]"
+---
+Transactional vector + BM25 search
+with zero daemon lock-in.`}</code></pre>
+      </div>
+
+      <div class="lp-card lp-c2">
+        <div class="lp-card-head">
+          <span><span class="lp-dots"><span></span><span></span><span></span></span>3 interlocked learning loops</span>
+          <span>architecture</span>
+        </div>
+        <img
+          src={loopsDark.src}
+          alt="Three interlocked Escurel learning loops: Agent Loop in seconds, Personal Loop in days, and Organisational Double-Loop in quarters with a dashed amber human approval gate."
+          loading="eager"
+        />
+      </div>
+
+      <div class="lp-card lp-c3">
+        <div class="lp-card-head">
+          <span><span class="lp-dots"><span></span><span></span><span></span></span>terminal · 3-command start</span>
+          <span>local</span>
+        </div>
+        <pre><code><span class="tok-p">$ </span>brew install datazoode/tap/escurel{"\n"}<span class="tok-p">$ </span>escurel init {"--"}pack personal-kb &amp;&amp; escurel up{"\n"}<span class="tok-p">$ </span>escurel connect claude-code{"\n"}<span class="tok-ok">&#10003; Workspace &quot;personal&quot; ready at 127.0.0.1:8080/w/personal/mcp</span></code></pre>
+      </div>
+
+      <div class="lp-card lp-c4">
+        <div class="lp-card-head">
+          <span>MCP &middot; personal profile</span>
+          <span class="lp-telemetry-pill">10 tools &middot; &lt; 8 KB</span>
+        </div>
+        <dl class="lp-telemetry-list">
+          <div class="lp-telemetry-row">
+            <dt>retrieval_mode</dt>
+            <dd><span class="lp-pill-mint">hybrid (DuckIR + BM25)</span></dd>
+          </div>
+          <div class="lp-telemetry-row">
+            <dt>search(&quot;renewal pricing&quot;)</dt>
+            <dd>3 blocks &middot; 410 tokens</dd>
+          </div>
+          <div class="lp-telemetry-row">
+            <dt>sync_conflicts</dt>
+            <dd><span class="lp-pill-mint">0 conflicts</span></dd>
+          </div>
+          <div class="lp-telemetry-row">
+            <dt>autonomy</dt>
+            <dd><span class="lp-pill-amber-dashed">review gate active</span></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <p class="lp-stage-caption">Plain files you own in markdown/ + blobs/. Derived DuckDB index rebuilds automatically. Zero Docker required.</p>
+  </div>
+</div>
+
+<div class="lp-root not-content">
+  <section class="lp-facts" aria-label="Key metrics">
+    <div class="lp-facts-grid">
+      <div>
+        <div class="lp-fact-num">10</div>
+        <div class="lp-fact-label">Core MCP tools (&lt; 8 KB schema)</div>
+      </div>
+      <div>
+        <div class="lp-fact-num">3</div>
+        <div class="lp-fact-label">Interlocked learning loops</div>
+      </div>
+      <div>
+        <div class="lp-fact-num">2.0.1</div>
+        <div class="lp-fact-label">DuckDB + DuckIR hybrid engine</div>
+      </div>
+      <div>
+        <div class="lp-fact-num">0</div>
+        <div class="lp-fact-label">Hidden files in synced folders</div>
+      </div>
+      <div>
+        <div class="lp-fact-num">100%</div>
+        <div class="lp-fact-label">Plain Markdown you own</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-band">
+    <div class="lp-band-inner">
+      <div class="lp-band-head">
+        <h2>Simple on day one. <em>Ready for the big loops.</em></h2>
+        <p>
+          Start with a single folder on your laptop. Every step below layers cleanly onto the exact same files and binary &mdash; nothing gets thrown away when a personal second brain becomes a team&rsquo;s institutional memory.
+        </p>
+      </div>
+
+      <div class="lp-ladder">
+        <article class="lp-step">
+          <div class="lp-step-copy">
+            <span class="lp-eyebrow">STEP 01</span>
+            <h3>Zero Docker. Zero API key. Running in 60 seconds.</h3>
+            <p>
+              Initialize a local workspace with the 5-skill <code>personal-kb</code> pack (<code>note</code>, <code>project</code>, <code>decision</code>, <code>person</code>, <code>document</code>) and start the loopback daemon. Your <code>escurel.duckdb</code> index and <code>0600</code> bearer token live strictly in OS-local app data; offline BM25 full-text search works out of the box at $0 cost and zero network egress.
+            </p>
+            <pre class="lp-code"><code>{`brew install datazoode/tap/escurel   # Windows: scoop install escurel
+escurel init --pack personal-kb
+escurel up
+escurel doctor --format table`}</code></pre>
+            <div class="lp-step-links">
+              <a href="/start/quickstart/">3-minute quickstart &rarr;</a>
+              <a href="/start/install/">Install options</a>
+            </div>
+          </div>
+          <div class="lp-step-visual">
+            <div class="lp-diagram-frame">
+              <img class="lp-light" src={stepInitLight.src} alt="Clean split between portable canonical markdown and blobs folder versus OS-local escurel.duckdb, 0600 bearer token, and config.toml." loading="lazy" />
+              <img class="lp-dark" src={stepInitDark.src} alt="" aria-hidden="true" loading="lazy" />
+            </div>
+          </div>
+        </article>
+
+        <article class="lp-step lp-step--flip">
+          <div class="lp-step-copy">
+            <span class="lp-eyebrow">STEP 02</span>
+            <h3>One searchable folder for notes, PDFs, slides, and spreadsheets.</h3>
+            <p>
+              Save plain <code>.md</code> files directly or batch-ingest PDF, DOCX, PPTX, XLSX, and Markdown trees recursively. Originals stay intact in <code>blobs/</code>, extracted chunks land in canonical Markdown, and <strong>DuckDB 2.0.1</strong> indexes both <strong>BM25</strong> and <strong>DuckIR (<code>DUCKIR_VSS</code>)</strong> vectors &mdash; with a re-embed cost guard (<code>{"--confirm-reembed"}</code>) whenever you enable Gemini, OpenAI, or OpenRouter embeddings.
+            </p>
+            <pre class="lp-code"><code>{`escurel ingest ./notes/ ./reports/q4-review.pdf --recursive
+escurel search "renewal pricing" --k 5 --format table
+escurel ui                       # interactive k9s-style TUI`}</code></pre>
+            <div class="lp-step-links">
+              <a href="/guides/document-ingestion/">Document ingestion &rarr;</a>
+              <a href="/guides/embeddings-and-search/">Embeddings &amp; DuckIR &rarr;</a>
+            </div>
+          </div>
+          <div class="lp-step-visual">
+            <div class="lp-diagram-frame">
+              <img class="lp-light" src={stepIngestLight.src} alt="Three-stage ingestion pipeline from PDF, DOCX, PPTX, XLSX, and Markdown into blobs and document pages indexed by DuckDB 2.0.1 BM25 and DuckIR RRF fusion." loading="lazy" />
+              <img class="lp-dark" src={stepIngestDark.src} alt="" aria-hidden="true" loading="lazy" />
+            </div>
+          </div>
+        </article>
+
+        <article class="lp-step">
+          <div class="lp-step-copy">
+            <span class="lp-eyebrow">STEP 03</span>
+            <h3>A &lt; 8 KB MCP memory that doesn&rsquo;t eat your context window.</h3>
+            <p>
+              Install the official Claude Code plugin (6 skills, 6 slash commands, dual-mode <code>.mcp.json</code>) or run one <code>escurel connect</code> command for Claude Desktop and VS Code (with the <code>.vsix</code> embedded right inside the binary). Escurel defaults to the <strong>10-tool <code>personal</code> profile</strong> so agents retrieve exact blocks via <code>search &rarr; resolve &rarr; expand</code> instead of dumping whole folders into context.
+            </p>
+            <pre class="lp-code"><code>{`# Official Claude Code marketplace plugin (recommended)
+/plugin marketplace add DataZooDE/escurel
+/plugin install escurel@escurel
+
+# Or wire up Desktop, VS Code, or workspace MCP entries
+escurel connect claude-desktop
+escurel connect vscode`}</code></pre>
+            <div class="lp-step-links">
+              <a href="/guides/claude-code-plugin/">Claude Code plugin &rarr;</a>
+              <a href="/reference/mcp-tools/">MCP tool profiles &rarr;</a>
+            </div>
+          </div>
+          <div class="lp-step-visual">
+            <McpProfileTabs />
+          </div>
+        </article>
+
+        <article class="lp-step lp-step--flip">
+          <div class="lp-step-copy">
+            <span class="lp-eyebrow">STEP 04</span>
+            <h3>Multi-device and 2&ndash;15 person sync, with zero hidden clutter.</h3>
+            <p>
+              Run isolated workspaces (<code>personal</code>, <code>work</code>, <code>team</code>) on one daemon at <code>/w/&lt;name&gt;/mcp</code>. Point <code>{"--sync-dir"}</code> at OneDrive, Google Drive, Dropbox, or an Obsidian vault &mdash; or sync ownerlessly via Cloud APIs (<code>PeerMirror</code>) on headless Linux machines. Derived <code>.duckdb</code> files never enter the synced folder, and concurrent edits surface as explicit conflict files instead of silent data loss.
+            </p>
+            <div class="lp-step-links">
+              <a href="/guides/workspaces-and-sync/">Workspaces &amp; sync guide &rarr;</a>
+            </div>
+          </div>
+          <div class="lp-step-visual lp-step-visual-stack">
+            <SyncModeTabs />
+            <div class="lp-diagram-frame">
+              <img class="lp-light" src={stepSyncLight.src} alt="Hub-and-spoke multi-device sync via OneDrive, Google Drive, or Dropbox syncing only markdown and blobs across macOS, Windows, and Linux PeerMirror with dashed amber conflict detection." loading="lazy" />
+              <img class="lp-dark" src={stepSyncDark.src} alt="" aria-hidden="true" loading="lazy" />
+            </div>
+          </div>
+        </article>
+
+        <article class="lp-step">
+          <div class="lp-step-copy">
+            <span class="lp-eyebrow">STEP 05</span>
+            <h3>From personal notes to organisational double-loop learning.</h3>
+            <p>
+              Most AI setups trap lessons inside ephemeral chat threads. Escurel connects three interlocked loops on the same Markdown files: the <strong>Agent Loop</strong> solves a task against typed skills and emits verifiable traces; the <strong>Personal Loop</strong> captures your decisions and fixes locally; and the <strong>Organisational Loop</strong> reviews proposed skill updates (<code>autonomy: review</code>), enforces ACLs before retrieval, and propagates approved knowledge to every teammate and agent.
+            </p>
+            <div class="lp-step-links">
+              <a href="/start/why-loops/">Why learning loops beat chat memory &rarr;</a>
+              <a href="/model/review-and-loops/">Review &amp; loops &rarr;</a>
+            </div>
+          </div>
+          <div class="lp-step-visual">
+            <div class="lp-diagram-frame">
+              <img class="lp-light" src={triadLight.src} alt="Event-Skill-Instance governance triad showing an incoming Event processed by an Agent Runtime under a typed Skill Contract, held in a dashed amber autonomy: review draft, and promoted to a canonical Instance." loading="lazy" />
+              <img class="lp-dark" src={triadDark.src} alt="" aria-hidden="true" loading="lazy" />
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="lp-ways" aria-label="Deployment and integration paths">
+        <a class="lp-way lp-way--t1" href="/deploy/local-mode/">
+          <strong>Local Laptop</strong>
+          <span>Zero Docker, 0600 loopback token, /w/&lt;name&gt;/mcp</span>
+        </a>
+        <a class="lp-way lp-way--t1" href="/guides/mcp-and-clients/">
+          <strong>Claude &amp; MCP</strong>
+          <span>10-tool &lt; 8 KB stdio &amp; HTTP MCP bridge</span>
+        </a>
+        <a class="lp-way lp-way--t2" href="/deploy/vscode-and-tui/">
+          <strong>VS Code &amp; TUI</strong>
+          <span>Embedded .vsix extension + k9s-style escurel ui</span>
+        </a>
+        <a class="lp-way lp-way--t2" href="/guides/workspaces-and-sync/">
+          <strong>Multi-Device Sync</strong>
+          <span>Clean OneDrive/GDrive folders or PeerMirror API</span>
+        </a>
+        <a class="lp-way lp-way--t3" href="/deploy/server-mode/">
+          <strong>Team &amp; Enterprise Server</strong>
+          <span>OIDC RBAC, Loro CRDT, approval queues, DuckLake</span>
+        </a>
+        <a class="lp-way lp-way--t3" href="/deploy/integrations/">
+          <strong>ERP, SQL &amp; Teams</strong>
+          <span>Live SQL/SAP (ERPL) backends, event runner, Teams bridge</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-band lp-band--tinted">
+    <div class="lp-band-inner">
+      <div class="lp-band-head">
+        <h2>One open format, <em>six real workflows.</em></h2>
+        <p>
+          Whether you are organizing your own research notes or governing AI agents on live core business processes, the underlying contract stays plain Markdown.
+        </p>
+      </div>
+
+      <div class="lp-gallery">
+        <article class="lp-gcard">
+          <span class="lp-gcard-tag">PERSONAL SECOND BRAIN</span>
+          <h3>Your notes, decisions, and projects &mdash; always in Claude&rsquo;s reach</h3>
+          <p>Start with the 5-skill <code>personal-kb</code> pack (<code>note</code>, <code>project</code>, <code>decision</code>, <code>person</code>, <code>document</code>). Save insights once with <code>/escurel:remember</code> and recall exact blocks across sessions without copy-pasting.</p>
+          <div class="lp-gcard-foot">
+            <span class="lp-gcard-pill">{"--pack personal-kb"}</span>
+            <a class="lp-gcard-link" href="/model/personal-kb/">Explore pack &rarr;</a>
+          </div>
+        </article>
+
+        <article class="lp-gcard">
+          <span class="lp-gcard-tag">DATA SCIENCE PROVENANCE</span>
+          <h3>Catch expectation drift before you ship the wrong model</h3>
+          <p>Subscribe to the 15-skill <code>project-memory</code> pack to link datasets, analyses, and hypotheses with stakeholder goals. Run <code>expectation_drift</code> and <code>provenance_ancestry</code> directly over stock DuckDB.</p>
+          <div class="lp-gcard-foot">
+            <span class="lp-gcard-pill">{"--pack project-memory"}</span>
+            <a class="lp-gcard-link" href="/model/project-memory/">Provenance graph &rarr;</a>
+          </div>
+        </article>
+
+        <article class="lp-gcard">
+          <span class="lp-gcard-tag">SMALL TEAM KB &middot; 2&ndash;15 PEOPLE</span>
+          <h3>Shared team memory on OneDrive or Google Drive &mdash; no ops needed</h3>
+          <p>Point a shared workspace at a cloud folder or pair devices with <code>PeerMirror</code>. Everyone gets fast local DuckDB search while conflicts surface safely instead of overwriting work.</p>
+          <div class="lp-gcard-foot">
+            <span class="lp-gcard-pill">{"--sync-dir ~/OneDrive/TeamKB"}</span>
+            <a class="lp-gcard-link" href="/guides/workspaces-and-sync/">Sync guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="lp-gcard">
+          <span class="lp-gcard-tag">DOCUMENT ARCHIVE</span>
+          <h3>Turn PDFs, slide decks, and spreadsheets into cited blocks</h3>
+          <p>Drop reports, specs, and decks into <code>{"escurel ingest --recursive"}</code>. Originals remain untouched in <code>blobs/</code> while hybrid DuckIR + BM25 search returns pinpoint passages with provenance.</p>
+          <div class="lp-gcard-foot">
+            <span class="lp-gcard-pill">{"escurel ingest --recursive"}</span>
+            <a class="lp-gcard-link" href="/guides/document-ingestion/">Ingestion docs &rarr;</a>
+          </div>
+        </article>
+
+        <article class="lp-gcard">
+          <span class="lp-gcard-tag">EXTERNAL AGENT MEMORY</span>
+          <h3>One lean MCP server for Claude Code, Desktop, VS Code &amp; Codex</h3>
+          <p>Expose a &lt; 8 KB 10-tool contract over stdio (<code>{"--autostart"}</code>) or HTTP. Typed frontmatter and <code>base_sha256</code> optimistic locking prevent agents from corrupting structured pages.</p>
+          <div class="lp-gcard-foot">
+            <span class="lp-gcard-pill">{"escurel mcp --profile personal"}</span>
+            <a class="lp-gcard-link" href="/guides/mcp-and-clients/">MCP clients &rarr;</a>
+          </div>
+        </article>
+
+        <article class="lp-gcard">
+          <span class="lp-gcard-tag">ENTERPRISE CORE LOOPS</span>
+          <h3>Governed agents over Markdown, live SQL, and SAP data</h3>
+          <p>Enforce OIDC RBAC before retrieval, hold agent edits in <code>autonomy: review</code> changesets, co-edit live via Loro CRDT, and unify ERP/SQL views with organisational skill updates.</p>
+          <div class="lp-gcard-foot">
+            <span class="lp-gcard-pill">ESCUREL_MODE=server</span>
+            <a class="lp-gcard-link" href="/deploy/server-mode/">Server mode &rarr;</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="lp-gallery-diagram lp-diagram-frame">
+        <img class="lp-light" src={provenanceLight.src} alt="Dual-graph provenance diagram from project-memory linking the Knowledge Graph and Expectation Graph so expectation_drift detects orphaned decisions." loading="lazy" />
+        <img class="lp-dark" src={provenanceDark.src} alt="" aria-hidden="true" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-band">
+    <div class="lp-band-inner">
+      <div class="lp-band-head">
+        <h2>Buy the harness. <em>Own the knowledge.</em></h2>
+        <p>
+          AI models and agent frameworks change every quarter. Your institutional knowledge shouldn&rsquo;t be locked inside someone else&rsquo;s proprietary vector store or chat history.
+        </p>
+      </div>
+
+      <div class="lp-cards">
+        <article class="lp-pcard">
+          <h3>Markdown is the source of truth</h3>
+          <p>Every skill and instance is a human-readable <code>.md</code> file with YAML frontmatter and <code>[[skill::slug]]</code> wikilinks. <code>escurel.duckdb</code> is purely derived and self-heals automatically if deleted.</p>
+        </article>
+
+        <article class="lp-pcard">
+          <h3>Skills are typed contracts</h3>
+          <p>Each skill declares required fields, enums, and link targets. Both <code>validate</code> and <code>update_page</code> enforce the contract at write time &mdash; catching broken links and bad schemas before they pollute memory.</p>
+        </article>
+
+        <article class="lp-pcard lp-pcard--review">
+          <span class="lp-pcard-badge">autonomy: review</span>
+          <h3>Agents propose; people approve</h3>
+          <p>Add <code>autonomy: review</code> to sensitive skills so autonomous agents stage drafts and changesets rather than mutating truth silently. Humans review diffs, promote changes, and keep full provenance.</p>
+        </article>
+
+        <article class="lp-pcard">
+          <h3>Access control fails closed, before retrieval</h3>
+          <p>ACL predicates push down into DuckDB before a single vector or BM25 hit is ranked. MCP tool profiles only narrow, local tokens never leave loopback, and OIDC roles govern every tenant call.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-cta-wrap">
+    <div class="lp-band-inner">
+      <div class="lp-cta" data-hero>
+        <span class="lp-eyebrow">OPEN SOURCE-AVAILABLE &middot; BSL-1.1 &rarr; MPL-2.0</span>
+        <h2>Start simple. <em>Scale when you&rsquo;re ready.</em></h2>
+        <p>Run Escurel locally in three minutes on macOS, Windows, or Linux &mdash; or talk to DataZoo about deploying governed organisational learning loops for your team.</p>
+        <div class="lp-cta-actions">
+          <a class="lp-btn lp-btn--primary" href="/start/install/">Install Escurel &rarr;</a>
+          <a class="lp-btn lp-btn--secondary" href="/guides/claude-code-plugin/">Install Claude Code plugin</a>
+          <a class="lp-btn lp-btn--ghost" href="mailto:contact@data-zoo.de">Talk to DataZoo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,168 @@
+---
+/**
+ * Accessible, zero-dependency ARIA tablist comparing Escurel's three sync modes:
+ * Local Synced Folder, ownerless PeerMirror Cloud API, and Team Server.
+ */
+interface SyncMode {
+  key: string;
+  label: string;
+  badge: string;
+  badgeTone: "mint" | "teal" | "slate";
+  serverNeeded: string;
+  command: string;
+  bullets: string[];
+  conflictTitle: string;
+  conflictDetail: string;
+}
+
+const modes: SyncMode[] = [
+  {
+    key: "folder",
+    label: "Synced Folder",
+    badge: "0 Server",
+    badgeTone: "mint",
+    serverNeeded: "No — laptop only",
+    command: "escurel workspace add team --pack personal-kb --sync-dir ~/OneDrive/Shared/TeamKB",
+    bullets: [
+      "Only markdown/ and blobs/ touch the cloud folder (zero .duckdb, locks, or tokens).",
+      "Native cross-platform notify watcher re-indexes teammate edits live.",
+      "Works with OneDrive, Google Drive Desktop, Dropbox, or Obsidian Sync.",
+    ],
+    conflictTitle: "Conflict safety · OS conflict copies surfaced",
+    conflictDetail:
+      "Detects *-LAPTOP.md and *(conflicted copy)* files automatically in /readyz, escurel doctor, escurel ui, and VS Code — never silently overwritten.",
+  },
+  {
+    key: "peer",
+    label: "PeerMirror API",
+    badge: "Linux / Headless",
+    badgeTone: "teal",
+    serverNeeded: "No — direct cloud API",
+    command: 'escurel mirror login onedrive --folder "Escurel/KB" --client-id <id>',
+    bullets: [
+      "Direct Microsoft Graph (OneDrive) or Google Drive API via RFC 8628 device-code OAuth.",
+      "OAuth tokens stay strictly in OS-local 0600 storage, never backed up or synced.",
+      "SHA-256 content-hashed pushes with background pulls.",
+    ],
+    conflictTitle: "Conflict safety · side-by-side preservation",
+    conflictDetail:
+      "Preserves concurrent edits side-by-side as <name>.conflict-<device>-<ts>.md with dashed amber warnings until a human merges them.",
+  },
+  {
+    key: "server",
+    label: "Team Server",
+    badge: "Enterprise",
+    badgeTone: "slate",
+    serverNeeded: "Yes (ESCUREL_MODE=server)",
+    command: "ESCUREL_MODE=server escurel-server --config /etc/escurel/server.toml",
+    bullets: [
+      "Multi-tenant OIDC RBAC + role-scoped agent tokens (escurel agent token issue).",
+      "Real-time Loro CRDT co-editing + autonomy: review draft approval queues.",
+      "S3/GCS/SharePoint/Google Drive + DuckLake + Microsoft Teams chat-bridge.",
+    ],
+    conflictTitle: "Conflict safety · CRDT + optimistic CAS",
+    conflictDetail:
+      "Live sessions merge via Loro CRDT; page edits enforce base_sha256 CAS and promote through human-reviewed changesets.",
+  },
+];
+---
+
+<div class="lp-tabs not-content" data-lp-tabs="sync-mode">
+  <div class="lp-tabs-bar" role="tablist" aria-label="Workspace sync modes">
+    {modes.map((m, idx) => (
+      <button
+        type="button"
+        role="tab"
+        id={`sync-tab-${m.key}`}
+        aria-selected={idx === 0 ? "true" : "false"}
+        aria-controls={`sync-panel-${m.key}`}
+        tabindex={idx === 0 ? "0" : "-1"}
+        class={`lp-tab${idx === 0 ? " is-active" : ""}`}
+      >
+        <span>{m.label}</span>
+      </button>
+    ))}
+  </div>
+
+  <div class="lp-tabs-panels">
+    {modes.map((m, idx) => (
+      <div
+        role="tabpanel"
+        id={`sync-panel-${m.key}`}
+        aria-labelledby={`sync-tab-${m.key}`}
+        tabindex="0"
+        hidden={idx !== 0}
+        class="lp-tab-panel"
+      >
+        <div class="lp-panel-head">
+          <div>
+            <div class="lp-panel-eyebrow">SYNC MODE · {m.label.toUpperCase()}</div>
+            <div class="lp-panel-title">
+              <strong>{m.label}</strong>
+              <span class="lp-panel-meta">Server needed: {m.serverNeeded}</span>
+            </div>
+          </div>
+          <span class={`lp-badge lp-badge--${m.badgeTone}`}>{m.badge}</span>
+        </div>
+
+        <pre class="lp-tab-cmd"><code>{m.command}</code></pre>
+
+        <ul class="lp-sync-bullets">
+          {m.bullets.map((b) => (
+            <li>{b}</li>
+          ))}
+        </ul>
+
+        <div class="lp-conflict-callout">
+          <span class="lp-conflict-eyebrow">{m.conflictTitle}</span>
+          <p>{m.conflictDetail}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const roots = document.querySelectorAll('[data-lp-tabs="sync-mode"]');
+    roots.forEach((root) => {
+      if (root.dataset.tabsBound) return;
+      root.dataset.tabsBound = '1';
+      const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(root.querySelectorAll('[role="tabpanel"]'));
+
+      const activate = (nextTab, focus = false) => {
+        const targetId = nextTab.getAttribute('aria-controls');
+        tabs.forEach((t) => {
+          const active = t === nextTab;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.setAttribute('tabindex', active ? '0' : '-1');
+          t.classList.toggle('is-active', active);
+        });
+        panels.forEach((p) => {
+          p.hidden = p.id !== targetId;
+        });
+        if (focus) nextTab.focus();
+      };
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => activate(tab, false));
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            activate(tabs[(idx + 1) % tabs.length], true);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            activate(tabs[(idx - 1 + tabs.length) % tabs.length], true);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            activate(tabs[0], true);
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            activate(tabs[tabs.length - 1], true);
+          }
+        });
+      });
+    });
+  })();
+</script>

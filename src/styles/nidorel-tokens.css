@@ -1,0 +1,193 @@
+/* Nidorel design tokens mapped to Escurel (https://escurel.io).
+ * Source palette & tonal elevation verified against https://nidorel.io/landing/landing.css.
+ */
+
+:root,
+:root[data-theme="light"] {
+  /* Brand teals (logo mark & capability hierarchy) */
+  --nid-1: #003a42;
+  --nid-2: #0a5c63;
+  --nid-3: #1b8a86;
+
+  /* 4-shade teal capability tiles */
+  --tile-1: #bfe9ee; /* Pale ice-mint — dark ink #001f23 */
+  --tile-2: #9fcfd5; /* Soft lagoon — dark ink #001f23 */
+  --tile-3: #4f8f98; /* Mid slate-teal — white ink #ffffff */
+  --tile-4: #004149; /* Deep Nidorel teal — white ink #ffffff */
+
+  /* Cool ice-paper tonal surface ladder */
+  --surface: #f7f9ff;
+  --surface-container-low: #edf4ff;
+  --surface-container: #e5eefc;
+  --surface-container-lowest: #ffffff;
+  --surface-container-high: #d9eaff;
+  --surface-container-highest: #dbe9f5;
+
+  /* Ink & borders */
+  --on-surface: #091d2e;
+  --on-surface-variant: #40484d;
+  --outline: #70787d;
+  --outline-variant: #c0c8cd;
+  --ghost-border: #dce4e8;
+
+  /* Primary & semantic accents */
+  --primary: #004149;
+  --on-primary: #ffffff;
+  --primary-container: #1d5962;
+  --secondary-container: #bfe9ee;
+  --on-secondary-container: #001f23;
+  --primary-fixed: #006a61;
+  --warning: #9a5300;
+  --warning-soft: #fff6ea;
+  --error: #ba1a1a;
+  --fg-inverse: #ffffff;
+
+  /* Elevation & texture */
+  --shadow-ambient: 0 12px 32px rgba(9, 29, 46, 0.08);
+  --shadow-card: 0 1px 0 var(--ghost-border), 0 8px 24px -16px rgba(9, 29, 46, 0.14);
+  --hero-bg: linear-gradient(135deg, #003a42 0%, #004149 52%, #1d5962 100%);
+  --hero-bg-a: #003a42;
+  --hero-bg-b: #004149;
+  --hero-glow: rgba(143, 227, 216, 0.22);
+  --hero-grid: rgba(191, 233, 238, 0.085);
+  --body-grid: rgba(0, 65, 73, 0.045);
+  --site-grid: var(--body-grid);
+  --site-teal-soft: #e0f2f2;
+  --site-amber-soft: #fff6ea;
+  --site-mint: #8fe3d8;
+
+  /* Radius scale */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 18px;
+  --radius-pill: 999px;
+
+  /* Typography */
+  --font-display: "Arvo", Georgia, serif;
+  --font-sans: "Lato", system-ui, -apple-system, sans-serif;
+  --font-body: var(--font-sans);
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Starlight token bridge (light) */
+  --sl-font: var(--font-sans);
+  --sl-font-mono: var(--font-mono);
+  --sl-color-accent-low: #bfe9ee;
+  --sl-color-accent: #004149;
+  --sl-color-accent-high: #006a61;
+  --sl-color-white: #091d2e;
+  --sl-color-gray-1: #091d2e;
+  --sl-color-gray-2: #2b3b47;
+  --sl-color-gray-3: #40484d;
+  --sl-color-gray-4: #70787d;
+  --sl-color-gray-5: #c0c8cd;
+  --sl-color-gray-6: #dce4e8;
+  --sl-color-gray-7: #edf4ff;
+  --sl-color-black: #f7f9ff;
+  --sl-color-bg: var(--surface);
+  --sl-color-bg-nav: var(--surface);
+  --sl-color-bg-sidebar: var(--surface-container-low);
+  --sl-color-bg-inline-code: var(--surface-container);
+  --sl-color-bg-accent: var(--primary);
+  --sl-color-text-accent: var(--primary-fixed);
+  --sl-color-text-invert: var(--on-primary);
+  --sl-color-hairline: var(--ghost-border);
+  --sl-color-hairline-light: var(--ghost-border);
+  --sl-color-hairline-shade: var(--outline-variant);
+}
+
+:root[data-theme="dark"] {
+  /* Brand teals (dark ramp) */
+  --nid-1: #5fd0c3;
+  --nid-2: #1b8a86;
+  --nid-3: #a3dbe2;
+
+  /* 4-shade teal capability tiles (dark oceanic adaptation) */
+  --tile-1: #134a52; /* Deep lagoon tint, ink #d3f3f6 */
+  --tile-2: #19626a; /* Mid teal, ink #e5eefc */
+  --tile-3: #1b8a86; /* Vivid teal, ink #ffffff */
+  --tile-4: #5fd0c3; /* Bright mint focal tile, ink #00262b */
+
+  /* Oceanic navy-slate tonal surface ladder */
+  --surface: #0a1823;
+  --surface-container-low: #0f2130;
+  --surface-container: #132838;
+  --surface-container-lowest: #17303f;
+  --surface-container-high: #1c3a4c;
+  --surface-container-highest: #22455a;
+
+  /* Ink & borders */
+  --on-surface: #e5eefc;
+  --on-surface-variant: #b4c2cc;
+  --outline: #8a979f;
+  --outline-variant: #3f5666;
+  --ghost-border: #24404f;
+
+  /* Primary & semantic accents */
+  --primary: #bfe9ee;
+  --on-primary: #00262b;
+  --primary-container: #a3dbe2;
+  --secondary-container: #134a52;
+  --on-secondary-container: #d3f3f6;
+  --primary-fixed: #5fd0c3;
+  --warning: #f0b46a;
+  --warning-soft: rgba(240, 180, 106, 0.10);
+  --error: #ffb4ab;
+  --fg-inverse: #e5eefc;
+
+  /* Elevation & texture */
+  --shadow-ambient: 0 12px 32px rgba(0, 0, 0, 0.40);
+  --shadow-card: 0 1px 0 var(--ghost-border), 0 10px 28px -16px rgba(0, 0, 0, 0.55);
+  --hero-bg: linear-gradient(135deg, #061c22 0%, #0a2a33 55%, #113c46 100%);
+  --hero-bg-a: #061c22;
+  --hero-bg-b: #0a2a33;
+  --hero-glow: rgba(95, 208, 195, 0.18);
+  --hero-grid: rgba(95, 208, 195, 0.075);
+  --body-grid: rgba(95, 208, 195, 0.04);
+  --site-grid: var(--body-grid);
+  --site-teal-soft: #134a52;
+  --site-amber-soft: rgba(240, 180, 106, 0.10);
+  --site-mint: #5fd0c3;
+
+  /* Starlight token bridge (dark) */
+  --sl-color-accent-low: #134a52;
+  --sl-color-accent: #5fd0c3;
+  --sl-color-accent-high: #bfe9ee;
+  --sl-color-white: #e5eefc;
+  --sl-color-gray-1: #e5eefc;
+  --sl-color-gray-2: #c8d5df;
+  --sl-color-gray-3: #b4c2cc;
+  --sl-color-gray-4: #8a979f;
+  --sl-color-gray-5: #3f5666;
+  --sl-color-gray-6: #24404f;
+  --sl-color-gray-7: #0f2130;
+  --sl-color-black: #0a1823;
+  --sl-color-bg: var(--surface);
+  --sl-color-bg-nav: var(--surface);
+  --sl-color-bg-sidebar: var(--surface-container-low);
+  --sl-color-bg-inline-code: var(--surface-container);
+  --sl-color-bg-accent: var(--primary);
+  --sl-color-text-accent: var(--primary-fixed);
+  --sl-color-text-invert: var(--on-primary);
+  --sl-color-hairline: var(--ghost-border);
+  --sl-color-hairline-light: var(--ghost-border);
+  --sl-color-hairline-shade: var(--outline-variant);
+}
+
+/* Deep-teal hero band local overrides (applies identically over light or dark) */
+[data-hero] {
+  --on-surface: #ffffff;
+  --on-surface-variant: #bfe9ee;
+  --primary: #bfe9ee;
+  --on-primary: #00262b;
+  --primary-fixed: #8fe3d8;
+  --outline-variant: rgba(191, 233, 238, 0.40);
+  --ghost-border: rgba(191, 233, 238, 0.18);
+  --surface-container: rgba(255, 255, 255, 0.10);
+  --surface-container-high: rgba(255, 255, 255, 0.16);
+  --surface-container-low: rgba(255, 255, 255, 0.05);
+  --surface-container-lowest: rgba(255, 255, 255, 0.08);
+  --shadow-ambient: none;
+}

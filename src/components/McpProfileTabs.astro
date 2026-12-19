@@ -1,0 +1,220 @@
+---
+/**
+ * Accessible, zero-dependency ARIA tablist comparing Escurel's four MCP tool profiles.
+ * Grounded in crates/escurel-server/src/mcp/profile.rs.
+ */
+interface Profile {
+  key: string;
+  label: string;
+  tabCount: string;
+  badge: string;
+  badgeTone: "mint" | "teal" | "slate" | "amber";
+  count: string;
+  size: string;
+  flag: string;
+  summary: string;
+  tools: string[];
+  extraNote?: string;
+  bestFor: string;
+}
+
+const profiles: Profile[] = [
+  {
+    key: "personal",
+    label: "personal",
+    tabCount: "10",
+    badge: "Default · < 8 KB",
+    badgeTone: "mint",
+    count: "10 tools",
+    size: "< 8 KB JSON",
+    flag: "--profile personal",
+    summary: "Minimum context overhead for daily solo and team chat sessions.",
+    tools: [
+      "list_skills",
+      "list_instances",
+      "search",
+      "resolve",
+      "expand",
+      "neighbours",
+      "update_page",
+      "delete_page",
+      "ingest_upload",
+      "provenance_ancestry",
+    ],
+    bestFor: "Claude Code, Claude Desktop, solo & daily recall",
+  },
+  {
+    key: "knowledge",
+    label: "knowledge",
+    tabCount: "15",
+    badge: "15 tools",
+    badgeTone: "teal",
+    count: "15 tools",
+    size: "Compact",
+    flag: "--profile knowledge",
+    summary: "Adds structured queries, dry-run validation, blob fetch, and inbox event capture.",
+    tools: [
+      "fetch_blob",
+      "validate",
+      "capture_event",
+      "list_events",
+      "query_instance",
+    ],
+    extraNote: "Includes all 10 personal tools +",
+    bestFor: "Knowledge authoring, stored SQL/corpus queries, inbox capture",
+  },
+  {
+    key: "agent",
+    label: "agent",
+    tabCount: "52",
+    badge: "Non-admin",
+    badgeTone: "slate",
+    count: "52 agent-scope tools",
+    size: "Medium",
+    flag: "--profile agent",
+    summary: "Enables autonomy: review draft staging, Loro CRDT sessions, chat logs, and delegated runs.",
+    tools: [
+      "create_draft",
+      "open_session",
+      "apply_op",
+      "close_session",
+      "append_message",
+      "list_messages",
+    ],
+    extraNote: "Includes all 15 knowledge tools + session, draft & run tools such as",
+    bestFor: "Autonomous background agents (escurel-runner) under human approval",
+  },
+  {
+    key: "full",
+    label: "full",
+    tabCount: "60+",
+    badge: "Admin-gated",
+    badgeTone: "amber",
+    count: "60+ tools",
+    size: "Full surface",
+    flag: "--profile full",
+    summary: "Complete operator surface including tenant admin, pack publishing, and rebuild controls.",
+    tools: [
+      "tenant admin",
+      "ACL / role management",
+      "pack publish & subscribe",
+      "index rebuilds",
+      "server lifecycle",
+    ],
+    extraNote: "Includes all agent-scope tools + admin-only capabilities:",
+    bestFor: "Platform operators & CI pipelines (strictly non-widening server cap)",
+  },
+];
+---
+
+<div class="lp-tabs not-content" data-lp-tabs="mcp-profile">
+  <div class="lp-tabs-bar" role="tablist" aria-label="MCP tool profiles">
+    {profiles.map((p, idx) => (
+      <button
+        type="button"
+        role="tab"
+        id={`mcp-tab-${p.key}`}
+        aria-selected={idx === 0 ? "true" : "false"}
+        aria-controls={`mcp-panel-${p.key}`}
+        tabindex={idx === 0 ? "0" : "-1"}
+        class={`lp-tab${idx === 0 ? " is-active" : ""}`}
+      >
+        <span>{p.label}</span>
+        <span class={`lp-tab-pill lp-tab-pill--${p.badgeTone}`}>{p.tabCount}</span>
+      </button>
+    ))}
+  </div>
+
+  <div class="lp-tabs-panels">
+    {profiles.map((p, idx) => (
+      <div
+        role="tabpanel"
+        id={`mcp-panel-${p.key}`}
+        aria-labelledby={`mcp-tab-${p.key}`}
+        tabindex="0"
+        hidden={idx !== 0}
+        class="lp-tab-panel"
+      >
+        <div class="lp-panel-head">
+          <div>
+            <div class="lp-panel-eyebrow">PROFILE · {p.label.toUpperCase()}</div>
+            <div class="lp-panel-title">
+              <strong>{p.count}</strong>
+              <span class="lp-panel-meta">{p.size}</span>
+            </div>
+          </div>
+          <span class={`lp-badge lp-badge--${p.badgeTone}`}>{p.badge}</span>
+        </div>
+
+        <p class="lp-panel-summary">{p.summary}</p>
+
+        {p.extraNote && <p class="lp-panel-extra">{p.extraNote}</p>}
+        <ul class="lp-tool-chips" aria-label={`${p.label} tools`}>
+          {p.tools.map((tool) => (
+            <li><code>{tool}</code></li>
+          ))}
+        </ul>
+
+        <dl class="lp-panel-kv">
+          <div>
+            <dt>Best for</dt>
+            <dd>{p.bestFor}</dd>
+          </div>
+          <div>
+            <dt>Flag</dt>
+            <dd><code>{p.flag}</code></dd>
+          </div>
+        </dl>
+      </div>
+    ))}
+  </div>
+
+  <p class="lp-tabs-foot">
+    <strong>Security guarantee:</strong> <code>?profile=</code> and <code>X-Escurel-Profile</code> can only narrow, never widen, the server&rsquo;s configured profile.
+  </p>
+</div>
+
+<script is:inline>
+  (() => {
+    const roots = document.querySelectorAll('[data-lp-tabs]');
+    roots.forEach((root) => {
+      if (root.dataset.tabsBound) return;
+      root.dataset.tabsBound = '1';
+      const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(root.querySelectorAll('[role="tabpanel"]'));
+
+      const activate = (nextTab, focus = false) => {
+        const targetId = nextTab.getAttribute('aria-controls');
+        tabs.forEach((t) => {
+          const active = t === nextTab;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.setAttribute('tabindex', active ? '0' : '-1');
+          t.classList.toggle('is-active', active);
+        });
+        panels.forEach((p) => {
+          p.hidden = p.id !== targetId;
+        });
+        if (focus) nextTab.focus();
+      };
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => activate(tab, false));
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            activate(tabs[(idx + 1) % tabs.length], true);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            activate(tabs[(idx - 1 + tabs.length) % tabs.length], true);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            activate(tabs[0], true);
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            activate(tabs[tabs.length - 1], true);
+          }
+        });
+      });
+    });
+  })();
+</script>

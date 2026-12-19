@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img" aria-labelledby="loops-d-title loops-d-desc">
+  <title id="loops-d-title">Three interlocked Escurel learning loops</title>
+  <desc id="loops-d-desc">Diagram showing how plain Markdown scales from the Agent Loop (seconds) to the Personal Loop (days) and the Organisational Double-Loop (quarters) with a dashed amber human approval gate.</desc>
+  <defs>
+    <marker id="ld-arrow-mint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M1 1.5L8.5 5L1 8.5Z" fill="#5fd0c3"/>
+    </marker>
+    <marker id="ld-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M1 1.5L8.5 5L1 8.5Z" fill="#f0b46a"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="720" height="420" rx="16" fill="#081a22"/>
+  <rect x="1" y="1" width="718" height="418" rx="15" fill="none" stroke="rgba(191,233,238,0.18)" stroke-width="1"/>
+
+  <!-- Subtle grid -->
+  <g stroke="#5fd0c3" stroke-opacity="0.06" stroke-width="1">
+    <path d="M48 0v420M96 0v420M144 0v420M192 0v420M240 0v420M288 0v420M336 0v420M384 0v420M432 0v420M480 0v420M528 0v420M576 0v420M624 0v420M672 0v420"/>
+    <path d="M0 48h720M0 96h720M0 144h720M0 192h720M0 240h720M0 288h720M0 336h720M0 384h720"/>
+  </g>
+
+  <!-- Header -->
+  <text x="32" y="34" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="500" letter-spacing="1.8" fill="#5fd0c3">ARCHITECTURE · ONE MARKDOWN FOLDER</text>
+  <text x="32" y="60" font-family="Arvo, Georgia, serif" font-size="21" font-weight="700" fill="#e5eefc">Three interlocked learning loops</text>
+
+  <!-- Outer Ring: 03 Organisational Loop -->
+  <rect x="28" y="82" width="664" height="310" rx="18" fill="#0d2f38" stroke="#5fd0c3" stroke-opacity="0.55" stroke-width="1.5"/>
+  <text x="50" y="109" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="500" letter-spacing="1.6" fill="#8fe3d8">03 · ORGANISATIONAL LOOP</text>
+  <rect x="598" y="93" width="76" height="22" rx="11" fill="rgba(95,208,195,0.14)" stroke="rgba(95,208,195,0.35)" stroke-width="1"/>
+  <text x="636" y="108" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" fill="#bfe9ee">quarters</text>
+  <text x="50" y="129" font-family="Lato, system-ui, sans-serif" font-size="12" fill="#b4c2cc">Traces &amp; drift  →  Reviewed skill updates  →  Propagated to every agent &amp; teammate</text>
+
+  <!-- Middle Ring: 02 Personal Loop -->
+  <rect x="50" y="148" width="620" height="176" rx="14" fill="#133a44" stroke="#1b8a86" stroke-width="1.5"/>
+  <text x="70" y="173" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="500" letter-spacing="1.5" fill="#bfe9ee">02 · PERSONAL LOOP</text>
+  <rect x="598" y="158" width="54" height="20" rx="10" fill="#1b8a86"/>
+  <text x="625" y="172" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" font-weight="500" fill="#ffffff">days</text>
+
+  <!-- Middle loop steps -->
+  <rect x="70" y="185" width="168" height="32" rx="8" fill="#17303f" stroke="#3f5666" stroke-width="1"/>
+  <text x="154" y="205" text-anchor="middle" font-family="Lato, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#e5eefc">Notes &amp; Decisions (.md)</text>
+
+  <line x1="238" y1="201" x2="268" y2="201" stroke="#5fd0c3" stroke-width="1.6" marker-end="url(#ld-arrow-mint)"/>
+
+  <rect x="272" y="185" width="176" height="32" rx="8" fill="#17303f" stroke="#3f5666" stroke-width="1"/>
+  <text x="360" y="205" text-anchor="middle" font-family="Lato, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#e5eefc">DuckDB 2.0.1 + DuckIR</text>
+
+  <line x1="448" y1="201" x2="478" y2="201" stroke="#5fd0c3" stroke-width="1.6" marker-end="url(#ld-arrow-mint)"/>
+
+  <rect x="482" y="185" width="168" height="32" rx="8" fill="#17303f" stroke="#3f5666" stroke-width="1"/>
+  <text x="566" y="205" text-anchor="middle" font-family="Lato, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#e5eefc">Cleaner Recall &amp; Sync</text>
+
+  <!-- Inner Ring: 01 Agent Loop -->
+  <rect x="70" y="232" width="580" height="76" rx="12" fill="#19626a" stroke="#5fd0c3" stroke-width="1.3"/>
+  <text x="90" y="254" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="500" letter-spacing="1.4" fill="#d3f3f6">01 · AGENT LOOP</text>
+  <rect x="572" y="241" width="62" height="19" rx="9.5" fill="#061c22"/>
+  <text x="603" y="254" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#8fe3d8">seconds</text>
+
+  <!-- Agent loop nodes -->
+  <rect x="90" y="264" width="102" height="30" rx="7" fill="#0f2130" stroke="#5fd0c3" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="141" y="283" text-anchor="middle" font-family="Lato, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#e5eefc">Task</text>
+
+  <line x1="192" y1="279" x2="216" y2="279" stroke="#5fd0c3" stroke-width="1.6" marker-end="url(#ld-arrow-mint)"/>
+
+  <rect x="220" y="264" width="152" height="30" rx="7" fill="#5fd0c3"/>
+  <text x="296" y="283" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.2" font-weight="500" fill="#00262b">search → expand</text>
+
+  <line x1="372" y1="279" x2="396" y2="279" stroke="#5fd0c3" stroke-width="1.6" marker-end="url(#ld-arrow-mint)"/>
+
+  <rect x="400" y="264" width="90" height="30" rx="7" fill="#0f2130" stroke="#5fd0c3" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="445" y="283" text-anchor="middle" font-family="Lato, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#e5eefc">Act</text>
+
+  <line x1="490" y1="279" x2="514" y2="279" stroke="#5fd0c3" stroke-width="1.6" marker-end="url(#ld-arrow-mint)"/>
+
+  <rect x="518" y="264" width="116" height="30" rx="7" fill="#0f2130" stroke="#5fd0c3" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="576" y="283" text-anchor="middle" font-family="Lato, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#e5eefc">Trace &amp; Draft</text>
+
+  <!-- Vertical connectors -->
+  <line x1="576" y1="308" x2="576" y2="334" stroke="#5fd0c3" stroke-width="1.6" marker-end="url(#ld-arrow-mint)"/>
+  <line x1="141" y1="334" x2="141" y2="309" stroke="#5fd0c3" stroke-width="1.6" marker-end="url(#ld-arrow-mint)"/>
+
+  <!-- Bottom Return Bar -->
+  <rect x="50" y="338" width="212" height="38" rx="9" fill="#17303f" stroke="#5fd0c3" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="156" y="355" text-anchor="middle" font-family="Lato, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#e5eefc">Updated Skill Contracts</text>
+  <text x="156" y="369" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" fill="#8fe3d8">markdown/skills/*.md</text>
+
+  <!-- Signature Dashed Amber Gate -->
+  <rect x="282" y="336" width="216" height="42" rx="10" fill="#2a2117" stroke="#f0b46a" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="390" y="354" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" font-weight="500" fill="#f0b46a">AUTONOMY: REVIEW</text>
+  <text x="390" y="369" text-anchor="middle" font-family="Lato, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#f0b46a">Human Approval · Changeset</text>
+
+  <rect x="518" y="338" width="152" height="38" rx="9" fill="#17303f" stroke="#5fd0c3" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="594" y="355" text-anchor="middle" font-family="Lato, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#e5eefc">Execution Evidence</text>
+  <text x="594" y="369" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" fill="#8fe3d8">provenance &amp; drift</text>
+
+  <!-- Bottom arrows -->
+  <line x1="518" y1="357" x2="500" y2="357" stroke="#f0b46a" stroke-width="1.6" stroke-dasharray="3 2" marker-end="url(#ld-arrow-amber)"/>
+  <line x1="282" y1="357" x2="264" y2="357" stroke="#5fd0c3" stroke-width="1.6" marker-end="url(#ld-arrow-mint)"/>
+</svg>

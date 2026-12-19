@@ -1,0 +1,302 @@
+---
+const { head, entry, id } = Astro.locals.starlightRoute;
+
+const SITE_URL = "https://escurel.io";
+const DEFAULT_DESCRIPTION =
+  "Plain Markdown knowledge base for Claude & AI agents on DuckDB DuckIR. Run a <8 KB MCP memory server locally; scale to organisational learning loops.";
+const OG_IMAGE = `${SITE_URL}/og-image.png`;
+const OG_IMAGE_ALT =
+  "Escurel — Simple Markdown knowledge that learns with you. Plain Markdown, DuckDB 2.0.1 + DuckIR, < 8 KB MCP.";
+
+const normalizedPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isNotFound = id === "404" || Astro.response.status === 404;
+const isHome = !isNotFound && (id === "index" || id === "" || normalizedPath === "/");
+const isFaq = !isNotFound && (id === "reference/faq" || normalizedPath === "/reference/faq");
+const isLegal =
+  !isNotFound &&
+  (id === "imprint" || id === "privacy" || normalizedPath === "/imprint" || normalizedPath === "/privacy");
+
+const rawTitle = entry.data.title || "Escurel";
+const pageTitle = isHome
+  ? "Escurel — Markdown Knowledge Base & MCP Memory for AI Agents"
+  : `${rawTitle} | Escurel`;
+const description = entry.data.description || DEFAULT_DESCRIPTION;
+
+const canonicalUrl = (() => {
+  if (isNotFound) return undefined;
+  const pathname = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
+  return new URL(pathname, SITE_URL).href;
+})();
+
+// Deduplicate meta tags that we emit or override below.
+const suppressedProps = new Set(["og:image", "og:image:width", "og:image:height", "og:image:alt"]);
+const suppressedNames = new Set([
+  "twitter:title",
+  "twitter:description",
+  "twitter:image",
+  "twitter:image:alt",
+  "theme-color",
+]);
+
+const filteredHead = head
+  .filter((item) => {
+    if (item.tag === "meta" && item.attrs?.property && suppressedProps.has(String(item.attrs.property))) {
+      return false;
+    }
+    if (item.tag === "meta" && item.attrs?.name && suppressedNames.has(String(item.attrs.name))) {
+      return false;
+    }
+    if (isNotFound && item.tag === "link" && item.attrs?.rel === "canonical") {
+      return false;
+    }
+    return true;
+  })
+  .map((item) => {
+    if (item.tag === "meta" && item.attrs?.property === "og:locale") {
+      return { ...item, attrs: { ...item.attrs, content: "en_US" } };
+    }
+    if (isHome && item.tag === "meta" && item.attrs?.property === "og:type") {
+      return { ...item, attrs: { ...item.attrs, content: "website" } };
+    }
+    if (isHome && item.tag === "meta" && item.attrs?.property === "og:title") {
+      return { ...item, attrs: { ...item.attrs, content: pageTitle } };
+    }
+    if (isHome && item.tag === "title") {
+      return { ...item, content: pageTitle };
+    }
+    return item;
+  });
+
+const hasDescription = filteredHead.some(
+  (item) => item.tag === "meta" && item.attrs?.name === "description"
+);
+const hasOgDescription = filteredHead.some(
+  (item) => item.tag === "meta" && item.attrs?.property === "og:description"
+);
+
+const organizationNode = {
+  "@type": "Organization",
+  "@id": `${SITE_URL}/#organization`,
+  name: "DataZoo GmbH",
+  url: "https://data-zoo.de",
+  email: "contact@data-zoo.de",
+  sameAs: ["https://github.com/DataZooDE/escurel", "https://github.com/DataZooDE"],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Stuttgart",
+    addressCountry: "DE",
+  },
+};
+
+const websiteNode = {
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  name: "Escurel",
+  url: `${SITE_URL}/`,
+  description:
+    "Persistent, typed, token-efficient Markdown knowledge base and MCP memory server for AI agents.",
+  publisher: { "@id": `${SITE_URL}/#organization` },
+  inLanguage: "en",
+};
+
+const softwareNode = {
+  "@type": ["SoftwareApplication", "SoftwareSourceCode"],
+  "@id": `${SITE_URL}/#software`,
+  name: "Escurel",
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "macOS, Linux, Windows",
+  softwareVersion: "latest",
+  description:
+    "Plain Markdown knowledge base and <8 KB 10-tool MCP memory server powered by DuckDB 2.0.1 and DuckIR, scaling from solo laptops to governed organisational learning loops.",
+  url: `${SITE_URL}/`,
+  downloadUrl: "https://github.com/DataZooDE/escurel/releases",
+  codeRepository: "https://github.com/DataZooDE/escurel",
+  license: "https://github.com/DataZooDE/escurel/blob/main/LICENSE",
+  featureList: [
+    "Plain canonical Markdown with typed YAML frontmatter and [[wikilinks]]",
+    "Token-efficient <8 KB 10-tool personal MCP profile",
+    "DuckDB 2.0.1 with DuckIR vector + BM25 hybrid search and $0 offline fallback",
+    "PDF, DOCX, PPTX, XLSX, and Markdown batch ingestion",
+    "Clean OneDrive/Google Drive synced folders and ownerless PeerMirror API sync",
+    "Multi-tenant OIDC RBAC, Loro CRDT co-editing, and autonomy: review draft approval",
+  ],
+  author: { "@id": `${SITE_URL}/#organization` },
+  publisher: { "@id": `${SITE_URL}/#organization` },
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+    description:
+      "Free for production use under BSL-1.1 (converts to MPL-2.0 after 5 years); commercial license for hosted/embedded resale.",
+  },
+};
+
+const SECTION_ROOT_MAP: Record<string, string> = {
+  start: "/start/overview/",
+  guides: "/guides/claude-code-plugin/",
+  model: "/model/skills-and-instances/",
+  deploy: "/deploy/",
+  reference: "/reference/cli/",
+};
+
+const humanize = (segment: string) =>
+  segment
+    .replace(/-/g, " ")
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+
+function buildBreadcrumb(urlHref: string, title: string) {
+  const rel = new URL(urlHref).pathname.replace(/^\/|\/$/g, "");
+  const parts = rel ? rel.split("/") : [];
+  const items: Array<Record<string, unknown>> = [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: `${SITE_URL}/`,
+    },
+  ];
+  let acc = "";
+  parts.forEach((part, idx) => {
+    acc += `/${part}`;
+    const isLast = idx === parts.length - 1;
+    const itemUrl = isLast
+      ? `${SITE_URL}${acc}/`
+      : idx === 0 && SECTION_ROOT_MAP[part]
+        ? `${SITE_URL}${SECTION_ROOT_MAP[part]}`
+        : `${SITE_URL}${acc}/`;
+    items.push({
+      "@type": "ListItem",
+      position: idx + 2,
+      name: isLast ? title : humanize(part),
+      item: itemUrl,
+    });
+  });
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items,
+  };
+}
+
+function extractFaqItems(markdown: string | undefined) {
+  if (!markdown) return [];
+  const cleaned = markdown.replace(/```[\s\S]*?```/g, "");
+  const parseLevel = (marker: "##" | "###") => {
+    const splitRe = new RegExp(`^${marker}\\s+`, "m");
+    const stopRe = marker === "##" ? /^##\s+/m : /^#{2,3}\s+/m;
+    const blocks = cleaned.split(splitRe).slice(1);
+    const out: Array<Record<string, unknown>> = [];
+    for (const block of blocks) {
+      const nl = block.indexOf("\n");
+      if (nl === -1) continue;
+      const question = block.slice(0, nl).replace(/[`*_#]/g, "").trim();
+      if (!question.endsWith("?")) continue;
+      const answerRaw = block
+        .slice(nl + 1)
+        .split(stopRe)[0]
+        .replace(/^import .*$/gm, "")
+        .replace(/<[^>]+>/g, " ")
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+        .replace(/[`*_>#]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (answerRaw) {
+        out.push({
+          "@type": "Question",
+          name: question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: answerRaw.slice(0, 800),
+          },
+        });
+      }
+    }
+    return out;
+  };
+  const h2Items = parseLevel("##");
+  return h2Items.length > 0 ? h2Items : parseLevel("###");
+}
+
+const jsonLdGraph: Array<Record<string, unknown>> = [];
+
+if (!isNotFound && canonicalUrl) {
+  if (isHome) {
+    jsonLdGraph.push(organizationNode, websiteNode, softwareNode);
+  } else if (isLegal) {
+    jsonLdGraph.push({
+      "@type": "WebPage",
+      name: rawTitle,
+      description,
+      url: canonicalUrl,
+      inLanguage: "en",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    });
+  } else if (isFaq) {
+    const faqItems = extractFaqItems(entry.body);
+    if (faqItems.length > 0) {
+      jsonLdGraph.push({
+        "@type": "FAQPage",
+        mainEntity: faqItems,
+      });
+    } else {
+      jsonLdGraph.push({
+        "@type": "TechArticle",
+        headline: rawTitle,
+        description,
+        url: canonicalUrl,
+        image: OG_IMAGE,
+        inLanguage: "en",
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        author: { "@id": `${SITE_URL}/#organization` },
+        publisher: { "@id": `${SITE_URL}/#organization` },
+      });
+    }
+    jsonLdGraph.push(buildBreadcrumb(canonicalUrl, rawTitle));
+  } else {
+    jsonLdGraph.push(
+      organizationNode,
+      {
+        "@type": "TechArticle",
+        headline: rawTitle,
+        description,
+        url: canonicalUrl,
+        image: OG_IMAGE,
+        inLanguage: "en",
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": canonicalUrl,
+        },
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        author: { "@id": `${SITE_URL}/#organization` },
+        publisher: { "@id": `${SITE_URL}/#organization` },
+      },
+      buildBreadcrumb(canonicalUrl, rawTitle)
+    );
+  }
+}
+
+const jsonLd = jsonLdGraph.length
+  ? JSON.stringify({ "@context": "https://schema.org", "@graph": jsonLdGraph }).replace(/</g, "\\u003c")
+  : "";
+---
+
+{filteredHead.map(({ tag: Tag, attrs, content }) => (
+  <Tag {...attrs} set:html={content} />
+))}
+
+{isNotFound && <meta name="robots" content="noindex, nofollow" />}
+{isLegal && <meta name="robots" content="noindex, follow" />}
+{!hasDescription && <meta name="description" content={description} />}
+{!hasOgDescription && <meta property="og:description" content={description} />}
+
+<meta name="theme-color" content="#004149" />
+<meta property="og:image" content={OG_IMAGE} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={OG_IMAGE_ALT} />
+<meta name="twitter:title" content={pageTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={OG_IMAGE} />
+<meta name="twitter:image:alt" content={OG_IMAGE_ALT} />
+
+{jsonLd && <script type="application/ld+json" set:html={jsonLd} />}

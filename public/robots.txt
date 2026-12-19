@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# AI & LLM documentation indexes:
+# https://escurel.io/llms.txt
+# https://escurel.io/llms-full.txt
+
+Sitemap: https://escurel.io/sitemap-index.xml

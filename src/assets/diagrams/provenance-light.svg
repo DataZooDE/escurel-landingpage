@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" aria-labelledby="prov-l-title prov-l-desc">
+  <title id="prov-l-title">Dual-graph provenance and expectation drift detection</title>
+  <desc id="prov-l-desc">Diagram of Escurel project-memory showing the Knowledge Graph lane (Dataset, Analysis, Result, Hypothesis), the Expectation Graph lane (Stakeholder, Goal, superseded Expectation v1, Expectation v2), and a Decision bridge node flagged by expectation_drift() with a dashed amber alert.</desc>
+  <defs>
+    <marker id="pl-arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M1 1.5L8.5 5L1 8.5Z" fill="#006a61"/>
+    </marker>
+    <marker id="pl-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M1 1.5L8.5 5L1 8.5Z" fill="#9a5300"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="400" rx="16" fill="#f7f9ff"/>
+  <rect x="1" y="1" width="718" height="398" rx="15" fill="none" stroke="#dce4e8" stroke-width="1"/>
+
+  <text x="28" y="34" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="500" letter-spacing="1.6" fill="#006a61">PROJECT-MEMORY · ADR-0010 PROVENANCE GRAPH</text>
+  <text x="28" y="59" font-family="Arvo, Georgia, serif" font-size="20" font-weight="700" fill="#091d2e">Catch expectation drift before you ship</text>
+
+  <!-- Top Lane: Knowledge Graph -->
+  <rect x="24" y="80" width="672" height="104" rx="14" fill="#edf4ff" stroke="#9fcfd5" stroke-width="1.3"/>
+  <text x="42" y="102" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" font-weight="500" letter-spacing="1.4" fill="#004149">KNOWLEDGE GRAPH</text>
+
+  <rect x="42" y="114" width="132" height="52" rx="10" fill="#ffffff" stroke="#9fcfd5" stroke-width="1.2"/>
+  <text x="108" y="137" text-anchor="middle" font-family="Lato, system-ui, sans-serif" font-size="12" font-weight="900" fill="#091d2e">Dataset</text>
+  <text x="108" y="153" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" fill="#40484d">churn_q4.parquet</text>
+
+  <line x1="174" y1="140" x2="202" y2="140" stroke="#006a61" stroke-width="1.6" marker-end="url(#pl-arrow-teal)"/>
+
+  <rect x="206" y="114" width="132" height="52" rx="10" fill="#ffffff" stroke="#9fcfd5" stroke-width="1.2"/>
+  <text x="272" y="137" text-anchor="middle" font-family="Lato, system-ui, sans-serif" font-size="12" font-weight="900" fill="#091d2e">Analysis</text>
+  <text x="272" y="153" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" fill="#40484d">train_gbm_v1.py</text>
+
+  <line x1="338" y1="140" x2="366" y2="140" stroke="#006a61" stroke-width="1.6" marker-end="url(#pl-arrow-teal)"/>
+
+  <rect x="370" y="114" width="144" height="52" rx="10" fill="#004149"/>
+  <text x="442" y="137" text-anchor="middle" font-family="Lato, system-ui, sans-serif" font-size="12" font-weight="900" fill="#ffffff">Result</text>
+  <text x="442" y="153" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" fill="#8fe3d8">AUC 0.82 (all users)</text>
+
+  <line x1="514" y1="140" x2="542" y2="140" stroke="#006a61" stroke-width="1.6" marker-end="url(#pl-arrow-teal)"/>
+
+  <rect x="546" y="114" width="132" height="52" rx="10" fill="#bfe9ee" stroke="#4f8f98" stroke-width="1.2"/>
+  <text x="612" y="137" text-anchor="middle" font-family="Lato, system-ui, sans-serif" font-size="12" font-weight="900" fill="#001f23">Hypothesis</text>
+  <text x="612" y="153" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.2" fill="#003a42">usage drops predict</text>
+
+  <!-- Center Bridge Row: Decision + Drift Alert -->
+  <rect x="266" y="206" width="188" height="50" rx="12" fill="#ffffff" stroke="#004149" stroke-width="1.8"/>
+  <text x="360" y="228" text-anchor="middle" font-family="Lato, system-ui, sans-serif" font-size="13" font-weight="900" fill="#091d2e">Decision: Ship GBM v1</text>
+  <text x="360" y="245" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.2" fill="#006a61">decision/ship-gbm-v1.md</text>
+
+  <!-- Solid teal edge UP to Result -->
+  <path d="M405 206 L405 186 L442 186 L442 169" fill="none" stroke="#006a61" stroke-width="1.8" marker-end="url(#pl-arrow-teal)"/>
+  <rect x="448" y="186" width="84" height="16" rx="8" fill="#bfe9ee"/>
+  <text x="490" y="197" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="8.6" font-weight="500" fill="#001f23">justified_by</text>
+
+  <!-- Drift Alert Pill -->
+  <rect x="478" y="210" width="218" height="42" rx="10" fill="#fff6ea" stroke="#9a5300" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="587" y="228" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" font-weight="500" fill="#9a5300">expectation_drift()</text>
+  <text x="587" y="243" text-anchor="middle" font-family="Lato, system-ui, sans-serif" font-size="11" font-weight="700" fill="#9a5300">Orphaned decision detected!</text>
+  <line x1="454" y1="231" x2="475" y2="231" stroke="#9a5300" stroke-width="1.5" stroke-dasharray="3 2"/>
+
+  <!-- Bottom Lane: Expectation Graph -->
+  <rect x="24" y="282" width="672" height="96" rx="14" fill="#e5eefc" stroke="#c0c8cd" stroke-width="1.2"/>
+  <text x="42" y="302" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" font-weight="500" letter-spacing="1.4" fill="#091d2e">EXPECTATION GRAPH</text>
+
+  <rect x="42" y="312" width="128" height="52" rx="10" fill="#ffffff" stroke="#c0c8cd" stroke-width="1.2"/>
+  <text x="106" y="335" text-anchor="middle" font-family="Lato, system-ui, sans-serif" font-size="12" font-weight="900" fill="#091d2e">Stakeholder</text>
+  <text x="106" y="351" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.2" fill="#40484d">VP Retention</text>
+
+  <line x1="170" y1="338" x2="196" y2="338" stroke="#006a61" stroke-width="1.6" marker-end="url(#pl-arrow-teal)"/>
+
+  <rect x="200" y="312" width="128" height="52" rx="10" fill="#ffffff" stroke="#c0c8cd" stroke-width="1.2"/>
+  <text x="264" y="335" text-anchor="middle" font-family="Lato, system-ui, sans-serif" font-size="12" font-weight="900" fill="#091d2e">Goal</text>
+  <text x="264" y="351" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.2" fill="#40484d">Cut churn 15%</text>
+
+  <line x1="328" y1="338" x2="354" y2="338" stroke="#006a61" stroke-width="1.6" marker-end="url(#pl-arrow-teal)"/>
+
+  <!-- Superseded Expectation v1 -->
+  <rect x="358" y="312" width="146" height="52" rx="10" fill="#fff6ea" stroke="#9a5300" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <text x="431" y="334" text-anchor="middle" font-family="Lato, system-ui, sans-serif" font-size="11.5" font-weight="900" fill="#9a5300" text-decoration="line-through">Expectation v1</text>
+  <text x="431" y="351" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#6b3a00">all customers</text>
+
+  <line x1="504" y1="338" x2="532" y2="338" stroke="#9a5300" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#pl-arrow-amber)"/>
+  <text x="518" y="328" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="7.6" fill="#9a5300">sup.</text>
+
+  <!-- Active Expectation v2 -->
+  <rect x="536" y="312" width="142" height="52" rx="10" fill="#004149"/>
+  <text x="607" y="334" text-anchor="middle" font-family="Lato, system-ui, sans-serif" font-size="11.5" font-weight="900" fill="#ffffff">Expectation v2</text>
+  <text x="607" y="351" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#8fe3d8">high-value only</text>
+
+  <!-- Dashed amber edge DOWN to superseded Expectation v1 (rendered on top so arrow is visible) -->
+  <path d="M360 256 L360 276 L431 276 L431 309" fill="none" stroke="#9a5300" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#pl-arrow-amber)"/>
+  <rect x="226" y="261" width="122" height="18" rx="9" fill="#fff6ea" stroke="#9a5300" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="287" y="273" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="8.4" font-weight="500" fill="#9a5300">motivated_by (stale)</text>
+</svg>

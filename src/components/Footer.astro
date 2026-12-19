@@ -1,0 +1,154 @@
+---
+import EditLink from "virtual:starlight/components/EditLink";
+import LastUpdated from "virtual:starlight/components/LastUpdated";
+import Pagination from "virtual:starlight/components/Pagination";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const withBase = (p: string) => `${base}${p}`;
+const isSplash = Astro.locals.starlightRoute.entry.data.template === "splash";
+const year = new Date().getFullYear();
+---
+
+<footer class="esc-footer">
+  {!isSplash && (
+    <div class="esc-footer-doc">
+      <div class="meta sl-flex">
+        <EditLink />
+        <LastUpdated />
+      </div>
+      <Pagination />
+    </div>
+  )}
+
+  <div class="esc-footer-bar">
+    <div class="esc-footer-inner">
+      <div class="esc-footer-brand">
+        <span class="esc-footer-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22">
+            <rect x="2" y="2" width="13" height="13" rx="3" fill="#003a42" />
+            <rect x="17" y="2" width="13" height="13" rx="3" fill="#0a5c63" />
+            <rect x="2" y="17" width="13" height="13" rx="3" fill="#1b8a86" />
+            <rect x="17" y="17" width="13" height="13" rx="3" fill="#003a42" />
+            <circle cx="23.5" cy="23.5" r="3" fill="#8fe3d8" />
+          </svg>
+        </span>
+        <div>
+          <strong>Escurel by DataZoo GmbH</strong>
+          <p class="esc-footer-copy">
+            &copy; {year} DataZoo GmbH &middot; Persistent Markdown knowledge &amp; MCP memory &middot; BSL-1.1.
+          </p>
+        </div>
+      </div>
+
+      <nav class="esc-footer-links" aria-label="Footer navigation">
+        <a href={withBase("/start/quickstart/")}>Quickstart</a>
+        <a href={withBase("/guides/claude-code-plugin/")}>Claude Code Plugin</a>
+        <a href="https://github.com/DataZooDE/escurel" rel="noopener noreferrer">GitHub</a>
+        <a href={withBase("/llms.txt")}>llms.txt</a>
+        <a href={withBase("/imprint/")}>Imprint</a>
+        <a href={withBase("/privacy/")}>Privacy</a>
+        <a href="mailto:contact@data-zoo.de">Contact</a>
+        <a href="https://github.com/DataZooDE/escurel/discussions" rel="noopener noreferrer">Discussions</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .esc-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .esc-footer-doc {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .meta {
+    gap: 0.75rem 3rem;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+    font-size: var(--sl-text-sm);
+    color: var(--on-surface-variant);
+  }
+
+  .meta > :global(p:only-child) {
+    margin-inline-start: auto;
+  }
+
+  .esc-footer-bar {
+    border-top: 1px solid var(--ghost-border);
+    padding-top: 1.5rem;
+    padding-bottom: 1.25rem;
+    font-size: var(--sl-text-sm);
+    color: var(--on-surface-variant);
+  }
+
+  .esc-footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+  }
+
+  .esc-footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .esc-footer-mark {
+    display: inline-flex;
+    flex: none;
+    line-height: 0;
+  }
+
+  .esc-footer-brand strong {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: var(--on-surface);
+  }
+
+  .esc-footer-copy {
+    margin: 0.15rem 0 0;
+    font-size: 0.82rem;
+    color: var(--on-surface-variant);
+    line-height: 1.4;
+  }
+
+  .esc-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.15rem;
+    align-items: center;
+  }
+
+  .esc-footer-links a {
+    color: var(--on-surface-variant);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.84rem;
+    white-space: nowrap;
+  }
+
+  .esc-footer-links a:hover {
+    color: var(--primary-fixed);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 48rem) {
+    .esc-footer-inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

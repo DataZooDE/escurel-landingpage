@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" width="680" height="380" role="img" aria-labelledby="init-l-title init-l-desc">
+  <title id="init-l-title">Clean split between canonical Markdown folder and OS-local state</title>
+  <desc id="init-l-desc">Side-by-side diagram showing plain markdown and blobs in a portable synced folder, cleanly separated from derived escurel.duckdb, 0600 bearer token, and config.toml in OS-local app data.</desc>
+
+  <rect x="0" y="0" width="680" height="380" rx="16" fill="#f7f9ff"/>
+  <rect x="1" y="1" width="678" height="378" rx="15" fill="none" stroke="#dce4e8" stroke-width="1"/>
+
+  <text x="28" y="34" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="500" letter-spacing="1.6" fill="#006a61">STEP 01 · CLEAN LOCAL LAYOUT</text>
+  <text x="28" y="59" font-family="Arvo, Georgia, serif" font-size="19" font-weight="700" fill="#091d2e">Portable files vs. derived OS-local state</text>
+
+  <!-- Left Container: Canonical Folder -->
+  <rect x="24" y="82" width="298" height="272" rx="14" fill="#ffffff" stroke="#006a61" stroke-width="1.5"/>
+  <rect x="24" y="82" width="298" height="40" rx="14" fill="#004149"/>
+  <rect x="24" y="108" width="298" height="14" fill="#004149"/>
+  <text x="40" y="107" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="500" letter-spacing="1.1" fill="#bfe9ee">PORTABLE CANONICAL FOLDER</text>
+
+  <!-- Entries -->
+  <rect x="40" y="138" width="266" height="52" rx="9" fill="#edf4ff" stroke="#dce4e8" stroke-width="1"/>
+  <text x="54" y="158" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="500" fill="#004149">markdown/skills/</text>
+  <text x="54" y="177" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="8.4" fill="#40484d">note · project · decision · person · document</text>
+
+  <rect x="40" y="200" width="266" height="46" rx="9" fill="#edf4ff" stroke="#dce4e8" stroke-width="1"/>
+  <text x="54" y="220" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="500" fill="#004149">markdown/instances/</text>
+  <text x="54" y="236" font-family="Lato, system-ui, sans-serif" font-size="11" fill="#40484d">Plain .md notes + YAML + [[wikilinks]]</text>
+
+  <rect x="40" y="256" width="266" height="44" rx="9" fill="#edf4ff" stroke="#dce4e8" stroke-width="1"/>
+  <text x="54" y="276" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="500" fill="#004149">blobs/</text>
+  <text x="54" y="292" font-family="Lato, system-ui, sans-serif" font-size="11" fill="#40484d">Original PDFs, DOCX, PPTX, XLSX preserved</text>
+
+  <rect x="40" y="312" width="266" height="28" rx="14" fill="#bfe9ee"/>
+  <text x="173" y="330" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" font-weight="500" fill="#001f23">100% plain files · Safe for Git / Drive</text>
+
+  <!-- Center Divider: Zero clutter boundary -->
+  <line x1="340" y1="88" x2="340" y2="348" stroke="#006a61" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <rect x="313" y="198" width="54" height="40" rx="8" fill="#f7f9ff" stroke="#006a61" stroke-width="1"/>
+  <text x="340" y="214" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="8" font-weight="500" fill="#006a61">ZERO</text>
+  <text x="340" y="227" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="8" font-weight="500" fill="#006a61">CLUTTER</text>
+
+  <!-- Right Container: OS-local app data -->
+  <rect x="358" y="82" width="298" height="272" rx="14" fill="#ffffff" stroke="#c0c8cd" stroke-width="1.5"/>
+  <rect x="358" y="82" width="298" height="40" rx="14" fill="#e5eefc"/>
+  <rect x="358" y="108" width="298" height="14" fill="#e5eefc"/>
+  <text x="374" y="107" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="500" letter-spacing="1.0" fill="#091d2e">OS-LOCAL STATE (NEVER SYNCED)</text>
+
+  <rect x="374" y="138" width="266" height="52" rx="9" fill="#f7f9ff" stroke="#dce4e8" stroke-width="1"/>
+  <text x="388" y="158" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="500" fill="#091d2e">escurel.duckdb</text>
+  <text x="388" y="177" font-family="Lato, system-ui, sans-serif" font-size="11" fill="#40484d">DuckDB 2.0.1 · self-healing derived index</text>
+
+  <rect x="374" y="200" width="266" height="46" rx="9" fill="#fff6ea" stroke="#9a5300" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="388" y="220" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="500" fill="#9a5300">token (chmod 0600)</text>
+  <text x="388" y="236" font-family="Lato, system-ui, sans-serif" font-size="11" fill="#6b3a00">Loopback-only bearer auth — stays local</text>
+
+  <rect x="374" y="256" width="266" height="44" rx="9" fill="#f7f9ff" stroke="#dce4e8" stroke-width="1"/>
+  <text x="388" y="276" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="500" fill="#091d2e">config.toml · server.lock</text>
+  <text x="388" y="292" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" fill="#40484d">127.0.0.1:8080/w/&lt;name&gt;/mcp</text>
+
+  <rect x="374" y="312" width="266" height="28" rx="14" fill="#e5eefc"/>
+  <text x="507" y="330" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" font-weight="500" fill="#091d2e">$0 offline BM25 · Zero Docker</text>
+</svg>

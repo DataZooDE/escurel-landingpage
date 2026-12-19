@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" width="680" height="380" role="img" aria-labelledby="ing-l-title ing-l-desc">
+  <title id="ing-l-title">Document ingestion and hybrid DuckIR search pipeline</title>
+  <desc id="ing-l-desc">Three-stage pipeline from PDF, DOCX, PPTX, XLSX, and Markdown through escurel ingest into blobs and document pages, then DuckDB 2.0.1 BM25 and DuckIR vector fusion returning pinpoint blocks under 500 tokens.</desc>
+  <defs>
+    <marker id="il-arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M1 1.5L8.5 5L1 8.5Z" fill="#006a61"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="680" height="380" rx="16" fill="#f7f9ff"/>
+  <rect x="1" y="1" width="678" height="378" rx="15" fill="none" stroke="#dce4e8" stroke-width="1"/>
+
+  <text x="28" y="34" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="500" letter-spacing="1.6" fill="#006a61">STEP 02 · HYBRID INGESTION &amp; SEARCH</text>
+  <text x="28" y="59" font-family="Arvo, Georgia, serif" font-size="19" font-weight="700" fill="#091d2e">Office docs &amp; notes → cited DuckIR blocks</text>
+
+  <!-- Stage 1: Inputs -->
+  <rect x="24" y="92" width="128" height="252" rx="12" fill="#edf4ff" stroke="#c0c8cd" stroke-width="1"/>
+  <text x="88" y="116" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" font-weight="500" letter-spacing="1.2" fill="#004149">01 · INPUTS</text>
+
+  <rect x="38" y="132" width="100" height="36" rx="8" fill="#ffffff" stroke="#9fcfd5" stroke-width="1.2"/>
+  <text x="88" y="155" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="500" fill="#004149">PDF</text>
+
+  <rect x="38" y="180" width="100" height="36" rx="8" fill="#ffffff" stroke="#9fcfd5" stroke-width="1.2"/>
+  <text x="88" y="203" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="500" fill="#004149">DOCX</text>
+
+  <rect x="38" y="228" width="100" height="36" rx="8" fill="#ffffff" stroke="#9fcfd5" stroke-width="1.2"/>
+  <text x="88" y="251" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#004149">PPTX / XLSX</text>
+
+  <rect x="38" y="276" width="100" height="36" rx="8" fill="#bfe9ee" stroke="#4f8f98" stroke-width="1.2"/>
+  <text x="88" y="299" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="500" fill="#001f23">Markdown</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="152" y1="218" x2="180" y2="218" stroke="#006a61" stroke-width="1.8" marker-end="url(#il-arrow-teal)"/>
+
+  <!-- Stage 2: Processing -->
+  <rect x="184" y="92" width="194" height="252" rx="12" fill="#004149"/>
+  <text x="281" y="116" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" font-weight="500" letter-spacing="1.2" fill="#8fe3d8">02 · ESCUREL INGEST</text>
+
+  <rect x="200" y="132" width="162" height="34" rx="8" fill="rgba(255,255,255,0.10)" stroke="rgba(191,233,238,0.28)" stroke-width="1"/>
+  <text x="281" y="153" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.2" fill="#ffffff">ingest --recursive</text>
+
+  <rect x="200" y="182" width="162" height="62" rx="9" fill="#1d5962"/>
+  <text x="214" y="203" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#8fe3d8">blobs/&lt;sha256&gt;</text>
+  <text x="214" y="220" font-family="Lato, system-ui, sans-serif" font-size="10.8" fill="#ffffff">Original bytes untouched</text>
+  <text x="214" y="234" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#bfe9ee">content-addressed</text>
+
+  <rect x="200" y="256" width="162" height="68" rx="9" fill="#1d5962"/>
+  <text x="214" y="277" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.8" font-weight="500" fill="#8fe3d8">document/*.md</text>
+  <text x="214" y="294" font-family="Lato, system-ui, sans-serif" font-size="10.8" fill="#ffffff">Extracted chunks +</text>
+  <text x="214" y="309" font-family="Lato, system-ui, sans-serif" font-size="10.8" fill="#ffffff">YAML provenance links</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="378" y1="218" x2="406" y2="218" stroke="#006a61" stroke-width="1.8" marker-end="url(#il-arrow-teal)"/>
+
+  <!-- Stage 3: DuckDB 2.0.1 Hybrid Engine -->
+  <rect x="410" y="92" width="246" height="252" rx="12" fill="#ffffff" stroke="#006a61" stroke-width="1.5"/>
+  <text x="533" y="116" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" font-weight="500" letter-spacing="1.2" fill="#006a61">03 · DUCKDB 2.0.1 ENGINE</text>
+
+  <!-- Track A: BM25 -->
+  <rect x="426" y="134" width="214" height="58" rx="9" fill="#bfe9ee" stroke="#4f8f98" stroke-width="1"/>
+  <text x="440" y="155" font-family="Lato, system-ui, sans-serif" font-size="12.5" font-weight="900" fill="#001f23">BM25 Full-Text</text>
+  <rect x="540" y="141" width="90" height="19" rx="9.5" fill="#004149"/>
+  <text x="585" y="154" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="8.6" fill="#bfe9ee">$0 offline</text>
+  <text x="440" y="176" font-family="Lato, system-ui, sans-serif" font-size="10.8" fill="#003a42">Exact terms, zero egress default</text>
+
+  <!-- Track B: DuckIR -->
+  <rect x="426" y="204" width="214" height="60" rx="9" fill="#edf4ff" stroke="#006a61" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="440" y="225" font-family="Lato, system-ui, sans-serif" font-size="12.5" font-weight="900" fill="#091d2e">DuckIR (DUCKIR_VSS)</text>
+  <text x="440" y="242" font-family="Lato, system-ui, sans-serif" font-size="10.4" fill="#40484d">Optional Gemini / OpenAI /</text>
+  <text x="440" y="255" font-family="Lato, system-ui, sans-serif" font-size="10.4" fill="#40484d">OpenRouter + --confirm-reembed</text>
+
+  <!-- Converge arrows -->
+  <line x1="533" y1="264" x2="533" y2="281" stroke="#006a61" stroke-width="1.5" marker-end="url(#il-arrow-teal)"/>
+
+  <!-- Output: RRF Fusion -->
+  <rect x="426" y="285" width="214" height="44" rx="10" fill="#004149"/>
+  <text x="533" y="304" text-anchor="middle" font-family="Lato, system-ui, sans-serif" font-size="11.8" font-weight="900" fill="#ffffff">RRF Fusion → Top-k Blocks</text>
+  <text x="533" y="320" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" fill="#8fe3d8">cited passages · &lt; 500 tokens</text>
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" role="img" aria-labelledby="triad-l-title triad-l-desc">
+  <title id="triad-l-title">Event–Skill–Instance Governance Triad</title>
+  <desc id="triad-l-desc">Architecture flow from an incoming Event through a typed Skill Contract and Agent Runtime into a dashed amber held draft approval gate and finally a canonical Markdown Instance.</desc>
+  <defs>
+    <marker id="tl-arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M1 1.5L8.5 5L1 8.5Z" fill="#006a61"/>
+    </marker>
+    <marker id="tl-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M1 1.5L8.5 5L1 8.5Z" fill="#9a5300"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="380" rx="16" fill="#f7f9ff"/>
+  <rect x="1" y="1" width="718" height="378" rx="15" fill="none" stroke="#dce4e8" stroke-width="1"/>
+
+  <text x="28" y="34" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="500" letter-spacing="1.6" fill="#006a61">GOVERNANCE TRIAD · AGENTS PROPOSE, PEOPLE APPROVE</text>
+  <text x="28" y="60" font-family="Arvo, Georgia, serif" font-size="20" font-weight="700" fill="#091d2e">Event → Skill + Agent → Review → Instance</text>
+
+  <!-- Node 1: Event / Trigger -->
+  <rect x="26" y="138" width="144" height="114" rx="12" fill="#edf4ff" stroke="#9fcfd5" stroke-width="1.5"/>
+  <rect x="38" y="150" width="66" height="18" rx="9" fill="#bfe9ee"/>
+  <text x="71" y="162" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" font-weight="500" fill="#001f23">TRIGGER</text>
+  <text x="38" y="186" font-family="Lato, system-ui, sans-serif" font-size="13.5" font-weight="900" fill="#091d2e">Event / Inbox</text>
+  <text x="38" y="205" font-family="Lato, system-ui, sans-serif" font-size="11" fill="#40484d">Renewal call note</text>
+  <text x="38" y="220" font-family="Lato, system-ui, sans-serif" font-size="11" fill="#40484d">PDF or DOCX drop</text>
+  <text x="38" y="239" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" fill="#006a61">capture_event()</text>
+
+  <!-- Center-Top: Skill Contract (solid deep teal) -->
+  <rect x="210" y="92" width="160" height="94" rx="12" fill="#004149"/>
+  <rect x="222" y="104" width="90" height="18" rx="9" fill="rgba(191,233,238,0.16)"/>
+  <text x="267" y="116" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#8fe3d8">TYPED CONTRACT</text>
+  <text x="222" y="138" font-family="Lato, system-ui, sans-serif" font-size="13.5" font-weight="900" fill="#ffffff">Skill Contract</text>
+  <text x="222" y="156" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.8" fill="#bfe9ee">skills/decision.md</text>
+  <text x="222" y="172" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.2" fill="#8fe3d8">fields · acl · autonomy</text>
+
+  <!-- Center-Bottom: Agent Runtime -->
+  <rect x="210" y="208" width="160" height="92" rx="12" fill="#ffffff" stroke="#c0c8cd" stroke-width="1.2"/>
+  <rect x="222" y="220" width="84" height="18" rx="9" fill="#e5eefc"/>
+  <text x="264" y="232" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#004149">&lt; 8 KB MCP</text>
+  <text x="222" y="255" font-family="Lato, system-ui, sans-serif" font-size="13.5" font-weight="900" fill="#091d2e">Agent Runtime</text>
+  <text x="222" y="272" font-family="Lato, system-ui, sans-serif" font-size="11" fill="#40484d">Claude Code / Runner</text>
+  <text x="222" y="288" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" fill="#006a61">search → update_page</text>
+
+  <!-- Dashed connector from Skill to Agent -->
+  <line x1="290" y1="186" x2="290" y2="205" stroke="#006a61" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#tl-arrow-teal)"/>
+
+  <!-- Node 3: Dashed Amber Review Gate -->
+  <rect x="400" y="132" width="132" height="126" rx="12" fill="#fff6ea" stroke="#9a5300" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <rect x="412" y="145" width="102" height="18" rx="9" fill="#9a5300"/>
+  <text x="463" y="157" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="8.8" font-weight="500" fill="#ffffff">AUTONOMY: REVIEW</text>
+  <text x="412" y="182" font-family="Lato, system-ui, sans-serif" font-size="13" font-weight="900" fill="#9a5300">Held Draft</text>
+  <text x="412" y="200" font-family="Lato, system-ui, sans-serif" font-size="10.8" fill="#6b3a00">Awaiting human</text>
+  <text x="412" y="214" font-family="Lato, system-ui, sans-serif" font-size="10.8" fill="#6b3a00">diff approval</text>
+  <text x="412" y="233" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.2" fill="#9a5300">base_sha256 CAS</text>
+  <text x="412" y="247" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="8.8" fill="#9a5300">held_for_review</text>
+
+  <!-- Node 4: Canonical Instance -->
+  <rect x="578" y="128" width="120" height="134" rx="12" fill="#ffffff" stroke="#006a61" stroke-width="1.6"/>
+  <rect x="590" y="141" width="72" height="18" rx="9" fill="#bfe9ee"/>
+  <text x="626" y="153" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="8.8" font-weight="500" fill="#001f23">CANONICAL</text>
+  <text x="590" y="177" font-family="Lato, system-ui, sans-serif" font-size="13" font-weight="900" fill="#091d2e">Instance</text>
+  <text x="590" y="195" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#006a61">decision/</text>
+  <text x="590" y="208" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#40484d">adopt-duckir.md</text>
+  <line x1="590" y1="220" x2="686" y2="220" stroke="#dce4e8" stroke-width="1"/>
+  <text x="590" y="236" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#004149">[[wikilinks]]</text>
+  <text x="590" y="250" font-family="Lato, system-ui, sans-serif" font-size="10.2" fill="#40484d">Indexed in DuckDB</text>
+
+  <!-- Flow Arrows -->
+  <path d="M170 195 L188 195 L188 254 L207 254" fill="none" stroke="#006a61" stroke-width="1.6" marker-end="url(#tl-arrow-teal)"/>
+  <path d="M370 254 L385 254 L385 210 L397 210" fill="none" stroke="#9a5300" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#tl-arrow-amber)"/>
+  <line x1="532" y1="195" x2="575" y2="195" stroke="#006a61" stroke-width="1.8" marker-end="url(#tl-arrow-teal)"/>
+
+  <!-- Bottom Provenance Return Line -->
+  <path d="M638 262 L638 328 Q638 340 626 340 L110 340 Q98 340 98 328 L98 256" fill="none" stroke="#4f8f98" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#tl-arrow-teal)"/>
+  <rect x="272" y="328" width="184" height="24" rx="12" fill="#edf4ff" stroke="#9fcfd5" stroke-width="1"/>
+  <text x="364" y="344" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" fill="#004149">provenance_ancestry() edge</text>
+
+  <!-- Promote pill cleanly centered above arrow -->
+  <rect x="530" y="168" width="50" height="16" rx="8" fill="#edf4ff" stroke="#9fcfd5" stroke-width="1"/>
+  <text x="555" y="179" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="8" font-weight="500" fill="#004149">promote</text>
+</svg>
