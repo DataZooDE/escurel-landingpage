@@ -23,7 +23,7 @@ export default defineConfig({
       logo: { src: "./src/assets/logo.svg" },
       favicon: "/favicon.svg",
       description:
-        "Every chat starts from zero. Escurel gives Claude, ChatGPT, Codex, and Copilot one plain-Markdown memory you own — agents draft, owners approve.",
+        "Buy the AI. Own the knowledge. Escurel connects skills, linked instances, event cascades, and live API/DB connectors across Claude, ChatGPT, and Codex.",
       head: [
         { tag: "link", attrs: { rel: "preconnect", href: "https://fonts.googleapis.com" } },
         {

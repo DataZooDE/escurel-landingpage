@@ -29,21 +29,21 @@ const steps: ScrollyStep[] = [
     num: "01",
     tag: "EXTENDING THE SKILL",
     title: "Beyond prompt-only skills.",
-    body: "Standard skills are static instruction files — useful for one task, blind to company state. Escurel extends the same Markdown skill with typed fields, approval rules, follow-ups, and evals.",
+    body: "Standard skills are static prompt files — blind to company state. Escurel extends the same Markdown skill so it captures your processes, declares linked instances, drives follow-up cascades, and evaluates itself.",
     links: [{ label: "Skills & instances →", href: "/model/skills-and-instances/" }],
   },
   {
     num: "02",
-    tag: "SCALING TO ORGANISATIONAL KNOWLEDGE",
-    title: "Structured facts that keep themselves current.",
-    body: "Because a skill declares both the data type and who must approve, incoming events let agents draft updates to linked instances. Owners stay in control.",
+    tag: "SELF-DRIVEN VIA THE INBOX",
+    title: "Interconnected instances driven by events.",
+    body: "Drop an event into the inbox and a skill-guided agent updates every linked instance, pauses for owner approval, and emits follow-on events — turning one input into a self-driven cascade of actions.",
     links: [{ label: "Review & approval →", href: "/model/review-and-loops/" }],
   },
   {
     num: "03",
-    tag: "FILES, SYNC & LIVE ERP",
-    title: "Plain files and live data — queried in place.",
-    body: "Sync clean Markdown on OneDrive, SharePoint, Drive, or Git with zero hidden clutter. Read PDFs, SQL, or SAP in place so figures come from real queries — never guesses.",
+    tag: "REAL-TIME CONNECTORS & SYNC",
+    title: "Real-time databases, APIs, and plain files.",
+    body: "Connectors read live transactional APIs, SQL databases, and SAP in real time alongside your Markdown and PDFs — so every linked instance reflects current truth without stale copies.",
     links: [
       { label: "Sync guide →", href: "/guides/workspaces-and-sync/" },
       { label: "Live integrations", href: "/deploy/integrations/" },
@@ -206,14 +206,14 @@ const steps: ScrollyStep[] = [
                             <span class="fs-cmp-mark fs-cmp-mark--mint" aria-hidden="true">+</span>
                             <div>
                               <strong>Typed fields &amp; links</strong>
-                              <span>declares structured Instances</span>
+                              <span>linked Instances steer work</span>
                             </div>
                           </li>
                           <li class="fs-cmp-item fs-cmp-item--amber">
                             <span class="fs-cmp-mark fs-cmp-mark--amber" aria-hidden="true">+</span>
                             <div>
-                              <strong>Approval &amp; follow-ups</strong>
-                              <span>safe agent writes &amp; cascades</span>
+                              <strong>Inbox &amp; follow-up cascades</strong>
+                              <span>self-driven with owner approval</span>
                             </div>
                           </li>
                           <li class="fs-cmp-item fs-cmp-item--light">
@@ -239,7 +239,7 @@ const steps: ScrollyStep[] = [
               class="fs-panel"
               id="fs-panel-1"
               role="region"
-              aria-label="02 Scaling to Organisational Knowledge visual"
+              aria-label="02 Self-driven via the Inbox visual"
               data-fs-panel="1"
               aria-hidden="true"
             >
@@ -496,12 +496,12 @@ const steps: ScrollyStep[] = [
               </div>
             </div>
 
-            <!-- Panel 2: Files, Sync & Live ERP (3-column in-place flow) -->
+            <!-- Panel 2: Real-time Connectors & Sync (3-column in-place flow) -->
             <div
               class="fs-panel"
               id="fs-panel-2"
               role="region"
-              aria-label="03 Files, Sync and Live ERP visual"
+              aria-label="03 Real-time Connectors and Sync visual"
               data-fs-panel="2"
               aria-hidden="true"
             >
@@ -545,8 +545,8 @@ const steps: ScrollyStep[] = [
                               </svg>
                             </span>
                             <div>
-                              <strong>Live SQL / SAP</strong>
-                              <span>Queried in place</span>
+                              <strong>Live SQL, SAP &amp; APIs</strong>
+                              <span>Real-time connectors</span>
                             </div>
                           </div>
                         </div>
@@ -561,9 +561,10 @@ const steps: ScrollyStep[] = [
 
                       <!-- Column 2: Escurel Hub -->
                       <div class="fs-df-hub">
-                        <span class="fs-hub-badge">IN PLACE</span>
+                        <span class="fs-hub-badge">REAL-TIME</span>
                         <strong class="fs-hub-title">Escurel</strong>
                         <ul class="fs-hub-points">
+                          <li>Real-time in place</li>
                           <li>Permissions first</li>
                           <li>Conflicts pause</li>
                         </ul>
@@ -587,7 +588,7 @@ const steps: ScrollyStep[] = [
                           </div>
                           <div class="fs-df-out fs-df-out--mint">
                             <span class="fs-out-dot fs-out-dot--teal" aria-hidden="true"></span>
-                            <strong>Exact SQL figures</strong>
+                            <strong>Live transactional data</strong>
                             <span>Real queries, never guesses</span>
                           </div>
                         </div>

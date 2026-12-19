@@ -3,10 +3,10 @@ const { head, entry, id } = Astro.locals.starlightRoute;
 
 const SITE_URL = "https://escurel.io";
 const DEFAULT_DESCRIPTION =
-  "Every chat starts from zero. Escurel gives Claude, ChatGPT, Codex, and Copilot one plain-Markdown memory you own — agents draft, owners approve.";
+  "Buy the AI. Own the knowledge. Escurel connects skills, linked instances, event cascades, and live API/DB connectors across Claude, ChatGPT, and Codex.";
 const OG_IMAGE = `${SITE_URL}/og-image.png`;
 const OG_IMAGE_ALT =
-  "Escurel — Every chat starts from zero. Make your organisation learn. Plain-Markdown memory you own — agents draft, owners approve.";
+  "Escurel — Buy the AI. Own the knowledge. Skills capture processes, linked instances steer work, self-driven event cascades, and real-time API and DB connectors.";
 
 const normalizedPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 const isNotFound = id === "404" || Astro.response.status === 404;
@@ -18,7 +18,7 @@ const isLegal =
 
 const rawTitle = entry.data.title || "Escurel";
 const pageTitle = isHome
-  ? "Escurel — Every chat starts from zero. Make your organisation learn."
+  ? "Escurel — Buy the AI. Own the knowledge that learns."
   : `${rawTitle} | Escurel`;
 const description = entry.data.description || DEFAULT_DESCRIPTION;
 
@@ -94,7 +94,7 @@ const websiteNode = {
   name: "Escurel",
   url: `${SITE_URL}/`,
   description:
-    "Every chat starts from zero. Plain-Markdown memory you own across Claude, ChatGPT, Codex, and Copilot — agents draft, owners approve.",
+    "Buy the AI. Own the knowledge. Skills capture processes, linked instances steer work, self-driven event cascades, and live API/DB connectors across Claude, ChatGPT, and Codex.",
   publisher: { "@id": `${SITE_URL}/#organization` },
   inLanguage: "en",
 };
@@ -107,17 +107,17 @@ const softwareNode = {
   operatingSystem: "macOS, Linux, Windows",
   softwareVersion: "latest",
   description:
-    "Every chat starts from zero. Escurel gives Claude, ChatGPT, Codex, and Copilot one plain-Markdown memory you own — turning daily fixes into approved, compounding team rules.",
+    "Buy the AI. Own the knowledge. Escurel connects skills, linked instances, event cascades, and live API/DB connectors across Claude, ChatGPT, Codex, and Copilot.",
   url: `${SITE_URL}/`,
   downloadUrl: "https://github.com/DataZooDE/escurel/releases",
   codeRepository: "https://github.com/DataZooDE/escurel",
   license: "https://github.com/DataZooDE/escurel/blob/main/LICENSE",
   featureList: [
     "Plain canonical Markdown you own across laptops, OneDrive, SharePoint, S3, or Git",
+    "Skills capture organisational processes and declare linked instances that steer work",
+    "Event inbox drives self-driven agent cascades with owner approval gates",
+    "Real-time connectors to transactional APIs, SQL databases, and SAP",
     "Three interlocked learning loops: Agent, Personal, and Organisational",
-    "Human approval queues with clear diffs before shared rules change",
-    "Cited answers from PDFs, Office decks, and notes without fragile copies",
-    "Live read-only queries against SQL and SAP data in place",
     "Role-based permissions enforced before any AI retrieves a result",
   ],
   author: { "@id": `${SITE_URL}/#organization` },
