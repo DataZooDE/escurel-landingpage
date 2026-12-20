@@ -66,8 +66,8 @@ export default defineConfig({
           items: [
             { label: "Overview", slug: "start/overview" },
             { label: "Why learning loops", slug: "start/why-loops" },
-            { label: "Install", slug: "start/install" },
             { label: "Solo quickstart", slug: "start/quickstart" },
+            { label: "Packages & source", slug: "start/install" },
           ],
         },
         {

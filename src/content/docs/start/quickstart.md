@@ -7,19 +7,46 @@ This walkthrough initializes a local Solo workspace (`~/Escurel/personal/`) seed
 
 ## Step 1 — Install and initialize
 
-Pick one install path from [Install Escurel](/start/install/):
+### Option A — Inside your AI client (no separate install)
 
-- **Path A (AI client extension/plugin):** Install `escurel.mcpb` in Claude Desktop, or install the plugin in Claude Code or Codex. Both plugins self-bootstrap the binary and initialize `~/Escurel/personal/` on first use; ask your AI client to set up Escurel or run `/escurel:setup` (`escurel-setup` plugin skill) to detect sync folders and wire other AI clients.
-- **Path B (Escurel Desktop & CLI):** Install via Homebrew (`macos-arm64`, `linux-amd64`), WinGet (`windows-amd64`), release installers, or run ephemerally via `uvx escurel`.
+- **Claude Desktop:** Download `escurel.mcpb` from [GitHub Releases](https://github.com/DataZooDE/escurel/releases), double-click it (or drag into **Settings → Extensions**), and confirm `~/Escurel` in the native folder picker.
+- **Claude Code:**
+  ```text
+  /plugin marketplace add DataZooDE/escurel
+  /plugin install escurel@escurel
+  ```
+- **Codex (CLI & Desktop):**
+  ```sh
+  codex plugin marketplace add DataZooDE/escurel
+  codex plugin add escurel
+  ```
 
-If you installed via Path B (CLI), initialize the default workspace and start the local daemon (or finish initialization from Escurel Desktop):
+On first use, both plugins fetch the signed release binary, verify `SHA256SUMS`, initialize `~/Escurel/personal/`, and start Escurel Desktop. Ask your AI client to set up Escurel or run `/escurel:setup` (`escurel-setup` plugin skill) to detect sync folders and wire other clients — see [Claude Code & Codex plugins](/guides/claude-code-plugin/).
+
+### Option B — Escurel Desktop & CLI
+
+```sh
+# macOS (Apple Silicon)
+brew install --cask datazoode/tap/escurel
+
+# Windows (amd64)
+winget install DataZoo.Escurel
+
+# Linux (amd64)
+brew install datazoode/tap/escurel
+
+# Ephemeral CLI (no permanent install)
+uvx escurel init --pack personal-kb
+```
+
+If you installed via Path B (CLI) rather than finishing inside Escurel Desktop, initialize the default workspace and start the local daemon:
 
 ```sh
 escurel init --pack personal-kb
 escurel up
 ```
 
-Pass `--workspace`, `--pack project-memory`, `--provider`, or `--sync-dir` to customize initialization; see [CLI reference](/reference/cli/) for all flags.
+Pass `--workspace`, `--pack project-memory`, `--provider`, or `--sync-dir` to customize initialization; see [CLI reference](/reference/cli/) for all flags. For `.dmg`/`.msi`/Scoop/`.AppImage`/`.deb` packages, pinned runtime versions, or building from source, see [Packages & source](/start/install/).
 
 ## Step 2 — Verify the daemon and workspace layout
 

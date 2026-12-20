@@ -20,8 +20,8 @@ const sectionOf = (id: string) =>
 const ORDER = [
   "start/overview",
   "start/why-loops",
-  "start/install",
   "start/quickstart",
+  "start/install",
   "guides/claude-code-plugin",
   "guides/mcp-and-clients",
   "guides/workspaces-and-sync",

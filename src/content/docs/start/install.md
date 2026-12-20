@@ -1,83 +1,51 @@
 ---
-title: Install Escurel (AI Clients, Desktop & CLI)
-description: "Install Escurel via Claude Desktop, Claude Code, or Codex plugins, or install Escurel Desktop and CLI via Homebrew, WinGet, uvx, or source."
+title: Packages, Compatibility & Source
+description: "Escurel package installers (.dmg, .msi, Scoop, .AppImage, .deb, uvx), pinned runtime compatibility (DuckDB 2.0.1, VS Code, Rust), and source builds."
 ---
 
-Choose the entry point matching your workflow. Every Solo install writes the same canonical `~/Escurel/<workspace>/` Markdown layout, ships the `personal-kb` and `project-memory` starter packs (`escurel init` seeds `personal-kb` by default; pass `--pack project-memory` for the 15-skill pack), and bundles the embedded VS Code `.vsix` extension.
+For the fastest Solo setup, start with the [Solo Quickstart](/start/quickstart/). This page lists all package formats, alternate OS installers, pinned runtime versions, and source build steps.
 
-## Install decision table
+Every Solo package ships the same canonical `~/Escurel/<workspace>/` layout, bundles the `personal-kb` and `project-memory` starter packs (`escurel init` seeds `personal-kb` by default; pass `--pack project-memory` for the 15-skill pack), and embeds the VS Code `.vsix` extension.
 
-| If you use... | Recommended path | Command / artifact | Result |
-|---|---|---|---|
-| **Claude Desktop** | Path A · Extension | `escurel.mcpb` ([GitHub Releases](https://github.com/DataZooDE/escurel/releases)) | Installs desktop extension; opens folder picker for `~/Escurel` |
-| **Claude Code** | Path A · Plugin | `/plugin marketplace add DataZooDE/escurel` then `/plugin install escurel@escurel` | Self-bootstraps binary, initializes `~/Escurel/personal/`, starts Escurel Desktop |
-| **Codex (CLI & Desktop)** | Path A · Plugin | `codex plugin marketplace add DataZooDE/escurel` then `codex plugin add escurel` | Self-bootstraps binary, initializes `~/Escurel/personal/`, starts Escurel Desktop |
-| **macOS (Apple Silicon)** | Path B · Desktop & CLI | `brew install --cask datazoode/tap/escurel` | Installs Escurel Desktop, `escurel`, and `escurel-server` (`.dmg` also available) |
-| **Windows (`amd64`)** | Path B · Desktop & CLI | `winget install DataZoo.Escurel` | Installs Escurel Desktop, `escurel`, and `escurel-server` (`.msi` / Scoop also available) |
-| **Linux (`amd64`)** | Path B · Desktop & CLI | `brew install datazoode/tap/escurel` | Installs Escurel Desktop + CLI (`.AppImage` / `.deb`; headless fallback) |
-| **Zero-install CLI** | Path B · Ephemeral | `uvx escurel --version` | Runs `escurel` without a permanent package install |
-| **Team & Department (2–25)** | Hosted (Early Access) | [Hosted Escurel Cloud](/deploy/hosted-team/) | Managed EU/Frankfurt workspaces, SSO/OIDC, owner approval queues |
-| **Organisation (Multi-team)** | Self-Hosted Server | [Organisation Server Mode](/deploy/server-mode/) | `ESCUREL_MODE=server` via Docker Compose or systemd |
+## Package & distribution matrix
 
-## Path A — AI client extensions & plugins
+| Platform / target | Primary channel | Alternate / notes |
+|---|---|---|
+| **Claude Desktop** | `escurel.mcpb` ([GitHub Releases](https://github.com/DataZooDE/escurel/releases)) | Native folder picker for `~/Escurel`; see [Solo Quickstart](/start/quickstart/) |
+| **Claude Code & Codex** | Official marketplace plugins | Self-bootstrapping with `SHA256SUMS`; see [Claude Code & Codex plugins](/guides/claude-code-plugin/) |
+| **macOS (`arm64`)** | `brew install --cask datazoode/tap/escurel` | Signed, notarized `.dmg` on GitHub Releases |
+| **Windows (`amd64`)** | `winget install DataZoo.Escurel` | Signed `.msi` on GitHub Releases; Scoop bucket fallback |
+| **Linux (`amd64`)** | `brew install datazoode/tap/escurel` | `.AppImage` / `.deb`; headless daemon + `escurel ui` fallback |
+| **Ephemeral CLI** | `uvx escurel --version` | No permanent package install |
+| **Team & Department (2–25)** | [Hosted Escurel Cloud](/deploy/hosted-team/) | Managed EU/Frankfurt workspaces (Early Access) |
+| **Organisation (Multi-team)** | [Organisation Server Mode](/deploy/server-mode/) | `ESCUREL_MODE=server` via Docker Compose or systemd |
 
-### Claude Desktop (`escurel.mcpb`)
-
-Download `escurel.mcpb` from [GitHub Releases](https://github.com/DataZooDE/escurel/releases), double-click it (or drag into **Settings → Extensions**), and confirm `~/Escurel` in the native folder picker. It runs on Claude Desktop's extension runtime with no terminal steps and exposes the 10-tool `< 8 KB` `personal` MCP profile.
-
-### Claude Code
-
-```text
-/plugin marketplace add DataZooDE/escurel
-/plugin install escurel@escurel
-```
-
-### Codex (CLI & Desktop)
-
-```sh
-codex plugin marketplace add DataZooDE/escurel
-codex plugin add escurel
-```
-
-On first use, both plugins fetch the matching release binary, verify its digest against `SHA256SUMS`, initialize `~/Escurel/personal/`, and launch Escurel Desktop. After installing, ask the client to set up Escurel or run `/escurel:setup` (the `escurel-setup` plugin skill) to detect sync folders, connect other AI clients, and run `escurel doctor` — see [Claude Code & Codex plugins](/guides/claude-code-plugin/) for launcher and plugin skill details.
-
-## Path B — Escurel Desktop & CLI
-
-Install **Escurel Desktop** (menu-bar / system-tray app), `escurel`, and `escurel-server` directly:
+## Alternate OS installers
 
 ### macOS (`arm64`)
+
+Download the signed, notarized `.dmg` from [GitHub Releases](https://github.com/DataZooDE/escurel/releases) or install via Homebrew Cask:
 
 ```sh
 brew install --cask datazoode/tap/escurel
 escurel --version
 ```
 
-A signed, notarized `.dmg` is also published on [GitHub Releases](https://github.com/DataZooDE/escurel/releases).
-
 ### Windows (`amd64`)
 
-```powershell
-winget install DataZoo.Escurel
-escurel --version
-```
-
-Signed `.msi` installers are on GitHub Releases. Scoop fallback:
+Download the signed `.msi` from [GitHub Releases](https://github.com/DataZooDE/escurel/releases), install via WinGet (`winget install DataZoo.Escurel`), or use the Scoop bucket fallback:
 
 ```powershell
 scoop bucket add datazoode https://github.com/DataZooDE/scoop-bucket
 scoop install escurel
+escurel --version
 ```
 
 ### Linux (`amd64`)
 
-```sh
-brew install datazoode/tap/escurel
-escurel --version
-```
+Download `.AppImage` or `.deb` packages from [GitHub Releases](https://github.com/DataZooDE/escurel/releases) or install via Homebrew (`brew install datazoode/tap/escurel`). On headless machines, WSL, and SSH sessions without a display server, Escurel runs `escurel-server --local` and `escurel ui` directly.
 
-`.AppImage` and `.deb` packages are also on GitHub Releases. On headless machines, WSL, and SSH sessions without a display server, Escurel runs `escurel-server --local` and `escurel ui` directly.
-
-### Zero-install CLI (`uvx`)
+### Ephemeral CLI (`uvx`)
 
 ```sh
 uvx escurel --version
@@ -109,6 +77,6 @@ cargo build --release -p escurel-cli -p escurel-server
 
 ## Next steps
 
-- [Solo Quickstart](/start/quickstart/) — initialize `~/Escurel/personal/`, verify health, and run `search → resolve → expand`.
+- [Solo Quickstart](/start/quickstart/) — install, verify `~/Escurel/personal/`, and run `search → resolve → expand`.
 - [Connect AI clients & MCP](/guides/mcp-and-clients/) — wire ChatGPT, Copilot, Cursor, VS Code, or custom MCP clients.
 - [Deployment tiers](/deploy/) — compare Solo, Hosted Team & Department, and Self-Hosted Organisation.
