@@ -6,6 +6,8 @@
  * Part B: Continuous additive capability bars aligned to the exact 3 columns above.
  * Light-mode Nidorel design system (Arvo display, Lato body, JetBrains Mono).
  */
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const withBase = (p: string) => `${base}${p}`;
 ---
 
 <section class="gs-section not-content" aria-labelledby="gs-heading">
@@ -130,9 +132,15 @@
 
           <p class="gs-caption">Personal memory shared across every AI app you use.</p>
 
-          <div class="gs-spec-row">
-            <span class="gs-spec-pill">Works offline</span>
-            <span class="gs-spec-pill">Zero hidden files</span>
+          <div class="gs-col-foot">
+            <div class="gs-spec-row">
+              <span class="gs-spec-pill">Works offline</span>
+              <span class="gs-spec-pill">Zero hidden files</span>
+            </div>
+            <a class="gs-tier-cta gs-tier-cta--solo" href={withBase("/start/install/")}>
+              <span>Install Solo</span>
+              <span class="gs-tier-arrow" aria-hidden="true">&rarr;</span>
+            </a>
           </div>
         </article>
 
@@ -249,9 +257,15 @@
 
           <p class="gs-caption">Shared team playbooks where agents draft and leads approve.</p>
 
-          <div class="gs-spec-row">
-            <span class="gs-spec-pill gs-spec-pill--amber">Owner approval</span>
-            <span class="gs-spec-pill">Conflict-safe sync</span>
+          <div class="gs-col-foot">
+            <div class="gs-spec-row">
+              <span class="gs-spec-pill gs-spec-pill--amber">Owner approval</span>
+              <span class="gs-spec-pill">Conflict-safe sync</span>
+            </div>
+            <a class="gs-tier-cta gs-tier-cta--team" href={withBase("/deploy/hosted-team/#early-access")}>
+              <span>Join Hosted Early Access</span>
+              <span class="gs-tier-arrow" aria-hidden="true">&rarr;</span>
+            </a>
           </div>
         </article>
 
@@ -383,9 +397,15 @@
 
           <p class="gs-caption gs-caption--org">Governed multi-team loops running on real-time company data.</p>
 
-          <div class="gs-spec-row">
-            <span class="gs-spec-pill gs-spec-pill--org-amber">Approval &amp; KPIs</span>
-            <span class="gs-spec-pill gs-spec-pill--org">Live in place</span>
+          <div class="gs-col-foot">
+            <div class="gs-spec-row">
+              <span class="gs-spec-pill gs-spec-pill--org-amber">Approval &amp; KPIs</span>
+              <span class="gs-spec-pill gs-spec-pill--org">Live in place</span>
+            </div>
+            <a class="gs-tier-cta gs-tier-cta--org" href={withBase("/deploy/server-mode/#consultation")}>
+              <span>Book Self-Hosted Consultation</span>
+              <span class="gs-tier-arrow" aria-hidden="true">&rarr;</span>
+            </a>
           </div>
         </article>
       </div>
@@ -479,12 +499,14 @@
         applyTier(tier);
       });
 
-      el.addEventListener("click", () => {
+      el.addEventListener("click", (e) => {
+        if ((e.target as HTMLElement | null)?.closest("a")) return;
         pinnedTier = pinnedTier === tier ? null : tier;
         applyTier(pinnedTier);
       });
 
       el.addEventListener("keydown", (e) => {
+        if ((e.target as HTMLElement | null)?.closest("a")) return;
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           pinnedTier = pinnedTier === tier ? null : tier;
@@ -800,12 +822,91 @@
     color: #d2eff2;
   }
 
+  .gs-col-foot {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
   .gs-spec-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
-    margin-top: auto;
+  }
+
+  .gs-tier-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-family: "Lato", system-ui, -apple-system, sans-serif;
+    font-size: 0.86rem;
+    font-weight: 800;
+    line-height: 1.25;
+    text-decoration: none;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 140ms ease;
+  }
+
+  .gs-tier-arrow {
+    flex: none;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    transition: transform 140ms ease;
+  }
+
+  .gs-tier-cta:hover .gs-tier-arrow {
+    transform: translateX(2px);
+  }
+
+  .gs-tier-cta:focus-visible {
+    outline: 2px solid #006a61;
+    outline-offset: 2px;
+  }
+
+  .gs-tier-cta--solo {
+    background: #ffffff;
+    border: 1.5px solid #9fcfd5;
+    color: #004149;
+  }
+
+  .gs-tier-cta--solo:hover {
+    background: #004149;
+    border-color: #004149;
+    color: #ffffff;
+  }
+
+  .gs-tier-cta--team {
+    background: #004149;
+    border: 1.5px solid #004149;
+    color: #ffffff;
+  }
+
+  .gs-tier-cta--team:hover {
+    background: #006a61;
+    border-color: #006a61;
+    color: #ffffff;
+  }
+
+  .gs-tier-cta--org {
+    background: #bfe9ee;
+    border: 1.5px solid #bfe9ee;
+    color: #00262b;
+  }
+
+  .gs-tier-cta--org:hover {
+    background: #d8f4f7;
+    border-color: #d8f4f7;
+    color: #00262b;
+  }
+
+  .gs-tier-cta--org:focus-visible {
+    outline: 2px solid #8fe3d8;
+    outline-offset: 2px;
   }
 
   .gs-spec-pill {
@@ -1195,7 +1296,9 @@
 
     .gs-col,
     .gs-bar,
-    .gs-stack-hint {
+    .gs-stack-hint,
+    .gs-tier-cta,
+    .gs-tier-arrow {
       transition: none;
     }
   }

@@ -1,0 +1,1200 @@
+---
+/**
+ * LeadCaptureForm — Pure Astro + vanilla JS lead capture component.
+ * Supports Hosted Team Early Access (submitContactCallable) and
+ * Self-Hosted Organisation Consultation (submitConsultationCallable).
+ * Styled explicitly in the Nidorel light design system so it renders
+ * crisply inside both Starlight docs prose and the splash homepage.
+ */
+export interface Props {
+  variant: "hosted-team" | "org-custom";
+  id?: string;
+  compact?: boolean;
+}
+
+const { variant, id, compact = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const withBase = (p: string) => `${base}${p}`;
+
+const isHosted = variant === "hosted-team";
+const uid = `lcf-${id ? id.replace(/[^a-zA-Z0-9_-]/g, "") : variant}-${compact ? "c" : "f"}`;
+
+const teamSizes = ["2–5", "6–15", "16–25", "25+"] as const;
+const aiTools = [
+  "Claude Desktop",
+  "Claude Code",
+  "Codex",
+  "ChatGPT",
+  "VS Code",
+] as const;
+
+const timeframes = [
+  "Within 2 weeks",
+  "This quarter",
+  "Next quarter / Exploring",
+] as const;
+const orgRequirements = [
+  "OIDC RBAC",
+  "SQL / SAP (ERPL)",
+  "S3 / GCS / DuckLake",
+  "Microsoft Teams",
+  "Private VPC / Air-gapped",
+] as const;
+
+const eyebrow = isHosted
+  ? "TEAM & DEPARTMENT · HOSTED ESCUREL CLOUD"
+  : "ORGANISATION · SELF-HOSTED CUSTOM DEPLOYMENT";
+
+const heading = isHosted
+  ? "Request Hosted Team Early Access"
+  : "Book a Self-Hosted Architecture Consultation";
+
+const subtitle = isHosted
+  ? "Managed shared workspaces, owner-approval diff queues, and EU/Frankfurt hosting for teams of 2–25."
+  : "Plan multi-team governance, OIDC RBAC, private VPC hosting, and live SQL / SAP connectors with DataZoo.";
+
+const submitLabel = isHosted ? "Request Early Access" : "Request Consultation";
+
+const trustItems = isHosted
+  ? [
+      "EU/Frankfurt hosting",
+      "Zero lock-in",
+      "Export plain Markdown anytime",
+      "Reply within 1 business day",
+    ]
+  : [
+      "Self-hosted in your VPC",
+      "Zero telemetry",
+      "BSL-1.1 → MPL-2.0",
+      "Reply within 1 business day",
+    ];
+
+const mailtoHref = isHosted
+  ? "mailto:contact@data-zoo.de?subject=Escurel%20Hosted%20Team%20Early%20Access"
+  : "mailto:contact@data-zoo.de?subject=Escurel%20Self-Hosted%20Organisation%20Consultation";
+---
+
+<section
+  id={id}
+  class:list={[
+    "lcf-card",
+    "not-content",
+    `lcf-card--${variant}`,
+    compact && "lcf-card--compact",
+  ]}
+  data-lcf-root
+  data-lcf-variant={variant}
+  aria-labelledby={`${uid}-heading`}
+>
+  <div class="lcf-accent-bar" aria-hidden="true"></div>
+
+  <div class="lcf-body">
+    <header class="lcf-header">
+      <p class="lcf-eyebrow">{eyebrow}</p>
+      <h3 id={`${uid}-heading`} class="lcf-heading">{heading}</h3>
+      {!compact && <p class="lcf-subtitle">{subtitle}</p>}
+    </header>
+
+    <form class="lcf-form" data-lcf-form novalidate>
+      <!-- Honeypot field: stays invisible to humans; bots filling it abort silently -->
+      <div class="lcf-hp" aria-hidden="true">
+        <label for={`${uid}-website`}>Website</label>
+        <input
+          id={`${uid}-website`}
+          name="website"
+          type="text"
+          tabindex="-1"
+          autocomplete="off"
+        />
+      </div>
+
+      {isHosted ? (
+        <>
+          <div class="lcf-row lcf-row--2">
+            <div class="lcf-field">
+              <label class="lcf-label" for={`${uid}-email`}>
+                Work email <span class="lcf-req" aria-hidden="true">*</span>
+              </label>
+              <input
+                id={`${uid}-email`}
+                name="email"
+                type="email"
+                class="lcf-input"
+                placeholder="you@company.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="lcf-field">
+              <label class="lcf-label" for={`${uid}-name`}>
+                Name <span class="lcf-req" aria-hidden="true">*</span>
+              </label>
+              <input
+                id={`${uid}-name`}
+                name="name"
+                type="text"
+                class="lcf-input"
+                placeholder="Alex Rivera"
+                autocomplete="name"
+                minlength="2"
+                maxlength="100"
+                required
+              />
+            </div>
+          </div>
+
+          <fieldset class="lcf-fieldset">
+            <legend class="lcf-label">Team size</legend>
+            <div class="lcf-chips lcf-chips--radio">
+              {teamSizes.map((size, idx) => (
+                <label class="lcf-chip">
+                  <input
+                    class="lcf-chip-input"
+                    type="radio"
+                    name="teamSize"
+                    value={size}
+                    checked={idx === 1}
+                  />
+                  <span class="lcf-chip-face">
+                    <span class="lcf-chip-dot" aria-hidden="true"></span>
+                    <span>{size} people</span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset class="lcf-fieldset">
+            <legend class="lcf-label">AI tools your team uses</legend>
+            <div class="lcf-chips">
+              {aiTools.map((tool) => (
+                <label class="lcf-chip">
+                  <input
+                    class="lcf-chip-input"
+                    type="checkbox"
+                    name="aiTools"
+                    value={tool}
+                  />
+                  <span class="lcf-chip-face">
+                    <span class="lcf-chip-check" aria-hidden="true">
+                      <svg viewBox="0 0 12 12" width="10" height="10" fill="none">
+                        <path
+                          d="M2.2 6.3 4.8 8.9 9.8 3.3"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                    <span>{tool}</span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="lcf-field">
+            <label class="lcf-label" for={`${uid}-note`}>
+              Short note <span class="lcf-opt">(optional)</span>
+            </label>
+            <textarea
+              id={`${uid}-note`}
+              name="note"
+              class="lcf-input lcf-textarea"
+              rows={compact ? 2 : 3}
+              maxlength="1200"
+              placeholder="Optional: what playbooks, folders, or approval workflows you want to run first..."
+            ></textarea>
+          </div>
+        </>
+      ) : (
+        <>
+          <div class="lcf-row lcf-row--2">
+            <div class="lcf-field">
+              <label class="lcf-label" for={`${uid}-name`}>
+                Name <span class="lcf-req" aria-hidden="true">*</span>
+              </label>
+              <input
+                id={`${uid}-name`}
+                name="name"
+                type="text"
+                class="lcf-input"
+                placeholder="Dr. Morgan Weber"
+                autocomplete="name"
+                minlength="2"
+                maxlength="100"
+                required
+              />
+            </div>
+
+            <div class="lcf-field">
+              <label class="lcf-label" for={`${uid}-email`}>
+                Work email <span class="lcf-req" aria-hidden="true">*</span>
+              </label>
+              <input
+                id={`${uid}-email`}
+                name="email"
+                type="email"
+                class="lcf-input"
+                placeholder="m.weber@organisation.de"
+                autocomplete="email"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="lcf-row lcf-row--org">
+            <div class="lcf-field">
+              <label class="lcf-label" for={`${uid}-org`}>
+                Organisation / Company <span class="lcf-opt">(optional)</span>
+              </label>
+              <input
+                id={`${uid}-org`}
+                name="organisation"
+                type="text"
+                class="lcf-input"
+                placeholder="Acme Manufacturing GmbH"
+                autocomplete="organization"
+                maxlength="120"
+              />
+            </div>
+
+            <fieldset class="lcf-fieldset lcf-fieldset--inline">
+              <legend class="lcf-label">Preferred timeframe</legend>
+              <div class="lcf-chips lcf-chips--radio">
+                {timeframes.map((tf, idx) => (
+                  <label class="lcf-chip">
+                    <input
+                      class="lcf-chip-input"
+                      type="radio"
+                      name="preferredTimeframe"
+                      value={tf}
+                      checked={idx === 1}
+                    />
+                    <span class="lcf-chip-face">
+                      <span class="lcf-chip-dot" aria-hidden="true"></span>
+                      <span>{tf}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          </div>
+
+          <fieldset class="lcf-fieldset">
+            <legend class="lcf-label">Requirements &amp; integrations</legend>
+            <div class="lcf-chips">
+              {orgRequirements.map((req) => (
+                <label class="lcf-chip">
+                  <input
+                    class="lcf-chip-input"
+                    type="checkbox"
+                    name="requirements"
+                    value={req}
+                  />
+                  <span class="lcf-chip-face">
+                    <span class="lcf-chip-check" aria-hidden="true">
+                      <svg viewBox="0 0 12 12" width="10" height="10" fill="none">
+                        <path
+                          d="M2.2 6.3 4.8 8.9 9.8 3.3"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                    <span>{req}</span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="lcf-field">
+            <label class="lcf-label" for={`${uid}-note`}>
+              Notes &amp; deployment context <span class="lcf-opt">(optional)</span>
+            </label>
+            <textarea
+              id={`${uid}-note`}
+              name="note"
+              class="lcf-input lcf-textarea"
+              rows={compact ? 2 : 3}
+              maxlength="480"
+              placeholder="Optional: identity provider, data sources, team count, or compliance constraints..."
+            ></textarea>
+          </div>
+        </>
+      )}
+
+      <div class="lcf-alert lcf-alert--error" data-lcf-error role="alert" aria-live="assertive" hidden>
+        <span class="lcf-alert-icon" aria-hidden="true">!</span>
+        <div class="lcf-alert-copy">
+          <p class="lcf-alert-msg" data-lcf-error-text></p>
+          <p class="lcf-alert-fallback">
+            You can also email us directly at{" "}
+            <a href={mailtoHref}>contact@data-zoo.de</a>.
+          </p>
+        </div>
+      </div>
+
+      <div class="lcf-actions">
+        <button type="submit" class="lcf-submit" data-lcf-submit>
+          <span class="lcf-spinner" aria-hidden="true"></span>
+          <span class="lcf-submit-label" data-lcf-submit-label>{submitLabel}</span>
+          <span class="lcf-submit-arrow" aria-hidden="true">&rarr;</span>
+        </button>
+        <p class="lcf-privacy-note">
+          Voluntary submission &middot; zero tracking cookies &middot;{" "}
+          <a href={withBase("/privacy/")}>Privacy Policy</a>
+        </p>
+      </div>
+    </form>
+
+    <div class="lcf-success" data-lcf-success role="status" aria-live="polite" hidden>
+      <div class="lcf-success-badge" aria-hidden="true">
+        <svg viewBox="0 0 20 20" width="20" height="20" fill="none">
+          <path
+            d="M4.5 10.5 8.2 14.2 15.8 6.2"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+      <div class="lcf-success-copy">
+        <h4 class="lcf-success-title">
+          {isHosted
+            ? "You\u2019re on the Hosted Early Access list"
+            : "Consultation request received"}
+        </h4>
+        <p class="lcf-success-desc" data-lcf-success-text>
+          {isHosted
+            ? "We sent a confirmation email and DataZoo GmbH will reply within 1 business day."
+            : "We sent a confirmation email and our architecture team will reply within 1 business day."}
+        </p>
+        <button type="button" class="lcf-reset-btn" data-lcf-reset>
+          Submit another inquiry
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lcf-trust-strip" role="list" aria-label="Service guarantees">
+    {trustItems.map((item) => (
+      <span class="lcf-trust-item" role="listitem">
+        <span class="lcf-trust-dot" aria-hidden="true"></span>
+        {item}
+      </span>
+    ))}
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const CONTACT_ENDPOINT =
+      "https://europe-west3-anofox-landingpage-9f2a0.cloudfunctions.net/submitContactCallable";
+    const CONSULTATION_ENDPOINT =
+      "https://europe-west3-anofox-landingpage-9f2a0.cloudfunctions.net/submitConsultationCallable";
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    const roots = document.querySelectorAll("[data-lcf-root]");
+    roots.forEach((root) => {
+      if (root.dataset.lcfBound === "1") return;
+      root.dataset.lcfBound = "1";
+
+      const variant = root.getAttribute("data-lcf-variant") || "hosted-team";
+      const form = root.querySelector("[data-lcf-form]");
+      const submitBtn = root.querySelector("[data-lcf-submit]");
+      const submitLabelEl = root.querySelector("[data-lcf-submit-label]");
+      const errorBox = root.querySelector("[data-lcf-error]");
+      const errorTextEl = root.querySelector("[data-lcf-error-text]");
+      const successBox = root.querySelector("[data-lcf-success]");
+      const successTextEl = root.querySelector("[data-lcf-success-text]");
+      const resetBtn = root.querySelector("[data-lcf-reset]");
+
+      if (!form || !submitBtn || !submitLabelEl) return;
+      const defaultSubmitText = submitLabelEl.textContent || "Submit";
+
+      const clearError = () => {
+        if (errorBox) errorBox.hidden = true;
+        if (errorTextEl) errorTextEl.textContent = "";
+        form.querySelectorAll("[aria-invalid='true']").forEach((el) => {
+          el.removeAttribute("aria-invalid");
+        });
+      };
+
+      const showError = (msg, invalidEl) => {
+        if (errorTextEl) errorTextEl.textContent = msg;
+        if (errorBox) errorBox.hidden = false;
+        if (invalidEl) {
+          invalidEl.setAttribute("aria-invalid", "true");
+          invalidEl.focus();
+        }
+      };
+
+      const setLoading = (loading) => {
+        submitBtn.disabled = loading;
+        submitBtn.setAttribute("data-loading", loading ? "true" : "false");
+        submitLabelEl.textContent = loading ? "Sending\u2026" : defaultSubmitText;
+      };
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          form.reset();
+          clearError();
+          if (successBox) successBox.hidden = true;
+          form.hidden = false;
+          const firstInput = form.querySelector("input:not([name='website'])");
+          if (firstInput) firstInput.focus();
+        });
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        clearError();
+
+        // Honeypot check — abort silently if filled
+        const hp = form.querySelector("input[name='website']");
+        if (hp && hp.value.trim() !== "") {
+          return;
+        }
+
+        const nameInput = form.querySelector("input[name='name']");
+        const emailInput = form.querySelector("input[name='email']");
+        const name = nameInput ? nameInput.value.trim() : "";
+        const email = emailInput ? emailInput.value.trim() : "";
+
+        if (variant === "hosted-team") {
+          if (!email || !EMAIL_RE.test(email)) {
+            showError("Please enter a valid work email address.", emailInput);
+            return;
+          }
+          if (name.length < 2) {
+            showError("Please enter your name (at least 2 characters).", nameInput);
+            return;
+          }
+        } else {
+          if (name.length < 2) {
+            showError("Please enter your name (at least 2 characters).", nameInput);
+            return;
+          }
+          if (!email || !EMAIL_RE.test(email)) {
+            showError("Please enter a valid work email address.", emailInput);
+            return;
+          }
+        }
+
+        let endpoint = CONTACT_ENDPOINT;
+        let dataPayload;
+
+        if (variant === "hosted-team") {
+          const teamSizeInput = form.querySelector("input[name='teamSize']:checked");
+          const teamSize = teamSizeInput ? teamSizeInput.value : "6\u201315";
+          const selectedTools = Array.from(
+            form.querySelectorAll("input[name='aiTools']:checked")
+          ).map((el) => el.value);
+          const noteInput = form.querySelector("textarea[name='note']");
+          const note = noteInput ? noteInput.value.trim() : "";
+
+          const msgParts = [
+            "Tier: Hosted Team & Department Early Access",
+            `Team size: ${teamSize}`,
+            `AI tools: ${selectedTools.length > 0 ? selectedTools.join(", ") : "Not specified"}`,
+          ];
+          if (note) {
+            msgParts.push(`Notes: ${note}`);
+          }
+          let formattedMessage = msgParts.join("\n");
+          if (formattedMessage.length > 2000) {
+            formattedMessage = formattedMessage.slice(0, 1997) + "...";
+          }
+
+          endpoint = CONTACT_ENDPOINT;
+          dataPayload = {
+            name,
+            email,
+            company: teamSize,
+            product: "Escurel",
+            subject: "Hosted Team & Department Early Access",
+            message: formattedMessage,
+            source: window.location.href,
+          };
+        } else {
+          const orgInput = form.querySelector("input[name='organisation']");
+          const organisation = orgInput ? orgInput.value.trim() : "";
+          const tfInput = form.querySelector("input[name='preferredTimeframe']:checked");
+          const preferredTimeframe = tfInput ? tfInput.value : "This quarter";
+          const selectedReqs = Array.from(
+            form.querySelectorAll("input[name='requirements']:checked")
+          ).map((el) => el.value);
+          const noteInput = form.querySelector("textarea[name='note']");
+          const note = noteInput ? noteInput.value.trim() : "";
+
+          const reqParts = [];
+          if (organisation) reqParts.push(`Organisation: ${organisation}`);
+          if (selectedReqs.length > 0) {
+            reqParts.push(`Integrations: ${selectedReqs.join(", ")}`);
+          } else {
+            reqParts.push("Self-hosted Organisation deployment consultation");
+          }
+          if (note) {
+            reqParts.push(`Notes: ${note}`);
+          }
+          let formattedRequirements = reqParts.join(" \u2014 ");
+          if (formattedRequirements.length < 10) {
+            formattedRequirements = "Self-hosted Organisation deployment consultation";
+          } else if (formattedRequirements.length > 500) {
+            formattedRequirements = formattedRequirements.slice(0, 497) + "...";
+          }
+
+          const formattedChallenges = note ? note.slice(0, 500) : "";
+
+          endpoint = CONSULTATION_ENDPOINT;
+          dataPayload = {
+            name,
+            email,
+            product: "Escurel",
+            source: window.location.href,
+            preferredTimeframe,
+            requirements: formattedRequirements,
+          };
+          if (formattedChallenges) {
+            dataPayload.challenges = formattedChallenges;
+          }
+        }
+
+        setLoading(true);
+        try {
+          const response = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ data: dataPayload }),
+          });
+          const payload = await response.json().catch(() => null);
+          const result = payload && payload.result;
+
+          if (response.ok && result && result.success === true) {
+            form.hidden = true;
+            if (successTextEl) {
+              successTextEl.textContent =
+                variant === "hosted-team"
+                  ? `Thanks, ${name}. We sent a confirmation to ${email} and DataZoo GmbH will reply within 1 business day.`
+                  : `Thanks, ${name}. We sent a confirmation to ${email} and our architecture team will reply within 1 business day.`;
+            }
+            if (successBox) successBox.hidden = false;
+          } else {
+            const serverErr =
+              (result && result.error) ||
+              (payload && payload.error && payload.error.message) ||
+              "We couldn\u2019t send your request right now. Please try again in a moment.";
+            showError(serverErr);
+          }
+        } catch (_err) {
+          showError(
+            "Network error while sending your request. Please check your connection and try again."
+          );
+        } finally {
+          setLoading(false);
+        }
+      });
+    });
+  })();
+</script>
+
+<style>
+  .lcf-card {
+    --lcf-teal-deep: #004149;
+    --lcf-teal-accent: #006a61;
+    --lcf-teal-soft: #e6f5f4;
+    --lcf-teal-border: #9fcfd5;
+    --lcf-paper: #faf9f5;
+    --lcf-surface: #ffffff;
+    --lcf-ink: #091d2e;
+    --lcf-ink-muted: #40484d;
+    --lcf-border: #dce4e8;
+    --lcf-input-border: #c0c8cd;
+    --lcf-error: #ba1a1a;
+    --lcf-error-bg: #fff5f5;
+    --lcf-error-border: #e5b4b4;
+
+    position: relative;
+    scroll-margin-top: calc(max(var(--sl-nav-height, 4rem), 4rem) + var(--sl-mobile-toc-height, 0rem) + 1.25rem);
+    margin-block: 1.5rem;
+    border-radius: 16px;
+    border: 1.5px solid var(--lcf-border);
+    background: var(--lcf-surface);
+    color: var(--lcf-ink);
+    font-family: "Lato", system-ui, -apple-system, sans-serif;
+    box-shadow:
+      0 1px 0 var(--lcf-border),
+      0 14px 32px -22px rgba(0, 49, 56, 0.18);
+    overflow: hidden;
+    text-align: left;
+  }
+
+  .lcf-card *,
+  .lcf-card *::before,
+  .lcf-card *::after {
+    box-sizing: border-box;
+  }
+
+  .lcf-accent-bar {
+    height: 4px;
+    width: 100%;
+    background: linear-gradient(90deg, #004149 0%, #006a61 55%, #4f8f98 100%);
+  }
+
+  .lcf-body {
+    padding: clamp(1.35rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2rem) 1.5rem;
+  }
+
+  .lcf-card--compact {
+    margin-block: 0;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px -6px rgba(9, 29, 46, 0.12);
+  }
+
+  .lcf-card--compact .lcf-body {
+    padding: 1.15rem 1.25rem 1.25rem;
+  }
+
+  .lcf-header {
+    margin-bottom: 1.25rem;
+  }
+
+  .lcf-card--compact .lcf-header {
+    margin-bottom: 0.9rem;
+  }
+
+  .lcf-eyebrow {
+    margin: 0 0 0.4rem;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--lcf-teal-accent);
+    line-height: 1.35;
+  }
+
+  .lcf-heading {
+    margin: 0;
+    font-family: "Arvo", Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+    line-height: 1.2;
+    letter-spacing: -0.012em;
+    color: var(--lcf-teal-deep);
+  }
+
+  .lcf-card--compact .lcf-heading {
+    font-size: clamp(1.12rem, 1.8vw, 1.3rem);
+  }
+
+  .lcf-subtitle {
+    margin: 0.45rem 0 0;
+    font-size: 0.94rem;
+    line-height: 1.52;
+    color: var(--lcf-ink-muted);
+    max-width: 44rem;
+  }
+
+  /* Visually hidden honeypot */
+  .lcf-hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .lcf-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.05rem;
+  }
+
+  .lcf-card--compact .lcf-form {
+    gap: 0.85rem;
+  }
+
+  .lcf-row {
+    display: grid;
+    gap: 0.95rem 1rem;
+  }
+
+  .lcf-row--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lcf-row--org {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    align-items: start;
+  }
+
+  .lcf-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+    min-width: 0;
+  }
+
+  .lcf-fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    min-width: 0;
+  }
+
+  .lcf-label {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.25rem;
+    padding: 0;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--lcf-teal-deep);
+    line-height: 1.35;
+  }
+
+  .lcf-req {
+    color: var(--lcf-teal-accent);
+    font-weight: 700;
+  }
+
+  .lcf-opt {
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--lcf-ink-muted);
+    font-size: 0.72rem;
+  }
+
+  .lcf-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.62rem 0.82rem;
+    border-radius: 10px;
+    border: 1.5px solid var(--lcf-input-border);
+    background: var(--lcf-paper);
+    color: var(--lcf-ink);
+    font-family: "Lato", system-ui, -apple-system, sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+  }
+
+  .lcf-card--compact .lcf-input {
+    min-height: 42px;
+    padding: 0.55rem 0.78rem;
+    font-size: 0.92rem;
+  }
+
+  .lcf-input::placeholder {
+    color: #6b7780;
+  }
+
+  .lcf-input:hover {
+    border-color: #8ea6ae;
+  }
+
+  .lcf-input:focus {
+    outline: none;
+    background: var(--lcf-surface);
+    border-color: var(--lcf-teal-accent);
+    box-shadow: 0 0 0 3px rgba(0, 106, 97, 0.16);
+  }
+
+  .lcf-input[aria-invalid="true"] {
+    border-color: var(--lcf-error);
+    background: var(--lcf-error-bg);
+    box-shadow: 0 0 0 3px rgba(186, 26, 26, 0.12);
+  }
+
+  .lcf-textarea {
+    min-height: auto;
+    resize: vertical;
+  }
+
+  /* Interactive radio & checkbox chips */
+  .lcf-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.48rem;
+  }
+
+  .lcf-chip {
+    position: relative;
+    display: inline-flex;
+    cursor: pointer;
+    user-select: none;
+    max-width: 100%;
+  }
+
+  .lcf-chip-input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .lcf-chip-face {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    min-height: 36px;
+    padding: 0.36rem 0.76rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--lcf-input-border);
+    background: var(--lcf-paper);
+    color: var(--lcf-ink);
+    font-family: "Lato", system-ui, -apple-system, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.25;
+    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+  }
+
+  .lcf-chip:hover .lcf-chip-face {
+    border-color: var(--lcf-teal-accent);
+    background: var(--lcf-surface);
+  }
+
+  .lcf-chip-input:focus-visible + .lcf-chip-face {
+    outline: 2px solid var(--lcf-teal-accent);
+    outline-offset: 2px;
+  }
+
+  .lcf-chip-input:checked + .lcf-chip-face {
+    border-color: var(--lcf-teal-deep);
+    background: var(--lcf-teal-soft);
+    color: var(--lcf-teal-deep);
+    font-weight: 700;
+  }
+
+  .lcf-chip-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    border: 1.5px solid #8c9aa2;
+    background: var(--lcf-surface);
+    flex: none;
+    transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+  }
+
+  .lcf-chip-input:checked + .lcf-chip-face .lcf-chip-dot {
+    border-color: var(--lcf-teal-deep);
+    background: var(--lcf-teal-deep);
+    box-shadow: inset 0 0 0 2.5px var(--lcf-surface);
+  }
+
+  .lcf-chip-check {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    border: 1.5px solid #8c9aa2;
+    background: var(--lcf-surface);
+    color: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+  }
+
+  .lcf-chip-input:checked + .lcf-chip-face .lcf-chip-check {
+    border-color: var(--lcf-teal-deep);
+    background: var(--lcf-teal-deep);
+    color: #ffffff;
+  }
+
+  /* Error alert */
+  .lcf-alert--error {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.8rem 0.95rem;
+    border-radius: 10px;
+    border: 1.5px solid var(--lcf-error-border);
+    background: var(--lcf-error-bg);
+    color: #6b1111;
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
+  .lcf-alert--error[hidden] {
+    display: none;
+  }
+
+  .lcf-alert-icon {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    background: var(--lcf-error);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-top: 1px;
+  }
+
+  .lcf-alert-copy p {
+    margin: 0;
+  }
+
+  .lcf-alert-msg {
+    font-weight: 700;
+  }
+
+  .lcf-alert-fallback {
+    margin-top: 0.25rem !important;
+    color: #4a2020;
+    font-size: 0.84rem;
+  }
+
+  .lcf-alert-fallback a {
+    color: var(--lcf-teal-deep);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* Submit row */
+  .lcf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    padding-top: 0.2rem;
+  }
+
+  .lcf-submit {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 46px;
+    padding: 0 1.4rem;
+    border-radius: 10px;
+    border: 1.5px solid var(--lcf-teal-deep);
+    background: var(--lcf-teal-deep);
+    color: #ffffff;
+    font-family: "Lato", system-ui, -apple-system, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+  }
+
+  .lcf-submit:hover:not(:disabled) {
+    background: var(--lcf-teal-accent);
+    border-color: var(--lcf-teal-accent);
+    transform: translateY(-1px);
+  }
+
+  .lcf-submit:focus-visible {
+    outline: 2px solid var(--lcf-teal-accent);
+    outline-offset: 3px;
+  }
+
+  .lcf-submit:disabled {
+    opacity: 0.78;
+    cursor: wait;
+    transform: none;
+  }
+
+  .lcf-spinner {
+    display: none;
+    width: 15px;
+    height: 15px;
+    border-radius: 999px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #ffffff;
+    animation: lcf-spin 0.75s linear infinite;
+  }
+
+  .lcf-submit[data-loading="true"] .lcf-spinner {
+    display: inline-block;
+  }
+
+  .lcf-submit[data-loading="true"] .lcf-submit-arrow {
+    display: none;
+  }
+
+  @keyframes lcf-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .lcf-privacy-note {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: var(--lcf-ink-muted);
+  }
+
+  .lcf-privacy-note a {
+    color: var(--lcf-teal-accent);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .lcf-privacy-note a:hover {
+    color: var(--lcf-teal-deep);
+  }
+
+  /* Confirmation banner */
+  .lcf-success {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.95rem;
+    padding: 1.15rem 1.25rem;
+    border-radius: 12px;
+    border: 1.5px solid var(--lcf-teal-accent);
+    background: var(--lcf-teal-soft);
+    color: var(--lcf-teal-deep);
+  }
+
+  .lcf-success[hidden] {
+    display: none;
+  }
+
+  .lcf-success-badge {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background: var(--lcf-teal-deep);
+    color: #bfe9ee;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lcf-success-title {
+    margin: 0 0 0.3rem;
+    font-family: "Arvo", Georgia, serif;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--lcf-teal-deep);
+    line-height: 1.25;
+  }
+
+  .lcf-success-desc {
+    margin: 0 0 0.75rem;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: #163a40;
+  }
+
+  .lcf-reset-btn {
+    appearance: none;
+    padding: 0.42rem 0.8rem;
+    border-radius: 8px;
+    border: 1px solid var(--lcf-teal-border);
+    background: var(--lcf-surface);
+    color: var(--lcf-teal-deep);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+
+  .lcf-reset-btn:hover {
+    border-color: var(--lcf-teal-deep);
+    background: var(--lcf-paper);
+  }
+
+  .lcf-reset-btn:focus-visible {
+    outline: 2px solid var(--lcf-teal-accent);
+    outline-offset: 2px;
+  }
+
+  /* Trust strip footer */
+  .lcf-trust-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 1.15rem;
+    padding: 0.8rem clamp(1.25rem, 3vw, 2rem);
+    border-top: 1px solid var(--lcf-border);
+    background: var(--lcf-paper);
+  }
+
+  .lcf-card--compact .lcf-trust-strip {
+    padding: 0.68rem 1.25rem;
+    gap: 0.35rem 0.95rem;
+  }
+
+  .lcf-trust-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--lcf-teal-deep);
+    line-height: 1.4;
+  }
+
+  .lcf-trust-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--lcf-teal-accent);
+    flex: none;
+  }
+
+  @media (max-width: 44rem) {
+    .lcf-row--2,
+    .lcf-row--org {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lcf-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .lcf-submit {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lcf-spinner {
+      animation: none;
+    }
+
+    .lcf-input,
+    .lcf-chip-face,
+    .lcf-submit,
+    .lcf-reset-btn {
+      transition: none;
+    }
+  }
+</style>

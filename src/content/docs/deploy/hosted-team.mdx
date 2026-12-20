@@ -1,0 +1,54 @@
+---
+title: "Team & Department — Hosted Escurel Cloud"
+description: "Hosted Escurel Cloud for teams and departments (2-25 people): shared workspaces, owner-approval diff queues, SSO/OIDC, EU/Frankfurt hosting, zero lock-in."
+---
+
+import LeadCaptureForm from "../../../components/LeadCaptureForm.astro";
+
+**Hosted Escurel Cloud** is the **recommended** way to run Escurel for **Team & Department (2–25 people)**. You get managed shared workspaces, owner-approval diff queues, live co-editing with zero sync-conflict ops, SSO/OIDC, and GDPR-compliant EU/Frankfurt hosting — layered straight onto the exact same plain-Markdown files you started with in Solo mode.
+
+## Why Teams Choose Hosted Escurel Cloud
+
+Once more than one person edits shared playbooks, decisions, and agent skills, ad-hoc synced folders run into desktop sync conflicts, missing approval gates, and unmanaged credentials. Hosted Escurel Cloud removes that friction while keeping your files 100% portable:
+
+- **Managed shared workspaces:** Connect every teammate's **Claude Desktop, Claude Code, Codex, ChatGPT, and VS Code** to one governed workspace with zero Docker, VM patching, or backup scripting.
+- **Owner-approval diff queues:** Mark critical skills and policies `autonomy: review`. Agents and teammates stage proposed edits as held drafts or changesets; leads review clean diffs and approve upgrades once so every teammate's AI tools pull the updated rules immediately.
+- **Zero sync-conflict ops:** Server-coordinated writes, `base_sha256` optimistic locking, and live **Loro CRDT** sessions eliminate conflicted file copies across laptops.
+- **SSO / OIDC & pre-retrieval ACLs:** Authenticate with your existing identity provider (**Microsoft Entra ID, Google Workspace, Okta, or custom OIDC**) and enforce read/write permissions inside DuckDB before retrieval ever sends a token to an AI model.
+- **EU / Frankfurt hosting:** Operated in Germany by DataZoo GmbH under GDPR, with isolated tenant storage and zero model training on your knowledge.
+- **Zero lock-in:** Bring your existing `~/Escurel/<workspace>/` plain-Markdown files straight in with zero migration — and export your complete `markdown/` + `blobs/` archive anytime to move back to Solo or into a self-hosted Organisation server.
+
+## How Hosted Compares Across Tiers
+
+| Capability | Solo *(1 person · Local)* | Team & Department *(2–25 · Hosted Cloud)* | Organisation *(Multi-team · Self-Hosted)* |
+|---|---|---|---|
+| **Infrastructure ops** | Local daemon on your laptop | **Zero ops** — managed in EU / Frankfurt | Self-managed Docker / systemd / VPC |
+| **Shared skills & linked instances** | Personal workspaces + multi-device sync | **Managed shared workspaces** with live Loro CRDT | Multi-team tenants + S3/GCS/DuckLake |
+| **Owner-approval diff queues** | Local drafts | **Built-in review queue** (`autonomy: review`) | Multi-team approval queues + KPI cascades |
+| **Authentication** | OS-local `0600` token | **SSO / OIDC** + group ACLs | Multi-issuer OIDC + scoped agent/run tokens |
+| **Plain-Markdown exit** | On your disk | **Full export anytime** (zero lock-in) | On your own storage |
+
+## Seamless Move from `~/Escurel` (Zero Rewrite)
+
+Moving a workspace from **Solo** to **Hosted Escurel Cloud** takes minutes because the file contract never changes:
+
+1. **Keep your files as-is:** Every skill (`markdown/skills/*.md`), instance (`markdown/instances/*/*.md`), `[[skill::slug]]` wikilink, and uploaded document (`blobs/`) imports directly from `~/Escurel/<workspace>/`.
+2. **Tighten team rules:** Add `autonomy: review` and group `acl:` headers to shared skills so agents draft proposals and owners approve changes.
+3. **Point your AI clients at your EU gateway:** Set `ESCUREL_SERVER=https://<your-team>.escurel.io` (or sign in via OIDC in VS Code and the Tray companion) — your existing Claude Code, Codex, Claude Desktop, and VS Code workflows continue working seamlessly.
+4. **Export anytime:** Download a complete tarball of canonical `markdown/` and `blobs/` whenever you want an offline backup or decide to move to [Organisation Self-Hosted Server Mode](/deploy/server-mode/).
+
+## Request Hosted Team Onboarding
+
+Tell us a bit about your team size and AI tools to get onboarded onto Hosted Escurel Cloud (EU / Frankfurt):
+
+<LeadCaptureForm variant="hosted-team" id="early-access" />
+
+## Need Multi-Team Self-Hosting or Live SQL / SAP Connectors?
+
+If your organisation requires custom VPC or on-premises deployment, multi-issuer OIDC RBAC across departments, autonomous `escurel-runner` cascades, or live SQL, Postgres, and SAP (ERPL) row backends, continue to [Organisation — Self-Hosted Server Mode](/deploy/server-mode/) and [SQL, SAP (ERPL), Runner & Teams Bridge](/deploy/integrations/).
+
+## Next Steps
+
+- Compare all three tiers side by side: [Deployment tiers](/deploy/)
+- Understand how owner approval drives double-loop learning: [Why learning loops beat chat memory](/start/why-loops/)
+- Review `autonomy: review`, pre-retrieval ACLs, and Loro CRDT sessions: [Draft reviews, ACLs & learning loops](/model/review-and-loops/)

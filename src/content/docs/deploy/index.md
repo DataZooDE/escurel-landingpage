@@ -1,61 +1,66 @@
 ---
-title: "Deployment Modes: Local vs Team Server"
-description: "Choose the right Escurel runtime: zero-Docker laptop mode, clean OneDrive or Google Drive team sync, or a multi-tenant enterprise server with OIDC RBAC."
+title: "Deployment Tiers: Solo, Hosted Team & Organisation"
+description: "Compare Escurel's three tiers on one plain-Markdown architecture: Solo local mode, Hosted Escurel Cloud for teams (2-25), and Organisation self-hosted."
 ---
 
-The exact same `escurel-server` binary scales from a solo developer laptop to a multi-tenant enterprise gateway. Your canonical `markdown/` files, typed skill contracts, and `[[wikilinks]]` stay identical across every stage — only the runtime boundary, auth, and sync mechanism change.
+Escurel runs on **one unbroken plain-Markdown architecture** from a single laptop to multi-team infrastructure. Your canonical `markdown/` skills, linked instances, and `[[wikilinks]]` stay identical across every tier — nothing is rewritten or migrated as adoption grows.
 
 ## Side-by-Side Comparison
 
-| Dimension | Local Solo (`ESCUREL_MODE=local`) | Small Team (2–15 People) | Enterprise Server (`ESCUREL_MODE=server`) |
+| Dimension | 01 · Solo *(1 person · Local)* | 02 · Team & Department *(2–25 people · Hosted, Recommended)* | 03 · Organisation *(Multi-team · Self-Hosted Custom)* |
 |---|---|---|---|
-| **Setup time** | ~3 minutes (`init` → `up` → `connect`) | Add `--sync-dir` or `mirror login` | Docker Compose, systemd, or Kamal/cloud VM |
-| **Docker required?** | No | No | Recommended (`Dockerfile` + Compose) |
-| **Network listener** | `127.0.0.1:8080` (loopback-only guard) | `127.0.0.1:8080` per device | `0.0.0.0:8080` behind TLS / reverse proxy |
-| **Workspaces / Tenancy** | Multi-workspace `/w/<name>/mcp` | Shared synced workspace per folder/drive | Single-tenant or multi-tenant gateway (`ESCUREL_TENANT`) |
-| **Authentication** | `0600` local bearer token file | OS-local `0600` token per device | OIDC JWT discovery, RBAC, agent & per-run tokens |
-| **Storage & Sync** | OS-local DuckDB + local `markdown/`/`blobs/` | OneDrive, Google Drive Desktop, Dropbox, Obsidian, or `PeerMirror` API | `fs`, `s3`, `gcs`, `duckvfs` (SharePoint/GDrive), optional DuckLake + Postgres |
-| **Embeddings default** | `$0` offline BM25 (`zero`), opt-in hosted | Same per device (or hosted Gemini/OpenAI/OpenRouter) | Hosted Gemini/OpenAI/OpenRouter, `openai-compatible`, or local `embeddinggemma` build |
-| **Conflict safety** | `base_sha256` CAS optimistic locking | Never overwritten; surfaced in `/readyz`, `doctor`, `ui`, VS Code | `four-eyes` mirror mode + Loro CRDT + `autonomy: review` drafts & changesets |
-| **Metrics & Observability** | Metrics off; pretty logs to stdout | Metrics off; pretty logs + `/w/<name>/readyz` | Dedicated `:9090/metrics`, OTLP traces, JSON logs |
-| **PeerMirror (`peer`)** | Allowed | Allowed | **Refused at boot** (must use `four-eyes`) |
+| **Best for** | Individual knowledge base shared across every AI app you use | Teams sharing skills & playbooks with owner approval and zero server ops | Multi-team governed loops, custom VPC/on-prem, live ERP & SQL connectors |
+| **How it starts** | 1-click inside Claude Desktop (`escurel.mcpb`), Claude Code, Codex, or Desktop Tray & CLI | Managed EU workspace provisioned on **Hosted Escurel Cloud** | Docker Compose, systemd, or Kamal/cloud VM (`ESCUREL_MODE=server`) |
+| **Runtime & hosting** | Local loopback daemon (`127.0.0.1:8080`), works offline, zero Docker | Managed by DataZoo GmbH in **EU / Frankfurt** | Your own Linux VM, Kubernetes, VPC, or sovereign cloud |
+| **Storage & sync** | Clean `~/Escurel/<workspace>/` plain `.md` + `blobs/`; OneDrive / Drive / Dropbox / Obsidian / `PeerMirror` across your devices | Managed shared workspaces with live Loro CRDT & zero sync-conflict ops | `fs`, `s3`, `gcs`, `duckvfs` (SharePoint/GDrive), optional DuckLake + Postgres |
+| **Authentication & ACLs** | OS-local `0600` bearer token (loopback-only guard) | **SSO / OIDC** (Entra ID, Google Workspace, Okta) + pre-retrieval ACLs | Multi-issuer OIDC JWT, group RBAC, scoped agent & per-run tokens |
+| **Governance & review** | `base_sha256` CAS edits + visible multi-device conflict alerts | **Owner-approval diff queues** (`autonomy: review`) + full decision history | Multi-team approval queues, event inbox cascades, KPI evals, `four-eyes` mirror |
+| **Live data connectors** | Local documents (PDF, DOCX, PPTX, XLSX, MD) | Shared documents & team integrations | Live **SQL, Postgres, SAP (ERPL)**, REST/MCP backends, `escurel-runner`, Teams bridge |
+| **Portability / exit** | Plain files on your disk | Seamless move from `~/Escurel` + full plain-Markdown export anytime | Full canonical `markdown/` + `blobs/` ownership on your storage |
 
-## Which Mode Should You Pick?
+## Which Tier Should You Pick?
 
-### Choose Local Solo when…
+### 01 · Solo (`1 person` — Local, zero-friction)
 
-- You want a fast personal knowledge base for Claude Code, Claude Desktop, or VS Code in minutes.
-- You prefer zero Docker, zero external API keys, and `$0` offline BM25 full-text search.
-- You want multiple isolated workspaces (`personal`, `work`, `research`) served by one daemon at `/w/<name>/mcp`.
+Choose **Solo** when:
 
-Start with [Local Mode (`ESCUREL_MODE=local`)](/deploy/local-mode/).
+- You want personal memory shared across **Claude Desktop, Claude Code, Codex, ChatGPT, and VS Code** in under three minutes.
+- You want zero Docker, zero API keys required (`$0` offline BM25), and clean `~/Escurel/<workspace>/` folders with zero hidden clutter.
+- You sync your own laptops via OneDrive, Google Drive, Dropbox, Obsidian, or `PeerMirror`.
 
-### Choose Small Team Multi-Device / Peer when…
+Start with [Install Escurel](/start/install/) or dive into [Solo Local Mode (`ESCUREL_MODE=local`)](/deploy/local-mode/).
 
-- Two to fifteen collaborators already share OneDrive, Google Drive, Dropbox, or an Obsidian vault and do not want to run a server.
-- You need headless Linux sync without a desktop sync client using `PeerMirror` (`escurel mirror login onedrive|gdrive`, RFC 8628 device-code OAuth).
-- You want derived `.duckdb` files, locks, and tokens strictly excluded from cloud folders, with explicit conflict copies rather than silent overwrites.
+### 02 · Team & Department (`2–25 people` — Hosted Escurel Cloud, Recommended)
 
-See [Workspaces, Multi-Device & Team Sync](/guides/workspaces-and-sync/) and [Local Mode](/deploy/local-mode/).
+Choose **Team & Department (Hosted)** when:
 
-### Choose Enterprise Server Mode when…
+- Two to twenty-five teammates want shared skills and linked instances where **agents draft and leads approve** (`autonomy: review` diff queues).
+- You want **zero sync-conflict operations** and zero Docker or server maintenance.
+- You want **SSO/OIDC**, pre-retrieval permissions, and **EU/Frankfurt hosting** with guaranteed zero lock-in (bring your `~/Escurel` files in, export plain Markdown anytime).
 
-- You need centralized OIDC authentication, group-based RBAC, and pre-retrieval ACL enforcement across users and service accounts.
-- Autonomous background agents (`escurel-runner`) should operate under role-scoped tokens and submit `autonomy: review` drafts and changesets for human approval.
-- You connect live SQL / Postgres / SAP (ERPL) row backends, Microsoft Teams (`escurel-chat-bridge`), S3/GCS storage, or DuckLake snapshots.
+Continue to [Team & Department — Hosted Escurel Cloud](/deploy/hosted-team/).
 
-Continue to [Team & Enterprise Server Mode](/deploy/server-mode/) and [SQL, SAP (ERPL), Runner & Teams Bridge](/deploy/integrations/).
+### 03 · Organisation (`Multi-team` — Self-Hosted Custom)
+
+Choose **Organisation (Self-Hosted)** when:
+
+- Multiple departments (Ops, Finance, Engineering) need custom VPC / on-premises hosting, multi-issuer OIDC RBAC, and strict outbound egress controls.
+- Autonomous background agents (`escurel-runner`) should drive event inbox cascades under role-scoped tokens and KPI governance.
+- You connect live **SQL / Postgres / SAP (ERPL)** row backends, Microsoft Teams (`escurel-chat-bridge`), S3/GCS object storage, or multi-reader DuckLake clusters.
+
+Continue to [Organisation — Self-Hosted Server Mode](/deploy/server-mode/) and [SQL, SAP (ERPL), Runner & Teams Bridge](/deploy/integrations/).
 
 ## Upgrading Without Rewriting Your Knowledge
 
 Because `markdown/` and `blobs/` are always canonical:
 
-- Moving from **Local Solo → Small Team** adds only a `--sync-dir` or `escurel mirror login` entry in `config.toml`.
-- Moving from **Local/Team → Enterprise Server** imports your existing `markdown/` and `blobs/` archive (or sets `ESCUREL_SEED_DIR`), tightens `acl:` rules on skills, enables OIDC, and switches `ESCUREL_MODE=server`.
+- **Solo → Team & Department (Hosted):** Import your existing `~/Escurel/<workspace>/` folder directly into Hosted Escurel Cloud, switch `ESCUREL_SERVER` in your AI clients, and turn on `autonomy: review` on shared skills.
+- **Team & Department → Organisation (Self-Hosted):** Export your canonical plain-Markdown archive at any time, deploy `ESCUREL_MODE=server` on your own infrastructure, attach live SQL/SAP backends, and connect your corporate OIDC issuer.
 
 ## Next Steps
 
-- [Local Mode (`ESCUREL_MODE=local`)](/deploy/local-mode/)
-- [Team & Enterprise Server Mode](/deploy/server-mode/)
-- [VS Code Extension & Terminal UI (TUI)](/deploy/vscode-and-tui/)
+- [Solo Local Mode (`ESCUREL_MODE=local`)](/deploy/local-mode/)
+- [Team & Department — Hosted Escurel Cloud](/deploy/hosted-team/)
+- [Organisation — Self-Hosted Server Mode](/deploy/server-mode/)
+- [Desktop Tray, VS Code Extension & TUI](/deploy/vscode-and-tui/)
 - [SQL, SAP (ERPL), Runner & Teams Bridge](/deploy/integrations/)

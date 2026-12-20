@@ -1,15 +1,21 @@
 ---
-title: Team & Enterprise Server Mode
-description: "Deploy multi-tenant Escurel servers via Docker Compose or systemd with OIDC RBAC, scoped agent tokens, S3/GCS, DuckLake, and governed review queues."
+title: "Organisation — Self-Hosted Server Mode"
+description: "Deploy self-hosted Organisation Escurel servers via Docker Compose or systemd with OIDC RBAC, scoped agent tokens, S3/GCS, DuckLake, and review queues."
 ---
 
-Server mode (`ESCUREL_MODE=server`, the default for `escurel-server`) runs Escurel as a production HTTP/WebSocket gateway with OIDC authentication, group-based RBAC, outbound egress protection, Prometheus metrics, OTLP tracing, and optional S3/GCS or DuckLake storage.
+import LeadCaptureForm from "../../../components/LeadCaptureForm.astro";
 
-## Enterprise Guardrails in Server Mode
+Server mode (`ESCUREL_MODE=server`, the default for `escurel-server`) powers the **Organisation (Multi-team — Self-Hosted Custom)** tier. It runs Escurel as a production HTTP/WebSocket gateway on your own Linux VMs, VPC, or sovereign cloud with OIDC authentication, group-based RBAC, outbound egress protection, Prometheus metrics, OTLP tracing, and optional S3/GCS or DuckLake storage.
+
+:::tip[Running a 2–25 person team without managing servers?]
+For **Team & Department (2–25 people)**, we recommend **[Hosted Escurel Cloud](/deploy/hosted-team/)** — managed EU/Frankfurt workspaces with owner-approval diff queues, SSO/OIDC, zero sync-conflict ops, and full plain-Markdown export anytime.
+:::
+
+## Organisation Guardrails in Server Mode
 
 `ESCUREL_MODE=server` enforces strict boundaries at boot — invalid or unsafe settings refuse to start rather than silently falling back:
 
-- **Refuses `ESCUREL_MIRROR_MODE=peer`:** Ownerless peer cloud sync is permitted **only** in `ESCUREL_MODE=local`. Server deployments must use the default `ESCUREL_MIRROR_MODE=four-eyes` (single-owner marker + store proposals).
+- **Refuses `ESCUREL_MIRROR_MODE=peer`:** Ownerless peer cloud sync is permitted **only** in `ESCUREL_MODE=local`. Organisation server deployments must use the default `ESCUREL_MIRROR_MODE=four-eyes` (single-owner marker + store proposals).
 - **Refuses `ESCUREL_LOCAL_TOKEN_FILE`:** Server mode uses OIDC JWT verification (`ESCUREL_AUTH_OIDC_ISSUER`) rather than a shared desktop token file.
 - **Refuses multi-workspace local configs:** Each server process hosts one gateway tenant (`ESCUREL_TENANT`) or a multi-tenant setup managed through admin APIs.
 - **Stop-first single-writer DuckDB:** Do **not** run rolling restarts or multiple writer replicas against the same single-file `escurel.duckdb`. Stop the old container first, or enable DuckLake (`ESCUREL_INDEX_BACKEND=ducklake`) with `ESCUREL_ROLE=writer` (one writer guarded by `ESCUREL_WRITER_LEASE=on`) plus read-only `ESCUREL_ROLE=reader` replicas.
@@ -159,8 +165,14 @@ REST/MCP connectors and SQL row sources run behind strict operator-controlled eg
 - Scope per-tenant secrets with `ESCUREL_SECRET_<TENANT>__<NAME>`, allow-listed `ESCUREL_SECRET_ENV_ALLOW`, and `ESCUREL_SECRET_FILE_DIRS` (default `/run/secrets`).
 - Restrict `sqlite`, `json_dir`, and `parquet_dir` paths with `ESCUREL_SQL_FILE_DIRS` and object prefixes with `ESCUREL_SQL_OBJECT_PREFIXES`.
 
+## Talk to DataZoo About an Organisation Rollout
+
+Planning a multi-team deployment with custom OIDC RBAC, DuckLake scaling, live SQL/SAP connectors, or sovereign VPC hosting? Book an architecture consultation directly with the engineering team behind Escurel:
+
+<LeadCaptureForm variant="org-custom" id="consultation" />
+
 ## Next Steps
 
-- Connect external systems and chat bridges in [SQL, SAP (ERPL), Runner & Teams Bridge](/deploy/integrations/).
+- Connect live SQL, SAP (ERPL), `escurel-runner`, and Microsoft Teams in [SQL, SAP (ERPL), Runner & Teams Bridge](/deploy/integrations/).
 - Browse the full generated env var matrix in [Environment Variables & config.toml](/reference/env/).
-- Review review queues and ACL enforcement in [Draft Reviews, ACLs & Learning Loops](/model/review-and-loops/).
+- Review approval queues and pre-retrieval ACL enforcement in [Draft Reviews, ACLs & Learning Loops](/model/review-and-loops/).

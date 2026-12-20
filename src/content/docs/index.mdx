@@ -26,6 +26,526 @@ import FeatureScrolly from "../../components/FeatureScrolly.astro";
 import ProductUiMocks from "../../components/ProductUiMocks.astro";
 import WorkflowGallery from "../../components/WorkflowGallery.astro";
 import SovereigntyBand from "../../components/SovereigntyBand.astro";
+import LeadCaptureForm from "../../components/LeadCaptureForm.astro";
+
+export const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+export const withBase = (p) => `${base}${p}`;
+
+export const launchPanelCss = `
+  .lp-launch {
+    padding: clamp(2rem, 4.5vw, 3.25rem) clamp(1.1rem, 3.5vw, 2.75rem);
+    border-radius: var(--radius-xl);
+    color: #ffffff;
+    background-color: var(--hero-bg-b);
+    background-image:
+      radial-gradient(55% 70% at 50% 0%, var(--hero-glow), transparent 72%),
+      linear-gradient(var(--hero-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px),
+      linear-gradient(135deg, var(--hero-bg-a) 0%, var(--hero-bg-b) 55%, #1d5962 100%);
+    background-size: 100% 100%, 48px 48px, 48px 48px, 100% 100%;
+    border: 1px solid rgba(191, 233, 238, 0.24);
+    box-shadow: var(--shadow-ambient);
+  }
+
+  .lp-launch *,
+  .lp-launch *::before,
+  .lp-launch *::after {
+    box-sizing: border-box;
+  }
+
+  .lp-launch-head {
+    text-align: center;
+    max-width: 46rem;
+    margin: 0 auto 1.65rem;
+  }
+
+  .lp-launch-head .lp-eyebrow {
+    color: #8fe3d8;
+    margin-bottom: 0.45rem;
+  }
+
+  .lp-launch-head h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.8rem, 3.5vw, 2.65rem);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    color: #ffffff;
+    margin: 0 0 0.75rem;
+  }
+
+  .lp-launch-head h2 em {
+    font-style: normal;
+    color: #8fe3d8;
+  }
+
+  .lp-launch-lead {
+    margin: 0 auto;
+    max-width: 41rem;
+    font-size: 1.02rem;
+    line-height: 1.56;
+    color: #cdeef2;
+    text-wrap: pretty;
+  }
+
+  .lp-launch-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+    max-width: 58rem;
+    margin: 0 auto 1.25rem;
+    padding: 0.42rem;
+    border-radius: 14px;
+    background: rgba(0, 24, 29, 0.48);
+    border: 1px solid rgba(191, 233, 238, 0.22);
+  }
+
+  .lp-launch-tab {
+    appearance: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.24rem;
+    width: 100%;
+    min-width: 0;
+    padding: 0.72rem 0.9rem;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #d6f1f4;
+    text-align: left;
+    cursor: pointer;
+    font-family: var(--font-body);
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+  }
+
+  .lp-launch-tab:hover:not([aria-selected="true"]) {
+    background: rgba(191, 233, 238, 0.12);
+    color: #ffffff;
+  }
+
+  .lp-launch-tab:focus-visible {
+    outline: 2px solid #8fe3d8;
+    outline-offset: 2px;
+  }
+
+  .lp-launch-tab[aria-selected="true"] {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #004149;
+    box-shadow: 0 6px 18px -10px rgba(0, 20, 24, 0.45);
+  }
+
+  .lp-launch-tab-top {
+    display: flex;
+    align-items: center;
+    gap: 0.48rem;
+    width: 100%;
+  }
+
+  .lp-launch-step {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 20px;
+    padding-inline: 6px;
+    border-radius: 999px;
+    background: rgba(143, 227, 216, 0.16);
+    border: 1px solid rgba(143, 227, 216, 0.34);
+    color: #8fe3d8;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .lp-launch-tab[aria-selected="true"] .lp-launch-step {
+    background: #004149;
+    border-color: #004149;
+    color: #bfe9ee;
+  }
+
+  .lp-launch-scope {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: #a9dde3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lp-launch-tab[aria-selected="true"] .lp-launch-scope {
+    color: #006a61;
+  }
+
+  .lp-launch-tab-label {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 800;
+    line-height: 1.28;
+    color: inherit;
+  }
+
+  .lp-launch-stage {
+    max-width: 58rem;
+    margin: 0 auto;
+  }
+
+  .lp-launch-panel[hidden] {
+    display: none;
+  }
+
+  .lp-launch-panel:focus-visible {
+    outline: 2px solid #8fe3d8;
+    outline-offset: 4px;
+    border-radius: 16px;
+  }
+
+  .lp-launch-subbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 1rem;
+    margin-bottom: 0.7rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: 10px;
+    background: rgba(0, 24, 29, 0.36);
+    border: 1px solid rgba(191, 233, 238, 0.18);
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: #d6f1f4;
+  }
+
+  .lp-launch-subbar a {
+    color: #8fe3d8;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .lp-launch-subbar a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Solo Panel Card (matching LeadCaptureForm Nidorel light grammar) */
+  .lp-solo-card {
+    border-radius: 14px;
+    border: 1.5px solid #dce4e8;
+    background: #ffffff;
+    color: #091d2e;
+    box-shadow: 0 14px 32px -20px rgba(0, 20, 24, 0.38);
+    overflow: hidden;
+    text-align: left;
+  }
+
+  .lp-solo-bar {
+    height: 4px;
+    width: 100%;
+    background: linear-gradient(90deg, #004149 0%, #006a61 55%, #4f8f98 100%);
+  }
+
+  .lp-solo-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 1.35rem 1.5rem;
+    padding: 1.35rem 1.45rem;
+    align-items: start;
+  }
+
+  .lp-solo-eyebrow {
+    margin: 0 0 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: #006a61;
+  }
+
+  .lp-solo-title {
+    margin: 0 0 0.55rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.22rem, 2vw, 1.5rem);
+    line-height: 1.2;
+    letter-spacing: -0.012em;
+    color: #004149;
+  }
+
+  .lp-solo-desc {
+    margin: 0 0 1.15rem;
+    font-size: 0.94rem;
+    line-height: 1.55;
+    color: #40484d;
+  }
+
+  .lp-solo-desc code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    padding: 0.08rem 0.35rem;
+    border-radius: 5px;
+    background: #edf4ff;
+    color: #004149;
+  }
+
+  .lp-solo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 1rem;
+  }
+
+  .lp-solo-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0 1.25rem;
+    border-radius: 10px;
+    font-family: var(--font-body);
+    font-size: 0.94rem;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 140ms ease;
+  }
+
+  .lp-solo-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .lp-solo-btn:focus-visible {
+    outline: 2px solid #006a61;
+    outline-offset: 2px;
+  }
+
+  .lp-solo-btn--primary {
+    background: #004149;
+    border: 1.5px solid #004149;
+    color: #ffffff;
+  }
+
+  .lp-solo-btn--primary:hover {
+    background: #006a61;
+    border-color: #006a61;
+    color: #ffffff;
+  }
+
+  .lp-solo-btn--secondary {
+    background: #faf9f5;
+    border: 1.5px solid #9fcfd5;
+    color: #004149;
+  }
+
+  .lp-solo-btn--secondary:hover {
+    background: #e6f5f4;
+    border-color: #004149;
+    color: #004149;
+  }
+
+  .lp-solo-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .lp-solo-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.24rem 0.62rem;
+    border-radius: 999px;
+    background: #faf9f5;
+    border: 1px solid #d2e0e5;
+    color: #004149;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+
+  .lp-solo-paths {
+    padding: 1rem 1.1rem;
+    border-radius: 12px;
+    border: 1px solid #dce4e8;
+    background: #faf9f5;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    min-width: 0;
+  }
+
+  .lp-solo-path-label {
+    margin: 0 0 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #006a61;
+  }
+
+  .lp-solo-code {
+    margin: 0;
+    padding: 0.65rem 0.8rem;
+    border-radius: 8px;
+    border: 1px solid #dce4e8;
+    background: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.58;
+    color: #00262b;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+
+  .lp-solo-path-note {
+    margin: 0.4rem 0 0;
+    font-size: 0.8rem;
+    line-height: 1.42;
+    color: #40484d;
+  }
+
+  .lp-solo-path-note code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    color: #004149;
+    font-weight: 600;
+  }
+
+  .lp-solo-path-note a {
+    color: #006a61;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .lp-solo-divider {
+    border: 0;
+    border-top: 1px dashed #c7d5dc;
+    margin: 0;
+  }
+
+  .lp-solo-trust {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 1rem;
+    padding: 0.68rem 1.45rem;
+    border-top: 1px solid #dce4e8;
+    background: #faf9f5;
+  }
+
+  .lp-solo-trust-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: #004149;
+  }
+
+  .lp-solo-trust-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #006a61;
+    flex: none;
+  }
+
+  @media (max-width: 54rem) {
+    .lp-launch-tabs {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lp-solo-grid {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 1.15rem 1.1rem;
+    }
+
+    .lp-solo-trust {
+      padding: 0.68rem 1.1rem;
+    }
+  }
+
+  @media (max-width: 37.5rem) {
+    .lp-solo-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .lp-solo-btn {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lp-launch-tab,
+    .lp-solo-btn {
+      transition: none;
+    }
+  }
+`;
+
+export const launchPanelJs = `
+  (() => {
+    const root = document.querySelector("[data-lp-launch]");
+    if (!root || root.dataset.launchBound === "1") return;
+    root.dataset.launchBound = "1";
+
+    const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll('[role="tabpanel"]'));
+
+    const activate = (nextTab, focus) => {
+      const targetId = nextTab.getAttribute("aria-controls");
+      tabs.forEach((tab) => {
+        const active = tab === nextTab;
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+        tab.setAttribute("tabindex", active ? "0" : "-1");
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.id !== targetId;
+      });
+      if (focus) nextTab.focus();
+    };
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener("click", () => activate(tab, false));
+      tab.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+          e.preventDefault();
+          activate(tabs[(idx + 1) % tabs.length], true);
+        } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+          e.preventDefault();
+          activate(tabs[(idx - 1 + tabs.length) % tabs.length], true);
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          activate(tabs[0], true);
+        } else if (e.key === "End") {
+          e.preventDefault();
+          activate(tabs[tabs.length - 1], true);
+        }
+      });
+    });
+
+    const hash = window.location.hash;
+    if (hash === "#hosted-early-access") {
+      const hostedTab = root.querySelector("#lp-launch-tab-hosted");
+      if (hostedTab) activate(hostedTab, false);
+    } else if (hash === "#org-consultation") {
+      const orgTab = root.querySelector("#lp-launch-tab-org");
+      if (orgTab) activate(orgTab, false);
+    }
+  })();
+`;
 
 <div class="lp-root not-content">
   <div class="lp-bleed">
@@ -52,18 +572,148 @@ import SovereigntyBand from "../../components/SovereigntyBand.astro";
     <SovereigntyBand />
   </div>
 
-  <section class="lp-cta-wrap">
+  <section class="lp-cta-wrap" id="get-started" aria-labelledby="lp-launch-heading">
     <div class="lp-band-inner">
-      <div class="lp-cta" data-hero>
-        <span class="lp-eyebrow">OPEN SOURCE-AVAILABLE &middot; BSL-1.1 &rarr; MPL-2.0</span>
-        <h2>Start simple.<br /><em>Scale when you&rsquo;re ready.</em></h2>
-        <p>Run Escurel locally in three minutes on macOS, Windows, or Linux &mdash; or talk to DataZoo about deploying governed learning loops for your organisation.</p>
-        <div class="lp-cta-actions">
-          <a class="lp-btn lp-btn--primary" href="/start/quickstart/">Start in 3 minutes &rarr;</a>
-          <a class="lp-btn lp-btn--secondary" href="mailto:contact@data-zoo.de">Talk to DataZoo</a>
-          <a class="lp-btn lp-btn--ghost" href="/start/install/">Install options</a>
+      <div class="lp-launch" data-lp-launch>
+        <div class="lp-launch-head">
+          <span class="lp-eyebrow">OPEN SOURCE-AVAILABLE &middot; BSL-1.1 &rarr; MPL-2.0</span>
+          <h2 id="lp-launch-heading">Start simple.<br /><em>Scale when you&rsquo;re ready.</em></h2>
+          <p class="lp-launch-lead">Run Escurel locally in three minutes, request Hosted Escurel Cloud for your team, or plan a self-hosted Organisation deployment with DataZoo.</p>
+        </div>
+
+        <div class="lp-launch-tabs" role="tablist" aria-label="Choose your Escurel tier">
+          <button
+            type="button"
+            role="tab"
+            id="lp-launch-tab-solo"
+            class="lp-launch-tab"
+            aria-selected="true"
+            aria-controls="lp-launch-panel-solo"
+            tabindex="0"
+          >
+            <span class="lp-launch-tab-top">
+              <span class="lp-launch-step">01</span>
+              <span class="lp-launch-scope">Local &middot; 1 person</span>
+            </span>
+            <span class="lp-launch-tab-label">Solo &mdash; Install now</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            id="lp-launch-tab-hosted"
+            class="lp-launch-tab"
+            aria-selected="false"
+            aria-controls="lp-launch-panel-hosted"
+            tabindex="-1"
+          >
+            <span class="lp-launch-tab-top">
+              <span class="lp-launch-step">02</span>
+              <span class="lp-launch-scope">EU Cloud &middot; 2&ndash;25 people</span>
+            </span>
+            <span class="lp-launch-tab-label">Team &amp; Department &mdash; Hosted Early Access</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            id="lp-launch-tab-org"
+            class="lp-launch-tab"
+            aria-selected="false"
+            aria-controls="lp-launch-panel-org"
+            tabindex="-1"
+          >
+            <span class="lp-launch-tab-top">
+              <span class="lp-launch-step">03</span>
+              <span class="lp-launch-scope">Your VPC &middot; Multi-team</span>
+            </span>
+            <span class="lp-launch-tab-label">Organisation &mdash; Self-Hosted Custom</span>
+          </button>
+        </div>
+
+        <div class="lp-launch-stage">
+          <div
+            role="tabpanel"
+            id="lp-launch-panel-solo"
+            class="lp-launch-panel"
+            aria-labelledby="lp-launch-tab-solo"
+            tabindex="0"
+          >
+            <div class="lp-solo-card">
+              <div class="lp-solo-bar" aria-hidden="true"></div>
+              <div class="lp-solo-grid">
+                <div class="lp-solo-copy">
+                  <p class="lp-solo-eyebrow">SOLO &middot; 1 PERSON &middot; RUNS 100% LOCALLY</p>
+                  <h3 class="lp-solo-title">Start locally in three minutes.</h3>
+                  <p class="lp-solo-desc">Install inside Claude Desktop, Claude Code, or Codex &mdash; or install the Escurel Desktop tray app and CLI on macOS, Windows, or Linux. Your workspace stays plain Markdown in <code>~/Escurel</code> with zero hidden clutter and zero telemetry.</p>
+                  <div class="lp-solo-actions">
+                    <a class="lp-solo-btn lp-solo-btn--primary" href={withBase("/start/install/")}>Install Solo &rarr;</a>
+                    <a class="lp-solo-btn lp-solo-btn--secondary" href={withBase("/start/quickstart/")}>3-minute quickstart</a>
+                  </div>
+                  <div class="lp-solo-pills">
+                    <span class="lp-solo-pill">Works offline</span>
+                    <span class="lp-solo-pill">Zero hidden files</span>
+                    <span class="lp-solo-pill">Zero telemetry</span>
+                  </div>
+                </div>
+
+                <div class="lp-solo-paths">
+                  <div>
+                    <p class="lp-solo-path-label">Path A &middot; Inside your AI app</p>
+                    <pre class="lp-solo-code"><code>{"/plugin marketplace add DataZooDE/escurel\n/plugin install escurel@escurel"}</code></pre>
+                    <p class="lp-solo-path-note">Claude Desktop: 1-click <code>escurel.mcpb</code> extension. <a href={withBase("/start/install/")}>All install options &rarr;</a></p>
+                  </div>
+                  <hr class="lp-solo-divider" />
+                  <div>
+                    <p class="lp-solo-path-label">Path B &middot; Desktop app &amp; CLI</p>
+                    <pre class="lp-solo-code"><code>{"brew install --cask datazoode/tap/escurel\nwinget install DataZoo.Escurel\nuvx escurel"}</code></pre>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lp-solo-trust" role="list" aria-label="Solo highlights">
+                <span class="lp-solo-trust-item" role="listitem"><span class="lp-solo-trust-dot" aria-hidden="true"></span><span>macOS &middot; Windows &middot; Linux</span></span>
+                <span class="lp-solo-trust-item" role="listitem"><span class="lp-solo-trust-dot" aria-hidden="true"></span><span>Plain .md + PDFs in ~/Escurel</span></span>
+                <span class="lp-solo-trust-item" role="listitem"><span class="lp-solo-trust-dot" aria-hidden="true"></span><span>Zero lock-in</span></span>
+                <span class="lp-solo-trust-item" role="listitem"><span class="lp-solo-trust-dot" aria-hidden="true"></span><span>BSL-1.1 &rarr; MPL-2.0</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div
+            role="tabpanel"
+            id="lp-launch-panel-hosted"
+            class="lp-launch-panel"
+            aria-labelledby="lp-launch-tab-hosted"
+            tabindex="0"
+            hidden
+          >
+            <div class="lp-launch-subbar">
+              <span>Managed EU/Frankfurt workspaces, owner-approval diff queues, and SSO/OIDC for teams of 2&ndash;25.</span>
+              <a href={withBase("/deploy/hosted-team/")}>Hosted Team Cloud details &rarr;</a>
+            </div>
+            <LeadCaptureForm variant="hosted-team" compact />
+          </div>
+
+          <div
+            role="tabpanel"
+            id="lp-launch-panel-org"
+            class="lp-launch-panel"
+            aria-labelledby="lp-launch-tab-org"
+            tabindex="0"
+            hidden
+          >
+            <div class="lp-launch-subbar">
+              <span>Self-hosted multi-team governance with OIDC RBAC, private VPC deployment, and live SQL / SAP connectors.</span>
+              <a href={withBase("/deploy/server-mode/")}>Self-Hosted Organisation docs &rarr;</a>
+            </div>
+            <LeadCaptureForm variant="org-custom" compact />
+          </div>
         </div>
       </div>
     </div>
   </section>
 </div>
+
+<style set:html={launchPanelCss} />
+<script is:inline set:html={launchPanelJs} />

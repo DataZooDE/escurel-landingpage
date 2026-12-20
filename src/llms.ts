@@ -34,6 +34,7 @@ const ORDER = [
   "model/review-and-loops",
   "deploy",
   "deploy/local-mode",
+  "deploy/hosted-team",
   "deploy/server-mode",
   "deploy/vscode-and-tui",
   "deploy/integrations",

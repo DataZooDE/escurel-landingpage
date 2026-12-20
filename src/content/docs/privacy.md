@@ -45,6 +45,15 @@ This processing is based on Art. 6 (1) (f) GDPR (legitimate interest in secure, 
 
 This site loads typography (`Arvo`, `Lato`, `JetBrains Mono`) via Google Fonts stylesheets configured in the page `<head>`. When your browser requests those font files, your IP address is transmitted to Google's font CDN as part of standard HTTP delivery.
 
+## Early Access & Consultation forms
+
+Submitting a **Hosted Team Early Access** or **Self-Hosted Organisation Consultation** form on **escurel.io** is completely voluntary. We process only the information you actively enter in the form (such as your name, work email address, team size or organisation name, selected AI tools or integration requirements, preferred timeframe, and any optional notes) together with the page URL from which the inquiry was sent.
+
+- **Processing & infrastructure:** Form submissions are sent over HTTPS to serverless **Firebase Cloud Functions** in the **EU (`europe-west3`, Frankfurt, Germany)** and forwarded into **DataZoo GmbH's Google Workspace** environment (Google Sheets for inquiry tracking, Gmail for confirmation and direct reply, and internal Google Chat notifications) solely to handle your request.
+- **Legal basis:** Processing is based on **Art. 6 (1) (b) GDPR** (pre-contractual steps and responding to your requested inquiry) and **Art. 6 (1) (f) GDPR** (legitimate interest in reliable B2B inquiry handling and spam prevention).
+- **Zero tracking cookies & zero ad networks:** Submitting a form sets **zero tracking cookies**, builds **no behavioral profiles**, and shares **no data with third-party advertising networks**.
+- **Retention & erasure:** We retain inquiry records only as long as required to respond to your request or comply with statutory obligations. You may request access or deletion at any time via [contact@data-zoo.de](mailto:contact@data-zoo.de).
+
 ## External links & contact by email
 
 If you contact us via email ([contact@data-zoo.de](mailto:contact@data-zoo.de)) or follow external links (such as GitHub), processing of any data you provide is governed by your inquiry (Art. 6 (1) (b) or (f) GDPR) or the respective third party's privacy policy.

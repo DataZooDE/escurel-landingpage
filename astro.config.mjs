@@ -73,7 +73,7 @@ export default defineConfig({
         {
           label: "Guides",
           items: [
-            { label: "Claude Code plugin", slug: "guides/claude-code-plugin" },
+            { label: "Claude Code & Codex", slug: "guides/claude-code-plugin" },
             { label: "MCP & clients", slug: "guides/mcp-and-clients" },
             { label: "Workspaces & sync", slug: "guides/workspaces-and-sync" },
             { label: "Embeddings & search", slug: "guides/embeddings-and-search" },
@@ -93,11 +93,12 @@ export default defineConfig({
         {
           label: "Deploy",
           items: [
-            { label: "Which mode to run", slug: "deploy" },
-            { label: "Local mode", slug: "deploy/local-mode", badge: { text: "Local", variant: "success" } },
-            { label: "Server mode", slug: "deploy/server-mode", badge: { text: "Team", variant: "note" } },
-            { label: "VS Code & TUI", slug: "deploy/vscode-and-tui" },
-            { label: "Integrations", slug: "deploy/integrations", badge: { text: "Enterprise", variant: "tip" } },
+            { label: "Which tier to run", slug: "deploy" },
+            { label: "Solo (Local)", slug: "deploy/local-mode", badge: { text: "Solo", variant: "success" } },
+            { label: "Team & Department", slug: "deploy/hosted-team", badge: { text: "Hosted", variant: "note" } },
+            { label: "Organisation (Server)", slug: "deploy/server-mode", badge: { text: "Custom", variant: "tip" } },
+            { label: "Tray, VS Code & TUI", slug: "deploy/vscode-and-tui" },
+            { label: "Integrations", slug: "deploy/integrations", badge: { text: "Organisation", variant: "tip" } },
           ],
         },
         {

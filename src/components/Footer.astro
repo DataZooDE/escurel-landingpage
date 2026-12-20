@@ -13,9 +13,10 @@ const splashColumns = [
     heading: "PRODUCT",
     label: "Product navigation",
     links: [
-      { label: "3-minute quickstart", href: withBase("/start/quickstart/") },
+      { label: "Install Solo", href: withBase("/start/install/") },
+      { label: "Hosted Team Cloud", href: withBase("/deploy/hosted-team/") },
+      { label: "Self-Hosted Organisation", href: withBase("/deploy/server-mode/") },
       { label: "How the three loops work", href: withBase("/start/why-loops/") },
-      { label: "Skills & instances", href: withBase("/model/skills-and-instances/") },
       { label: "Live integrations", href: withBase("/deploy/integrations/") },
     ],
   },
@@ -23,6 +24,7 @@ const splashColumns = [
     heading: "DEVELOPERS",
     label: "Developer navigation",
     links: [
+      { label: "3-minute quickstart", href: withBase("/start/quickstart/") },
       { label: "Documentation", href: withBase("/start/overview/") },
       { label: "Claude Code plugin", href: withBase("/guides/claude-code-plugin/") },
       { label: "CLI reference", href: withBase("/reference/cli/") },
@@ -33,9 +35,9 @@ const splashColumns = [
     heading: "COMPANY",
     label: "Company navigation",
     links: [
+      { label: "Early Access & Contact", href: withBase("/deploy/hosted-team/#early-access") },
       { label: "GitHub", href: "https://github.com/DataZooDE/escurel", external: true },
       { label: "Discussions", href: "https://github.com/DataZooDE/escurel/discussions", external: true },
-      { label: "Contact DataZoo", href: "mailto:contact@data-zoo.de" },
       { label: "Imprint", href: withBase("/imprint/") },
       { label: "Privacy", href: withBase("/privacy/") },
     ],
@@ -132,14 +134,14 @@ const splashColumns = [
         </div>
 
         <nav class="esc-footer-links" aria-label="Footer navigation">
-          <a href={withBase("/start/quickstart/")}>Quickstart</a>
-          <a href={withBase("/guides/claude-code-plugin/")}>Claude Code plugin</a>
+          <a href={withBase("/start/install/")}>Install Solo</a>
+          <a href={withBase("/deploy/hosted-team/")}>Hosted Team Cloud</a>
+          <a href={withBase("/deploy/server-mode/")}>Self-Hosted Organisation</a>
+          <a href={withBase("/deploy/hosted-team/#early-access")}>Early Access &amp; Contact</a>
           <a href="https://github.com/DataZooDE/escurel" rel="noopener noreferrer">GitHub</a>
-          <a href="https://github.com/DataZooDE/escurel/discussions" rel="noopener noreferrer">Discussions</a>
           <a href={withBase("/llms.txt")}>llms.txt</a>
           <a href={withBase("/imprint/")}>Imprint</a>
           <a href={withBase("/privacy/")}>Privacy</a>
-          <a href="mailto:contact@data-zoo.de">Contact</a>
         </nav>
       </div>
     </>
