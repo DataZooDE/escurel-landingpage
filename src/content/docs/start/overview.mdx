@@ -14,6 +14,12 @@ AI clients read and write pages over the Model Context Protocol (MCP) via stdio 
   caption="Escurel components: AI clients talk over MCP to escurel-server, which separates canonical Markdown/blobs from the derived DuckDB index."
 />
 
+:::note[Scale-out & federated architecture]
+Escurel is not limited to a single laptop or a single monolithic server. For **teams and departments**, scale out onto [Hosted Escurel Cloud](/deploy/hosted-team/) (managed workspaces in EU/Frankfurt). For **enterprises and multi-department organisations**, run a [custom self-hosted deployment](/deploy/server-mode/) with isolated tenants, DuckLake writer/reader separation, and live [SQL, SAP (ERPL), and API connectors](/deploy/integrations/).
+
+Because every workspace or tenant is an autonomous unit sharing the same plain-Markdown schema and MCP protocol, independent Escurel nodes can **federate** across teams, regions, and legal entities — allowing the architecture to scale horizontally without a central bottleneck or fixed ceiling.
+:::
+
 ## What a page looks like
 
 Every workspace separates **Escurel skills** (`markdown/skills/<id>.md`, declaring typed YAML fields, link targets, ACLs, and review policy) from **instances** (`markdown/instances/<skill>/<slug>.md`, the records governed by those schemas). Here is a `decision` instance from the 5-skill [`personal-kb`](/model/personal-kb/) pack:
@@ -100,12 +106,6 @@ The canonical `markdown/` and `blobs/` format stays identical across all three d
 | **Organisation (Self-Hosted)** | `Multi-team` | Your Linux VM, container, or VPC (`ESCUREL_MODE=server`) | Multi-issuer OIDC RBAC + scoped tokens |
 
 See [Deployment tiers](/deploy/) for selection criteria, trade-offs, and migration paths.
-
-:::note[Scale-out & federated architecture]
-Escurel is not limited to a single laptop or a single monolithic server. For **teams and departments**, scale out onto [Hosted Escurel Cloud](/deploy/hosted-team/) (managed workspaces in EU/Frankfurt). For **enterprises and multi-department organisations**, run a [custom self-hosted deployment](/deploy/server-mode/) with isolated tenants, DuckLake writer/reader separation, and live [SQL, SAP (ERPL), and API connectors](/deploy/integrations/).
-
-Because every workspace or tenant is an autonomous unit sharing the same plain-Markdown schema and MCP protocol, independent Escurel nodes can **federate** across teams, regions, and legal entities — allowing the architecture to scale horizontally without a central bottleneck or fixed ceiling.
-:::
 
 ## Learning loops
 
