@@ -112,11 +112,106 @@ const erpImpactRows = [
 ];
 
 const claudeRecents = [
-  { title: "Supplier risk — weekly check", group: "today", active: true },
-  { title: "Hoffmann ETA escalation", group: "today", active: false },
-  { title: "Nordic Pack Lot #44", group: "prev", active: false },
-  { title: "Q4 renewal prep", group: "prev", active: false },
-  { title: "Spindle vibration playbook", group: "prev", active: false },
+  {
+    id: "supplier-risk",
+    title: "Supplier risk \u2014 weekly check",
+    group: "today",
+    artifactFile: "nordic-pack.md",
+    artifactTitle: "Draft held for approval \u00b7 Nordic Pack",
+    artifactSummary: "Re-route Lot #44 via Kiel ferry",
+    vscDoc: "nordic-pack",
+    active: true,
+  },
+  {
+    id: "hoffmann-eta",
+    title: "Hoffmann ETA escalation",
+    group: "today",
+    artifactFile: "order-4500123.md",
+    artifactTitle: "Draft held for approval \u00b7 Order 4500123",
+    artifactSummary: "Split-shipment notice & +14d ETA shift",
+    vscDoc: "order-4500123",
+    active: false,
+  },
+  {
+    id: "nordic-pack",
+    title: "Nordic Pack Lot #44",
+    group: "prev",
+    artifactFile: "carrier-watch-lot44.md",
+    artifactTitle: "Draft held for approval \u00b7 carrier-watch-lot44.md",
+    artifactSummary: "Auto-alert @ops-lead past 48h SLA credit threshold",
+    vscDoc: "kiel-reroute",
+    active: false,
+  },
+  {
+    id: "q4-renewal",
+    title: "Q4 renewal prep",
+    group: "prev",
+    artifactFile: "hoffmann-renewal-q4.md",
+    artifactTitle: "Draft held for approval \u00b7 hoffmann-renewal-q4.md",
+    artifactSummary: "Pair renewal with SLA credit cap & buffer stock",
+    vscDoc: "customer-order",
+    active: false,
+  },
+  {
+    id: "spindle-playbook",
+    title: "Spindle vibration playbook",
+    group: "prev",
+    artifactFile: "maintenance-sop.md",
+    artifactTitle: "Draft held for approval \u00b7 maintenance-sop.md (v3)",
+    artifactSummary: "Check coolant pressure >= 4.2 bar before teardown",
+    vscDoc: "vendor-sla",
+    active: false,
+  },
+];
+
+const claudeProjects = [
+  {
+    conv: "supplier-risk",
+    name: "Supply Chain & Vendor SLAs",
+    meta: "3 skills \u00b7 28 instances",
+    desc: "Weekly delay scans, carrier routing rules, and live ERP exposure checks.",
+  },
+  {
+    conv: "hoffmann-eta",
+    name: "Carrier Escalations",
+    meta: "2 skills \u00b7 19 instances",
+    desc: "Inbound delay emails turned into owner-reviewed customer notices.",
+  },
+  {
+    conv: "q4-renewal",
+    name: "Key Accounts & CRM",
+    meta: "4 skills \u00b7 24 instances",
+    desc: "Account histories linked to open ERP deliveries and renewal risks.",
+  },
+  {
+    conv: "spindle-playbook",
+    name: "Plant Maintenance SOPs",
+    meta: "3 skills \u00b7 13 instances",
+    desc: "Technician field fixes rolled into evaluated, versioned procedures.",
+  },
+];
+
+const claudeStarters = [
+  {
+    label: "Check supplier delays",
+    prompt: "Check overdue ERP orders and supplier ETA exposure this week",
+    meta: "Live ERP \u00b7 vendor-sla v2",
+  },
+  {
+    label: "Prep workshop brief",
+    prompt: "Prepare a Q4 workshop decision brief from open risks and notes",
+    meta: "Skills \u00b7 decision log",
+  },
+  {
+    label: "Audit pending approvals",
+    prompt: "List all held approval drafts waiting for owner sign-off",
+    meta: "Review queue \u00b7 Markdown",
+  },
+  {
+    label: "Evaluate SOP fix",
+    prompt: "Check Line 3 spindle maintenance SOP improvement candidates",
+    meta: "Double-loop \u00b7 evals",
+  },
 ];
 ---
 
@@ -189,7 +284,7 @@ const claudeRecents = [
                 <span class="mac-light mac-light--min"></span>
                 <span class="mac-light mac-light--max"></span>
               </div>
-              <button type="button" class="da-icon-btn" aria-label="Toggle sidebar" tabindex="-1">
+              <button type="button" class="da-icon-btn" data-da-sb-close aria-label="Collapse sidebar" title="Collapse sidebar">
                 <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="2" y="2.5" width="12" height="11" rx="2" />
                   <line x1="6" y1="2.5" x2="6" y2="13.5" />
@@ -198,7 +293,7 @@ const claudeRecents = [
             </div>
 
             <!-- Claude New Chat Action -->
-            <div class="da-new-claude">
+            <button type="button" class="da-new-claude" data-da-nav="new">
               <span class="da-new-circle" aria-hidden="true">
                 <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                   <line x1="8" y1="3" x2="8" y2="13" />
@@ -206,23 +301,23 @@ const claudeRecents = [
                 </svg>
               </span>
               <span>New chat</span>
-            </div>
+            </button>
 
             <!-- Claude Primary Nav Links -->
             <nav class="da-sb-nav" aria-label="Claude workspace">
-              <span class="da-sb-link">
+              <button type="button" class="da-sb-link is-active" data-da-nav="chats" aria-pressed="true">
                 <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M2.5 4A1.5 1.5 0 0 1 4 2.5h8A1.5 1.5 0 0 1 13.5 4v6A1.5 1.5 0 0 1 12 11.5H7l-3.5 2v-2H4A1.5 1.5 0 0 1 2.5 10V4Z" />
                 </svg>
                 <span>Chats</span>
-              </span>
-              <span class="da-sb-link">
+              </button>
+              <button type="button" class="da-sb-link" data-da-nav="projects" aria-pressed="false">
                 <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M2 4.5A1.5 1.5 0 0 1 3.5 3h3l1.2 1.5H12.5A1.5 1.5 0 0 1 14 6v5.5A1.5 1.5 0 0 1 12.5 13h-9A1.5 1.5 0 0 1 2 11.5v-7Z" />
                 </svg>
                 <span>Projects</span>
-              </span>
-              <span class="da-sb-link">
+              </button>
+              <button type="button" class="da-sb-link" data-da-nav="artifacts" aria-pressed="false">
                 <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1" />
                   <rect x="9" y="2.5" width="4.5" height="4.5" rx="1" />
@@ -230,34 +325,60 @@ const claudeRecents = [
                   <rect x="9" y="9" width="4.5" height="4.5" rx="1" />
                 </svg>
                 <span>Artifacts</span>
-              </span>
+                <span class="da-sb-count" data-da-pending-count>5</span>
+              </button>
             </nav>
 
             <!-- Recents List -->
-            <div class="da-sb-scroll">
-              <div class="da-sb-group-claude">Recents</div>
+            <div class="da-sb-scroll" role="list" aria-label="Recent conversations">
+              <div class="da-sb-group-claude">Today</div>
               {claudeRecents.filter((r) => r.group === "today").map((item) => (
-                <div class={`da-recent${item.active ? " is-active" : ""}`}>
-                  <span>{item.title}</span>
-                </div>
+                <button
+                  type="button"
+                  role="listitem"
+                  class={`da-recent${item.active ? " is-active" : ""}`}
+                  data-da-open-conv={item.id}
+                  aria-current={item.active ? "true" : undefined}
+                >
+                  <span class="da-conv-dot is-pending" data-da-conv-dot={item.id} aria-hidden="true"></span>
+                  <span class="da-recent-label">{item.title}</span>
+                </button>
               ))}
+              <div class="da-sb-group-claude da-sb-group-prev">Previous</div>
               {claudeRecents.filter((r) => r.group === "prev").map((item) => (
-                <div class="da-recent">
-                  <span>{item.title}</span>
-                </div>
+                <button
+                  type="button"
+                  role="listitem"
+                  class="da-recent"
+                  data-da-open-conv={item.id}
+                >
+                  <span class="da-conv-dot is-pending" data-da-conv-dot={item.id} aria-hidden="true"></span>
+                  <span class="da-recent-label">{item.title}</span>
+                </button>
               ))}
             </div>
 
             <!-- Account Footer -->
-            <div class="da-sb-footer">
-              <span class="da-user-av" aria-hidden="true">JR</span>
-              <div class="da-user-meta">
-                <span class="da-user-name">Joachim</span>
-                <span class="da-user-plan">Pro</span>
+            <div class="da-sb-footer-wrap">
+              <div class="da-pop da-pop--account" data-da-account-pop hidden role="dialog" aria-label="Workspace details">
+                <div class="da-pop-head">Workspace &middot; team-kb</div>
+                <dl class="da-acct-dl">
+                  <div><dt>Format</dt><dd>Plain Markdown</dd></div>
+                  <div><dt>MCP</dt><dd>escurel (local)</dd></div>
+                  <div><dt>Role</dt><dd>Owner</dd></div>
+                  <div><dt>Drafts</dt><dd data-da-acct-pending>5 awaiting</dd></div>
+                </dl>
               </div>
-              <svg class="da-user-chev" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 4.5 6 7.5 9 4.5" />
-              </svg>
+              <button type="button" class="da-sb-footer" data-da-account-btn aria-expanded="false" aria-haspopup="dialog">
+                <span class="da-user-av" aria-hidden="true">JR</span>
+                <div class="da-user-meta">
+                  <span class="da-user-name">Joachim</span>
+                  <span class="da-user-plan">Pro &middot; team-kb</span>
+                </div>
+                <svg class="da-user-chev" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 4.5 6 7.5 9 4.5" />
+                </svg>
+              </button>
             </div>
           </aside>
 
@@ -265,39 +386,82 @@ const claudeRecents = [
           <div class="da-main">
             <!-- macOS Unified Window Title Bar -->
             <header class="da-topbar">
-              <div class="da-topbar-mobile-left">
-                <div class="mac-lights" aria-hidden="true">
-                  <span class="mac-light mac-light--close"></span>
-                  <span class="mac-light mac-light--min"></span>
-                  <span class="mac-light mac-light--max"></span>
+              <div class="da-topbar-left">
+                <div class="da-topbar-collapsed-ctrl" data-da-collapsed-ctrl>
+                  <div class="mac-lights" aria-hidden="true">
+                    <span class="mac-light mac-light--close"></span>
+                    <span class="mac-light mac-light--min"></span>
+                    <span class="mac-light mac-light--max"></span>
+                  </div>
+                  <button type="button" class="da-icon-btn da-icon-btn--open" data-da-sb-open aria-label="Expand sidebar" title="Expand sidebar">
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="2" y="2.5" width="12" height="11" rx="2" />
+                      <line x1="6" y1="2.5" x2="6" y2="13.5" />
+                    </svg>
+                  </button>
                 </div>
-                <span class="da-mobile-app-tag">
-                  <span class="da-mobile-app-claude">Claude</span>
-                </span>
+                <div class="da-topbar-mobile-left">
+                  <div class="mac-lights" aria-hidden="true">
+                    <span class="mac-light mac-light--close"></span>
+                    <span class="mac-light mac-light--min"></span>
+                    <span class="mac-light mac-light--max"></span>
+                  </div>
+                </div>
               </div>
 
-              <div class="da-title-pill">
-                <span>Supplier risk &mdash; weekly check</span>
-                <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M3 4.5 6 7.5 9 4.5" />
-                </svg>
+              <div class="da-title-wrap">
+                <button type="button" class="da-title-pill" data-da-title-btn aria-expanded="false" aria-haspopup="menu">
+                  <span class="da-title-text" data-da-title-text>Supplier risk &mdash; weekly check</span>
+                  <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 4.5 6 7.5 9 4.5" />
+                  </svg>
+                </button>
+                <div class="da-pop da-pop--title" data-da-title-menu hidden role="menu" aria-label="Switch conversation">
+                  <div class="da-pop-head">Recent conversations</div>
+                  {claudeRecents.map((item) => (
+                    <button type="button" role="menuitem" class={`da-menu-item${item.active ? " is-active" : ""}`} data-da-open-conv={item.id}>
+                      <span class="da-conv-dot is-pending" data-da-menu-dot={item.id} aria-hidden="true"></span>
+                      <span class="da-menu-label">{item.title}</span>
+                    </button>
+                  ))}
+                  <div class="da-menu-sep" role="separator"></div>
+                  <button type="button" role="menuitem" class="da-menu-item da-menu-item--new" data-da-nav="new">
+                    <span aria-hidden="true">+</span>
+                    <span>New chat</span>
+                  </button>
+                </div>
               </div>
 
               <div class="da-topbar-right">
-                <span class="da-share-btn" aria-hidden="true">
-                  <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <button type="button" class="da-share-btn" data-da-share-btn>
+                  <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M8 2.5v7.5" />
                     <path d="M5 5.5 8 2.5l3 3" />
                     <path d="M3 10.5v2A1.5 1.5 0 0 0 4.5 14h7a1.5 1.5 0 0 0 1.5-1.5v-2" />
                   </svg>
-                  <span>Share</span>
-                </span>
+                  <span data-da-share-label>Share</span>
+                </button>
               </div>
             </header>
 
+            <!-- Floating Non-Shifting Citation Inspector -->
+            <div class="da-inspector" data-da-inspector hidden role="region" aria-label="Escurel record inspector">
+              <div class="da-insp-head">
+                <span class="da-insp-tag" data-da-insp-tag>SKILL</span>
+                <strong class="da-insp-title" data-da-insp-title>vendor-sla.md</strong>
+                <button type="button" class="da-insp-close" data-da-insp-close aria-label="Close inspector">&times;</button>
+              </div>
+              <p class="da-insp-body" data-da-insp-body></p>
+              <div class="da-insp-foot">
+                <code class="da-insp-path" data-da-insp-path>skills/vendor-sla.md</code>
+                <button type="button" class="da-insp-jump" data-da-insp-jump>Open in VS Code Workbench &rarr;</button>
+              </div>
+            </div>
+
             <!-- Conversation Scroll Area -->
-            <div class="da-scroll">
-              <div class="da-thread">
+            <div class="da-scroll" data-da-scroll>
+              <!-- CONV 1 (Default): Supplier risk — weekly check -->
+              <div class="da-thread" data-da-conv="supplier-risk">
                 <!-- Turn 1: User Prompt -->
                 <div class="da-user-row">
                   <span class="da-prompt-av" aria-hidden="true">JR</span>
@@ -386,7 +550,7 @@ const claudeRecents = [
                   <div class="da-answer">
                     <p>
                       Two customer orders need attention under your
-                      <span class="da-cite">Vendor SLA v2</span> skill:
+                      <button type="button" class="da-cite" data-da-cite="vendor-sla">Vendor SLA v2</button> skill:
                     </p>
 
                     <div class="da-table-wrap">
@@ -401,13 +565,13 @@ const claudeRecents = [
                         </thead>
                         <tbody>
                           <tr>
-                            <td class="da-td-id">4500123</td>
+                            <td class="da-td-id"><button type="button" class="da-id-btn" data-da-cite="order-4500123">4500123</button></td>
                             <td>Hoffmann Automotive</td>
                             <td>4 orders late (&euro;132,400)</td>
                             <td><span class="da-rule-pill">Escalate &gt; 24h</span></td>
                           </tr>
                           <tr>
-                            <td class="da-td-id">Lot #44</td>
+                            <td class="da-td-id"><button type="button" class="da-id-btn" data-da-cite="nordic-pack">Lot #44</button></td>
                             <td>Nordic Pack</td>
                             <td>30h carrier delay</td>
                             <td><span class="da-rule-pill">Escalate &gt; 24h</span></td>
@@ -416,25 +580,27 @@ const claudeRecents = [
                       </table>
                     </div>
 
-                    <div class="da-answer-actions" aria-hidden="true">
-                      <span>
-                        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                    <div class="da-answer-actions">
+                      <button type="button" class="da-act-btn" data-da-copy="Two customer orders need attention under Vendor SLA v2: 4500123 (Hoffmann Automotive, €132,400) and Lot #44 (Nordic Pack, 30h delay)." aria-label="Copy response">
+                        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                           <rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1.5" />
                           <path d="M10.5 5.5V4A1.5 1.5 0 0 0 9 2.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5" />
                         </svg>
-                      </span>
-                      <span>
-                        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                        <span class="da-act-lbl" hidden></span>
+                      </button>
+                      <button type="button" class="da-act-btn" data-da-like aria-pressed="false" aria-label="Mark response helpful">
+                        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                           <path d="M5.5 7.5 8 3a1.2 1.2 0 0 1 2.2.7v2.8h2.6a1.2 1.2 0 0 1 1.2 1.4l-.8 4.4A1.4 1.4 0 0 1 11.8 13.5H5.5v-6Z" />
                           <rect x="2.5" y="7.5" width="3" height="6" rx="0.6" />
                         </svg>
-                      </span>
-                      <span>
-                        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                      </button>
+                      <button type="button" class="da-act-btn" data-da-recheck aria-label="Re-check via Escurel MCP">
+                        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                           <path d="M13 7a5 5 0 1 1-1.3-3.4L13 5" />
                           <path d="M13 2v3h-3" />
                         </svg>
-                      </span>
+                        <span class="da-act-lbl" hidden></span>
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -449,7 +615,7 @@ const claudeRecents = [
 
                 <!-- Turn 2: Paused MCP Tool-Call Pill (Amber Accent) -->
                 <div class="da-tool-stack">
-                  <details class="da-tool-pill da-tool-pill--paused" data-mcp-paused-pill>
+                  <details class="da-tool-pill da-tool-pill--paused" data-da-paused-pill="supplier-risk">
                     <summary>
                       <svg class="pm-mark da-tool-mark" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
                         <rect x="2" y="2" width="13" height="13" rx="3" fill="#003a42" />
@@ -458,24 +624,24 @@ const claudeRecents = [
                         <rect x="17" y="17" width="13" height="13" rx="3" fill="#003a42" />
                         <circle cx="23.5" cy="23.5" r="3" fill="#8fe3d8" />
                       </svg>
-                      <span class="da-tool-verb" data-mcp-stage-verb>Stage draft</span>
-                      <span class="da-tool-arg" data-mcp-stage-arg>Nordic Pack &middot; held for owner approval</span>
+                      <span class="da-tool-verb" data-da-stage-verb="supplier-risk">Stage draft</span>
+                      <span class="da-tool-arg" data-da-stage-arg="supplier-risk">Nordic Pack &middot; held for owner approval</span>
                       <span class="da-tool-meta">
                         <span class="da-tool-srv">escurel</span>
-                        <span class="da-tool-pause" data-mcp-stage-icon aria-label="awaiting approval">&#10074;&#10074;</span>
+                        <span class="da-tool-pause" data-da-stage-icon="supplier-risk" aria-label="awaiting approval">&#10074;&#10074;</span>
                         <svg class="da-tool-chev" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                           <path d="M3 4.5 6 7.5 9 4.5" />
                         </svg>
                       </span>
                     </summary>
-                    <div class="da-tool-detail" data-mcp-stage-detail>
+                    <div class="da-tool-detail" data-da-stage-detail="supplier-risk">
                       Draft staged against <code>nordic-pack.md</code>. Shared Markdown stays untouched until the owner approves below.
                     </div>
                   </details>
                 </div>
 
                 <!-- Interactive Embedded MCP App / Artifact Approval Card -->
-                <div class="da-artifact" data-mcp-card>
+                <div class="da-artifact" data-da-card="supplier-risk">
                   <div class="da-artifact-head">
                     <div class="da-artifact-title">
                       <svg class="pm-mark" viewBox="0 0 32 32" width="15" height="15" aria-hidden="true">
@@ -487,10 +653,10 @@ const claudeRecents = [
                       </svg>
                       <span>Draft held for approval &middot; Nordic Pack</span>
                     </div>
-                    <span class="da-status-pill" data-mcp-status-pill>Awaiting approval</span>
+                    <span class="da-status-pill" data-da-status-pill="supplier-risk">Awaiting approval</span>
                   </div>
 
-                  <div class="da-artifact-body" data-mcp-state="pending">
+                  <div class="da-artifact-body" data-da-state="pending">
                     <div class="da-diff" role="region" aria-label="Proposed change to Nordic Pack">
                       <div class="da-diff-line da-diff-line--del">
                         <span class="da-diff-sig" aria-hidden="true">&minus;</span>
@@ -504,65 +670,625 @@ const claudeRecents = [
                     <div class="da-artifact-foot">
                       <span class="da-artifact-meta">File untouched until approved &middot; nordic-pack.md</span>
                       <div class="da-artifact-actions">
-                        <button type="button" class="da-btn da-btn--primary" data-mcp-approve>
+                        <button type="button" class="da-btn da-btn--primary" data-da-approve="supplier-risk">
                           Approve &amp; save
                         </button>
-                        <button type="button" class="da-btn da-btn--ghost" data-mcp-discard>
+                        <button type="button" class="da-btn da-btn--ghost" data-da-discard="supplier-risk">
                           Discard
                         </button>
                       </div>
                     </div>
                   </div>
 
-                  <div class="da-artifact-body da-artifact-body--done" data-mcp-state="approved" hidden>
+                  <div class="da-artifact-body da-artifact-body--done" data-da-state="approved" hidden>
                     <div class="da-done-msg da-done-msg--ok">
                       <strong>&#10003; Approved &amp; saved to plain Markdown &mdash; live across every connected AI tool</strong>
                       <span>Nordic Pack now reflects the Kiel ferry re-route across every connected tool.</span>
                     </div>
-                    <button type="button" class="da-btn da-btn--reset" data-mcp-reset>Reset</button>
+                    <button type="button" class="da-btn da-btn--reset" data-da-reset="supplier-risk">Reset</button>
                   </div>
 
-                  <div class="da-artifact-body da-artifact-body--done" data-mcp-state="discarded" hidden>
+                  <div class="da-artifact-body da-artifact-body--done" data-da-state="discarded" hidden>
                     <div class="da-done-msg da-done-msg--muted">
                       <strong>Draft discarded &mdash; Nordic Pack kept unchanged</strong>
                       <span>Your note stays in chat history without altering the shared Markdown file.</span>
                     </div>
-                    <button type="button" class="da-btn da-btn--reset" data-mcp-reset>Reset</button>
+                    <button type="button" class="da-btn da-btn--reset" data-da-reset="supplier-risk">Reset</button>
                   </div>
+                </div>
+                <div class="da-live-turns" data-da-live-turns="supplier-risk"></div>
+              </div>
+
+              <!-- CONV 2: Hoffmann ETA escalation -->
+              <div class="da-thread" data-da-conv="hoffmann-eta" hidden>
+                <div class="da-user-row">
+                  <span class="da-prompt-av" aria-hidden="true">JR</span>
+                  <div class="da-user-bubble">
+                    Draft a customer escalation notice for Hoffmann Automotive based on the +14d ETA shift on Order 4500123.
+                  </div>
+                </div>
+                <div class="da-tool-stack" aria-label="Escurel MCP tool calls">
+                  <details class="da-tool-pill">
+                    <summary>
+                      <svg class="pm-mark da-tool-mark" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+                        <rect x="2" y="2" width="13" height="13" rx="3" fill="#003a42" />
+                        <rect x="17" y="2" width="13" height="13" rx="3" fill="#0a5c63" />
+                        <rect x="2" y="17" width="13" height="13" rx="3" fill="#1b8a86" />
+                        <rect x="17" y="17" width="13" height="13" rx="3" fill="#003a42" />
+                        <circle cx="23.5" cy="23.5" r="3" fill="#8fe3d8" />
+                      </svg>
+                      <span class="da-tool-verb">Read inbox</span>
+                      <span class="da-tool-arg">supplier-delay-4500123.eml</span>
+                      <span class="da-tool-meta"><span class="da-tool-srv">escurel</span><span class="da-tool-ok">&#10003;</span><svg class="da-tool-chev" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg></span>
+                    </summary>
+                    <div class="da-tool-detail">Immutable capture from <code>dispatch@nordic-supplier.example</code> confirming vessel shift to 2026-10-02 (+14d).</div>
+                  </details>
+                  <details class="da-tool-pill">
+                    <summary>
+                      <svg class="pm-mark da-tool-mark" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+                        <rect x="2" y="2" width="13" height="13" rx="3" fill="#003a42" />
+                        <rect x="17" y="2" width="13" height="13" rx="3" fill="#0a5c63" />
+                        <rect x="2" y="17" width="13" height="13" rx="3" fill="#1b8a86" />
+                        <rect x="17" y="17" width="13" height="13" rx="3" fill="#003a42" />
+                        <circle cx="23.5" cy="23.5" r="3" fill="#8fe3d8" />
+                      </svg>
+                      <span class="da-tool-verb">Query live ERP</span>
+                      <span class="da-tool-arg">downstream_orders &middot; 4 late</span>
+                      <span class="da-tool-meta"><span class="da-tool-srv">escurel</span><span class="da-tool-ok">&#10003;</span><svg class="da-tool-chev" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg></span>
+                    </summary>
+                    <div class="da-tool-detail">Read-only query computed &euro;132,400 total penalty exposure across 4 open downstream deliveries.</div>
+                  </details>
+                  <details class="da-tool-pill">
+                    <summary>
+                      <svg class="pm-mark da-tool-mark" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+                        <rect x="2" y="2" width="13" height="13" rx="3" fill="#003a42" />
+                        <rect x="17" y="2" width="13" height="13" rx="3" fill="#0a5c63" />
+                        <rect x="2" y="17" width="13" height="13" rx="3" fill="#1b8a86" />
+                        <rect x="17" y="17" width="13" height="13" rx="3" fill="#003a42" />
+                        <circle cx="23.5" cy="23.5" r="3" fill="#8fe3d8" />
+                      </svg>
+                      <span class="da-tool-verb">Read skill</span>
+                      <span class="da-tool-arg">customer-order (v1)</span>
+                      <span class="da-tool-meta"><span class="da-tool-srv">escurel</span><span class="da-tool-ok">&#10003;</span><svg class="da-tool-chev" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg></span>
+                    </summary>
+                    <div class="da-tool-detail">Escalation policy requires owner review before sending ETA updates or updating <code>order-4500123.md</code>.</div>
+                  </details>
+                </div>
+                <div class="da-assistant-row">
+                  <div class="da-answer">
+                    <p>
+                      I prepared an escalation notice under <button type="button" class="da-cite" data-da-cite="customer-order">customer-order v1</button> for <button type="button" class="da-cite" data-da-cite="order-4500123">4500123</button>:
+                    </p>
+                    <div class="da-table-wrap">
+                      <table class="da-table" aria-label="Hoffmann escalation summary">
+                        <thead><tr><th scope="col">Metric</th><th scope="col">Live Value</th><th scope="col">Action</th></tr></thead>
+                        <tbody>
+                          <tr><td class="da-td-id">Exposure</td><td>&euro;132,400 across 4 late orders</td><td><span class="da-rule-pill">High priority</span></td></tr>
+                          <tr><td class="da-td-id">Mitigation</td><td>Split shipment from Hamburg buffer</td><td><span class="da-rule-pill">Ready to send</span></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="da-answer-actions">
+                      <button type="button" class="da-act-btn" data-da-copy="Hoffmann Order 4500123: €132,400 exposure across 4 late orders. Split shipment from Hamburg buffer staged for review." aria-label="Copy response">
+                        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1.5" /><path d="M10.5 5.5V4A1.5 1.5 0 0 0 9 2.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5" /></svg>
+                        <span class="da-act-lbl" hidden></span>
+                      </button>
+                      <button type="button" class="da-act-btn" data-da-like aria-pressed="false" aria-label="Mark response helpful">
+                        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 7.5 8 3a1.2 1.2 0 0 1 2.2.7v2.8h2.6a1.2 1.2 0 0 1 1.2 1.4l-.8 4.4A1.4 1.4 0 0 1 11.8 13.5H5.5v-6Z" /><rect x="2.5" y="7.5" width="3" height="6" rx="0.6" /></svg>
+                      </button>
+                      <button type="button" class="da-act-btn" data-da-recheck aria-label="Re-check via Escurel MCP">
+                        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 7a5 5 0 1 1-1.3-3.4L13 5" /><path d="M13 2v3h-3" /></svg>
+                        <span class="da-act-lbl" hidden></span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="da-tool-stack">
+                  <details class="da-tool-pill da-tool-pill--paused" data-da-paused-pill="hoffmann-eta">
+                    <summary>
+                      <svg class="pm-mark da-tool-mark" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="3" fill="#003a42" /><rect x="17" y="2" width="13" height="13" rx="3" fill="#0a5c63" /><rect x="2" y="17" width="13" height="13" rx="3" fill="#1b8a86" /><rect x="17" y="17" width="13" height="13" rx="3" fill="#003a42" /><circle cx="23.5" cy="23.5" r="3" fill="#8fe3d8" /></svg>
+                      <span class="da-tool-verb" data-da-stage-verb="hoffmann-eta">Stage draft</span>
+                      <span class="da-tool-arg" data-da-stage-arg="hoffmann-eta">Order 4500123 &middot; held for owner approval</span>
+                      <span class="da-tool-meta"><span class="da-tool-srv">escurel</span><span class="da-tool-pause" data-da-stage-icon="hoffmann-eta">&#10074;&#10074;</span><svg class="da-tool-chev" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg></span>
+                    </summary>
+                    <div class="da-tool-detail" data-da-stage-detail="hoffmann-eta">Draft staged against <code>order-4500123.md</code>. Original ETA stays intact until owner sign-off.</div>
+                  </details>
+                </div>
+                <div class="da-artifact" data-da-card="hoffmann-eta">
+                  <div class="da-artifact-head">
+                    <div class="da-artifact-title">
+                      <svg class="pm-mark" viewBox="0 0 32 32" width="15" height="15" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="3" fill="#003a42" /><rect x="17" y="2" width="13" height="13" rx="3" fill="#0a5c63" /><rect x="2" y="17" width="13" height="13" rx="3" fill="#1b8a86" /><rect x="17" y="17" width="13" height="13" rx="3" fill="#003a42" /><circle cx="23.5" cy="23.5" r="3" fill="#8fe3d8" /></svg>
+                      <span>Draft held for approval &middot; Order 4500123</span>
+                    </div>
+                    <span class="da-status-pill" data-da-status-pill="hoffmann-eta">Awaiting approval</span>
+                  </div>
+                  <div class="da-artifact-body" data-da-state="pending">
+                    <div class="da-diff">
+                      <div class="da-diff-line da-diff-line--del"><span class="da-diff-sig">&minus;</span><span>ETA: 2026-09-18 (on schedule)</span></div>
+                      <div class="da-diff-line da-diff-line--add"><span class="da-diff-sig">+</span><span>ETA: 2026-10-02 &middot; split-ship notice staged for Hoffmann</span></div>
+                    </div>
+                    <div class="da-artifact-foot">
+                      <span class="da-artifact-meta">File untouched until approved &middot; order-4500123.md</span>
+                      <div class="da-artifact-actions">
+                        <button type="button" class="da-btn da-btn--primary" data-da-approve="hoffmann-eta">Approve &amp; save</button>
+                        <button type="button" class="da-btn da-btn--ghost" data-da-discard="hoffmann-eta">Discard</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="da-artifact-body da-artifact-body--done" data-da-state="approved" hidden>
+                    <div class="da-done-msg da-done-msg--ok"><strong>&#10003; Approved &amp; saved to order-4500123.md</strong><span>Split-shipment notice and updated ETA are now live across all tools.</span></div>
+                    <button type="button" class="da-btn da-btn--reset" data-da-reset="hoffmann-eta">Reset</button>
+                  </div>
+                  <div class="da-artifact-body da-artifact-body--done" data-da-state="discarded" hidden>
+                    <div class="da-done-msg da-done-msg--muted"><strong>Draft discarded &mdash; Order 4500123 unchanged</strong><span>Original 2026-09-18 ETA preserved without editing Markdown.</span></div>
+                    <button type="button" class="da-btn da-btn--reset" data-da-reset="hoffmann-eta">Reset</button>
+                  </div>
+                </div>
+                <div class="da-live-turns" data-da-live-turns="hoffmann-eta"></div>
+              </div>
+
+              <!-- CONV 3: Nordic Pack Lot #44 -->
+              <div class="da-thread" data-da-conv="nordic-pack" hidden>
+                <div class="da-user-row">
+                  <span class="da-prompt-av" aria-hidden="true">JR</span>
+                  <div class="da-user-bubble">
+                    Does Nordic Pack owe an SLA credit on Lot #44 after the Kiel ferry reroute?
+                  </div>
+                </div>
+                <div class="da-tool-stack">
+                  <details class="da-tool-pill">
+                    <summary>
+                      <svg class="pm-mark da-tool-mark" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="3" fill="#003a42" /><rect x="17" y="2" width="13" height="13" rx="3" fill="#0a5c63" /><rect x="2" y="17" width="13" height="13" rx="3" fill="#1b8a86" /><rect x="17" y="17" width="13" height="13" rx="3" fill="#003a42" /><circle cx="23.5" cy="23.5" r="3" fill="#8fe3d8" /></svg>
+                      <span class="da-tool-verb">Read skill</span>
+                      <span class="da-tool-arg">vendor-sla (v2)</span>
+                      <span class="da-tool-meta"><span class="da-tool-srv">escurel</span><span class="da-tool-ok">&#10003;</span><svg class="da-tool-chev" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg></span>
+                    </summary>
+                    <div class="da-tool-detail">Clause 4.2: escalate delays &gt; 24h to @ops-lead; 5% invoice credit triggers automatically at &gt; 48h.</div>
+                  </details>
+                  <details class="da-tool-pill">
+                    <summary>
+                      <svg class="pm-mark da-tool-mark" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="3" fill="#003a42" /><rect x="17" y="2" width="13" height="13" rx="3" fill="#0a5c63" /><rect x="2" y="17" width="13" height="13" rx="3" fill="#1b8a86" /><rect x="17" y="17" width="13" height="13" rx="3" fill="#003a42" /><circle cx="23.5" cy="23.5" r="3" fill="#8fe3d8" /></svg>
+                      <span class="da-tool-verb">Search instances</span>
+                      <span class="da-tool-arg">nordic-pack &middot; kiel-reroute-note.md</span>
+                      <span class="da-tool-meta"><span class="da-tool-srv">escurel</span><span class="da-tool-ok">&#10003;</span><svg class="da-tool-chev" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg></span>
+                    </summary>
+                    <div class="da-tool-detail">Confirmed Kiel ferry reroute adds 30h total transit time &mdash; 18h shy of the 48h credit trigger.</div>
+                  </details>
+                </div>
+                <div class="da-assistant-row">
+                  <div class="da-answer">
+                    <p>
+                      Not yet. Under <button type="button" class="da-cite" data-da-cite="vendor-sla">Vendor SLA v2</button> and <button type="button" class="da-cite" data-da-cite="kiel-reroute">kiel-reroute-note.md</button>, Lot #44 triggers escalation but not a credit:
+                    </p>
+                    <div class="da-table-wrap">
+                      <table class="da-table" aria-label="Nordic Pack SLA status">
+                        <thead><tr><th scope="col">Check</th><th scope="col">Status</th><th scope="col">Threshold</th></tr></thead>
+                        <tbody>
+                          <tr><td class="da-td-id">Current delay</td><td>30h transit delta</td><td><span class="da-rule-pill">Logged</span></td></tr>
+                          <tr><td class="da-td-id">Escalation</td><td>Triggered (&gt; 24h)</td><td><span class="da-rule-pill">@ops-lead</span></td></tr>
+                          <tr><td class="da-td-id">Credit clause</td><td>18h buffer remaining</td><td><span class="da-rule-pill">&gt; 48h</span></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="da-answer-actions">
+                      <button type="button" class="da-act-btn" data-da-copy="Lot #44 delay is 30h: escalation (>24h) triggered, SLA credit (>48h) has 18h buffer remaining." aria-label="Copy response">
+                        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1.5" /><path d="M10.5 5.5V4A1.5 1.5 0 0 0 9 2.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5" /></svg>
+                        <span class="da-act-lbl" hidden></span>
+                      </button>
+                      <button type="button" class="da-act-btn" data-da-like aria-pressed="false" aria-label="Mark response helpful">
+                        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 7.5 8 3a1.2 1.2 0 0 1 2.2.7v2.8h2.6a1.2 1.2 0 0 1 1.2 1.4l-.8 4.4A1.4 1.4 0 0 1 11.8 13.5H5.5v-6Z" /><rect x="2.5" y="7.5" width="3" height="6" rx="0.6" /></svg>
+                      </button>
+                      <button type="button" class="da-act-btn" data-da-recheck aria-label="Re-check via Escurel MCP">
+                        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 7a5 5 0 1 1-1.3-3.4L13 5" /><path d="M13 2v3h-3" /></svg>
+                        <span class="da-act-lbl" hidden></span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="da-tool-stack">
+                  <details class="da-tool-pill da-tool-pill--paused" data-da-paused-pill="nordic-pack">
+                    <summary>
+                      <svg class="pm-mark da-tool-mark" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="3" fill="#003a42" /><rect x="17" y="2" width="13" height="13" rx="3" fill="#0a5c63" /><rect x="2" y="17" width="13" height="13" rx="3" fill="#1b8a86" /><rect x="17" y="17" width="13" height="13" rx="3" fill="#003a42" /><circle cx="23.5" cy="23.5" r="3" fill="#8fe3d8" /></svg>
+                      <span class="da-tool-verb" data-da-stage-verb="nordic-pack">Stage draft</span>
+                      <span class="da-tool-arg" data-da-stage-arg="nordic-pack">carrier-watch-lot44.md &middot; held for owner</span>
+                      <span class="da-tool-meta"><span class="da-tool-srv">escurel</span><span class="da-tool-pause" data-da-stage-icon="nordic-pack">&#10074;&#10074;</span><svg class="da-tool-chev" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg></span>
+                    </summary>
+                    <div class="da-tool-detail" data-da-stage-detail="nordic-pack">Stages an automated SLA credit watch rule on <code>carrier-watch-lot44.md</code>.</div>
+                  </details>
+                </div>
+                <div class="da-artifact" data-da-card="nordic-pack">
+                  <div class="da-artifact-head">
+                    <div class="da-artifact-title">
+                      <svg class="pm-mark" viewBox="0 0 32 32" width="15" height="15" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="3" fill="#003a42" /><rect x="17" y="2" width="13" height="13" rx="3" fill="#0a5c63" /><rect x="2" y="17" width="13" height="13" rx="3" fill="#1b8a86" /><rect x="17" y="17" width="13" height="13" rx="3" fill="#003a42" /><circle cx="23.5" cy="23.5" r="3" fill="#8fe3d8" /></svg>
+                      <span>Draft held for approval &middot; carrier-watch-lot44.md</span>
+                    </div>
+                    <span class="da-status-pill" data-da-status-pill="nordic-pack">Awaiting approval</span>
+                  </div>
+                  <div class="da-artifact-body" data-da-state="pending">
+                    <div class="da-diff">
+                      <div class="da-diff-line da-diff-line--del"><span class="da-diff-sig">&minus;</span><span>SLA credit watch: inactive</span></div>
+                      <div class="da-diff-line da-diff-line--add"><span class="da-diff-sig">+</span><span>Alert @ops-lead automatically if transit exceeds 48h</span></div>
+                    </div>
+                    <div class="da-artifact-foot">
+                      <span class="da-artifact-meta">File untouched until approved &middot; carrier-watch-lot44.md</span>
+                      <div class="da-artifact-actions">
+                        <button type="button" class="da-btn da-btn--primary" data-da-approve="nordic-pack">Approve &amp; save</button>
+                        <button type="button" class="da-btn da-btn--ghost" data-da-discard="nordic-pack">Discard</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="da-artifact-body da-artifact-body--done" data-da-state="approved" hidden>
+                    <div class="da-done-msg da-done-msg--ok"><strong>&#10003; Approved &amp; watch rule activated</strong><span>@ops-lead will be notified automatically if Lot #44 passes 48h.</span></div>
+                    <button type="button" class="da-btn da-btn--reset" data-da-reset="nordic-pack">Reset</button>
+                  </div>
+                  <div class="da-artifact-body da-artifact-body--done" data-da-state="discarded" hidden>
+                    <div class="da-done-msg da-done-msg--muted"><strong>Draft discarded &mdash; watch rule inactive</strong><span>No automated SLA alert saved to Markdown.</span></div>
+                    <button type="button" class="da-btn da-btn--reset" data-da-reset="nordic-pack">Reset</button>
+                  </div>
+                </div>
+                <div class="da-live-turns" data-da-live-turns="nordic-pack"></div>
+              </div>
+
+              <!-- CONV 4: Q4 renewal prep -->
+              <div class="da-thread" data-da-conv="q4-renewal" hidden>
+                <div class="da-user-row">
+                  <span class="da-prompt-av" aria-hidden="true">JR</span>
+                  <div class="da-user-bubble">
+                    Prepare our Q4 renewal brief for Hoffmann Automotive using past call notes and open ERP orders.
+                  </div>
+                </div>
+                <div class="da-tool-stack">
+                  <details class="da-tool-pill">
+                    <summary>
+                      <svg class="pm-mark da-tool-mark" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="3" fill="#003a42" /><rect x="17" y="2" width="13" height="13" rx="3" fill="#0a5c63" /><rect x="2" y="17" width="13" height="13" rx="3" fill="#1b8a86" /><rect x="17" y="17" width="13" height="13" rx="3" fill="#003a42" /><circle cx="23.5" cy="23.5" r="3" fill="#8fe3d8" /></svg>
+                      <span class="da-tool-verb">Read skill</span>
+                      <span class="da-tool-arg">crm-account (v2)</span>
+                      <span class="da-tool-meta"><span class="da-tool-srv">escurel</span><span class="da-tool-ok">&#10003;</span><svg class="da-tool-chev" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg></span>
+                    </summary>
+                    <div class="da-tool-detail">Loaded account renewal checklist linking past QBR decisions, call notes, and ERP delivery SLA flags.</div>
+                  </details>
+                  <details class="da-tool-pill">
+                    <summary>
+                      <svg class="pm-mark da-tool-mark" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="3" fill="#003a42" /><rect x="17" y="2" width="13" height="13" rx="3" fill="#0a5c63" /><rect x="2" y="17" width="13" height="13" rx="3" fill="#1b8a86" /><rect x="17" y="17" width="13" height="13" rx="3" fill="#003a42" /><circle cx="23.5" cy="23.5" r="3" fill="#8fe3d8" /></svg>
+                      <span class="da-tool-verb">Search instances</span>
+                      <span class="da-tool-arg">hoffmann &middot; 5 linked notes</span>
+                      <span class="da-tool-meta"><span class="da-tool-srv">escurel</span><span class="da-tool-ok">&#10003;</span><svg class="da-tool-chev" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg></span>
+                    </summary>
+                    <div class="da-tool-detail">Joined 3 QBR summaries, 1 pricing decision, and Order 4500123 ETA notice with cited Markdown links.</div>
+                  </details>
+                  <details class="da-tool-pill">
+                    <summary>
+                      <svg class="pm-mark da-tool-mark" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="3" fill="#003a42" /><rect x="17" y="2" width="13" height="13" rx="3" fill="#0a5c63" /><rect x="2" y="17" width="13" height="13" rx="3" fill="#1b8a86" /><rect x="17" y="17" width="13" height="13" rx="3" fill="#003a42" /><circle cx="23.5" cy="23.5" r="3" fill="#8fe3d8" /></svg>
+                      <span class="da-tool-verb">Query live ERP</span>
+                      <span class="da-tool-arg">ytd_orders &middot; read-only</span>
+                      <span class="da-tool-meta"><span class="da-tool-srv">escurel</span><span class="da-tool-ok">&#10003;</span><svg class="da-tool-chev" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg></span>
+                    </summary>
+                    <div class="da-tool-detail">Pulled live ARR (&euro;420,000) and open delay exposure (&euro;132,400) directly from ERP tables.</div>
+                  </details>
+                </div>
+                <div class="da-assistant-row">
+                  <div class="da-answer">
+                    <p>
+                      Summary for Hoffmann Automotive under <button type="button" class="da-cite" data-da-cite="crm-account">crm-account v2</button> linking <button type="button" class="da-cite" data-da-cite="order-4500123">4500123</button>:
+                    </p>
+                    <div class="da-table-wrap">
+                      <table class="da-table" aria-label="Q4 renewal prep">
+                        <thead><tr><th scope="col">Field</th><th scope="col">Live State</th><th scope="col">Signal</th></tr></thead>
+                        <tbody>
+                          <tr><td class="da-td-id">Account ARR</td><td>&euro;420,000 / year</td><td><span class="da-rule-pill">Tier 1</span></td></tr>
+                          <tr><td class="da-td-id">Open exposure</td><td>&euro;132,400 (4 orders)</td><td><span class="da-rule-pill">Active risk</span></td></tr>
+                          <tr><td class="da-td-id">Renewal date</td><td>2026-12-31</td><td><span class="da-rule-pill">At risk</span></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="da-answer-actions">
+                      <button type="button" class="da-act-btn" data-da-copy="Hoffmann Q4 renewal (€420k ARR, target 2026-12-31) marked at risk due to €132,400 open ETA exposure." aria-label="Copy response">
+                        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1.5" /><path d="M10.5 5.5V4A1.5 1.5 0 0 0 9 2.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5" /></svg>
+                        <span class="da-act-lbl" hidden></span>
+                      </button>
+                      <button type="button" class="da-act-btn" data-da-like aria-pressed="false" aria-label="Mark response helpful">
+                        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 7.5 8 3a1.2 1.2 0 0 1 2.2.7v2.8h2.6a1.2 1.2 0 0 1 1.2 1.4l-.8 4.4A1.4 1.4 0 0 1 11.8 13.5H5.5v-6Z" /><rect x="2.5" y="7.5" width="3" height="6" rx="0.6" /></svg>
+                      </button>
+                      <button type="button" class="da-act-btn" data-da-recheck aria-label="Re-check via Escurel MCP">
+                        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 7a5 5 0 1 1-1.3-3.4L13 5" /><path d="M13 2v3h-3" /></svg>
+                        <span class="da-act-lbl" hidden></span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="da-tool-stack">
+                  <details class="da-tool-pill da-tool-pill--paused" data-da-paused-pill="q4-renewal">
+                    <summary>
+                      <svg class="pm-mark da-tool-mark" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="3" fill="#003a42" /><rect x="17" y="2" width="13" height="13" rx="3" fill="#0a5c63" /><rect x="2" y="17" width="13" height="13" rx="3" fill="#1b8a86" /><rect x="17" y="17" width="13" height="13" rx="3" fill="#003a42" /><circle cx="23.5" cy="23.5" r="3" fill="#8fe3d8" /></svg>
+                      <span class="da-tool-verb" data-da-stage-verb="q4-renewal">Stage draft</span>
+                      <span class="da-tool-arg" data-da-stage-arg="q4-renewal">hoffmann-renewal-q4.md &middot; held for owner</span>
+                      <span class="da-tool-meta"><span class="da-tool-srv">escurel</span><span class="da-tool-pause" data-da-stage-icon="q4-renewal">&#10074;&#10074;</span><svg class="da-tool-chev" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg></span>
+                    </summary>
+                    <div class="da-tool-detail" data-da-stage-detail="q4-renewal">Draft staged against <code>hoffmann-renewal-q4.md</code> with linked ERP figures.</div>
+                  </details>
+                </div>
+                <div class="da-artifact" data-da-card="q4-renewal">
+                  <div class="da-artifact-head">
+                    <div class="da-artifact-title">
+                      <svg class="pm-mark" viewBox="0 0 32 32" width="15" height="15" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="3" fill="#003a42" /><rect x="17" y="2" width="13" height="13" rx="3" fill="#0a5c63" /><rect x="2" y="17" width="13" height="13" rx="3" fill="#1b8a86" /><rect x="17" y="17" width="13" height="13" rx="3" fill="#003a42" /><circle cx="23.5" cy="23.5" r="3" fill="#8fe3d8" /></svg>
+                      <span>Draft held for approval &middot; hoffmann-renewal-q4.md</span>
+                    </div>
+                    <span class="da-status-pill" data-da-status-pill="q4-renewal">Awaiting approval</span>
+                  </div>
+                  <div class="da-artifact-body" data-da-state="pending">
+                    <div class="da-diff">
+                      <div class="da-diff-line da-diff-line--del"><span class="da-diff-sig">&minus;</span><span>Renewal status: Standard auto-renew</span></div>
+                      <div class="da-diff-line da-diff-line--add"><span class="da-diff-sig">+</span><span>Renewal brief: Pair extension with SLA credit cap &amp; buffer stock</span></div>
+                    </div>
+                    <div class="da-artifact-foot">
+                      <span class="da-artifact-meta">File untouched until approved &middot; hoffmann-renewal-q4.md</span>
+                      <div class="da-artifact-actions">
+                        <button type="button" class="da-btn da-btn--primary" data-da-approve="q4-renewal">Approve &amp; save</button>
+                        <button type="button" class="da-btn da-btn--ghost" data-da-discard="q4-renewal">Discard</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="da-artifact-body da-artifact-body--done" data-da-state="approved" hidden>
+                    <div class="da-done-msg da-done-msg--ok"><strong>&#10003; Approved &amp; saved to hoffmann-renewal-q4.md</strong><span>Account brief ready for the renewal review across sales and ops.</span></div>
+                    <button type="button" class="da-btn da-btn--reset" data-da-reset="q4-renewal">Reset</button>
+                  </div>
+                  <div class="da-artifact-body da-artifact-body--done" data-da-state="discarded" hidden>
+                    <div class="da-done-msg da-done-msg--muted"><strong>Draft discarded &mdash; renewal status unchanged</strong><span>Account record stays marked standard auto-renew.</span></div>
+                    <button type="button" class="da-btn da-btn--reset" data-da-reset="q4-renewal">Reset</button>
+                  </div>
+                </div>
+                <div class="da-live-turns" data-da-live-turns="q4-renewal"></div>
+              </div>
+
+              <!-- CONV 5: Spindle vibration playbook -->
+              <div class="da-thread" data-da-conv="spindle-playbook" hidden>
+                <div class="da-user-row">
+                  <span class="da-prompt-av" aria-hidden="true">JR</span>
+                  <div class="da-user-bubble">
+                    Line 3 technicians resolved spindle drift faster by checking coolant pressure first. Propose a playbook update?
+                  </div>
+                </div>
+                <div class="da-tool-stack">
+                  <details class="da-tool-pill">
+                    <summary>
+                      <svg class="pm-mark da-tool-mark" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="3" fill="#003a42" /><rect x="17" y="2" width="13" height="13" rx="3" fill="#0a5c63" /><rect x="2" y="17" width="13" height="13" rx="3" fill="#1b8a86" /><rect x="17" y="17" width="13" height="13" rx="3" fill="#003a42" /><circle cx="23.5" cy="23.5" r="3" fill="#8fe3d8" /></svg>
+                      <span class="da-tool-verb">Read skill</span>
+                      <span class="da-tool-arg">maintenance-sop (v2)</span>
+                      <span class="da-tool-meta"><span class="da-tool-srv">escurel</span><span class="da-tool-ok">&#10003;</span><svg class="da-tool-chev" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg></span>
+                    </summary>
+                    <div class="da-tool-detail">Current Step 1 requires full bearing teardown (45 min) before checking hydraulic or coolant pressure.</div>
+                  </details>
+                  <details class="da-tool-pill">
+                    <summary>
+                      <svg class="pm-mark da-tool-mark" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="3" fill="#003a42" /><rect x="17" y="2" width="13" height="13" rx="3" fill="#0a5c63" /><rect x="2" y="17" width="13" height="13" rx="3" fill="#1b8a86" /><rect x="17" y="17" width="13" height="13" rx="3" fill="#003a42" /><circle cx="23.5" cy="23.5" r="3" fill="#8fe3d8" /></svg>
+                      <span class="da-tool-verb">Search instances</span>
+                      <span class="da-tool-arg">line3-fixes &middot; 3 incidents</span>
+                      <span class="da-tool-meta"><span class="da-tool-srv">escurel</span><span class="da-tool-ok">&#10003;</span><svg class="da-tool-chev" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg></span>
+                    </summary>
+                    <div class="da-tool-detail">All 3 recent Line 3 vibration logs cleared in under 8 minutes after restoring coolant pressure to &ge; 4.2 bar.</div>
+                  </details>
+                  <details class="da-tool-pill">
+                    <summary>
+                      <svg class="pm-mark da-tool-mark" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="3" fill="#003a42" /><rect x="17" y="2" width="13" height="13" rx="3" fill="#0a5c63" /><rect x="2" y="17" width="13" height="13" rx="3" fill="#1b8a86" /><rect x="17" y="17" width="13" height="13" rx="3" fill="#003a42" /><circle cx="23.5" cy="23.5" r="3" fill="#8fe3d8" /></svg>
+                      <span class="da-tool-verb">Run evals</span>
+                      <span class="da-tool-arg">first-time fix rate &middot; 94% &rarr; 98%</span>
+                      <span class="da-tool-meta"><span class="da-tool-srv">escurel</span><span class="da-tool-ok">&#10003;</span><svg class="da-tool-chev" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg></span>
+                    </summary>
+                    <div class="da-tool-detail">Double-loop check passed against 18 archived spindle cases with zero regression on bearing wear catches.</div>
+                  </details>
+                </div>
+                <div class="da-assistant-row">
+                  <div class="da-answer">
+                    <p>
+                      Yes &mdash; three Line 3 logs support upgrading <button type="button" class="da-cite" data-da-cite="maintenance-sop">maintenance-sop v2 &rarr; v3</button>. First-time fix rate improves from <strong>94% to 98%</strong> while cutting initial triage from 45 min to 5 min.
+                    </p>
+                    <div class="da-answer-actions">
+                      <button type="button" class="da-act-btn" data-da-copy="maintenance-sop v2→v3: verify coolant pressure >= 4.2 bar (5 min) before teardown (45 min). First-time fix rate 94% → 98%." aria-label="Copy response">
+                        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1.5" /><path d="M10.5 5.5V4A1.5 1.5 0 0 0 9 2.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5" /></svg>
+                        <span class="da-act-lbl" hidden></span>
+                      </button>
+                      <button type="button" class="da-act-btn" data-da-like aria-pressed="false" aria-label="Mark response helpful">
+                        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 7.5 8 3a1.2 1.2 0 0 1 2.2.7v2.8h2.6a1.2 1.2 0 0 1 1.2 1.4l-.8 4.4A1.4 1.4 0 0 1 11.8 13.5H5.5v-6Z" /><rect x="2.5" y="7.5" width="3" height="6" rx="0.6" /></svg>
+                      </button>
+                      <button type="button" class="da-act-btn" data-da-recheck aria-label="Re-check via Escurel MCP">
+                        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 7a5 5 0 1 1-1.3-3.4L13 5" /><path d="M13 2v3h-3" /></svg>
+                        <span class="da-act-lbl" hidden></span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="da-tool-stack">
+                  <details class="da-tool-pill da-tool-pill--paused" data-da-paused-pill="spindle-playbook">
+                    <summary>
+                      <svg class="pm-mark da-tool-mark" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="3" fill="#003a42" /><rect x="17" y="2" width="13" height="13" rx="3" fill="#0a5c63" /><rect x="2" y="17" width="13" height="13" rx="3" fill="#1b8a86" /><rect x="17" y="17" width="13" height="13" rx="3" fill="#003a42" /><circle cx="23.5" cy="23.5" r="3" fill="#8fe3d8" /></svg>
+                      <span class="da-tool-verb" data-da-stage-verb="spindle-playbook">Stage draft</span>
+                      <span class="da-tool-arg" data-da-stage-arg="spindle-playbook">maintenance-sop.md (v3) &middot; held for owner</span>
+                      <span class="da-tool-meta"><span class="da-tool-srv">escurel</span><span class="da-tool-pause" data-da-stage-icon="spindle-playbook">&#10074;&#10074;</span><svg class="da-tool-chev" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg></span>
+                    </summary>
+                    <div class="da-tool-detail" data-da-stage-detail="spindle-playbook">Double-loop skill update staged in Markdown. Technicians keep seeing v2 until approved.</div>
+                  </details>
+                </div>
+                <div class="da-artifact" data-da-card="spindle-playbook">
+                  <div class="da-artifact-head">
+                    <div class="da-artifact-title">
+                      <svg class="pm-mark" viewBox="0 0 32 32" width="15" height="15" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="3" fill="#003a42" /><rect x="17" y="2" width="13" height="13" rx="3" fill="#0a5c63" /><rect x="2" y="17" width="13" height="13" rx="3" fill="#1b8a86" /><rect x="17" y="17" width="13" height="13" rx="3" fill="#003a42" /><circle cx="23.5" cy="23.5" r="3" fill="#8fe3d8" /></svg>
+                      <span>Draft held for approval &middot; maintenance-sop.md (v3)</span>
+                    </div>
+                    <span class="da-status-pill" data-da-status-pill="spindle-playbook">Awaiting approval</span>
+                  </div>
+                  <div class="da-artifact-body" data-da-state="pending">
+                    <div class="da-diff">
+                      <div class="da-diff-line da-diff-line--del"><span class="da-diff-sig">&minus;</span><span>Step 1: Tear down spindle bearing housing (45 min)</span></div>
+                      <div class="da-diff-line da-diff-line--add"><span class="da-diff-sig">+</span><span>Step 1: Verify coolant pressure &ge; 4.2 bar before teardown (5 min)</span></div>
+                    </div>
+                    <div class="da-artifact-foot">
+                      <span class="da-artifact-meta">File untouched until approved &middot; maintenance-sop.md</span>
+                      <div class="da-artifact-actions">
+                        <button type="button" class="da-btn da-btn--primary" data-da-approve="spindle-playbook">Approve &amp; save</button>
+                        <button type="button" class="da-btn da-btn--ghost" data-da-discard="spindle-playbook">Discard</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="da-artifact-body da-artifact-body--done" data-da-state="approved" hidden>
+                    <div class="da-done-msg da-done-msg--ok"><strong>&#10003; Approved &amp; promoted to maintenance-sop v3</strong><span>Every technician and AI tool now checks coolant pressure first.</span></div>
+                    <button type="button" class="da-btn da-btn--reset" data-da-reset="spindle-playbook">Reset</button>
+                  </div>
+                  <div class="da-artifact-body da-artifact-body--done" data-da-state="discarded" hidden>
+                    <div class="da-done-msg da-done-msg--muted"><strong>Draft discarded &mdash; SOP kept at v2</strong><span>Field note stays logged for the next weekly review.</span></div>
+                    <button type="button" class="da-btn da-btn--reset" data-da-reset="spindle-playbook">Reset</button>
+                  </div>
+                </div>
+                <div class="da-live-turns" data-da-live-turns="spindle-playbook"></div>
+              </div>
+
+              <!-- VIEW: NEW CHAT -->
+              <div class="da-thread da-new-view" data-da-view="new" hidden>
+                <div class="da-new-hero">
+                  <span class="da-new-badge">
+                    <span class="da-teal-dot" aria-hidden="true"></span>
+                    <span>Escurel MCP connected &middot; 12 skills &middot; 84 instances</span>
+                  </span>
+                  <h3>Good morning, Joachim</h3>
+                  <p>Ask anything across your shared Markdown memory, live ERP tables, and staged drafts.</p>
+                </div>
+                <div class="da-starter-grid" data-da-starter-grid>
+                  {claudeStarters.map((st) => (
+                    <button type="button" class="da-starter-card" data-da-starter={st.prompt}>
+                      <strong>{st.label}</strong>
+                      <span>{st.meta}</span>
+                    </button>
+                  ))}
+                </div>
+                <div class="da-live-turns" data-da-live-turns="new"></div>
+              </div>
+
+              <!-- VIEW: PROJECTS -->
+              <div class="da-thread da-dir-view" data-da-view="projects" hidden>
+                <div class="da-dir-head">
+                  <h3>Projects</h3>
+                  <p>Each project binds Claude Desktop to typed Escurel skills and linked Markdown instances.</p>
+                </div>
+                <div class="da-proj-grid">
+                  {claudeProjects.map((p) => (
+                    <button type="button" class="da-proj-card" data-da-open-conv={p.conv}>
+                      <div class="da-proj-top">
+                        <strong>{p.name}</strong>
+                        <span class="da-proj-meta">{p.meta}</span>
+                      </div>
+                      <p>{p.desc}</p>
+                      <span class="da-proj-link">Open linked conversation &rarr;</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <!-- VIEW: ARTIFACTS -->
+              <div class="da-thread da-dir-view" data-da-view="artifacts" hidden>
+                <div class="da-dir-head">
+                  <h3>Artifacts &amp; Staged Drafts</h3>
+                  <p>Live review status across every Escurel conversation &mdash; synced with owner approvals.</p>
+                </div>
+                <div class="da-art-list">
+                  {claudeRecents.map((item) => (
+                    <div class="da-art-row">
+                      <button type="button" class="da-art-main" data-da-open-conv={item.id}>
+                        <div class="da-art-meta">
+                          <strong>{item.artifactFile}</strong>
+                          <span>{item.artifactSummary}</span>
+                        </div>
+                        <span class="da-status-pill" data-da-art-status={item.id}>Awaiting approval</span>
+                      </button>
+                      <button type="button" class="da-art-vsc" data-da-jump-vsc={item.vscDoc} title="Inspect in VS Code Workbench">
+                        VS Code &rarr;
+                      </button>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
 
-            <!-- Authentic Bottom Composer -->
+            <!-- Authentic Active Bottom Composer -->
             <div class="da-composer-wrap">
-              <div class="da-composer">
-                <div class="da-composer-input">
-                  <span class="da-ph-claude">Reply to Claude...</span>
-                </div>
+              <!-- Upward Popover: Quick Prompts (+) -->
+              <div class="da-pop da-pop--plus" data-da-plus-pop hidden role="menu" aria-label="Quick Escurel prompts">
+                <div class="da-pop-head">Quick Escurel prompts</div>
+                <button type="button" role="menuitem" class="da-menu-item" data-da-quick="Check overdue ERP orders and penalty exposure">Check overdue ERP orders</button>
+                <button type="button" role="menuitem" class="da-menu-item" data-da-quick="List held approval drafts waiting for owner review">List held approval drafts</button>
+                <button type="button" role="menuitem" class="da-menu-item" data-da-quick="Summarize recent inbox captures from Nordic Pack">Summarize inbox captures</button>
+              </div>
+
+              <!-- Upward Popover: Escurel MCP Server Connector Toggles -->
+              <div class="da-pop da-pop--mcp" data-da-mcp-pop hidden role="dialog" aria-label="Escurel MCP tools">
+                <div class="da-pop-head">Escurel MCP &middot; local workspace</div>
+                <label class="da-mcp-toggle">
+                  <span>
+                    <strong>Read skills &amp; instances</strong>
+                    <small>Markdown contracts &amp; linked records</small>
+                  </span>
+                  <input type="checkbox" checked data-da-tool-toggle="reads" />
+                </label>
+                <label class="da-mcp-toggle">
+                  <span>
+                    <strong>Query live ERP (read-only)</strong>
+                    <small>Compute delays &amp; exposure in place</small>
+                  </span>
+                  <input type="checkbox" checked data-da-tool-toggle="erp" />
+                </label>
+                <label class="da-mcp-toggle">
+                  <span>
+                    <strong>Stage drafts (owner approval)</strong>
+                    <small>Hold edits for review before saving</small>
+                  </span>
+                  <input type="checkbox" checked data-da-tool-toggle="drafts" />
+                </label>
+              </div>
+
+              <!-- Upward Popover: Model Picker -->
+              <div class="da-pop da-pop--model" data-da-model-pop hidden role="menu" aria-label="Select Claude model">
+                <div class="da-pop-head">Model</div>
+                <button type="button" role="menuitem" class="da-menu-item is-active" data-da-model="Claude Sonnet 4.6">
+                  <span class="da-menu-label"><strong>Claude Sonnet 4.6</strong><small>Balanced speed &amp; reasoning</small></span>
+                </button>
+                <button type="button" role="menuitem" class="da-menu-item" data-da-model="Claude Opus 4.6">
+                  <span class="da-menu-label"><strong>Claude Opus 4.6</strong><small>Deep analysis &amp; planning</small></span>
+                </button>
+                <button type="button" role="menuitem" class="da-menu-item" data-da-model="Claude Haiku 4.5">
+                  <span class="da-menu-label"><strong>Claude Haiku 4.5</strong><small>Fast lookups &amp; intake</small></span>
+                </button>
+              </div>
+
+              <form class="da-composer" data-da-composer-form>
+                <input
+                  type="text"
+                  class="da-composer-field"
+                  data-da-input
+                  placeholder="Reply to Claude..."
+                  aria-label="Reply to Claude"
+                />
                 <div class="da-composer-bar">
                   <div class="da-composer-l">
-                    <span class="da-c-icon-btn" aria-hidden="true">+</span>
-                    <span class="da-c-chip-claude">
+                    <button type="button" class="da-c-icon-btn" data-da-plus-btn aria-expanded="false" aria-label="Quick prompts">+</button>
+                    <button type="button" class="da-c-chip-claude" data-da-mcp-btn aria-expanded="false">
                       <span class="da-teal-dot" aria-hidden="true"></span>
-                      <span>Escurel</span>
-                    </span>
+                      <span data-da-mcp-label>Escurel &middot; 3</span>
+                    </button>
                   </div>
                   <div class="da-composer-r">
-                    <span class="da-model-picker">
-                      <span>Claude Sonnet 4.6</span>
+                    <button type="button" class="da-model-picker" data-da-model-btn aria-expanded="false">
+                      <span data-da-model-label>Claude Sonnet 4.6</span>
                       <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M3 4.5 6 7.5 9 4.5" />
                       </svg>
-                    </span>
-                    <span class="da-send-btn" aria-hidden="true">
-                      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    </button>
+                    <button type="submit" class="da-send-btn" aria-label="Send message">
+                      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M8 12.5v-9" />
                         <path d="M4.2 7.2 8 3.5l3.8 3.7" />
                       </svg>
-                    </span>
+                    </button>
                   </div>
                 </div>
-              </div>
+              </form>
             </div>
           </div>
         </div>
@@ -1109,6 +1835,11 @@ const claudeRecents = [
                 <span class="vsc-guard" data-vsc-guard-scope>Scope: order-4500123</span>
               </div>
 
+              <div class="vsc-rh-quick" aria-label="Quick harness actions">
+                <button type="button" class="vsc-rh-qbtn" data-vsc-rh-quick="Check live ERP exposure for active scope">Check ERP</button>
+                <button type="button" class="vsc-rh-qbtn" data-vsc-rh-quick="Draft owner-reviewed customer notice">Draft notice</button>
+              </div>
+
               <form class="vsc-rh-form" data-vsc-rh-form>
                 <input
                   type="text"
@@ -1513,8 +2244,20 @@ const claudeRecents = [
     box-shadow:
       0 0 0 1px rgba(0, 0, 0, 0.24),
       0 22px 54px -18px rgba(0, 0, 0, 0.55);
-    transition: background 180ms ease;
+    transition: background 180ms ease, grid-template-columns 180ms ease;
   }
+
+  .pm-desktop-app.is-sb-collapsed {
+    grid-template-columns: 0 minmax(0, 1fr);
+  }
+
+  .pm-desktop-app.is-sb-collapsed .da-sidebar {
+    padding: 0;
+    border-right: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
   /* Left Sidebar */
   .da-sidebar {
     background: var(--da-sb-bg);
@@ -1522,10 +2265,12 @@ const claudeRecents = [
     display: flex;
     flex-direction: column;
     min-height: 0;
+    min-width: 0;
     overflow: hidden;
     padding: 0 8px 10px;
     font-size: 12.5px;
     color: var(--da-sb-ink);
+    transition: opacity 150ms ease;
   }
 
   .da-sb-traffic {
@@ -1545,20 +2290,41 @@ const claudeRecents = [
     border-radius: 6px;
     background: transparent;
     color: var(--da-sb-muted);
-    cursor: default;
+    cursor: pointer;
+    transition: background 120ms ease, color 120ms ease;
+  }
+
+  .da-icon-btn:hover {
+    background: #e6e3da;
+    color: var(--da-sb-ink);
   }
 
   /* Claude new chat button */
   .da-new-claude {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    text-align: left;
     display: flex;
     align-items: center;
     gap: 8px;
     padding: 6px 8px;
     margin: 2px 0 6px;
     border-radius: 8px;
+    font-family: inherit;
     font-size: 13px;
     font-weight: 600;
     color: #2b2a27;
+    cursor: pointer;
+    transition: background 120ms ease;
+  }
+
+  .da-new-claude:hover {
+    background: #ebe8df;
+  }
+
+  .da-new-claude.is-active {
+    background: var(--da-sb-active);
   }
 
   .da-new-circle {
@@ -1576,17 +2342,53 @@ const claudeRecents = [
     display: flex;
     flex-direction: column;
     gap: 1px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
 
   .da-sb-link {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    text-align: left;
     display: flex;
     align-items: center;
     gap: 8px;
     padding: 5.5px 8px;
     border-radius: 7px;
+    font-family: inherit;
     font-size: 12.5px;
     color: #484640;
+    cursor: pointer;
+    transition: background 120ms ease, color 120ms ease;
+  }
+
+  .da-sb-link:hover {
+    background: #ebe8df;
+    color: #2b2a27;
+  }
+
+  .da-sb-link.is-active {
+    background: #eae6dc;
+    color: #1f1e1b;
+    font-weight: 600;
+  }
+
+  .da-sb-count {
+    margin-left: auto;
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #fff3dd;
+    color: #9a5300;
+    border: 1px solid #e7c995;
+  }
+
+  .da-sb-count.is-zero {
+    background: #e8f5ee;
+    color: #166534;
+    border-color: #a9d9be;
   }
 
   .da-sb-scroll {
@@ -1594,26 +2396,43 @@ const claudeRecents = [
     min-height: 0;
     display: flex;
     flex-direction: column;
-    gap: 1px;
-    overflow: hidden;
+    gap: 2px;
+    overflow-y: auto;
   }
 
   .da-sb-group-claude {
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 600;
+    letter-spacing: 0.02em;
     color: var(--da-sb-muted);
     padding: 4px 8px 3px;
   }
 
+  .da-sb-group-prev {
+    margin-top: 8px;
+  }
+
   .da-recent {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 7px;
     padding: 6px 8px;
     border-radius: 7px;
-    font-size: 12.5px;
+    font-family: inherit;
+    font-size: 12.25px;
     line-height: 1.25;
     color: #3d3b36;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    cursor: pointer;
+    transition: background 110ms ease, color 110ms ease;
+  }
+
+  .da-recent:hover {
+    background: #ece9e0;
+    color: var(--da-sb-ink);
   }
 
   .da-recent.is-active {
@@ -1622,13 +2441,47 @@ const claudeRecents = [
     font-weight: 600;
   }
 
-  .da-sb-footer {
+  .da-recent-label {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .da-conv-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex: none;
+    background: #d9822b;
+  }
+
+  .da-conv-dot.is-approved { background: #16a34a; }
+  .da-conv-dot.is-discarded { background: #94a3b8; }
+
+  .da-sb-footer-wrap {
+    position: relative;
     margin-top: 8px;
-    padding: 8px 6px 2px;
+  }
+
+  .da-sb-footer {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    padding: 7px 6px 4px;
     border-top: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 8px;
     display: flex;
     align-items: center;
     gap: 8px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 120ms ease;
+  }
+
+  .da-sb-footer:hover {
+    background: #ebe8df;
   }
 
   .da-user-av {
@@ -1669,6 +2522,7 @@ const claudeRecents = [
 
   /* Right Main Window Column */
   .da-main {
+    position: relative;
     display: flex;
     flex-direction: column;
     background: var(--da-bg);
@@ -1687,31 +2541,64 @@ const claudeRecents = [
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
     gap: 10px;
+    position: relative;
+    z-index: 20;
+  }
+
+  .da-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .da-topbar-collapsed-ctrl {
+    display: none;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pm-desktop-app.is-sb-collapsed .da-topbar-collapsed-ctrl {
+    display: inline-flex;
   }
 
   .da-topbar-mobile-left {
     display: none;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
   }
 
-  .da-mobile-app-tag {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--da-ink);
+  .da-title-wrap {
+    grid-column: 2;
+    position: relative;
+    min-width: 0;
   }
 
   .da-title-pill {
-    grid-column: 2;
+    border: 0;
+    background: transparent;
     display: inline-flex;
     align-items: center;
     gap: 5px;
     padding: 4px 10px;
     border-radius: 7px;
+    font-family: inherit;
     font-size: 13px;
     font-weight: 600;
     color: var(--da-ink);
     white-space: nowrap;
+    max-width: 300px;
+    cursor: pointer;
+    transition: background 120ms ease;
+  }
+
+  .da-title-pill:hover {
+    background: #eae7de;
+  }
+
+  .da-title-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .da-topbar-right {
@@ -1729,16 +2616,196 @@ const claudeRecents = [
     border-radius: 7px;
     border: 1px solid var(--da-card-border);
     background: #ffffff;
+    font-family: inherit;
     font-size: 12px;
     font-weight: 500;
     color: var(--da-ink);
+    cursor: pointer;
+    transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
   }
+
+  .da-share-btn:hover {
+    background: #f3f1eb;
+  }
+
+  .da-share-btn.is-copied {
+    border-color: #9dd4b5;
+    background: #edf9f2;
+    color: #166534;
+  }
+
+  /* Popovers (strictly position:absolute => zero height shift) */
+  .da-pop {
+    position: absolute;
+    z-index: 30;
+    background: #ffffff;
+    border: 1px solid #d9d6cc;
+    border-radius: 12px;
+    box-shadow: 0 14px 36px -10px rgba(24, 22, 18, 0.24), 0 0 0 1px rgba(0, 0, 0, 0.03);
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .da-pop[hidden] {
+    display: none;
+  }
+
+  .da-pop-head {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #7c7970;
+    padding: 4px 8px 5px;
+    border-bottom: 1px solid #f0ede5;
+    margin-bottom: 3px;
+  }
+
+  .da-pop--account {
+    left: 0;
+    right: 0;
+    bottom: calc(100% + 6px);
+    padding: 8px;
+  }
+
+  .da-acct-dl {
+    margin: 0;
+    display: grid;
+    gap: 4px;
+    font-size: 11.25px;
+  }
+
+  .da-acct-dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .da-acct-dl dt { color: #706d64; }
+  .da-acct-dl dd { margin: 0; font-weight: 600; color: #2b2a27; font-family: var(--font-mono, monospace); font-size: 10.5px; }
+
+  .da-pop--title {
+    top: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 260px;
+  }
+
+  .da-pop--plus {
+    left: 20px;
+    bottom: calc(100% + 2px);
+    width: 250px;
+  }
+
+  .da-pop--mcp {
+    left: 54px;
+    bottom: calc(100% + 4px);
+    width: 278px;
+    padding: 8px;
+    gap: 6px;
+  }
+
+  .da-pop--model {
+    right: 54px;
+    bottom: calc(100% + 2px);
+    width: 230px;
+  }
+
+  .da-menu-item {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6.5px 8px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+    color: #2b2a27;
+    cursor: pointer;
+    transition: background 110ms ease;
+  }
+
+  .da-menu-item:hover { background: #f4f2ec; }
+  .da-menu-item.is-active { background: #eef7f6; color: #004149; font-weight: 600; }
+  .da-menu-item--new { color: #c45f3f; font-weight: 600; }
+  .da-menu-label { display: flex; flex-direction: column; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .da-menu-label small { font-size: 10.5px; font-weight: 400; color: #706d64; }
+  .da-menu-sep { height: 1px; background: #efede6; margin: 3px 4px; }
+
+  .da-mcp-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 5px 6px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background 110ms ease;
+  }
+
+  .da-mcp-toggle:hover { background: #f6f4ee; }
+  .da-mcp-toggle span { display: flex; flex-direction: column; gap: 1px; }
+  .da-mcp-toggle strong { font-size: 12px; color: #2b2a27; }
+  .da-mcp-toggle small { font-size: 10.5px; color: #706d64; }
+  .da-mcp-toggle input[type="checkbox"] { accent-color: #006a61; width: 15px; height: 15px; cursor: pointer; flex: none; }
+
+  /* Floating Citation Inspector */
+  .da-inspector {
+    position: absolute;
+    top: 52px;
+    right: 18px;
+    z-index: 25;
+    width: min(320px, calc(100% - 36px));
+    background: #ffffff;
+    border: 1px solid #c9d8d6;
+    border-radius: 12px;
+    padding: 10px 12px;
+    box-shadow: 0 14px 32px -12px rgba(0, 65, 73, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .da-inspector[hidden] { display: none; }
+  .da-insp-head { display: flex; align-items: center; gap: 7px; }
+  .da-insp-tag {
+    font-family: var(--font-mono, monospace);
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1.5px 6px;
+    border-radius: 4px;
+    background: #e6f4f3;
+    color: #004149;
+    border: 1px solid #b4dcd8;
+  }
+  .da-insp-title { font-size: 12.5px; color: #1f2933; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .da-insp-close { border: 0; background: transparent; color: #706d64; font-size: 17px; line-height: 1; padding: 0 3px; cursor: pointer; }
+  .da-insp-close:hover { color: #1f2933; }
+  .da-insp-body { margin: 0; font-size: 11.75px; line-height: 1.45; color: #484640; }
+  .da-insp-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; border-top: 1px solid #f0eee8; padding-top: 6px; }
+  .da-insp-path { font-family: var(--font-mono, monospace); font-size: 10px; color: #616b73; }
+  .da-insp-jump {
+    border: 0;
+    background: #004149;
+    color: #ffffff;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 10.75px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .da-insp-jump:hover { filter: brightness(1.1); }
 
   /* Conversation Area */
   .da-scroll {
     flex: 1;
     min-height: 0;
-    padding: 14px 20px 8px;
+    padding: 10px 20px 6px;
     overflow-y: auto;
   }
 
@@ -1747,7 +2814,11 @@ const claudeRecents = [
     margin-inline: auto;
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 6.5px;
+  }
+
+  .da-thread[hidden] {
+    display: none;
   }
 
   .da-user-row {
@@ -1816,7 +2887,7 @@ const claudeRecents = [
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 5px 10px;
+    padding: 4px 10px;
     font-size: 12px;
     line-height: 1.25;
     cursor: pointer;
@@ -1932,7 +3003,7 @@ const claudeRecents = [
   }
 
   .da-answer p {
-    margin: 0 0 9px;
+    margin: 0 0 6px;
   }
 
   .da-cite {
@@ -1946,6 +3017,31 @@ const claudeRecents = [
     color: #004149;
     border: 1px solid #c4e1df;
     vertical-align: baseline;
+    cursor: pointer;
+    transition: background 110ms ease, border-color 110ms ease;
+  }
+
+  .da-cite:hover {
+    background: #d3ebe9;
+    border-color: #8cc4be;
+  }
+
+  .da-id-btn {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-weight: 600;
+    font-size: inherit;
+    color: #004149;
+    text-decoration: underline;
+    text-decoration-color: rgba(0, 65, 73, 0.35);
+    text-underline-offset: 2px;
+    cursor: pointer;
+  }
+
+  .da-id-btn:hover {
+    text-decoration-color: #004149;
   }
 
   .da-table-wrap {
@@ -1964,16 +3060,16 @@ const claudeRecents = [
   }
 
   .da-table th {
-    padding: 6px 10px;
+    padding: 4.5px 10px;
     background: #f5f4ef;
     color: #555249;
     font-weight: 600;
-    font-size: 11.25px;
+    font-size: 11px;
     border-bottom: 1px solid var(--da-card-border);
   }
 
   .da-table td {
-    padding: 6px 10px;
+    padding: 4.5px 10px;
     border-bottom: 1px solid #f0eee8;
     color: var(--da-ink);
   }
@@ -2005,14 +3101,215 @@ const claudeRecents = [
   .da-answer-actions {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-top: 7px;
+    gap: 4px;
+    margin-top: 3px;
     color: #8d897f;
   }
 
-  .da-answer-actions span {
+  .da-act-btn {
+    border: 0;
+    background: transparent;
+    color: #8d897f;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 5px;
+    border-radius: 6px;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-sans, sans-serif);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 110ms ease, color 110ms ease;
+  }
+
+  .da-act-btn:hover {
+    background: #f0eee7;
+    color: #2b2a27;
+  }
+
+  .da-act-btn.is-active {
+    background: #e6f4f3;
+    color: #004149;
+  }
+
+  .da-act-lbl[hidden] { display: none; }
+
+  /* New Chat / Projects / Artifacts views */
+  .da-new-view {
+    padding: 26px 8px 10px;
+    gap: 16px;
+  }
+
+  .da-new-hero {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .da-new-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #eef7f6;
+    border: 1px solid #c6e4e1;
+    font-size: 11px;
+    font-weight: 600;
+    color: #004149;
+  }
+
+  .da-new-hero h3 {
+    margin: 4px 0 0;
+    font-family: Georgia, "Iowan Old Style", serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: #2b2a27;
+  }
+
+  .da-new-hero p {
+    margin: 0;
+    font-size: 13px;
+    color: #6c6960;
+    max-width: 440px;
+  }
+
+  .da-starter-grid {
     display: grid;
-    place-items: center;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .da-starter-card {
+    border: 1px solid #e2dfd5;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 12px 14px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+    transition: border-color 120ms ease, background 120ms ease, transform 120ms ease;
+  }
+
+  .da-starter-card:hover {
+    border-color: #9ec9c4;
+    background: #f6fbfa;
+    transform: translateY(-1px);
+  }
+
+  .da-starter-card strong { font-size: 13px; color: #2b2a27; }
+  .da-starter-card span { font-size: 11.25px; color: #706d64; font-family: var(--font-mono, monospace); }
+
+  .da-dir-view { padding: 10px 4px; gap: 12px; }
+  .da-dir-head h3 { margin: 0 0 3px; font-family: Georgia, "Iowan Old Style", serif; font-size: 21px; font-weight: 400; color: #2b2a27; }
+  .da-dir-head p { margin: 0; font-size: 12.5px; color: #6c6960; }
+
+  .da-proj-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .da-proj-card {
+    border: 1px solid #e2dfd5;
+    border-radius: 12px;
+    background: #ffffff;
+    padding: 13px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    transition: border-color 120ms ease, box-shadow 120ms ease;
+  }
+  .da-proj-card:hover { border-color: #9ec9c4; box-shadow: 0 4px 14px -6px rgba(0, 65, 73, 0.16); }
+  .da-proj-top { display: flex; flex-direction: column; gap: 2px; }
+  .da-proj-top strong { font-size: 13px; color: #1f2933; }
+  .da-proj-meta { font-family: var(--font-mono, monospace); font-size: 10.5px; color: #006a61; font-weight: 600; }
+  .da-proj-card p { margin: 0; font-size: 12px; line-height: 1.42; color: #5c5950; }
+  .da-proj-link { margin-top: auto; font-size: 11.25px; font-weight: 600; color: #004149; }
+
+  .da-art-list { display: flex; flex-direction: column; gap: 8px; }
+  .da-art-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    border: 1px solid #e2dfd5;
+    border-radius: 11px;
+    background: #ffffff;
+    overflow: hidden;
+  }
+  .da-art-main {
+    border: 0;
+    background: transparent;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    text-align: left;
+    cursor: pointer;
+  }
+  .da-art-main:hover { background: #f8f7f2; }
+  .da-art-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .da-art-meta strong { font-family: var(--font-mono, monospace); font-size: 12px; color: #004149; }
+  .da-art-meta span { font-size: 11.5px; color: #5c5950; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .da-art-vsc {
+    border: 0;
+    border-left: 1px solid #eceae2;
+    background: #f5f4ef;
+    color: #004149;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 0 12px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .da-art-vsc:hover { background: #e6f4f3; }
+
+  /* Live appended composer turns */
+  .da-live-turns {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .da-live-turns:empty { display: none; }
+  .da-live-turns :global(.da-user-row) { display: flex; align-items: flex-start; gap: 9px; }
+  .da-live-turns :global(.da-prompt-av) {
+    width: 24px; height: 24px; border-radius: 50%; background: #453f38; color: #faf9f5;
+    font-size: 10px; font-weight: 700; display: grid; place-items: center; flex: none; margin-top: 5px;
+  }
+  .da-live-turns :global(.da-user-bubble) {
+    background: #f0eee6; color: #2b2a27; padding: 7.5px 13px; border-radius: 18px;
+    font-size: 13.5px; line-height: 1.4; max-width: 90%;
+  }
+  .da-live-turns :global(.da-tool-stack) { display: flex; flex-direction: column; gap: 5px; padding-left: 33px; }
+  .da-live-turns :global(.da-tool-pill) {
+    border: 1px solid #e5e2d9; border-radius: 10px; background: #ffffff;
+    box-shadow: 0 1px 2px rgba(43, 42, 39, 0.03); overflow: hidden;
+  }
+  .da-live-turns :global(.da-tool-pill summary) {
+    list-style: none; display: flex; align-items: center; gap: 8px; padding: 5px 10px;
+    font-size: 12px; line-height: 1.25; cursor: pointer;
+  }
+  .da-live-turns :global(.da-tool-pill summary::-webkit-details-marker) { display: none; }
+  .da-live-turns :global(.da-tool-verb) { font-weight: 600; color: #2b2a27; }
+  .da-live-turns :global(.da-tool-arg) { color: #6c6960; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .da-live-turns :global(.da-tool-meta) { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; flex: none; }
+  .da-live-turns :global(.da-tool-srv) {
+    font-family: var(--font-mono, monospace); font-size: 10.5px; color: #7c7970;
+    padding: 1px 5px; border-radius: 4px; background: #f2f0ea;
+  }
+  .da-live-turns :global(.da-tool-ok) { font-size: 11px; font-weight: 800; color: #187a4a; }
+  .da-live-turns :global(.da-tool-detail) {
+    padding: 7px 10px 8px 34px; border-top: 1px solid #f0ede5; font-size: 11.75px;
+    line-height: 1.45; color: #4b4942; background: #fdfcf9;
+  }
+  .da-live-turns :global(.da-assistant-row) { display: flex; padding-left: 33px; }
+  .da-live-turns :global(.da-answer) {
+    flex: 1; font-family: Georgia, "Iowan Old Style", serif; font-size: 14px; line-height: 1.54; color: #2b2a27;
+  }
+  .da-live-turns :global(.da-answer p) { margin: 0 0 4px; }
+  .da-live-turns :global(.da-live-meta) {
+    font-family: var(--font-mono, monospace); font-size: 10px; color: #706d64;
   }
 
   /* Embedded MCP App / Artifact Approval Card */
@@ -2069,7 +3366,7 @@ const claudeRecents = [
   }
 
   .da-artifact-body {
-    padding: 8px 11px;
+    padding: 6px 11px 7px;
   }
 
   .da-diff {
@@ -2078,14 +3375,14 @@ const claudeRecents = [
     overflow: hidden;
     font-family: var(--font-mono, "JetBrains Mono", monospace);
     font-size: 11.25px;
-    line-height: 1.5;
+    line-height: 1.45;
   }
 
   .da-diff-line {
     display: flex;
     align-items: flex-start;
     gap: 8px;
-    padding: 4.5px 9px;
+    padding: 3.5px 9px;
   }
 
   .da-diff-line--del {
@@ -2193,8 +3490,10 @@ const claudeRecents = [
 
   /* Bottom Composer */
   .da-composer-wrap {
+    position: relative;
     flex: none;
-    padding: 4px 20px 12px;
+    padding: 4px 20px 10px;
+    z-index: 20;
   }
 
   .da-composer {
@@ -2203,17 +3502,32 @@ const claudeRecents = [
     background: #ffffff;
     border: 1px solid var(--da-composer-border);
     border-radius: var(--da-composer-radius);
-    padding: 8px 11px 7px 13px;
+    padding: 6px 11px 6px 13px;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.045);
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 5px;
+    transition: border-color 120ms ease, box-shadow 120ms ease;
   }
 
-  .da-composer-input {
+  .da-composer:focus-within {
+    border-color: #b8b2a5;
+    box-shadow: 0 0 0 2px rgba(0, 106, 97, 0.12), 0 4px 14px rgba(0, 0, 0, 0.06);
+  }
+
+  .da-composer-field {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    padding: 2px 0;
+    font-family: inherit;
     font-size: 13.5px;
+    color: var(--da-ink);
+    outline: none;
+  }
+
+  .da-composer-field::placeholder {
     color: #8f8c83;
-    flex: 1;
   }
 
   .da-composer-bar {
@@ -2235,12 +3549,17 @@ const claudeRecents = [
     height: 26px;
     border-radius: 7px;
     border: 1px solid #e5e2d9;
+    background: #ffffff;
     display: grid;
     place-items: center;
     font-size: 16px;
     line-height: 1;
     color: #5a574f;
+    cursor: pointer;
+    transition: background 110ms ease;
   }
+
+  .da-c-icon-btn:hover { background: #f2f0ea; }
 
   .da-c-chip-claude {
     display: inline-flex;
@@ -2250,9 +3569,17 @@ const claudeRecents = [
     border-radius: 7px;
     background: #eef7f6;
     border: 1px solid #cae6e3;
+    font-family: inherit;
     font-size: 11.75px;
     font-weight: 600;
     color: #004149;
+    cursor: pointer;
+    transition: background 110ms ease, border-color 110ms ease;
+  }
+
+  .da-c-chip-claude:hover {
+    background: #e1f2f0;
+    border-color: #9bd1cc;
   }
 
   .da-teal-dot {
@@ -2263,17 +3590,28 @@ const claudeRecents = [
   }
 
   .da-model-picker {
+    border: 0;
+    background: transparent;
     display: inline-flex;
     align-items: center;
     gap: 4px;
+    font-family: inherit;
     font-size: 11.75px;
     font-weight: 500;
     color: #6c6960;
     padding: 4px 6px;
     border-radius: 6px;
+    cursor: pointer;
+    transition: background 110ms ease, color 110ms ease;
+  }
+
+  .da-model-picker:hover {
+    background: #f2f0ea;
+    color: #2b2a27;
   }
 
   .da-send-btn {
+    border: 0;
     width: 30px;
     height: 30px;
     border-radius: var(--da-send-radius);
@@ -2282,6 +3620,12 @@ const claudeRecents = [
     display: grid;
     place-items: center;
     flex: none;
+    cursor: pointer;
+    transition: filter 120ms ease;
+  }
+
+  .da-send-btn:hover {
+    filter: brightness(1.08);
   }
 
   /* ==========================================================================
@@ -3554,6 +4898,43 @@ const claudeRecents = [
     gap: 8px;
     flex: 1;
     min-height: 0;
+    overflow-y: auto;
+  }
+
+  .vsc-rh-thread :global(.vsc-rh-msg) {
+    border-radius: 7px;
+    padding: 7px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .vsc-rh-thread :global(.vsc-rh-msg p) { margin: 0; font-size: 11px; line-height: 1.42; color: #1f2933; }
+  .vsc-rh-thread :global(.vsc-rh-msg--user) { background: #edf4ff; border: 1px solid #d4e3f5; }
+  .vsc-rh-thread :global(.vsc-rh-msg--agent) { background: #ffffff; border: 1px solid #dde5ec; box-shadow: 0 1px 2px rgba(9, 29, 46, 0.04); }
+  .vsc-rh-thread :global(.vsc-rh-role) { font-family: var(--font-mono, monospace); font-size: 9.5px; font-weight: 700; letter-spacing: 0.03em; color: #475569; }
+  .vsc-rh-thread :global(.vsc-rh-role--teal) { color: #006a61; }
+
+  .vsc-rh-quick {
+    display: flex;
+    gap: 5px;
+    padding: 0 10px 6px;
+  }
+
+  .vsc-rh-qbtn {
+    border: 1px solid #cfd8e0;
+    background: #ffffff;
+    color: #004149;
+    border-radius: 999px;
+    padding: 2.5px 8px;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 110ms ease, border-color 110ms ease;
+  }
+
+  .vsc-rh-qbtn:hover {
+    background: #e6f4f3;
+    border-color: #96cac5;
   }
 
   .vsc-rh-msg {
@@ -4075,9 +5456,10 @@ const claudeRecents = [
     }
 
     .da-topbar {
-      display: flex;
-      justify-content: space-between;
-      padding: 0 12px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      padding: 0 10px;
+      gap: 6px;
     }
 
     .da-topbar-mobile-left {
@@ -4085,7 +5467,27 @@ const claudeRecents = [
     }
 
     .da-title-pill {
-      display: none;
+      max-width: 175px;
+      font-size: 12px;
+      padding: 4px 7px;
+    }
+
+    .da-starter-grid,
+    .da-proj-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .da-pop--title {
+      left: 50%;
+      width: min(250px, 84vw);
+    }
+
+    .da-pop--mcp,
+    .da-pop--plus,
+    .da-pop--model {
+      left: 12px;
+      right: 12px;
+      width: auto;
     }
 
     .vsc-body {
@@ -4882,67 +6284,403 @@ const claudeRecents = [
         });
       });
 
-      /* 2. Tab 1: Claude Desktop Approval Card */
+      let openVscDocBridge = null;
+
+      /* 2. Tab 1: Fully Interactive Claude Desktop */
       const desktop = root.querySelector('[data-pm-desktop]');
 
       if (desktop) {
-        const states = {
-          pending: desktop.querySelector('[data-mcp-state="pending"]'),
-          approved: desktop.querySelector('[data-mcp-state="approved"]'),
-          discarded: desktop.querySelector('[data-mcp-state="discarded"]'),
+        const convMeta = {
+          'supplier-risk': { title: 'Supplier risk \u2014 weekly check', file: 'nordic-pack.md', verbDone: 'Saved draft', argDone: 'Nordic Pack \u00b7 written to plain Markdown', argDisc: 'Nordic Pack \u00b7 original file untouched', argPend: 'Nordic Pack \u00b7 held for owner approval', detDone: 'Approved change saved to nordic-pack.md and live across every connected AI tool.', detDisc: 'Draft discarded; nordic-pack.md kept unchanged.', detPend: 'Draft staged against nordic-pack.md. Shared Markdown stays untouched until the owner approves below.' },
+          'hoffmann-eta': { title: 'Hoffmann ETA escalation', file: 'order-4500123.md', verbDone: 'Saved draft', argDone: 'Order 4500123 \u00b7 split-ship notice saved', argDisc: 'Order 4500123 \u00b7 ETA unchanged', argPend: 'Order 4500123 \u00b7 held for owner approval', detDone: 'Updated ETA and split-shipment notice saved to order-4500123.md.', detDisc: 'Draft discarded; original 2026-09-18 ETA preserved.', detPend: 'Draft staged against order-4500123.md. Original ETA stays intact until owner sign-off.' },
+          'nordic-pack': { title: 'Nordic Pack Lot #44', file: 'carrier-watch-lot44.md', verbDone: 'Saved rule', argDone: 'carrier-watch-lot44.md \u00b7 watch active', argDisc: 'carrier-watch-lot44.md \u00b7 inactive', argPend: 'carrier-watch-lot44.md \u00b7 held for owner', detDone: 'Automated SLA credit watch (> 48h) activated for @ops-lead.', detDisc: 'Draft discarded; no automated SLA alert saved.', detPend: 'Stages an automated SLA credit watch rule on carrier-watch-lot44.md.' },
+          'q4-renewal': { title: 'Q4 renewal prep', file: 'hoffmann-renewal-q4.md', verbDone: 'Saved brief', argDone: 'hoffmann-renewal-q4.md \u00b7 brief live', argDisc: 'hoffmann-renewal-q4.md \u00b7 unchanged', argPend: 'hoffmann-renewal-q4.md \u00b7 held for owner', detDone: 'Renewal brief saved with ERP exposure and SLA buffer strategy.', detDisc: 'Draft discarded; account stays marked standard auto-renew.', detPend: 'Draft staged against hoffmann-renewal-q4.md with linked ERP figures.' },
+          'spindle-playbook': { title: 'Spindle vibration playbook', file: 'maintenance-sop.md', verbDone: 'Promoted v3', argDone: 'maintenance-sop.md \u00b7 live at v3', argDisc: 'maintenance-sop.md \u00b7 kept at v2', argPend: 'maintenance-sop.md (v3) \u00b7 held for owner', detDone: 'maintenance-sop v3 is live for technicians and connected AI tools.', detDisc: 'Draft discarded; playbook stays at v2.', detPend: 'Double-loop skill update staged in Markdown. Technicians keep seeing v2 until approved.' },
         };
-        const statusPill = desktop.querySelector('[data-mcp-status-pill]');
-        const pausedPill = desktop.querySelector('[data-mcp-paused-pill]');
-        const stageVerb = desktop.querySelector('[data-mcp-stage-verb]');
-        const stageArg = desktop.querySelector('[data-mcp-stage-arg]');
-        const stageIcon = desktop.querySelector('[data-mcp-stage-icon]');
-        const stageDetail = desktop.querySelector('[data-mcp-stage-detail]');
 
-        const setMcpState = (state) => {
-          Object.entries(states).forEach(([k, el]) => {
-            if (el) el.hidden = k !== state;
+        const citations = {
+          'vendor-sla': { tag: 'SKILL', title: 'Vendor SLA (v2)', path: 'skills/vendor-sla.md', body: 'Escalation rule: notify @ops-lead at > 24h carrier delay. Invoice credit clause activates at > 48h. Agent writes require owner approval.', vscDoc: 'vendor-sla' },
+          'customer-order': { tag: 'SKILL', title: 'Customer Order (v1)', path: 'skills/customer-order.md', body: 'Binds live read-only ERP delivery schedules (erp.downstream_orders). ETA and urgency changes are held for owner sign-off.', vscDoc: 'customer-order' },
+          'order-4500123': { tag: 'INSTANCE', title: 'Order 4500123 \u2014 Hoffmann', path: 'instances/customer-order/4500123.md', body: 'Linked to supplier-delay-4500123.eml (+14d shift). Live ERP shows 4 downstream orders late totaling \u20ac132,400 exposure.', vscDoc: 'order-4500123' },
+          'nordic-pack': { tag: 'INSTANCE', title: 'Nordic Pack \u2014 Lot #44', path: 'instances/vendor/nordic-pack.md', body: 'Cold-chain corridor Hamburg / Malmo. Current delay 30h after Kiel ferry reroute (18h buffer before 48h SLA credit clause).', vscDoc: 'nordic-pack' },
+          'kiel-reroute': { tag: 'INBOX', title: 'kiel-reroute-note.md', path: 'inbox/kiel-reroute-note.md', body: 'Immutable standup capture confirming Lot #44 moved to Kiel ferry (+30h total transit). Linked to vendor-sla v2.', vscDoc: 'kiel-reroute' },
+          'crm-account': { tag: 'SKILL', title: 'CRM Account (v2)', path: 'skills/crm-account.md', body: 'Unifies QBR summaries, renewal targets, and live ERP delivery health in plain Markdown with owner approval on stage updates.', vscDoc: 'customer-order' },
+          'maintenance-sop': { tag: 'SKILL', title: 'Maintenance SOP (v2 \u2192 v3)', path: 'skills/maintenance-sop.md', body: 'Evaluated against 18 archived spindle cases. Adding coolant pressure check first lifts first-time fix rate from 94% to 98%.', vscDoc: 'vendor-sla' },
+        };
+
+        const cardStates = Object.fromEntries(Object.keys(convMeta).map((k) => [k, 'pending']));
+        const tools = { reads: true, erp: true, drafts: true };
+        let activeConv = 'supplier-risk';
+        let activeView = 'chat'; // 'chat' | 'new' | 'projects' | 'artifacts'
+        let activeModel = 'Claude Sonnet 4.6';
+        let activeVscCite = 'vendor-sla';
+
+        const daScroll = desktop.querySelector('[data-da-scroll]');
+        const titleText = desktop.querySelector('[data-da-title-text]');
+        const pendingCountEl = desktop.querySelector('[data-da-pending-count]');
+        const acctPendingEl = desktop.querySelector('[data-da-acct-pending]');
+        const mcpLabel = desktop.querySelector('[data-da-mcp-label]');
+        const modelLabel = desktop.querySelector('[data-da-model-label]');
+        const composerInput = desktop.querySelector('[data-da-input]');
+        const inspector = desktop.querySelector('[data-da-inspector]');
+        const inspTag = desktop.querySelector('[data-da-insp-tag]');
+        const inspTitle = desktop.querySelector('[data-da-insp-title]');
+        const inspBody = desktop.querySelector('[data-da-insp-body]');
+        const inspPath = desktop.querySelector('[data-da-insp-path]');
+
+        const popovers = [
+          { btn: desktop.querySelector('[data-da-account-btn]'), pop: desktop.querySelector('[data-da-account-pop]') },
+          { btn: desktop.querySelector('[data-da-title-btn]'), pop: desktop.querySelector('[data-da-title-menu]') },
+          { btn: desktop.querySelector('[data-da-plus-btn]'), pop: desktop.querySelector('[data-da-plus-pop]') },
+          { btn: desktop.querySelector('[data-da-mcp-btn]'), pop: desktop.querySelector('[data-da-mcp-pop]') },
+          { btn: desktop.querySelector('[data-da-model-btn]'), pop: desktop.querySelector('[data-da-model-pop]') },
+        ];
+
+        const closeAllPopovers = () => {
+          popovers.forEach(({ btn, pop }) => {
+            if (pop) pop.hidden = true;
+            if (btn) btn.setAttribute('aria-expanded', 'false');
           });
-          if (statusPill) {
-            statusPill.textContent =
-              state === 'approved' ? 'Approved & saved' : state === 'discarded' ? 'Discarded' : 'Awaiting approval';
-            statusPill.classList.toggle('is-approved', state === 'approved');
-            statusPill.classList.toggle('is-discarded', state === 'discarded');
+        };
+
+        popovers.forEach(({ btn, pop }) => {
+          btn?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const wasOpen = pop && !pop.hidden;
+            closeAllPopovers();
+            if (pop && !wasOpen) {
+              pop.hidden = false;
+              btn.setAttribute('aria-expanded', 'true');
+            }
+          });
+          pop?.addEventListener('click', (e) => e.stopPropagation());
+        });
+
+        document.addEventListener('click', closeAllPopovers);
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeAllPopovers();
+            if (inspector) inspector.hidden = true;
           }
-          if (pausedPill) {
-            pausedPill.classList.toggle('is-done', state === 'approved');
-            pausedPill.classList.toggle('is-discarded', state === 'discarded');
+        });
+
+        const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+        const syncPendingCounts = () => {
+          const n = Object.values(cardStates).filter((s) => s === 'pending').length;
+          if (pendingCountEl) {
+            pendingCountEl.textContent = String(n);
+            pendingCountEl.classList.toggle('is-zero', n === 0);
           }
-          if (stageVerb) {
-            stageVerb.textContent =
-              state === 'approved' ? 'Saved draft' : state === 'discarded' ? 'Discarded draft' : 'Stage draft';
-          }
-          if (stageArg) {
-            stageArg.textContent =
-              state === 'approved'
-                ? 'Nordic Pack \u00b7 written to plain Markdown'
-                : state === 'discarded'
-                  ? 'Nordic Pack \u00b7 original file untouched'
-                  : 'Nordic Pack \u00b7 held for owner approval';
-          }
-          if (stageIcon) {
-            stageIcon.textContent =
-              state === 'approved' ? '\u2713' : state === 'discarded' ? '\u2013' : '\u275a\u275a';
-          }
-          if (stageDetail) {
-            stageDetail.textContent =
-              state === 'approved'
-                ? 'Approved change saved to nordic-pack.md and live across every connected AI tool.'
-                : state === 'discarded'
-                  ? 'Draft discarded; nordic-pack.md kept unchanged.'
-                  : 'Draft staged against nordic-pack.md. Shared Markdown stays untouched until the owner approves below.';
+          if (acctPendingEl) {
+            acctPendingEl.textContent = n === 0 ? 'All reviewed' : `${n} awaiting`;
           }
         };
 
-        desktop.querySelector('[data-mcp-approve]')?.addEventListener('click', () => setMcpState('approved'));
-        desktop.querySelector('[data-mcp-discard]')?.addEventListener('click', () => setMcpState('discarded'));
-        desktop.querySelectorAll('[data-mcp-reset]').forEach((btn) =>
-          btn.addEventListener('click', () => setMcpState('pending'))
-        );
+        const setCardState = (id, state) => {
+          if (!(id in convMeta)) return;
+          cardStates[id] = state;
+          const meta = convMeta[id];
+          const card = desktop.querySelector(`[data-da-card="${id}"]`);
+          if (card) {
+            ['pending', 'approved', 'discarded'].forEach((k) => {
+              const pane = card.querySelector(`[data-da-state="${k}"]`);
+              if (pane) pane.hidden = k !== state;
+            });
+          }
+          const pill = desktop.querySelector(`[data-da-status-pill="${id}"]`);
+          const artPill = desktop.querySelector(`[data-da-art-status="${id}"]`);
+          const txt = state === 'approved' ? 'Approved & saved' : state === 'discarded' ? 'Discarded' : 'Awaiting approval';
+          [pill, artPill].forEach((p) => {
+            if (!p) return;
+            p.textContent = txt;
+            p.classList.toggle('is-approved', state === 'approved');
+            p.classList.toggle('is-discarded', state === 'discarded');
+          });
+          const pPill = desktop.querySelector(`[data-da-paused-pill="${id}"]`);
+          if (pPill) {
+            pPill.classList.toggle('is-done', state === 'approved');
+            pPill.classList.toggle('is-discarded', state === 'discarded');
+          }
+          const verb = desktop.querySelector(`[data-da-stage-verb="${id}"]`);
+          const arg = desktop.querySelector(`[data-da-stage-arg="${id}"]`);
+          const icon = desktop.querySelector(`[data-da-stage-icon="${id}"]`);
+          const det = desktop.querySelector(`[data-da-stage-detail="${id}"]`);
+          if (verb) verb.textContent = state === 'approved' ? meta.verbDone : state === 'discarded' ? 'Discarded draft' : 'Stage draft';
+          if (arg) arg.textContent = state === 'approved' ? meta.argDone : state === 'discarded' ? meta.argDisc : meta.argPend;
+          if (icon) icon.textContent = state === 'approved' ? '\u2713' : state === 'discarded' ? '\u2013' : '\u275a\u275a';
+          if (det) det.textContent = state === 'approved' ? meta.detDone : state === 'discarded' ? meta.detDisc : meta.detPend;
+
+          desktop.querySelectorAll(`[data-da-conv-dot="${id}"], [data-da-menu-dot="${id}"]`).forEach((dot) => {
+            dot.classList.remove('is-pending', 'is-approved', 'is-discarded');
+            dot.classList.add(`is-${state}`);
+          });
+          syncPendingCounts();
+        };
+
+        const renderDaView = () => {
+          desktop.querySelectorAll('[data-da-conv]').forEach((el) => {
+            el.hidden = activeView !== 'chat' || el.getAttribute('data-da-conv') !== activeConv;
+          });
+          desktop.querySelectorAll('[data-da-view]').forEach((el) => {
+            el.hidden = el.getAttribute('data-da-view') !== activeView;
+          });
+          desktop.querySelectorAll('[data-da-nav]').forEach((btn) => {
+            const target = btn.getAttribute('data-da-nav');
+            const isActive = target === activeView;
+            btn.classList.toggle('is-active', isActive);
+            if (btn.hasAttribute('aria-pressed')) btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          });
+          desktop.querySelectorAll('[data-da-open-conv]').forEach((btn) => {
+            if (!btn.classList.contains('da-recent') && !btn.classList.contains('da-menu-item')) return;
+            const match = activeView === 'chat' && btn.getAttribute('data-da-open-conv') === activeConv;
+            btn.classList.toggle('is-active', match);
+            if (match) btn.setAttribute('aria-current', 'true');
+            else btn.removeAttribute('aria-current');
+          });
+          if (titleText) {
+            if (activeView === 'new') titleText.textContent = 'New chat';
+            else if (activeView === 'projects') titleText.textContent = 'Projects';
+            else if (activeView === 'artifacts') titleText.textContent = 'Artifacts & Drafts';
+            else titleText.textContent = convMeta[activeConv]?.title || 'Supplier risk \u2014 weekly check';
+          }
+          if (daScroll) daScroll.scrollTop = 0;
+        };
+
+        const openConv = (id) => {
+          if (!(id in convMeta)) return;
+          activeConv = id;
+          activeView = 'chat';
+          if (inspector) inspector.hidden = true;
+          closeAllPopovers();
+          renderDaView();
+        };
+
+        // Sidebar collapse / expand
+        desktop.querySelector('[data-da-sb-close]')?.addEventListener('click', () => {
+          desktop.classList.add('is-sb-collapsed');
+        });
+        desktop.querySelector('[data-da-sb-open]')?.addEventListener('click', () => {
+          desktop.classList.remove('is-sb-collapsed');
+        });
+
+        // Share button copy feedback
+        const shareBtn = desktop.querySelector('[data-da-share-btn]');
+        const shareLbl = desktop.querySelector('[data-da-share-label]');
+        let shareTimer = 0;
+        shareBtn?.addEventListener('click', () => {
+          try { navigator.clipboard?.writeText(location.href.split('#')[0] + '#product-tour'); } catch (_) {}
+          shareBtn.classList.add('is-copied');
+          if (shareLbl) shareLbl.textContent = 'Copied \u2713';
+          clearTimeout(shareTimer);
+          shareTimer = window.setTimeout(() => {
+            shareBtn.classList.remove('is-copied');
+            if (shareLbl) shareLbl.textContent = 'Share';
+          }, 1800);
+        });
+
+        // MCP Connector toggles
+        desktop.querySelectorAll('[data-da-tool-toggle]').forEach((cb) => {
+          cb.addEventListener('change', () => {
+            const key = cb.getAttribute('data-da-tool-toggle');
+            if (key && key in tools) tools[key] = cb.checked;
+            const enabledCount = Object.values(tools).filter(Boolean).length;
+            if (mcpLabel) mcpLabel.textContent = `Escurel \u00b7 ${enabledCount}`;
+          });
+        });
+
+        // Model picker
+        desktop.querySelectorAll('[data-da-model]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const m = btn.getAttribute('data-da-model');
+            if (!m) return;
+            activeModel = m;
+            if (modelLabel) modelLabel.textContent = m;
+            desktop.querySelectorAll('[data-da-model]').forEach((b) => b.classList.toggle('is-active', b === btn));
+            closeAllPopovers();
+          });
+        });
+
+        // Inspector close & jump to VS Code Workbench
+        desktop.querySelector('[data-da-insp-close]')?.addEventListener('click', () => {
+          if (inspector) inspector.hidden = true;
+        });
+        desktop.querySelector('[data-da-insp-jump]')?.addEventListener('click', () => {
+          if (inspector) inspector.hidden = true;
+          const vscTab = root.querySelector('#pm-tab-workbench');
+          if (vscTab) selectTab(vscTab, false);
+          if (openVscDocBridge) openVscDocBridge(activeVscCite);
+        });
+
+        // Live prompt responder
+        const submitPrompt = (rawText) => {
+          const text = (rawText || '').trim();
+          if (!text) return;
+          if (activeView === 'projects' || activeView === 'artifacts') activeView = 'chat';
+          const bucketKey = activeView === 'new' ? 'new' : activeConv;
+          if (activeView === 'new') {
+            const hero = desktop.querySelector('.da-starter-grid');
+            if (hero) hero.hidden = true;
+          }
+          renderDaView();
+          const target = desktop.querySelector(`[data-da-live-turns="${bucketKey}"]`);
+          if (!target) return;
+
+          const q = text.toLowerCase();
+          let toolVerb = 'Search instances';
+          let toolArg = 'team-kb \u00b7 Markdown index';
+          let reply = `Searched your shared Markdown workspace under ${activeModel}.`;
+          if (q.includes('erp') || q.includes('order') || q.includes('delay') || q.includes('stockout')) {
+            toolVerb = tools.erp ? 'Query live ERP' : 'ERP paused';
+            toolArg = tools.erp ? 'downstream_orders \u00b7 read-only' : 'enable Query live ERP in Escurel menu';
+            reply = tools.erp
+              ? 'Live ERP shows 4 open delayed orders totaling \u20ac132,400 penalty exposure (Order 4500123 leads at \u20ac81,000).'
+              : 'Live ERP query is currently toggled off in the Escurel MCP menu, so I answered from Markdown summaries only.';
+          } else if (q.includes('approval') || q.includes('draft') || q.includes('pending') || q.includes('held')) {
+            const pendingList = Object.entries(cardStates).filter(([, s]) => s === 'pending').map(([k]) => convMeta[k].file);
+            toolVerb = 'List staged drafts';
+            toolArg = `${pendingList.length} awaiting owner`;
+            reply = pendingList.length
+              ? `Pending owner approvals (${pendingList.length}): ${pendingList.join(', ')}. Open Artifacts in the sidebar to review them.`
+              : 'All 5 staged drafts have been reviewed \u2014 zero edits waiting in the approval queue.';
+          } else if (q.includes('renewal') || q.includes('crm') || q.includes('hoffmann')) {
+            toolVerb = 'Read skill';
+            toolArg = 'crm-account (v2) \u00b7 hoffmann';
+            reply = 'Hoffmann Automotive (\u20ac420k ARR, renewing 2026-12-31) has \u20ac132,400 open delivery exposure. Pair the renewal offer with buffer stock.';
+          } else if (q.includes('sop') || q.includes('spindle') || q.includes('maintenance')) {
+            toolVerb = 'Run evals';
+            toolArg = 'maintenance-sop v2 \u2192 v3';
+            reply = '3 Line 3 logs support checking coolant pressure \u2265 4.2 bar before teardown, raising first-time fix rate from 94% to 98%.';
+          } else if (q.includes('workshop') || q.includes('brief') || q.includes('inbox') || q.includes('nordic')) {
+            toolVerb = 'Read inbox';
+            toolArg = '2 immutable captures matched';
+            reply = 'Compiled supplier-delay-4500123.eml (+14d ETA shift) and kiel-reroute-note.md (+30h transit) into a cited decision brief.';
+          }
+          const draftNote = tools.drafts
+            ? 'Writes stay held for owner approval before touching plain Markdown.'
+            : 'Read-only mode active (Stage drafts toggled off).';
+          const enabledNames = Object.entries(tools).filter(([, v]) => v).map(([k]) => k).join(', ') || 'none';
+
+          const frag = document.createElement('div');
+          frag.innerHTML =
+            `<div class="da-user-row"><span class="da-prompt-av" aria-hidden="true">JR</span><div class="da-user-bubble">${esc(text)}</div></div>` +
+            `<div class="da-tool-stack"><details class="da-tool-pill"><summary><span class="da-tool-verb">${esc(toolVerb)}</span><span class="da-tool-arg">${esc(toolArg)}</span><span class="da-tool-meta"><span class="da-tool-srv">escurel</span><span class="da-tool-ok">\u2713</span></span></summary><div class="da-tool-detail">Model: ${esc(activeModel)} &middot; Enabled MCP tools: ${esc(enabledNames)}. ${esc(draftNote)}</div></details></div>` +
+            `<div class="da-assistant-row"><div class="da-answer"><p>${esc(reply)}</p><span class="da-live-meta">${esc(activeModel)} &middot; ${esc(draftNote)}</span></div></div>`;
+          target.appendChild(frag);
+          if (composerInput) composerInput.value = '';
+          if (daScroll) daScroll.scrollTop = daScroll.scrollHeight;
+        };
+
+        desktop.querySelector('[data-da-composer-form]')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          submitPrompt(composerInput?.value || '');
+        });
+
+        // Delegated click handler inside Claude Desktop
+        desktop.addEventListener('click', (e) => {
+          const target = e.target;
+          if (!(target instanceof Element)) return;
+
+          const navBtn = target.closest('[data-da-nav]');
+          if (navBtn) {
+            const view = navBtn.getAttribute('data-da-nav');
+            if (view === 'chats') activeView = 'chat';
+            else if (view) activeView = view;
+            if (activeView === 'new') {
+              const hero = desktop.querySelector('.da-starter-grid');
+              if (hero) hero.hidden = false;
+            }
+            if (inspector) inspector.hidden = true;
+            closeAllPopovers();
+            renderDaView();
+            return;
+          }
+
+          const convBtn = target.closest('[data-da-open-conv]');
+          if (convBtn) {
+            openConv(convBtn.getAttribute('data-da-open-conv'));
+            return;
+          }
+
+          const vscJump = target.closest('[data-da-jump-vsc]');
+          if (vscJump) {
+            const docId = vscJump.getAttribute('data-da-jump-vsc');
+            const vscTab = root.querySelector('#pm-tab-workbench');
+            if (vscTab) selectTab(vscTab, false);
+            if (openVscDocBridge && docId) openVscDocBridge(docId);
+            return;
+          }
+
+          const starterBtn = target.closest('[data-da-starter]');
+          if (starterBtn) {
+            submitPrompt(starterBtn.getAttribute('data-da-starter') || '');
+            return;
+          }
+
+          const quickBtn = target.closest('[data-da-quick]');
+          if (quickBtn) {
+            closeAllPopovers();
+            submitPrompt(quickBtn.getAttribute('data-da-quick') || '');
+            return;
+          }
+
+          const citeBtn = target.closest('[data-da-cite]');
+          if (citeBtn && inspector) {
+            const key = citeBtn.getAttribute('data-da-cite');
+            const info = key ? citations[key] : null;
+            if (info) {
+              activeVscCite = info.vscDoc;
+              if (inspTag) inspTag.textContent = info.tag;
+              if (inspTitle) inspTitle.textContent = info.title;
+              if (inspBody) inspBody.textContent = info.body;
+              if (inspPath) inspPath.textContent = info.path;
+              inspector.hidden = false;
+            }
+            return;
+          }
+
+          const appBtn = target.closest('[data-da-approve]');
+          if (appBtn) { setCardState(appBtn.getAttribute('data-da-approve'), 'approved'); return; }
+          const disBtn = target.closest('[data-da-discard]');
+          if (disBtn) { setCardState(disBtn.getAttribute('data-da-discard'), 'discarded'); return; }
+          const resBtn = target.closest('[data-da-reset]');
+          if (resBtn) { setCardState(resBtn.getAttribute('data-da-reset'), 'pending'); return; }
+
+          const copyBtn = target.closest('[data-da-copy]');
+          if (copyBtn) {
+            try { navigator.clipboard?.writeText(copyBtn.getAttribute('data-da-copy') || ''); } catch (_) {}
+            copyBtn.classList.add('is-active');
+            const lbl = copyBtn.querySelector('.da-act-lbl');
+            if (lbl) { lbl.hidden = false; lbl.textContent = 'Copied'; }
+            window.setTimeout(() => {
+              copyBtn.classList.remove('is-active');
+              if (lbl) lbl.hidden = true;
+            }, 1400);
+            return;
+          }
+
+          const likeBtn = target.closest('[data-da-like]');
+          if (likeBtn) {
+            const next = likeBtn.getAttribute('aria-pressed') !== 'true';
+            likeBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
+            likeBtn.classList.toggle('is-active', next);
+            return;
+          }
+
+          const recBtn = target.closest('[data-da-recheck]');
+          if (recBtn) {
+            recBtn.classList.add('is-active');
+            const lbl = recBtn.querySelector('.da-act-lbl');
+            if (lbl) { lbl.hidden = false; lbl.textContent = 'Re-verified'; }
+            window.setTimeout(() => {
+              recBtn.classList.remove('is-active');
+              if (lbl) lbl.hidden = true;
+            }, 1700);
+            return;
+          }
+        });
+
+        syncPendingCounts();
       }
 
       /* 3. Tab 2: VS Code Light Modern 4-Region Workbench (All 9 Linked Docs) */
@@ -5272,6 +7010,8 @@ const claudeRecents = [
           syncVisiblePane();
         };
 
+        openVscDocBridge = openVscDoc;
+
         const setVscState = (id, state) => {
           if (!(id in orderState)) return;
           orderState[id] = state;
@@ -5380,19 +7120,35 @@ const claudeRecents = [
         });
 
         const rhForm = vsc.querySelector('[data-vsc-rh-form]');
-        const rhQueued = vsc.querySelector('[data-vsc-rh-queued]');
-        rhForm?.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const val = (rhInput?.value || '').trim();
+        const rhThread = vsc.querySelector('[data-vsc-rh-thread]');
+        const appendHarnessTurn = (raw) => {
+          const val = (raw || '').trim();
+          if (!val || !rhThread) return;
           const label = harnessCopy[activeHarness]?.label || 'Claude Code';
           const scope = vscDocs[currentDoc]?.scope || 'order-4500123';
-          if (rhQueued) {
-            rhQueued.hidden = false;
-            rhQueued.textContent = val
-              ? `Preview queued (${label} \u00b7 ${scope}): \u201c${val}\u201d \u2014 read-only demo.`
-              : `Enter an instruction for ${label} on ${scope}.`;
-          }
-          if (rhInput && val) rhInput.value = '';
+          const lower = val.toLowerCase();
+          const reply = lower.includes('erp') || lower.includes('exposure')
+            ? `Read-only ERP check for ${scope}: 4 orders late (\u20ac132,400 exposure). No Markdown modified.`
+            : lower.includes('notice') || lower.includes('draft')
+              ? `Staged customer notice draft linked to ${scope}. Waiting on owner approval in changeset.`
+              : `Executed under ${scope} guardrails (writes held for review, ERP read-only). Draft ready.`;
+          const u = document.createElement('div');
+          u.className = 'vsc-rh-msg vsc-rh-msg--user';
+          u.innerHTML = `<span class="vsc-rh-role">You</span><p>&ldquo;${escHtml(val)}&rdquo;</p>`;
+          const a = document.createElement('div');
+          a.className = 'vsc-rh-msg vsc-rh-msg--agent';
+          a.innerHTML = `<span class="vsc-rh-role vsc-rh-role--teal">${escHtml(label)}</span><p>&ldquo;${escHtml(reply)}&rdquo;</p>`;
+          rhThread.appendChild(u);
+          rhThread.appendChild(a);
+          rhThread.scrollTop = rhThread.scrollHeight;
+          if (rhInput) rhInput.value = '';
+        };
+        rhForm?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          appendHarnessTurn(rhInput?.value || '');
+        });
+        vsc.querySelectorAll('[data-vsc-rh-quick]').forEach((btn) => {
+          btn.addEventListener('click', () => appendHarnessTurn(btn.getAttribute('data-vsc-rh-quick') || ''));
         });
 
         const toast = vsc.querySelector('[data-vsc-toast]');
