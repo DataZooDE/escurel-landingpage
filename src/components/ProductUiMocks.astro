@@ -1306,7 +1306,7 @@ const claudeStarters = [
         hidden
       >
         <div class="vsc-win" data-pm-vsc>
-          <!-- macOS VS Code Title Bar (#F8F8F8, 36px) -->
+          <!-- macOS VS Code Title Bar (#181818 Dark Modern, 36px) -->
           <header class="vsc-titlebar">
             <div class="vsc-tb-left">
               <div class="mac-lights" aria-hidden="true">
@@ -1353,7 +1353,7 @@ const claudeStarters = [
 
           <!-- 4-Region VS Code Body -->
           <div class="vsc-body">
-            <!-- 46px Activity Bar (#F3F3F3) -->
+            <!-- 46px Activity Bar (#181818 Dark Modern) -->
             <div class="vsc-activity" aria-hidden="true">
               <div class="vsc-act-top">
                 <span class="vsc-act-icon">
@@ -1412,7 +1412,7 @@ const claudeStarters = [
               </div>
             </div>
 
-            <!-- 190px Primary Side Bar (#F8F8F8) -->
+            <!-- 190px Primary Side Bar (#181818 Dark Modern) -->
             <aside class="vsc-sidebar" aria-label="Escurel workbench explorer">
               <div class="vsc-sb-title">
                 <span>ESCUREL: TEAM-KB</span>
@@ -1492,7 +1492,7 @@ const claudeStarters = [
               </div>
             </aside>
 
-            <!-- Main VS Code Editor Area (#FFFFFF) -->
+            <!-- Main VS Code Editor Area (#1F1F1F Dark Modern) -->
             <div class="vsc-editor">
               <!-- Editor Tab Strip -->
               <div class="vsc-tabs">
@@ -1521,6 +1521,14 @@ const claudeStarters = [
                     aria-pressed="true"
                   >
                     Page
+                  </button>
+                  <button
+                    type="button"
+                    class="vsc-view-btn"
+                    data-vsc-view-btn="diff"
+                    aria-pressed="false"
+                  >
+                    Diff
                   </button>
                   <button
                     type="button"
@@ -1669,7 +1677,10 @@ const claudeStarters = [
               <!-- Dynamic View Slot for Linked Workbench Docs (populated via openVscDoc) -->
               <div class="vsc-page vsc-page--dyn" data-vsc-pane="dyn" hidden></div>
 
-              <!-- View B: Authentic VS Code Light Modern Markdown Source View -->
+              <!-- View C: Authentic VS Code Unified Changeset Diff View -->
+              <div class="vsc-diff" data-vsc-pane="diff" hidden></div>
+
+              <!-- View B: Authentic VS Code Dark Modern Markdown Source View -->
               <div class="vsc-code" data-vsc-pane="markdown" hidden>
                 <div data-vsc-md-static>
                   <div class="vsc-code-line"><span class="vsc-ln">1</span><span class="syn-delim">---</span></div>
@@ -1853,7 +1864,7 @@ const claudeStarters = [
             </aside>
           </div>
 
-          <!-- Authentic 24px VS Code Bottom Status Bar (#004149) -->
+          <!-- Authentic 24px VS Code Bottom Status Bar (#007ACC) -->
           <footer class="vsc-statusbar">
             <div class="vsc-sb-l">
               <span>&#9095; main</span>
@@ -2791,7 +2802,7 @@ const claudeStarters = [
   .da-insp-path { font-family: var(--font-mono, monospace); font-size: 10px; color: #616b73; }
   .da-insp-jump {
     border: 0;
-    background: #004149;
+    background: #2b2a27;
     color: #ffffff;
     border-radius: 6px;
     padding: 4px 8px;
@@ -2799,7 +2810,7 @@ const claudeStarters = [
     font-weight: 600;
     cursor: pointer;
   }
-  .da-insp-jump:hover { filter: brightness(1.1); }
+  .da-insp-jump:hover { background: #1a1917; }
 
   /* Conversation Area */
   .da-scroll {
@@ -3432,13 +3443,13 @@ const claudeStarters = [
   }
 
   .da-btn--primary {
-    border: 1px solid #004149;
-    background: #004149;
+    border: 1px solid #b55434;
+    background: #c6613f;
     color: #ffffff;
   }
 
   .da-btn--primary:hover {
-    filter: brightness(1.1);
+    filter: brightness(0.95);
   }
 
   .da-btn--ghost {
@@ -3629,7 +3640,7 @@ const claudeStarters = [
   }
 
   /* ==========================================================================
-     Tab 2: Hyper-Authentic VS Code (Light Modern) + Escurel Workbench
+     Tab 2: Hyper-Authentic VS Code (Dark Modern) + Escurel Workbench
      ========================================================================== */
   .vsc-win {
     height: 676px;
@@ -3638,21 +3649,21 @@ const claudeStarters = [
     flex-direction: column;
     border-radius: 14px;
     overflow: hidden;
-    background: #ffffff;
+    background: #1f1f1f;
     opacity: 1;
-    color: #1f1f1f;
+    color: #cccccc;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", var(--font-sans, sans-serif);
     box-shadow:
-      0 0 0 1px rgba(0, 0, 0, 0.24),
-      0 22px 54px -18px rgba(0, 0, 0, 0.55);
+      0 0 0 1px rgba(255, 255, 255, 0.1),
+      0 22px 54px -18px rgba(0, 0, 0, 0.65);
   }
 
   .vsc-titlebar {
     flex: none;
     height: 36px;
     padding: 0 12px;
-    background: #f8f8f8;
-    border-bottom: 1px solid #e5e5e5;
+    background: #181818;
+    border-bottom: 1px solid #2b2b2b;
     display: grid;
     grid-template-columns: 1fr minmax(140px, 340px) 1fr;
     align-items: center;
@@ -3669,22 +3680,22 @@ const claudeStarters = [
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    color: #9e9e9e;
+    color: #858585;
   }
 
   .vsc-command-bar {
     height: 22px;
     padding: 0 10px;
     border-radius: 6px;
-    background: #efefef;
-    border: 1px solid #dcdcdc;
+    background: #222222;
+    border: 1px solid #3c3c3c;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
     font-size: 11.75px;
     font-weight: 500;
-    color: #424242;
+    color: #cccccc;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -3695,11 +3706,11 @@ const claudeStarters = [
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    color: #616161;
+    color: #9d9d9d;
   }
 
   .vsc-tb-icon--active {
-    color: #004149;
+    color: #3794ff;
   }
 
   .vsc-body {
@@ -3712,8 +3723,8 @@ const claudeStarters = [
 
   /* 46px Activity Bar */
   .vsc-activity {
-    background: #f3f3f3;
-    border-right: 1px solid #e5e5e5;
+    background: #181818;
+    border-right: 1px solid #2b2b2b;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -3734,12 +3745,13 @@ const claudeStarters = [
     height: 42px;
     display: grid;
     place-items: center;
-    color: #616161;
+    color: #858585;
   }
 
   .vsc-act-icon.is-active {
-    background: #ffffff;
-    box-shadow: inset 2px 0 0 #004149;
+    background: #1f1f1f;
+    color: #ffffff;
+    box-shadow: inset 2px 0 0 #007acc;
   }
 
   .vsc-act-badge {
@@ -3750,7 +3762,7 @@ const claudeStarters = [
     height: 15px;
     padding: 0 4px;
     border-radius: 999px;
-    background: #004149;
+    background: #007acc;
     color: #ffffff;
     font-size: 9.5px;
     font-weight: 700;
@@ -3761,14 +3773,14 @@ const claudeStarters = [
 
   /* 190px Primary Side Bar */
   .vsc-sidebar {
-    background: #f8f8f8;
-    border-right: 1px solid #e5e5e5;
+    background: #181818;
+    border-right: 1px solid #2b2b2b;
     display: flex;
     flex-direction: column;
     min-height: 0;
     overflow-y: auto;
     font-size: 12px;
-    color: #3b3b3b;
+    color: #cccccc;
   }
 
   .vsc-sb-title {
@@ -3780,16 +3792,16 @@ const claudeStarters = [
     font-size: 10.75px;
     font-weight: 600;
     letter-spacing: 0.04em;
-    color: #555555;
+    color: #bbbbbb;
   }
 
   .vsc-sb-dots {
     letter-spacing: 0.06em;
-    color: #777777;
+    color: #858585;
   }
 
   .vsc-tree-sec {
-    border-top: 1px solid #ebebeb;
+    border-top: 1px solid #2b2b2b;
     padding-bottom: 4px;
   }
 
@@ -3802,12 +3814,12 @@ const claudeStarters = [
     font-size: 10.5px;
     font-weight: 700;
     letter-spacing: 0.03em;
-    color: #616161;
+    color: #bbbbbb;
   }
 
   .vsc-chev {
     font-size: 10px;
-    color: #616161;
+    color: #a0a0a0;
   }
 
   .vsc-tree-badge {
@@ -3816,8 +3828,8 @@ const claudeStarters = [
     height: 15px;
     padding: 0 5px;
     border-radius: 999px;
-    background: #e2e2e2;
-    color: #3b3b3b;
+    background: #313131;
+    color: #cccccc;
     font-size: 9.5px;
     font-weight: 700;
     display: grid;
@@ -3825,8 +3837,8 @@ const claudeStarters = [
   }
 
   .vsc-tree-badge--amber {
-    background: #f5dfb8;
-    color: #7c4100;
+    background: #4e3512;
+    color: #f5b951;
   }
 
   .vsc-tree-btn {
@@ -3841,7 +3853,7 @@ const claudeStarters = [
   }
 
   .vsc-tree-btn:hover {
-    background: #eceff2;
+    background: #2a2d2e;
   }
 
   .vsc-tree-item {
@@ -3853,8 +3865,8 @@ const claudeStarters = [
   }
 
   .vsc-tree-item.is-selected {
-    background: #e4eef8;
-    box-shadow: inset 2px 0 0 #004149;
+    background: #04395e;
+    box-shadow: inset 2px 0 0 #007acc;
   }
 
   .vsc-item-dot {
@@ -3865,9 +3877,9 @@ const claudeStarters = [
     flex: none;
   }
 
-  .vsc-item-dot--amber { background: #b76e00; }
-  .vsc-item-dot--ok { background: #16794c; }
-  .vsc-item-dot--muted { background: #9ca3af; }
+  .vsc-item-dot--amber { background: #e2a03f; }
+  .vsc-item-dot--ok { background: #4ec9b0; }
+  .vsc-item-dot--muted { background: #6e7681; }
 
   .vsc-item-copy {
     display: flex;
@@ -3878,12 +3890,12 @@ const claudeStarters = [
   .vsc-item-name {
     font-size: 12px;
     font-weight: 600;
-    color: #1f1f1f;
+    color: #e6e6e6;
   }
 
   .vsc-item-sub {
     font-size: 10.75px;
-    color: #616161;
+    color: #9da5b4;
   }
 
   .vsc-tree-file,
@@ -3893,7 +3905,7 @@ const claudeStarters = [
     gap: 7px;
     padding: 4px 10px 4px 16px;
     font-size: 11.75px;
-    color: #3b3b3b;
+    color: #cccccc;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -3901,10 +3913,10 @@ const claudeStarters = [
 
   .vsc-tree-file.is-selected,
   .vsc-tree-run.is-selected {
-    background: #e4eef8;
-    box-shadow: inset 2px 0 0 #004149;
+    background: #04395e;
+    box-shadow: inset 2px 0 0 #007acc;
     font-weight: 600;
-    color: #091d2e;
+    color: #ffffff;
   }
 
   .vsc-fbadge {
@@ -3919,18 +3931,18 @@ const claudeStarters = [
     flex: none;
   }
 
-  .vsc-fbadge--skill { background: #d6eeee; color: #004149; }
-  .vsc-fbadge--md { background: #e3ecf8; color: #1b4f8c; }
-  .vsc-fbadge--mail { background: #f2e8dc; color: #7b4e16; }
+  .vsc-fbadge--skill { background: #173642; color: #4fc1ff; }
+  .vsc-fbadge--md { background: #1e3148; color: #75beff; }
+  .vsc-fbadge--mail { background: #3d2c1e; color: #e2a03f; }
 
-  .vsc-run-ok { color: #16794c; font-weight: 800; font-size: 11px; }
-  .vsc-run-warn { color: #b76e00; font-size: 11px; }
+  .vsc-run-ok { color: #3fb950; font-weight: 800; font-size: 11px; }
+  .vsc-run-warn { color: #cca700; font-size: 11px; }
 
   /* Editor Area */
   .vsc-editor {
     display: flex;
     flex-direction: column;
-    background: #ffffff;
+    background: #1f1f1f;
     opacity: 1;
     min-width: 0;
     min-height: 0;
@@ -3940,8 +3952,8 @@ const claudeStarters = [
   .vsc-tabs {
     flex: none;
     height: 36px;
-    background: #f3f3f3;
-    border-bottom: 1px solid #e5e5e5;
+    background: #181818;
+    border-bottom: 1px solid #2b2b2b;
     display: flex;
     align-items: stretch;
     justify-content: space-between;
@@ -3961,25 +3973,25 @@ const claudeStarters = [
     gap: 6px;
     padding: 0 11px;
     border: 0;
-    border-right: 1px solid #e5e5e5;
+    border-right: 1px solid #2b2b2b;
     background: transparent;
     font: inherit;
     font-size: 12px;
-    color: #555555;
+    color: #9d9d9d;
     white-space: nowrap;
     cursor: pointer;
   }
 
   .vsc-tab:hover:not(.is-active) {
-    background: #eaeaea;
-    color: #1f1f1f;
+    background: #252526;
+    color: #ffffff;
   }
 
   .vsc-tab.is-active {
-    background: #ffffff;
-    color: #1f1f1f;
+    background: #1f1f1f;
+    color: #ffffff;
     font-weight: 500;
-    box-shadow: inset 0 2px 0 #004149;
+    box-shadow: inset 0 2px 0 #007acc;
   }
 
   .vsc-tab-name {
@@ -3988,7 +4000,7 @@ const claudeStarters = [
   }
 
   .vsc-tab-x {
-    color: #777777;
+    color: #858585;
     font-size: 14px;
     line-height: 1;
     margin-left: 2px;
@@ -3999,61 +4011,66 @@ const claudeStarters = [
     display: inline-flex;
     padding: 2px;
     border-radius: 6px;
-    background: #e6e6e6;
-    border: 1px solid #d7d7d7;
+    background: #252526;
+    border: 1px solid #3c3c3c;
     flex: none;
   }
 
   .vsc-view-btn {
     border: 0;
     border-radius: 4px;
-    padding: 3px 9px;
+    padding: 3px 8px;
     background: transparent;
-    color: #4b4b4b;
+    color: #9d9d9d;
     font-size: 11px;
     font-weight: 600;
     cursor: pointer;
     transition: background 120ms ease, color 120ms ease;
   }
 
+  .vsc-view-btn:hover:not(.is-active) {
+    color: #e6e6e6;
+  }
+
   .vsc-view-btn.is-active {
-    background: #ffffff;
-    color: #004149;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    background: #0078d4;
+    color: #ffffff;
   }
 
   .vsc-crumbs {
     flex: none;
     height: 24px;
     padding: 0 14px;
-    border-bottom: 1px solid #f0f0f0;
+    background: #1f1f1f;
+    border-bottom: 1px solid #2b2b2b;
     display: flex;
     align-items: center;
     gap: 5px;
     font-size: 11.25px;
-    color: #717171;
+    color: #9d9d9d;
     overflow: hidden;
     white-space: nowrap;
   }
 
-  .vsc-crumb-sep { color: #a1a1a1; }
-  .vsc-crumb-cur { color: #1f1f1f; font-weight: 500; }
+  .vsc-crumb-sep { color: #6e7681; }
+  .vsc-crumb-cur { color: #e6e6e6; font-weight: 500; }
 
-  /* Appendix A3/A4 Page View */
+  /* Appendix A3/A4 Page View (tightened vertical rhythm so all 3 ERP rows fit above trace panel) */
   .vsc-page {
-    padding: 12px 15px;
-    background: #ffffff;
+    padding: 10px 14px;
+    background: #1f1f1f;
     opacity: 1;
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 7px;
     flex: 1;
     min-height: 0;
     overflow-y: auto;
   }
 
   .vsc-page[hidden],
-  .vsc-code[hidden] {
+  .vsc-code[hidden],
+  .vsc-diff[hidden] {
     display: none;
   }
 
@@ -4065,20 +4082,20 @@ const claudeStarters = [
     font-family: var(--font-mono, "JetBrains Mono", monospace);
     font-size: 11px;
     font-weight: 600;
-    color: #006a61;
+    color: #4fc1ff;
     text-decoration: underline;
-    text-decoration-color: rgba(0, 106, 97, 0.38);
+    text-decoration-color: rgba(79, 193, 255, 0.4);
     text-underline-offset: 2px;
     cursor: pointer;
   }
 
   .vsc-ilink:hover {
-    color: #004149;
-    text-decoration-color: #004149;
+    color: #75beff;
+    text-decoration-color: #75beff;
   }
 
   .vsc-ilink--skill {
-    color: #004149;
+    color: #4ec9b0;
   }
 
   .vsc-ilink--chip {
@@ -4087,33 +4104,33 @@ const claudeStarters = [
     gap: 4px;
     padding: 3px 8px;
     border-radius: 5px;
-    background: #edf4ff;
-    border: 1px solid #cde0f5;
+    background: #1d2d3e;
+    border: 1px solid #2e4a66;
     text-decoration: none;
-    color: #091d2e;
+    color: #c5e1ff;
     font-size: 10.75px;
   }
 
   .vsc-ilink--chip:hover {
-    background: #dfecfd;
-    border-color: #9ec1ea;
+    background: #24394f;
+    border-color: #4c7ba6;
   }
 
   .vsc-ilink--chip.vsc-ilink--skill {
-    background: #e6f4f3;
-    border-color: #b4dcd8;
-    color: #004149;
+    background: #163331;
+    border-color: #285955;
+    color: #7ee7d8;
   }
 
   .vsc-ilink--chip.vsc-ilink--skill:hover {
-    background: #d3ece9;
-    border-color: #7cc1ba;
+    background: #1e423f;
+    border-color: #3f8a84;
   }
 
   .vsc-ilink--run {
-    background: #f1f5f9;
-    border-color: #cbd5e1;
-    color: #334155;
+    background: #252526;
+    border-color: #3c3c3c;
+    color: #cccccc;
   }
 
   .vsc-path-btn {
@@ -4123,8 +4140,8 @@ const claudeStarters = [
   }
 
   .vsc-path-btn:hover {
-    filter: brightness(0.95);
-    border-color: #006a61;
+    filter: brightness(1.12);
+    border-color: #007acc;
   }
 
   /* Dynamic Workbench Doc Elements */
@@ -4132,12 +4149,12 @@ const claudeStarters = [
     margin: 0;
     padding: 10px 12px;
     border-radius: 7px;
-    background: #f8fafc;
-    border: 1px solid #dce3ea;
+    background: #252526;
+    border: 1px solid #333333;
     font-family: var(--font-mono, "JetBrains Mono", monospace);
     font-size: 11px;
     line-height: 1.5;
-    color: #1f2933;
+    color: #d4d4d4;
     white-space: pre-wrap;
   }
 
@@ -4156,31 +4173,31 @@ const claudeStarters = [
     gap: 7px;
     padding: 6px 10px;
     border-radius: 6px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background: #252526;
+    border: 1px solid #333333;
     font-size: 11.75px;
-    color: #1f2933;
+    color: #d4d4d4;
   }
 
   .vsc-dyn-list li.is-fail {
-    background: #fef2f2;
-    border-color: #fecaca;
-    color: #991b1b;
+    background: #3c1d20;
+    border-color: #6b2d32;
+    color: #f48771;
   }
 
   .vsc-dyn-list li.is-held {
-    background: #fff8eb;
-    border-color: #f3d299;
-    color: #844500;
+    background: #2e2414;
+    border-color: #594420;
+    color: #f5b951;
   }
 
   .vsc-dyn-badge-fail {
     font-family: var(--font-mono, monospace);
     font-size: 10.5px;
     font-weight: 700;
-    color: #991b1b;
-    background: #fee2e2;
-    border: 1px solid #fca5a5;
+    color: #f48771;
+    background: #3f1d20;
+    border: 1px solid #7a343a;
     padding: 3px 9px;
     border-radius: 999px;
     white-space: nowrap;
@@ -4190,9 +4207,9 @@ const claudeStarters = [
     font-family: var(--font-mono, monospace);
     font-size: 10.5px;
     font-weight: 700;
-    color: #334155;
-    background: #f1f5f9;
-    border: 1px solid #cbd5e1;
+    color: #cccccc;
+    background: #2b2d30;
+    border: 1px solid #474a50;
     padding: 3px 9px;
     border-radius: 999px;
     white-space: nowrap;
@@ -4207,37 +4224,37 @@ const claudeStarters = [
     padding-top: 4px;
   }
 
-  .vsc-wf-bar--fail { background: #dc2626; }
-  .vsc-wf-stat--fail { color: #b91c1c; }
+  .vsc-wf-bar--fail { background: #f85149; }
+  .vsc-wf-stat--fail { color: #f48771; }
 
   .vsc-page-head {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 8px 12px;
+    gap: 6px 12px;
   }
 
   .vsc-page-head h3 {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-sans, sans-serif);
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 700;
     letter-spacing: -0.01em;
-    color: #0f172a;
+    color: #f3f3f3;
   }
 
   .vsc-page-head p {
-    margin: 3px 0 0;
-    font-size: 12px;
-    color: #5b646b;
+    margin: 2px 0 0;
+    font-size: 11.75px;
+    color: #9da5b4;
   }
 
   .vsc-page-head code {
     font-family: var(--font-mono, monospace);
     font-size: 0.92em;
-    background: #f1f5f9;
-    color: #004149;
+    background: #2d2d2d;
+    color: #4ec9b0;
     padding: 1px 5px;
     border-radius: 4px;
   }
@@ -4247,22 +4264,22 @@ const claudeStarters = [
     font-weight: 700;
     padding: 3px 9px;
     border-radius: 999px;
-    background: #fff6ea;
-    color: #9a5300;
-    border: 1px dashed #d6a256;
+    background: #332712;
+    color: #f5b951;
+    border: 1px dashed #a87b2d;
     white-space: nowrap;
   }
 
   .vsc-status-badge.is-approved {
-    background: #edf9f2;
-    color: #166534;
-    border: 1px solid #9dd4b5;
+    background: #152e22;
+    color: #4ec9b0;
+    border: 1px solid #2b6b4f;
   }
 
   .vsc-status-badge.is-discarded {
-    background: #f1f4f7;
-    color: #4b5563;
-    border: 1px solid #cbd5e1;
+    background: #2b2d30;
+    color: #9da5b4;
+    border: 1px solid #474a50;
   }
 
   /* Approval Banner */
@@ -4271,10 +4288,10 @@ const claudeStarters = [
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 10px 14px;
-    padding: 10px 12px;
+    gap: 8px 12px;
+    padding: 7px 11px;
     border-radius: 7px;
-    font-size: 12px;
+    font-size: 11.75px;
   }
 
   .vsc-banner[hidden] {
@@ -4282,33 +4299,33 @@ const claudeStarters = [
   }
 
   .vsc-banner--pending {
-    background: #fff8eb;
-    border: 1px solid #ebd3a3;
-    border-left: 3px solid #b76e00;
+    background: #2e2414;
+    border: 1px solid #594420;
+    border-left: 3px solid #e2a03f;
   }
 
   .vsc-banner--approved {
-    background: #edf9f2;
-    border: 1px solid #b3dec5;
-    border-left: 3px solid #16794c;
+    background: #152c22;
+    border: 1px solid #285843;
+    border-left: 3px solid #3fb950;
   }
 
   .vsc-banner--discarded {
-    background: #f3f5f8;
-    border: 1px solid #d4dbe3;
-    border-left: 3px solid #64748b;
+    background: #252526;
+    border: 1px solid #3c3c3c;
+    border-left: 3px solid #6e7681;
   }
 
   .vsc-banner-copy {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 1px;
   }
 
-  .vsc-banner--pending strong { color: #7c4100; }
-  .vsc-banner--approved strong { color: #166534; }
-  .vsc-banner--discarded strong { color: #334155; }
-  .vsc-banner-copy span { color: #4b5563; font-size: 11.5px; }
+  .vsc-banner--pending strong { color: #f5b951; }
+  .vsc-banner--approved strong { color: #56d364; }
+  .vsc-banner--discarded strong { color: #d4d4d4; }
+  .vsc-banner-copy span { color: #b4b4b4; font-size: 11.25px; }
 
   .vsc-banner-actions {
     display: inline-flex;
@@ -4318,70 +4335,73 @@ const claudeStarters = [
 
   .vsc-btn {
     border-radius: 5px;
-    padding: 5.5px 11px;
-    font-size: 11.75px;
+    padding: 5px 10px;
+    font-size: 11.5px;
     font-weight: 600;
     cursor: pointer;
-    transition: filter 120ms ease, background 120ms ease;
+    transition: background 120ms ease, filter 120ms ease;
   }
 
   .vsc-btn--primary {
-    border: 1px solid #004149;
-    background: #004149;
+    border: 1px solid #0078d4;
+    background: #0078d4;
     color: #ffffff;
   }
 
-  .vsc-btn--primary:hover { filter: brightness(1.1); }
+  .vsc-btn--primary:hover { background: #1f8ad2; }
 
   .vsc-btn--ghost {
-    border: 1px solid #d1d5db;
-    background: #ffffff;
-    color: #374151;
+    border: 1px solid #3c3c3c;
+    background: #2d2d2d;
+    color: #d4d4d4;
   }
 
-  .vsc-btn--ghost:hover { background: #f3f4f6; }
+  .vsc-btn--ghost:hover { background: #383838; }
 
   .vsc-btn--reset {
-    border: 1px solid #cbd5e1;
-    background: #ffffff;
-    color: #0f2936;
+    border: 1px solid #474a50;
+    background: #2d2d2d;
+    color: #e0e0e0;
   }
+
+  .vsc-btn--reset:hover { background: #383838; }
 
   /* 5-Field Typed Metadata Bar */
   .vsc-fields {
     margin: 0;
-    padding: 10px 12px;
-    border: 1px solid #e5e7eb;
+    padding: 7px 11px;
+    border: 1px solid #2b2b2b;
     border-radius: 7px;
-    background: #fafbfc;
+    background: #252526;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 10px 12px;
+    gap: 6px 10px;
   }
 
   .vsc-fields dt {
-    font-size: 10.25px;
+    font-size: 9.75px;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: #6b7280;
-    margin-bottom: 3px;
+    color: #858585;
+    margin-bottom: 2px;
   }
 
   .vsc-fields dd {
     margin: 0;
-    font-size: 12.25px;
+    font-size: 11.75px;
     font-weight: 600;
-    color: #111827;
+    color: #e6e6e6;
+    line-height: 1.28;
   }
 
   .vsc-f-pill {
     display: inline-block;
     padding: 1px 7px;
     border-radius: 999px;
-    background: #e6f2f2;
-    color: #004149;
-    font-size: 11px;
+    background: #173642;
+    color: #4fc1ff;
+    font-size: 10.75px;
     font-weight: 700;
   }
 
@@ -4389,18 +4409,18 @@ const claudeStarters = [
     display: inline-block;
     padding: 1px 7px;
     border-radius: 999px;
-    background: #fee2e2;
-    color: #991b1b;
-    font-size: 11px;
+    background: #3f1d20;
+    color: #f87171;
+    font-size: 10.75px;
     font-weight: 700;
   }
 
   /* Live ERP Impact Table Card */
   .vsc-erp {
-    border: 1px solid #dce3ea;
+    border: 1px solid #333333;
     border-radius: 8px;
     overflow: hidden;
-    background: #ffffff;
+    background: #252526;
   }
 
   .vsc-erp-head {
@@ -4409,43 +4429,43 @@ const claudeStarters = [
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 4px 12px;
-    padding: 9px 12px;
-    background: #f4f7fa;
-    border-bottom: 1px solid #dce3ea;
-    font-size: 12.25px;
+    padding: 6px 10px;
+    background: #2b2b2b;
+    border-bottom: 1px solid #333333;
+    font-size: 11.75px;
     font-weight: 700;
-    color: #004149;
+    color: #75beff;
   }
 
   .vsc-erp-note {
     font-family: var(--font-mono, monospace);
-    font-size: 10.25px;
+    font-size: 10px;
     font-weight: 500;
-    color: #52606d;
+    color: #9da5b4;
   }
 
   .vsc-erp-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 12px;
+    font-size: 11.75px;
   }
 
   .vsc-erp-table th {
     text-align: left;
-    padding: 5px 10px;
-    font-size: 10px;
+    padding: 4px 9px;
+    font-size: 9.75px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: #5b646b;
-    background: #fafbfd;
-    border-bottom: 1px solid #e5eaef;
+    color: #9d9d9d;
+    background: #1f1f1f;
+    border-bottom: 1px solid #333333;
   }
 
   .vsc-erp-table td {
-    padding: 5.5px 10px;
-    border-bottom: 1px solid #eff2f5;
-    color: #1f2933;
+    padding: 4px 9px;
+    border-bottom: 1px solid #2d2d2d;
+    color: #d4d4d4;
   }
 
   .vsc-erp-table tbody tr:last-child td {
@@ -4459,12 +4479,12 @@ const claudeStarters = [
   .vsc-erp-id {
     font-family: var(--font-mono, monospace);
     font-weight: 600;
-    color: #004149;
+    color: #4fc1ff;
     white-space: nowrap;
   }
 
   .vsc-erp-delay {
-    color: #9a5300;
+    color: #f5b951;
     font-weight: 600;
     white-space: nowrap;
   }
@@ -4472,22 +4492,23 @@ const claudeStarters = [
   .vsc-erp-amt {
     font-family: var(--font-mono, monospace);
     font-weight: 600;
+    color: #e6e6e6;
     white-space: nowrap;
   }
 
   /* Follow-up Footer */
   .vsc-foot {
     margin-top: auto;
-    padding-top: 4px;
+    padding-top: 2px;
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 8px 10px;
+    gap: 6px 8px;
   }
 
   .vsc-foot-lbl {
-    font-size: 11.5px;
-    color: #5b646b;
+    font-size: 11.25px;
+    color: #9d9d9d;
   }
 
   .vsc-triggers {
@@ -4497,35 +4518,35 @@ const claudeStarters = [
   }
 
   .vsc-trigger {
-    border: 1px solid #cbd5e1;
+    border: 1px solid #3c3c3c;
     border-radius: 5px;
-    padding: 4px 10px;
-    background: #f8fafc;
-    color: #004149;
-    font-size: 11.5px;
+    padding: 3.5px 9px;
+    background: #2d2d2d;
+    color: #75beff;
+    font-size: 11.25px;
     font-weight: 600;
     cursor: pointer;
     transition: background 120ms ease, border-color 120ms ease;
   }
 
   .vsc-trigger:hover {
-    background: #e6f2f2;
-    border-color: #9ec7c4;
+    background: #383838;
+    border-color: #007acc;
   }
 
   .vsc-toast {
-    font-size: 11.25px;
-    color: #006a61;
+    font-size: 11px;
+    color: #4ec9b0;
     font-weight: 600;
   }
 
-  /* Authentic VS Code Light Modern Syntax-Highlighted Markdown View */
+  /* Authentic VS Code Dark+ Syntax-Highlighted Markdown View */
   .vsc-code {
     flex: 1;
     min-height: 0;
     overflow-y: auto;
     padding: 10px 0;
-    background: #ffffff;
+    background: #1f1f1f;
     font-family: var(--font-mono, "JetBrains Mono", Menlo, monospace);
     font-size: 11.75px;
     line-height: 1.56;
@@ -4541,36 +4562,47 @@ const claudeStarters = [
   }
 
   .vsc-code-line:hover {
-    background: #f5f9fc;
+    background: #2a2d2e;
   }
 
   .vsc-ln {
     width: 42px;
     padding-right: 12px;
     text-align: right;
-    color: #8f9aa3;
+    color: #6e7681;
     user-select: none;
     flex: none;
   }
 
-  .syn-delim { color: #718096; }
-  .syn-key { color: #0451a5; font-weight: 600; }
-  .syn-punc { color: #3b3b3b; }
-  .syn-str { color: #a31515; }
-  .syn-num { color: #098658; }
-  .syn-kw { color: #0000ff; font-weight: 600; }
-  .syn-h { color: #004149; font-weight: 700; }
-  .syn-com { color: #008000; font-style: italic; }
-  .syn-link { color: #006a61; text-decoration: underline; text-underline-offset: 2px; }
-  .syn-txt { color: #1f1f1f; }
+  .syn-delim { color: #808080; }
+  .syn-key { color: #9cdcfe; font-weight: 600; }
+  .syn-punc { color: #d4d4d4; }
+  .syn-str { color: #ce9178; }
+  .syn-num { color: #b5cea8; }
+  .syn-kw { color: #569cd6; font-weight: 600; }
+  .syn-h { color: #4ec9b0; font-weight: 700; }
+  .syn-com { color: #6a9955; font-style: italic; }
+  .syn-link { color: #4fc1ff; text-decoration: underline; text-underline-offset: 2px; }
+  .syn-txt { color: #d4d4d4; }
+
+  /* Authentic VS Code Unified Changeset Diff View */
+  .vsc-diff {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    background: #1f1f1f;
+    font-family: var(--font-mono, "JetBrains Mono", Menlo, monospace);
+    font-size: 11.25px;
+    line-height: 1.54;
+  }
 
   /* Bottom VS Code Panel: Execution Protocol & Trace / Changeset Path */
   .vsc-panel {
     flex: none;
-    height: 146px;
+    height: 132px;
     overflow: hidden;
-    background: #f8f8f8;
-    border-top: 1px solid #e5e5e5;
+    background: #181818;
+    border-top: 1px solid #2b2b2b;
     display: flex;
     flex-direction: column;
     min-width: 0;
@@ -4578,14 +4610,14 @@ const claudeStarters = [
 
   .vsc-panel-tabs {
     flex: none;
-    height: 30px;
+    height: 28px;
     padding: 0 12px;
     display: flex;
     align-items: stretch;
     justify-content: space-between;
     gap: 8px;
-    border-bottom: 1px solid #e8e8e8;
-    background: #f8f8f8;
+    border-bottom: 1px solid #2b2b2b;
+    background: #181818;
   }
 
   .vsc-ptab-group {
@@ -4600,21 +4632,21 @@ const claudeStarters = [
     background: transparent;
     padding: 0;
     font-family: var(--font-sans, "Lato", system-ui, sans-serif);
-    font-size: 10.5px;
+    font-size: 10.25px;
     font-weight: 700;
     letter-spacing: 0.05em;
-    color: #6b7280;
+    color: #858585;
     cursor: pointer;
     position: relative;
     white-space: nowrap;
   }
 
   .vsc-ptab:hover {
-    color: #1f2933;
+    color: #e0e0e0;
   }
 
   .vsc-ptab.is-active {
-    color: #004149;
+    color: #ffffff;
   }
 
   .vsc-ptab.is-active::after {
@@ -4624,14 +4656,14 @@ const claudeStarters = [
     right: 0;
     bottom: -1px;
     height: 2px;
-    background: #004149;
+    background: #007acc;
   }
 
   .vsc-trace-meta {
     align-self: center;
     font-family: var(--font-mono, "JetBrains Mono", monospace);
-    font-size: 10.25px;
-    color: #616b73;
+    font-size: 10px;
+    color: #9da5b4;
     white-space: nowrap;
   }
 
@@ -4639,11 +4671,11 @@ const claudeStarters = [
     flex: 1;
     min-height: 0;
     overflow-y: auto;
-    padding: 9px 12px 10px;
-    background: #ffffff;
+    padding: 8px 12px 9px;
+    background: #1f1f1f;
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 6px;
   }
 
   .vsc-panel-body[hidden] {
@@ -4657,40 +4689,40 @@ const claudeStarters = [
     gap: 5px;
     font-family: var(--font-mono, "JetBrains Mono", monospace);
     font-size: 10px;
-    color: #4b5563;
+    color: #9da5b4;
   }
 
   .vsc-path-node {
     padding: 2px 6px;
     border-radius: 4px;
-    background: #f1f5f9;
-    border: 1px solid #e2e8f0;
-    color: #1e293b;
+    background: #252526;
+    border: 1px solid #3c3c3c;
+    color: #cccccc;
   }
 
   .vsc-path-node--skill {
-    background: #e6f4f3;
-    border-color: #b7dedb;
-    color: #004149;
+    background: #163331;
+    border-color: #285955;
+    color: #4ec9b0;
     font-weight: 600;
   }
 
   .vsc-path-node--inst {
-    background: #edf4ff;
-    border-color: #c8dcf5;
-    color: #091d2e;
+    background: #1d2d3e;
+    border-color: #2e4a66;
+    color: #75beff;
     font-weight: 600;
   }
 
   .vsc-path-arr {
-    color: #94a3b8;
+    color: #6e7681;
     font-size: 11px;
   }
 
   .vsc-wf {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 4.5px;
   }
 
   .vsc-wf-row {
@@ -4704,7 +4736,7 @@ const claudeStarters = [
   }
 
   .vsc-wf-step {
-    color: #1f2933;
+    color: #d4d4d4;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -4715,13 +4747,13 @@ const claudeStarters = [
     white-space: nowrap;
   }
 
-  .vsc-wf-stat--ok { color: #006a61; }
-  .vsc-wf-stat--held { color: #9a5300; }
-  .vsc-wf-stat--muted { color: #64748b; }
+  .vsc-wf-stat--ok { color: #4ec9b0; }
+  .vsc-wf-stat--held { color: #cca700; }
+  .vsc-wf-stat--muted { color: #858585; }
 
   .vsc-wf-time {
     text-align: right;
-    color: #616b73;
+    color: #9da5b4;
     white-space: nowrap;
   }
 
@@ -4729,7 +4761,7 @@ const claudeStarters = [
     position: relative;
     height: 7px;
     border-radius: 999px;
-    background: #eef2f6;
+    background: #2d2d2d;
     overflow: hidden;
   }
 
@@ -4740,13 +4772,13 @@ const claudeStarters = [
     border-radius: 999px;
   }
 
-  .vsc-wf-bar--ok { background: #16a34a; }
-  .vsc-wf-bar--teal { background: #006a61; }
-  .vsc-wf-bar--held { background: #d9822b; }
-  .vsc-wf-bar--muted { background: #94a3b8; }
+  .vsc-wf-bar--ok { background: #3fb950; }
+  .vsc-wf-bar--teal { background: #007acc; }
+  .vsc-wf-bar--held { background: #d29922; }
+  .vsc-wf-bar--muted { background: #6e7681; }
 
   .vsc-panel-body--cs {
-    padding-block: 11px;
+    padding-block: 10px;
   }
 
   .vsc-cs-flow {
@@ -4761,56 +4793,56 @@ const claudeStarters = [
   .vsc-cs-node {
     padding: 3px 7px;
     border-radius: 5px;
-    background: #f1f5f9;
-    border: 1px solid #d8e2eb;
-    color: #1f2933;
+    background: #252526;
+    border: 1px solid #3c3c3c;
+    color: #d4d4d4;
   }
 
   .vsc-cs-node--ev {
-    background: #edf4ff;
-    border-color: #c6daf2;
-    color: #091d2e;
+    background: #1d2d3e;
+    border-color: #2e4a66;
+    color: #75beff;
     font-weight: 600;
   }
 
   .vsc-cs-node--held {
-    background: #fff6ea;
-    border: 1px dashed #c07a21;
-    color: #844500;
+    background: #332712;
+    border: 1px dashed #a87b2d;
+    color: #f5b951;
     font-weight: 700;
   }
 
   .vsc-cs-node--ok {
-    background: #e6f6f2;
-    border: 1px solid #8fd2c9;
-    color: #004149;
+    background: #152e22;
+    border: 1px solid #2b6b4f;
+    color: #4ec9b0;
     font-weight: 700;
   }
 
   .vsc-cs-node--muted {
-    background: #f1f5f9;
-    border: 1px solid #cbd5e1;
-    color: #475569;
+    background: #2b2d30;
+    border: 1px solid #474a50;
+    color: #9da5b4;
     font-weight: 600;
   }
 
   .vsc-cs-node--follow {
-    background: #e6f4f3;
-    border-color: #b7dedb;
-    color: #004149;
+    background: #163331;
+    border-color: #285955;
+    color: #4ec9b0;
     font-weight: 600;
   }
 
   .vsc-cs-note {
     margin: 0;
     font-size: 11px;
-    color: #5b646b;
+    color: #9da5b4;
   }
 
   /* 226px Right Secondary Side Bar: Harness Control */
   .vsc-right {
-    background: #f8f8f8;
-    border-left: 1px solid #e5e5e5;
+    background: #181818;
+    border-left: 1px solid #2b2b2b;
     display: flex;
     flex-direction: column;
     min-width: 0;
@@ -4822,7 +4854,7 @@ const claudeStarters = [
   .vsc-rh-head {
     height: 36px;
     padding: 0 11px;
-    border-bottom: 1px solid #e5e5e5;
+    border-bottom: 1px solid #2b2b2b;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -4833,7 +4865,7 @@ const claudeStarters = [
     font-size: 10.5px;
     font-weight: 700;
     letter-spacing: 0.06em;
-    color: #3b3b3b;
+    color: #bbbbbb;
   }
 
   .vsc-rh-ready {
@@ -4843,9 +4875,9 @@ const claudeStarters = [
     font-family: var(--font-mono, monospace);
     font-size: 9.75px;
     font-weight: 600;
-    color: #047857;
-    background: #dcfce7;
-    border: 1px solid #bbf7d0;
+    color: #4ec9b0;
+    background: #152e22;
+    border: 1px solid #2b6b4f;
     padding: 1px 6px;
     border-radius: 999px;
   }
@@ -4854,7 +4886,7 @@ const claudeStarters = [
     width: 5px;
     height: 5px;
     border-radius: 50%;
-    background: #10b981;
+    background: #3fb950;
   }
 
   .vsc-rh-harnesses {
@@ -4862,13 +4894,13 @@ const claudeStarters = [
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 4px;
     padding: 9px 10px 8px;
-    border-bottom: 1px solid #ececec;
+    border-bottom: 1px solid #2b2b2b;
   }
 
   .vsc-hbtn {
-    border: 1px solid #d7dde3;
-    background: #ffffff;
-    color: #4b5563;
+    border: 1px solid #3c3c3c;
+    background: #252526;
+    color: #cccccc;
     border-radius: 5px;
     padding: 4px 3px;
     font-size: 9.75px;
@@ -4881,13 +4913,13 @@ const claudeStarters = [
   }
 
   .vsc-hbtn:hover {
-    border-color: #9ec7c4;
-    color: #004149;
+    border-color: #007acc;
+    color: #ffffff;
   }
 
   .vsc-hbtn.is-active {
-    background: #004149;
-    border-color: #004149;
+    background: #0078d4;
+    border-color: #0078d4;
     color: #ffffff;
   }
 
@@ -4908,11 +4940,11 @@ const claudeStarters = [
     flex-direction: column;
     gap: 3px;
   }
-  .vsc-rh-thread :global(.vsc-rh-msg p) { margin: 0; font-size: 11px; line-height: 1.42; color: #1f2933; }
-  .vsc-rh-thread :global(.vsc-rh-msg--user) { background: #edf4ff; border: 1px solid #d4e3f5; }
-  .vsc-rh-thread :global(.vsc-rh-msg--agent) { background: #ffffff; border: 1px solid #dde5ec; box-shadow: 0 1px 2px rgba(9, 29, 46, 0.04); }
-  .vsc-rh-thread :global(.vsc-rh-role) { font-family: var(--font-mono, monospace); font-size: 9.5px; font-weight: 700; letter-spacing: 0.03em; color: #475569; }
-  .vsc-rh-thread :global(.vsc-rh-role--teal) { color: #006a61; }
+  .vsc-rh-thread :global(.vsc-rh-msg p) { margin: 0; font-size: 11px; line-height: 1.42; color: #d4d4d4; }
+  .vsc-rh-thread :global(.vsc-rh-msg--user) { background: #1d2d3e; border: 1px solid #2e4a66; }
+  .vsc-rh-thread :global(.vsc-rh-msg--agent) { background: #252526; border: 1px solid #333333; box-shadow: none; }
+  .vsc-rh-thread :global(.vsc-rh-role) { font-family: var(--font-mono, monospace); font-size: 9.5px; font-weight: 700; letter-spacing: 0.03em; color: #9da5b4; }
+  .vsc-rh-thread :global(.vsc-rh-role--teal) { color: #4fc1ff; }
 
   .vsc-rh-quick {
     display: flex;
@@ -4921,9 +4953,9 @@ const claudeStarters = [
   }
 
   .vsc-rh-qbtn {
-    border: 1px solid #cfd8e0;
-    background: #ffffff;
-    color: #004149;
+    border: 1px solid #3c3c3c;
+    background: #252526;
+    color: #75beff;
     border-radius: 999px;
     padding: 2.5px 8px;
     font-size: 10px;
@@ -4933,8 +4965,8 @@ const claudeStarters = [
   }
 
   .vsc-rh-qbtn:hover {
-    background: #e6f4f3;
-    border-color: #96cac5;
+    background: #04395e;
+    border-color: #007acc;
   }
 
   .vsc-rh-msg {
@@ -4949,18 +4981,18 @@ const claudeStarters = [
     margin: 0;
     font-size: 11px;
     line-height: 1.42;
-    color: #1f2933;
+    color: #d4d4d4;
   }
 
   .vsc-rh-msg--user {
-    background: #edf4ff;
-    border: 1px solid #d4e3f5;
+    background: #1d2d3e;
+    border: 1px solid #2e4a66;
   }
 
   .vsc-rh-msg--agent {
-    background: #ffffff;
-    border: 1px solid #dde5ec;
-    box-shadow: 0 1px 2px rgba(9, 29, 46, 0.04);
+    background: #252526;
+    border: 1px solid #333333;
+    box-shadow: none;
   }
 
   .vsc-rh-role {
@@ -4968,20 +5000,20 @@ const claudeStarters = [
     font-size: 9.5px;
     font-weight: 700;
     letter-spacing: 0.03em;
-    color: #475569;
+    color: #9da5b4;
   }
 
   .vsc-rh-role--teal {
-    color: #006a61;
+    color: #4fc1ff;
   }
 
   .vsc-rh-queued {
     font-family: var(--font-mono, monospace);
     font-size: 9.75px;
     line-height: 1.35;
-    color: #004149;
-    background: #e6f4f3;
-    border: 1px solid #b7dedb;
+    color: #4ec9b0;
+    background: #163331;
+    border: 1px solid #285955;
     border-radius: 6px;
     padding: 5px 8px;
   }
@@ -4991,31 +5023,31 @@ const claudeStarters = [
     flex-wrap: wrap;
     gap: 4px;
     padding: 8px 10px 9px;
-    border-top: 1px solid #ececec;
+    border-top: 1px solid #2b2b2b;
   }
 
   .vsc-guard {
     font-family: var(--font-mono, monospace);
     font-size: 9.5px;
     font-weight: 600;
-    color: #334155;
-    background: #eef2f6;
-    border: 1px solid #dbe2ea;
+    color: #cccccc;
+    background: #252526;
+    border: 1px solid #3c3c3c;
     border-radius: 999px;
     padding: 2px 6px;
     white-space: nowrap;
   }
 
   .vsc-guard--amber {
-    color: #844500;
-    background: #fff4e5;
-    border-color: #ecc48d;
+    color: #f5b951;
+    background: #332712;
+    border-color: #6b4f1d;
   }
 
   .vsc-guard--ok {
-    color: #004149;
-    background: #e0f2f2;
-    border-color: #9ad1c9;
+    color: #4ec9b0;
+    background: #152e22;
+    border-color: #2b6b4f;
   }
 
   .vsc-rh-form {
@@ -5025,13 +5057,13 @@ const claudeStarters = [
     margin: 0 10px;
     padding: 4px 4px 4px 9px;
     border-radius: 8px;
-    background: #ffffff;
-    border: 1px solid #cfd8e0;
+    background: #252526;
+    border: 1px solid #3c3c3c;
   }
 
   .vsc-rh-form:focus-within {
-    border-color: #006a61;
-    box-shadow: 0 0 0 2px rgba(0, 106, 97, 0.14);
+    border-color: #007acc;
+    box-shadow: 0 0 0 1px rgba(0, 122, 204, 0.35);
   }
 
   .vsc-rh-input {
@@ -5041,12 +5073,12 @@ const claudeStarters = [
     background: transparent;
     padding: 3px 0;
     font-size: 11px;
-    color: #1f2933;
+    color: #e6e6e6;
     outline: none;
   }
 
   .vsc-rh-input::placeholder {
-    color: #7c8792;
+    color: #858585;
   }
 
   .vsc-rh-send {
@@ -5054,7 +5086,7 @@ const claudeStarters = [
     height: 24px;
     border: 0;
     border-radius: 6px;
-    background: #004149;
+    background: #0078d4;
     color: #ffffff;
     font-size: 10px;
     display: grid;
@@ -5065,15 +5097,15 @@ const claudeStarters = [
   }
 
   .vsc-rh-send:hover {
-    background: #006a61;
+    background: #1f8ad2;
   }
 
-  /* Authentic 24px VS Code Bottom Status Bar */
+  /* Authentic 24px VS Code Bottom Status Bar (#007ACC) */
   .vsc-statusbar {
     flex: none;
     height: 24px;
     padding: 0 12px;
-    background: #004149;
+    background: #007acc;
     color: #ffffff;
     font-family: var(--font-mono, "JetBrains Mono", monospace);
     font-size: 11px;
@@ -5205,6 +5237,7 @@ const claudeStarters = [
   .term-grid {
     flex: 1;
     min-height: 0;
+    margin-top: 6px;
     display: grid;
     grid-template-columns: 230px minmax(0, 1fr);
     gap: 14px;
@@ -5214,7 +5247,7 @@ const claudeStarters = [
   .term-box {
     position: relative;
     min-height: 0;
-    overflow-y: auto;
+    overflow: visible;
     border: 1px solid #2a4752;
     border-radius: 4px;
     padding: 16px 12px 12px;
@@ -5502,7 +5535,7 @@ const claudeStarters = [
 
     .vsc-sidebar {
       border-right: 0;
-      border-bottom: 1px solid #e5e5e5;
+      border-bottom: 1px solid #2b2b2b;
       flex-direction: row;
       align-items: center;
       flex-wrap: wrap;
@@ -5512,7 +5545,7 @@ const claudeStarters = [
 
     .vsc-right {
       border-left: 0;
-      border-top: 1px solid #e5e5e5;
+      border-top: 1px solid #2b2b2b;
     }
 
     .vsc-panel-tabs {
@@ -5563,13 +5596,13 @@ const claudeStarters = [
     .vsc-tree-item {
       padding: 4px 8px;
       border-radius: 5px;
-      border: 1px solid #dce4ec;
-      background: #ffffff;
+      border: 1px solid #3c3c3c;
+      background: #252526;
     }
 
     .vsc-tree-item.is-selected {
-      background: #e4eef8;
-      border-color: #9ec0df;
+      background: #04395e;
+      border-color: #007acc;
       box-shadow: none;
     }
 
@@ -5705,7 +5738,7 @@ const claudeStarters = [
       grid-template-columns: minmax(0, 1fr) auto;
       gap: 2px 8px;
       padding: 7px 10px;
-      border-bottom: 1px solid #eff2f5;
+      border-bottom: 1px solid #2d2d2d;
     }
 
     .vsc-erp-table tbody tr:last-child {
@@ -5769,10 +5802,10 @@ const claudeStarters = [
   }
 
   /* ==========================================================================
-     Dynamic JS-injected VS Code Workbench Views (Astro scoped-CSS :global fix)
+     Dynamic JS-injected VS Code Workbench Views (Dark Modern :global rules)
      ========================================================================== */
-  .vsc-crumbs :global(.vsc-crumb-sep) { color: #a1a1a1; }
-  .vsc-crumbs :global(.vsc-crumb-cur) { color: #1f1f1f; font-weight: 500; }
+  .vsc-crumbs :global(.vsc-crumb-sep) { color: #6e7681; }
+  .vsc-crumbs :global(.vsc-crumb-cur) { color: #e6e6e6; font-weight: 500; }
 
   .vsc-code :global(.vsc-code-line) {
     display: flex;
@@ -5781,52 +5814,151 @@ const claudeStarters = [
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
-  .vsc-code :global(.vsc-code-line:hover) { background: #f5f9fc; }
+  .vsc-code :global(.vsc-code-line:hover) { background: #2a2d2e; }
   .vsc-code :global(.vsc-ln) {
     width: 42px;
     padding-right: 12px;
     text-align: right;
-    color: #8f9aa3;
+    color: #6e7681;
     user-select: none;
     flex: none;
   }
-  .vsc-code :global(.syn-delim) { color: #718096; }
-  .vsc-code :global(.syn-key) { color: #0451a5; font-weight: 600; }
-  .vsc-code :global(.syn-punc) { color: #3b3b3b; }
-  .vsc-code :global(.syn-str) { color: #a31515; }
-  .vsc-code :global(.syn-num) { color: #098658; }
-  .vsc-code :global(.syn-kw) { color: #0000ff; font-weight: 600; }
-  .vsc-code :global(.syn-h) { color: #004149; font-weight: 700; }
-  .vsc-code :global(.syn-com) { color: #008000; font-style: italic; }
-  .vsc-code :global(.syn-link) { color: #006a61; text-decoration: underline; text-underline-offset: 2px; }
-  .vsc-code :global(.syn-txt) { color: #1f1f1f; }
+  .vsc-code :global(.syn-delim) { color: #808080; }
+  .vsc-code :global(.syn-key) { color: #9cdcfe; font-weight: 600; }
+  .vsc-code :global(.syn-punc) { color: #d4d4d4; }
+  .vsc-code :global(.syn-str) { color: #ce9178; }
+  .vsc-code :global(.syn-num) { color: #b5cea8; }
+  .vsc-code :global(.syn-kw) { color: #569cd6; font-weight: 600; }
+  .vsc-code :global(.syn-h) { color: #4ec9b0; font-weight: 700; }
+  .vsc-code :global(.syn-com) { color: #6a9955; font-style: italic; }
+  .vsc-code :global(.syn-link) { color: #4fc1ff; text-decoration: underline; text-underline-offset: 2px; }
+  .vsc-code :global(.syn-txt) { color: #d4d4d4; }
+
+  /* Unified Changeset Diff Viewer (:global) */
+  .vsc-diff :global(.vsc-diff-bar) {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding: 7px 12px;
+    background: #252526;
+    border-bottom: 1px solid #333333;
+    font-size: 10.75px;
+    color: #cccccc;
+  }
+  .vsc-diff :global(.vsc-diff-files) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .vsc-diff :global(.vsc-diff-a) { color: #f48771; }
+  .vsc-diff :global(.vsc-diff-b) { color: #89d185; font-weight: 600; }
+  .vsc-diff :global(.vsc-diff-stat) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.25px;
+    white-space: nowrap;
+  }
+  .vsc-diff :global(.vsc-diff-stat-add) { color: #89d185; font-weight: 700; }
+  .vsc-diff :global(.vsc-diff-stat-del) { color: #f48771; font-weight: 700; }
+  .vsc-diff :global(.vsc-diff-hunk) {
+    padding: 4px 12px;
+    background: #1d2d3e;
+    color: #75beff;
+    font-size: 10.5px;
+    border-bottom: 1px solid #2b2b2b;
+  }
+  .vsc-diff :global(.vsc-diff-row) {
+    display: grid;
+    grid-template-columns: 32px 32px 18px minmax(0, 1fr);
+    align-items: baseline;
+    font-size: 11.25px;
+    line-height: 1.56;
+    color: #c5c5c5;
+    padding-right: 12px;
+  }
+  .vsc-diff :global(.vsc-diff-row.is-del) {
+    background: #3c1d20;
+    color: #f8d7da;
+  }
+  .vsc-diff :global(.vsc-diff-row.is-add) {
+    background: #163325;
+    color: #d4f7e4;
+  }
+  .vsc-diff :global(.vsc-diff-ln) {
+    text-align: right;
+    padding-right: 6px;
+    color: #6e7681;
+    user-select: none;
+    font-size: 10.25px;
+  }
+  .vsc-diff :global(.vsc-diff-row.is-del .vsc-diff-ln) {
+    background: #4a2024;
+    color: #d8969a;
+  }
+  .vsc-diff :global(.vsc-diff-row.is-add .vsc-diff-ln) {
+    background: #1b402e;
+    color: #82c4a0;
+  }
+  .vsc-diff :global(.vsc-diff-mark) {
+    text-align: center;
+    user-select: none;
+    font-weight: 700;
+  }
+  .vsc-diff :global(.vsc-diff-row.is-del .vsc-diff-mark) { color: #f48771; }
+  .vsc-diff :global(.vsc-diff-row.is-add .vsc-diff-mark) { color: #89d185; }
+  .vsc-diff :global(.vsc-diff-txt) {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding-left: 4px;
+  }
+  .vsc-diff :global(.vsc-diff-note) {
+    margin: 8px 12px 10px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    background: #252526;
+    border: 1px solid #333333;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-sans, sans-serif);
+    font-size: 11px;
+    color: #9da5b4;
+  }
 
   .vsc-page--dyn :global(.vsc-page-head) {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 8px 12px;
+    gap: 6px 12px;
   }
   .vsc-page--dyn :global(.vsc-page-head h3) {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-sans, sans-serif);
-    font-size: 16.5px;
+    font-size: 16px;
     font-weight: 700;
     letter-spacing: -0.01em;
-    color: #0f172a;
+    color: #f3f3f3;
   }
   .vsc-page--dyn :global(.vsc-page-head p) {
-    margin: 3px 0 0;
-    font-size: 12px;
-    color: #5b646b;
+    margin: 2px 0 0;
+    font-size: 11.75px;
+    color: #9da5b4;
   }
-  .vsc-page--dyn :global(.vsc-page-head code),
-  .vsc-page--dyn :global(code) {
+  .vsc-win .vsc-page--dyn :global(.vsc-page-head code),
+  .vsc-win .vsc-page--dyn :global(.vsc-proto-step code),
+  .vsc-win .vsc-page--dyn :global(code) {
     font-family: var(--font-mono, "JetBrains Mono", monospace);
     font-size: 0.9em;
-    background: #f1f5f9;
-    color: #004149;
+    background: #2d2d2d;
+    color: #4ec9b0;
     padding: 1px 5px;
     border-radius: 4px;
   }
@@ -5836,28 +5968,28 @@ const claudeStarters = [
     font-weight: 700;
     padding: 3px 9px;
     border-radius: 999px;
-    background: #fff6ea;
-    color: #9a5300;
-    border: 1px dashed #d6a256;
+    background: #332712;
+    color: #f5b951;
+    border: 1px dashed #a87b2d;
     white-space: nowrap;
   }
   .vsc-page--dyn :global(.vsc-status-badge.is-approved) {
-    background: #edf9f2;
-    color: #166534;
-    border: 1px solid #9dd4b5;
+    background: #152e22;
+    color: #4ec9b0;
+    border: 1px solid #2b6b4f;
   }
   .vsc-page--dyn :global(.vsc-status-badge.is-discarded) {
-    background: #f1f4f7;
-    color: #4b5563;
-    border: 1px solid #cbd5e1;
+    background: #2b2d30;
+    color: #9da5b4;
+    border: 1px solid #474a50;
   }
   .vsc-page--dyn :global(.vsc-dyn-badge-fail) {
     font-family: var(--font-mono, monospace);
     font-size: 10.5px;
     font-weight: 700;
-    color: #991b1b;
-    background: #fee2e2;
-    border: 1px solid #fca5a5;
+    color: #f48771;
+    background: #3f1d20;
+    border: 1px solid #7a343a;
     padding: 3px 9px;
     border-radius: 999px;
     white-space: nowrap;
@@ -5866,9 +5998,9 @@ const claudeStarters = [
     font-family: var(--font-mono, monospace);
     font-size: 10.5px;
     font-weight: 700;
-    color: #334155;
-    background: #f1f5f9;
-    border: 1px solid #cbd5e1;
+    color: #cccccc;
+    background: #2b2d30;
+    border: 1px solid #474a50;
     padding: 3px 9px;
     border-radius: 999px;
     white-space: nowrap;
@@ -5880,35 +6012,35 @@ const claudeStarters = [
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 10px 14px;
-    padding: 9px 12px;
+    gap: 8px 12px;
+    padding: 7px 11px;
     border-radius: 7px;
-    font-size: 12px;
+    font-size: 11.75px;
   }
   .vsc-page--dyn :global(.vsc-banner--pending) {
-    background: #fff8eb;
-    border: 1px solid #ebd3a3;
-    border-left: 3px solid #b76e00;
+    background: #2e2414;
+    border: 1px solid #594420;
+    border-left: 3px solid #e2a03f;
   }
   .vsc-page--dyn :global(.vsc-banner--approved) {
-    background: #edf9f2;
-    border: 1px solid #b3dec5;
-    border-left: 3px solid #16794c;
+    background: #152c22;
+    border: 1px solid #285843;
+    border-left: 3px solid #3fb950;
   }
   .vsc-page--dyn :global(.vsc-banner--discarded) {
-    background: #f3f5f8;
-    border: 1px solid #d4dbe3;
-    border-left: 3px solid #64748b;
+    background: #252526;
+    border: 1px solid #3c3c3c;
+    border-left: 3px solid #6e7681;
   }
   .vsc-page--dyn :global(.vsc-banner-copy) {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 1px;
   }
-  .vsc-page--dyn :global(.vsc-banner--pending strong) { color: #7c4100; }
-  .vsc-page--dyn :global(.vsc-banner--approved strong) { color: #166534; }
-  .vsc-page--dyn :global(.vsc-banner--discarded strong) { color: #334155; }
-  .vsc-page--dyn :global(.vsc-banner-copy span) { color: #4b5563; font-size: 11.5px; }
+  .vsc-page--dyn :global(.vsc-banner--pending strong) { color: #f5b951; }
+  .vsc-page--dyn :global(.vsc-banner--approved strong) { color: #56d364; }
+  .vsc-page--dyn :global(.vsc-banner--discarded strong) { color: #d4d4d4; }
+  .vsc-page--dyn :global(.vsc-banner-copy span) { color: #b4b4b4; font-size: 11.25px; }
   .vsc-page--dyn :global(.vsc-banner-actions) {
     display: inline-flex;
     align-items: center;
@@ -5916,80 +6048,82 @@ const claudeStarters = [
   }
   .vsc-page--dyn :global(.vsc-btn) {
     border-radius: 5px;
-    padding: 5.5px 11px;
-    font-size: 11.75px;
+    padding: 5px 10px;
+    font-size: 11.5px;
     font-weight: 600;
     cursor: pointer;
-    transition: filter 120ms ease, background 120ms ease;
+    transition: background 120ms ease, filter 120ms ease;
   }
   .vsc-page--dyn :global(.vsc-btn--primary) {
-    border: 1px solid #004149;
-    background: #004149;
+    border: 1px solid #0078d4;
+    background: #0078d4;
     color: #ffffff;
   }
-  .vsc-page--dyn :global(.vsc-btn--primary:hover) { filter: brightness(1.1); }
+  .vsc-page--dyn :global(.vsc-btn--primary:hover) { background: #1f8ad2; }
   .vsc-page--dyn :global(.vsc-btn--ghost) {
-    border: 1px solid #d1d5db;
-    background: #ffffff;
-    color: #374151;
+    border: 1px solid #3c3c3c;
+    background: #2d2d2d;
+    color: #d4d4d4;
   }
-  .vsc-page--dyn :global(.vsc-btn--ghost:hover) { background: #f3f4f6; }
+  .vsc-page--dyn :global(.vsc-btn--ghost:hover) { background: #383838; }
   .vsc-page--dyn :global(.vsc-btn--reset) {
-    border: 1px solid #cbd5e1;
-    background: #ffffff;
-    color: #0f2936;
+    border: 1px solid #474a50;
+    background: #2d2d2d;
+    color: #e0e0e0;
   }
+  .vsc-page--dyn :global(.vsc-btn--reset:hover) { background: #383838; }
 
   /* 5-Field Typed Metadata Bar */
   .vsc-page--dyn :global(.vsc-fields) {
     margin: 0;
-    padding: 10px 12px;
-    border: 1px solid #e5e7eb;
+    padding: 7px 11px;
+    border: 1px solid #2b2b2b;
     border-radius: 7px;
-    background: #fafbfc;
+    background: #252526;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 10px 12px;
+    gap: 6px 10px;
   }
   .vsc-page--dyn :global(.vsc-fields dt) {
-    font-size: 10.25px;
+    font-size: 9.75px;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: #6b7280;
-    margin-bottom: 3px;
+    color: #858585;
+    margin-bottom: 2px;
   }
   .vsc-page--dyn :global(.vsc-fields dd) {
     margin: 0;
-    font-size: 12px;
+    font-size: 11.75px;
     font-weight: 600;
-    color: #111827;
+    color: #e6e6e6;
+    line-height: 1.28;
   }
   .vsc-page--dyn :global(.vsc-f-pill) {
     display: inline-block;
     padding: 1px 7px;
     border-radius: 999px;
-    background: #e6f2f2;
-    color: #004149;
-    font-size: 11px;
+    background: #173642;
+    color: #4fc1ff;
+    font-size: 10.75px;
     font-weight: 700;
   }
   .vsc-page--dyn :global(.vsc-f-urgent) {
     display: inline-block;
     padding: 1px 7px;
     border-radius: 999px;
-    background: #fee2e2;
-    color: #991b1b;
-    font-size: 11px;
+    background: #3f1d20;
+    color: #f87171;
+    font-size: 10.75px;
     font-weight: 700;
   }
 
   /* Live ERP Impact Card inside dynamic Order 4500140 */
   .vsc-page--dyn :global(.vsc-erp) {
-    border: 1px solid #dce3ea;
+    border: 1px solid #333333;
     border-radius: 8px;
     overflow: hidden;
-    background: #ffffff;
+    background: #252526;
   }
   .vsc-page--dyn :global(.vsc-erp-head) {
     display: flex;
@@ -5997,45 +6131,45 @@ const claudeStarters = [
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 4px 12px;
-    padding: 8px 11px;
-    background: #f4f7fa;
-    border-bottom: 1px solid #dce3ea;
-    font-size: 12px;
+    padding: 6px 10px;
+    background: #2b2b2b;
+    border-bottom: 1px solid #333333;
+    font-size: 11.75px;
     font-weight: 700;
-    color: #004149;
+    color: #75beff;
   }
   .vsc-page--dyn :global(.vsc-erp-note) {
     font-family: var(--font-mono, monospace);
     font-size: 10px;
     font-weight: 500;
-    color: #52606d;
+    color: #9da5b4;
   }
   .vsc-page--dyn :global(.vsc-erp-table) {
     width: 100%;
     border-collapse: collapse;
-    font-size: 12px;
+    font-size: 11.75px;
   }
   .vsc-page--dyn :global(.vsc-erp-table th) {
     text-align: left;
-    padding: 5px 10px;
-    font-size: 10px;
+    padding: 4px 9px;
+    font-size: 9.75px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: #5b646b;
-    background: #fafbfd;
-    border-bottom: 1px solid #e5eaef;
+    color: #9d9d9d;
+    background: #1f1f1f;
+    border-bottom: 1px solid #333333;
   }
   .vsc-page--dyn :global(.vsc-erp-table td) {
-    padding: 5.5px 10px;
-    border-bottom: 1px solid #eff2f5;
-    color: #1f2933;
+    padding: 4px 9px;
+    border-bottom: 1px solid #2d2d2d;
+    color: #d4d4d4;
   }
   .vsc-page--dyn :global(.vsc-erp-table tbody tr:last-child td) { border-bottom: 0; }
   .vsc-page--dyn :global(.vsc-erp-table .is-num) { text-align: right; }
-  .vsc-page--dyn :global(.vsc-erp-id) { font-family: var(--font-mono, monospace); font-weight: 600; color: #004149; white-space: nowrap; }
-  .vsc-page--dyn :global(.vsc-erp-delay) { color: #9a5300; font-weight: 600; white-space: nowrap; }
-  .vsc-page--dyn :global(.vsc-erp-amt) { font-family: var(--font-mono, monospace); font-weight: 600; white-space: nowrap; }
+  .vsc-page--dyn :global(.vsc-erp-id) { font-family: var(--font-mono, monospace); font-weight: 600; color: #4fc1ff; white-space: nowrap; }
+  .vsc-page--dyn :global(.vsc-erp-delay) { color: #f5b951; font-weight: 600; white-space: nowrap; }
+  .vsc-page--dyn :global(.vsc-erp-amt) { font-family: var(--font-mono, monospace); font-weight: 600; color: #e6e6e6; white-space: nowrap; }
 
   /* Skill Contract Lists & Raw Notes */
   .vsc-page--dyn :global(.vsc-dyn-list) {
@@ -6044,107 +6178,107 @@ const claudeStarters = [
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 5px;
   }
   .vsc-page--dyn :global(.vsc-dyn-list li) {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 6px;
-    padding: 8px 11px;
+    padding: 7px 11px;
     border-radius: 7px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    font-size: 12px;
-    color: #1f2933;
+    background: #252526;
+    border: 1px solid #333333;
+    font-size: 11.75px;
+    color: #d4d4d4;
   }
   .vsc-page--dyn :global(.vsc-dyn-raw) {
     margin: 0;
-    padding: 11px 13px;
+    padding: 10px 12px;
     border-radius: 8px;
-    background: #f7f9ff;
-    border: 1px solid #d7e2f0;
-    font-size: 12px;
+    background: #252526;
+    border: 1px solid #333333;
+    font-size: 11.75px;
     line-height: 1.5;
-    color: #1f2933;
+    color: #d4d4d4;
   }
 
   /* Crisp Inbox Email / Captured Note Card */
   .vsc-page--dyn :global(.vsc-email-card) {
-    border: 1px solid #d5e1ef;
+    border: 1px solid #333333;
     border-radius: 8px;
     overflow: hidden;
-    background: #f7f9ff;
+    background: #252526;
   }
   .vsc-page--dyn :global(.vsc-email-head) {
     margin: 0;
-    padding: 9px 13px;
-    background: #eef4fb;
-    border-bottom: 1px solid #d5e1ef;
+    padding: 8px 12px;
+    background: #2b2b2b;
+    border-bottom: 1px solid #333333;
     display: grid;
     grid-template-columns: 62px minmax(0, 1fr);
     gap: 4px 10px;
-    font-size: 11.75px;
+    font-size: 11.5px;
   }
   .vsc-page--dyn :global(.vsc-email-head dt) {
     font-family: var(--font-mono, "JetBrains Mono", monospace);
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: #5b6e82;
+    color: #9da5b4;
     align-self: baseline;
   }
   .vsc-page--dyn :global(.vsc-email-head dd) {
     margin: 0;
-    color: #0f172a;
+    color: #e6e6e6;
     overflow-wrap: anywhere;
   }
   .vsc-page--dyn :global(.vsc-email-body) {
     margin: 0;
-    padding: 12px 13px;
-    font-size: 12.25px;
-    line-height: 1.55;
-    color: #1f2933;
+    padding: 10px 12px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #d4d4d4;
   }
 
   /* Crisp Run Protocol Timing Waterfall (matches bottom Trace Panel!) */
   .vsc-page--dyn :global(.vsc-proto-wf) {
-    border: 1px solid #dce3ea;
+    border: 1px solid #333333;
     border-radius: 8px;
     overflow: hidden;
-    background: #ffffff;
+    background: #252526;
   }
   .vsc-page--dyn :global(.vsc-proto-row) {
     display: grid;
-    grid-template-columns: minmax(0, 1.5fr) 78px 52px minmax(100px, 1fr);
+    grid-template-columns: minmax(0, 1.9fr) 74px 48px minmax(76px, 0.85fr);
     align-items: center;
-    gap: 10px;
-    padding: 10px 12px;
-    border-bottom: 1px solid #eff2f5;
+    gap: 8px;
+    padding: 9px 12px;
+    border-bottom: 1px solid #2d2d2d;
     font-family: var(--font-mono, "JetBrains Mono", monospace);
     font-size: 11px;
-    color: #1f2933;
+    color: #d4d4d4;
   }
   .vsc-page--dyn :global(.vsc-proto-row:last-child) { border-bottom: 0; }
-  .vsc-page--dyn :global(.vsc-proto-row.is-held) { background: #fffaf2; }
-  .vsc-page--dyn :global(.vsc-proto-row.is-fail) { background: #fef2f2; }
+  .vsc-page--dyn :global(.vsc-proto-row.is-held) { background: #2e2414; }
+  .vsc-page--dyn :global(.vsc-proto-row.is-fail) { background: #3c1d20; }
   .vsc-page--dyn :global(.vsc-proto-step) {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
   .vsc-page--dyn :global(.vsc-wf-stat) { font-weight: 700; white-space: nowrap; }
-  .vsc-page--dyn :global(.vsc-wf-stat--ok) { color: #006a61; }
-  .vsc-page--dyn :global(.vsc-wf-stat--held) { color: #9a5300; }
-  .vsc-page--dyn :global(.vsc-wf-stat--fail) { color: #b91c1c; }
-  .vsc-page--dyn :global(.vsc-wf-stat--muted) { color: #64748b; }
-  .vsc-page--dyn :global(.vsc-wf-time) { text-align: right; color: #616b73; white-space: nowrap; }
+  .vsc-page--dyn :global(.vsc-wf-stat--ok) { color: #4ec9b0; }
+  .vsc-page--dyn :global(.vsc-wf-stat--held) { color: #cca700; }
+  .vsc-page--dyn :global(.vsc-wf-stat--fail) { color: #f48771; }
+  .vsc-page--dyn :global(.vsc-wf-stat--muted) { color: #858585; }
+  .vsc-page--dyn :global(.vsc-wf-time) { text-align: right; color: #9da5b4; white-space: nowrap; }
   .vsc-page--dyn :global(.vsc-wf-track) {
     position: relative;
     height: 8px;
     border-radius: 999px;
-    background: #eef2f6;
+    background: #333333;
     overflow: hidden;
   }
   .vsc-page--dyn :global(.vsc-wf-bar) {
@@ -6153,10 +6287,10 @@ const claudeStarters = [
     bottom: 0;
     border-radius: 999px;
   }
-  .vsc-page--dyn :global(.vsc-wf-bar--ok) { background: #16a34a; }
-  .vsc-page--dyn :global(.vsc-wf-bar--teal) { background: #006a61; }
-  .vsc-page--dyn :global(.vsc-wf-bar--held) { background: #d9822b; }
-  .vsc-page--dyn :global(.vsc-wf-bar--fail) { background: #dc2626; }
+  .vsc-page--dyn :global(.vsc-wf-bar--ok) { background: #3fb950; }
+  .vsc-page--dyn :global(.vsc-wf-bar--teal) { background: #007acc; }
+  .vsc-page--dyn :global(.vsc-wf-bar--held) { background: #d29922; }
+  .vsc-page--dyn :global(.vsc-wf-bar--fail) { background: #f85149; }
 
   /* Inline Cross-Link Buttons & Linked Footer Chips */
   .vsc-page--dyn :global(.vsc-dyn-links) {
@@ -6165,14 +6299,14 @@ const claudeStarters = [
     flex-wrap: wrap;
     gap: 6px;
     margin-top: auto;
-    padding-top: 6px;
+    padding-top: 4px;
   }
   .vsc-page--dyn :global(.vsc-foot-lbl) {
-    font-size: 11.5px;
-    color: #5b646b;
+    font-size: 11.25px;
+    color: #9d9d9d;
   }
   .vsc-page--dyn :global(.vsc-path-arr) {
-    color: #94a3b8;
+    color: #6e7681;
     font-size: 11px;
   }
   .vsc-page--dyn :global(.vsc-ilink) {
@@ -6182,52 +6316,52 @@ const claudeStarters = [
     font-family: var(--font-mono, "JetBrains Mono", monospace);
     font-size: 11px;
     font-weight: 600;
-    color: #006a61;
+    color: #4fc1ff;
     text-decoration: underline;
-    text-decoration-color: rgba(0, 106, 97, 0.38);
+    text-decoration-color: rgba(79, 193, 255, 0.4);
     text-underline-offset: 2px;
     cursor: pointer;
   }
   .vsc-page--dyn :global(.vsc-ilink:hover) {
-    color: #004149;
-    text-decoration-color: #004149;
+    color: #75beff;
+    text-decoration-color: #75beff;
   }
-  .vsc-page--dyn :global(.vsc-ilink--skill) { color: #004149; }
+  .vsc-page--dyn :global(.vsc-ilink--skill) { color: #4ec9b0; }
   .vsc-page--dyn :global(.vsc-ilink--chip) {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 3.5px 9px;
+    padding: 3px 8px;
     border-radius: 5px;
-    background: #edf4ff;
-    border: 1px solid #cde0f5;
+    background: #1d2d3e;
+    border: 1px solid #2e4a66;
     text-decoration: none;
-    color: #091d2e;
+    color: #c5e1ff;
     font-size: 10.75px;
     font-weight: 600;
     transition: background 110ms ease, border-color 110ms ease;
   }
   .vsc-page--dyn :global(.vsc-ilink--chip:hover) {
-    background: #dfecfd;
-    border-color: #9ec1ea;
+    background: #24394f;
+    border-color: #4c7ba6;
   }
   .vsc-page--dyn :global(.vsc-ilink--chip.vsc-ilink--skill) {
-    background: #e6f4f3;
-    border-color: #b4dcd8;
-    color: #004149;
+    background: #163331;
+    border-color: #285955;
+    color: #7ee7d8;
   }
   .vsc-page--dyn :global(.vsc-ilink--chip.vsc-ilink--skill:hover) {
-    background: #d3ece9;
-    border-color: #7cc1ba;
+    background: #1e423f;
+    border-color: #3f8a84;
   }
   .vsc-page--dyn :global(.vsc-ilink--chip.vsc-ilink--run) {
-    background: #f1f5f9;
-    border-color: #cbd5e1;
-    color: #334155;
+    background: #252526;
+    border-color: #3c3c3c;
+    color: #cccccc;
   }
   .vsc-page--dyn :global(.vsc-ilink--chip.vsc-ilink--run:hover) {
-    background: #e2e8f0;
-    border-color: #94a3b8;
+    background: #313131;
+    border-color: #555555;
   }
 
   @media (max-width: 62rem) {
@@ -6683,7 +6817,7 @@ const claudeStarters = [
         syncPendingCounts();
       }
 
-      /* 3. Tab 2: VS Code Light Modern 4-Region Workbench (All 9 Linked Docs) */
+      /* 3. Tab 2: VS Code Dark Modern 4-Region Workbench (All 9 Linked Docs + Diff View) */
       const vsc = root.querySelector('[data-pm-vsc]');
       if (vsc) {
         const orderState = { 'order-4500123': 'pending', 'order-4500140': 'pending' };
@@ -6693,6 +6827,7 @@ const claudeStarters = [
         const viewBtns = Array.from(vsc.querySelectorAll('[data-vsc-view-btn]'));
         const pageStatic = vsc.querySelector('[data-vsc-pane="page"]');
         const pageDyn = vsc.querySelector('[data-vsc-pane="dyn"]');
+        const diffPane = vsc.querySelector('[data-vsc-pane="diff"]');
         const mdPane = vsc.querySelector('[data-vsc-pane="markdown"]');
         const mdStatic = vsc.querySelector('[data-vsc-md-static]');
         const mdDyn = vsc.querySelector('[data-vsc-md-dyn]');
@@ -6942,18 +7077,124 @@ const claudeStarters = [
           });
         };
 
+        const renderDiff = (docId) => {
+          const st123 = orderState['order-4500123'];
+          const st140 = orderState['order-4500140'];
+          const specs = {
+            'order-4500123': {
+              left: 'a/instances/customer-order/4500123.md',
+              right: 'b/staged/changeset-000001/4500123.md',
+              hunk: '@@ -5,9 +5,11 @@ customer-order \u00b7 supplier-delay-4500123.eml',
+              rows: [
+                ['ctx', 5, 5, 'customer: "Hoffmann Automotive"'],
+                ['ctx', 6, 6, 'value_eur: 184200'],
+                ['del', 7, '', 'eta: 2026-09-18'],
+                ['add', '', 7, 'eta: 2026-10-02'],
+                ['del', 8, '', 'urgent: false'],
+                ['add', '', 8, 'urgent: true'],
+                ['del', 9, '', 'review: clean'],
+                ['add', '', 9, `review: ${st123 === 'approved' ? 'approved' : st123 === 'discarded' ? 'discarded' : 'awaiting_approval'}`],
+                ['add', '', 10, 'late_orders_erp: 4  # live SQL'],
+                ['add', '', 11, 'penalty_exposure_eur: 132400'],
+                ['ctx', 10, 12, '---'],
+              ],
+              note: st123 === 'approved'
+                ? 'Changeset #000001 approved \u2014 working tree matches plain Markdown on disk.'
+                : st123 === 'discarded'
+                  ? 'Changeset #000001 discarded \u2014 original Markdown file left untouched.'
+                  : 'Staged by supplier-risk (Trace 01a0eb). Plain Markdown remains untouched until you click Approve changes.',
+            },
+            'order-4500140': {
+              left: 'a/instances/customer-order/4500140.md',
+              right: 'b/staged/changeset-000002/4500140.md',
+              hunk: '@@ -5,6 +5,8 @@ customer-order \u00b7 downstream impact',
+              rows: [
+                ['ctx', 5, 5, 'customer: "Stahlbau Weber"'],
+                ['del', 6, '', 'eta: 2026-10-04'],
+                ['add', '', 6, 'eta: 2026-10-08'],
+                ['del', 7, '', 'review: clean'],
+                ['add', '', 7, `review: ${st140 === 'approved' ? 'approved' : st140 === 'discarded' ? 'discarded' : 'awaiting_approval'}`],
+                ['add', '', 8, 'penalty_exposure_eur: 41200'],
+              ],
+              note: 'Re-slot draft linked to Hoffmann delay via read-only ERP query.',
+            },
+            'vendor-sla': {
+              left: 'a/skills/vendor-sla.md (v1)',
+              right: 'b/skills/vendor-sla.md (v2)',
+              hunk: '@@ -2,6 +2,7 @@ skill contract update',
+              rows: [
+                ['del', 2, '', 'version: v1'],
+                ['add', '', 2, 'version: v2'],
+                ['del', 3, '', 'delay_threshold: 48h'],
+                ['add', '', 3, 'delay_threshold: 24h'],
+                ['ctx', 4, 4, 'agent_changes: wait_for_owner_approval'],
+                ['add', '', 5, 'escalation_owner: "@ops-lead"'],
+              ],
+              note: 'Active team contract enforced across Claude, ChatGPT, Codex & Copilot.',
+            },
+            'nordic-pack': {
+              left: 'a/instances/vendor/nordic-pack.md',
+              right: 'b/staged/nordic-pack-lot44.md',
+              hunk: '@@ -3,6 +3,7 @@ vendor-sla \u00b7 kiel-reroute-note.md',
+              rows: [
+                ['ctx', 3, 3, 'route: "Hamburg / Malmo"'],
+                ['del', 4, '', 'status: "On schedule"'],
+                ['add', '', 4, 'status: "Re-routed via Kiel ferry"'],
+                ['del', 5, '', 'delay_hours: 0'],
+                ['add', '', 5, 'delay_hours: 30  # exceeds 24h SLA'],
+                ['add', '', 6, 'carrier_confirmed: true'],
+              ],
+              note: 'Source hash bound to inbox/kiel-reroute-note.md.',
+            },
+          };
+          const spec = specs[docId] || {
+            left: `a/${(vscDocs[docId]?.crumbs || ['team-kb', docId]).join('/')}`,
+            right: `b/staged/${docId}`,
+            hunk: '@@ -1,4 +1,4 @@ no pending edits',
+            rows: [
+              ['ctx', 1, 1, '---'],
+              ['ctx', 2, 2, `id: ${docId}`],
+              ['ctx', 3, 3, 'status: clean (in sync with Markdown on disk)'],
+              ['ctx', 4, 4, '---'],
+            ],
+            note: 'Working tree clean. No staged agent changes waiting on this file.',
+          };
+          const adds = spec.rows.filter((r) => r[0] === 'add').length;
+          const dels = spec.rows.filter((r) => r[0] === 'del').length;
+          const body = spec.rows
+            .map(([kind, l1, l2, txt]) => {
+              const cls = kind === 'add' ? ' is-add' : kind === 'del' ? ' is-del' : '';
+              const mark = kind === 'add' ? '+' : kind === 'del' ? '\u2212' : ' ';
+              return `<div class="vsc-diff-row${cls}"><span class="vsc-diff-ln">${l1}</span><span class="vsc-diff-ln">${l2}</span><span class="vsc-diff-mark">${mark}</span><span class="vsc-diff-txt">${escHtml(txt)}</span></div>`;
+            })
+            .join('');
+          return `<div class="vsc-diff-bar"><span class="vsc-diff-files"><span class="vsc-diff-a">${escHtml(spec.left)}</span><span>&harr;</span><span class="vsc-diff-b">${escHtml(spec.right)}</span></span><span class="vsc-diff-stat"><span class="vsc-diff-stat-add">+${adds}</span><span class="vsc-diff-stat-del">&minus;${dels}</span></span></div><div class="vsc-diff-hunk">${escHtml(spec.hunk)}</div>${body}<div class="vsc-diff-note">${escHtml(spec.note)}</div>`;
+        };
+
         const syncVisiblePane = () => {
           const isDefault = currentDoc === 'order-4500123';
           if (currentView === 'markdown') {
             if (pageStatic) pageStatic.hidden = true;
             if (pageDyn) pageDyn.hidden = true;
+            if (diffPane) diffPane.hidden = true;
             if (mdPane) mdPane.hidden = false;
             if (mdStatic) mdStatic.hidden = !isDefault;
             if (mdDyn) mdDyn.hidden = isDefault;
             if (sbMode) sbMode.textContent = 'Markdown Source';
             if (sbPos) sbPos.textContent = 'Ln 9, Col 9';
+          } else if (currentView === 'diff') {
+            if (pageStatic) pageStatic.hidden = true;
+            if (pageDyn) pageDyn.hidden = true;
+            if (mdPane) mdPane.hidden = true;
+            if (diffPane) {
+              diffPane.hidden = false;
+              diffPane.innerHTML = renderDiff(currentDoc);
+            }
+            if (sbMode) sbMode.textContent = 'Changeset Diff';
+            if (sbPos) sbPos.textContent = 'Hunk 1/1';
           } else {
             if (mdPane) mdPane.hidden = true;
+            if (diffPane) diffPane.hidden = true;
             if (pageStatic) pageStatic.hidden = !isDefault;
             if (pageDyn) pageDyn.hidden = isDefault;
             if (sbMode) sbMode.textContent = 'Markdown';
@@ -7019,6 +7260,8 @@ const claudeStarters = [
           if (id === 'order-4500123') syncOrder4500123Ui();
           if (currentDoc === id && id !== 'order-4500123') {
             openVscDoc(id);
+          } else if (currentView === 'diff' && currentDoc === id && diffPane) {
+            diffPane.innerHTML = renderDiff(id);
           }
         };
 
