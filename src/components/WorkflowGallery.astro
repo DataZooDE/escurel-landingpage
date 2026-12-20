@@ -84,9 +84,10 @@ const workflows: WorkflowCard[] = [
         <article class="wg-card">
           <div class:list={["wg-stage", `wg-stage--${wf.stageTone}`]} aria-hidden="true">
             {wf.id === "workshop" && (
-              <svg class="wg-viz" viewBox="0 0 520 154" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <>
+              <svg class="wg-viz" viewBox="0 0 520 182" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
-                  <linearGradient id="wg01-teal-card" x1="176" y1="31" x2="328" y2="129" gradientUnits="userSpaceOnUse">
+                  <linearGradient id="wg01-teal-card" x1="172" y1="36" x2="324" y2="152" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#004d56" />
                     <stop offset="100%" stop-color="#003940" />
                   </linearGradient>
@@ -99,71 +100,100 @@ const workflows: WorkflowCard[] = [
                 </defs>
 
                 {/* Phase labels */}
-                <text x="79" y="19" text-anchor="middle" class="svg-mono svg-label-muted" font-size="9.5" letter-spacing="1.2">BEFORE</text>
-                <text x="252" y="19" text-anchor="middle" class="svg-mono svg-label-teal" font-size="9.5" letter-spacing="1.2">DURING</text>
-                <text x="433" y="19" text-anchor="middle" class="svg-mono svg-label-amber" font-size="9.5" letter-spacing="1.2">AFTER</text>
+                <text x="80" y="22" text-anchor="middle" class="svg-mono svg-label-muted" font-size="11.5" letter-spacing="1.0">BEFORE</text>
+                <text x="248" y="22" text-anchor="middle" class="svg-mono svg-label-teal" font-size="11.5" letter-spacing="1.0">DURING</text>
+                <text x="430" y="22" text-anchor="middle" class="svg-mono svg-label-amber" font-size="11.5" letter-spacing="1.0">AFTER</text>
 
                 {/* Col 1: BEFORE — Brief card */}
                 <g filter="url(#wg01-shadow-sm)">
-                  <rect x="10" y="38" width="138" height="84" rx="10" fill="#ffffff" stroke="#c5d7df" stroke-width="1.2" />
+                  <rect x="8" y="42" width="144" height="104" rx="11" fill="#ffffff" stroke="#c5d7df" stroke-width="1.2" />
                 </g>
-                <rect x="22" y="51" width="21" height="21" rx="5.5" fill="#edf4ff" stroke="#c5d7df" stroke-width="0.9" />
-                <path d="M27.5 58h10M27.5 61.5h10M27.5 65h6.5" stroke="#1d5962" stroke-width="1.4" stroke-linecap="round" />
-                <text x="50" y="66" class="svg-sans svg-title-ink" font-size="13">Brief</text>
-                <line x1="22" y1="80" x2="136" y2="80" stroke="#edf2f6" stroke-width="1" />
-                <circle cx="26" cy="94" r="2.2" fill="#006a61" />
-                <text x="33" y="97.5" class="svg-sans svg-body" font-size="10">3 attendees</text>
-                <circle cx="26" cy="110" r="2.2" fill="#627882" />
-                <text x="33" y="113.5" class="svg-sans svg-body" font-size="10">4 prior decisions</text>
+                <rect x="20" y="55" width="22" height="22" rx="5.5" fill="#edf4ff" stroke="#c5d7df" stroke-width="0.9" />
+                <path d="M26 62.5h10M26 66h10M26 69.5h6.5" stroke="#1d5962" stroke-width="1.4" stroke-linecap="round" />
+                <text x="49" y="71" class="svg-sans svg-title-ink" font-size="15">Brief</text>
+                <line x1="20" y1="87" x2="140" y2="87" stroke="#edf2f6" stroke-width="1" />
+                <circle cx="24" cy="105" r="2.4" fill="#006a61" />
+                <text x="32" y="109" class="svg-sans svg-body" font-size="12">3 attendees</text>
+                <circle cx="24" cy="126" r="2.4" fill="#627882" />
+                <text x="32" y="130" class="svg-sans svg-body" font-size="12">4 prior decisions</text>
 
                 {/* Arrow 1: Brief -> Live Inbox */}
-                <line x1="148" y1="80" x2="171" y2="80" stroke="#006a61" stroke-width="1.6" />
-                <circle cx="148" cy="80" r="2.6" fill="#006a61" />
-                <path d="M167.5 75.8 173 80l-5.5 4.2" stroke="#006a61" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                <line x1="152" y1="94" x2="167" y2="94" stroke="#006a61" stroke-width="1.6" />
+                <circle cx="152" cy="94" r="2.6" fill="#006a61" />
+                <path d="M163.5 89.8 169 94l-5.5 4.2" stroke="#006a61" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
 
                 {/* Col 2: DURING — Focal Live Inbox card */}
                 <g filter="url(#wg01-shadow-teal)">
-                  <rect x="176" y="30" width="152" height="100" rx="12" fill="url(#wg01-teal-card)" stroke="#006a61" stroke-width="1.2" />
+                  <rect x="172" y="34" width="152" height="120" rx="12" fill="url(#wg01-teal-card)" stroke="#006a61" stroke-width="1.2" />
                 </g>
-                <rect x="189" y="42" width="23" height="23" rx="6" fill="#8fe3d8" fill-opacity="0.14" stroke="#8fe3d8" stroke-opacity="0.38" stroke-width="0.9" />
-                <path d="M201.4 46.8 195.8 54h4.2l-.7 5.2 5.6-7.2h-4.2l.7-5.2Z" fill="#8fe3d8" />
-                <circle class="wg-pulse-ring" cx="282" cy="52.5" r="5" fill="#8fe3d8" opacity="0.45" />
-                <circle cx="282" cy="52.5" r="2.8" fill="#8fe3d8" />
-                <text x="290" y="55.8" class="svg-mono" font-size="9.5" font-weight="600" fill="#bfe9ee" letter-spacing="0.5">LIVE</text>
-                <text x="189" y="86" class="svg-sans" font-size="14" font-weight="700" fill="#ffffff">Live Inbox</text>
-                <text x="189" y="103" class="svg-sans" font-size="10" fill="#d9f4f1">Whiteboard &amp; notes</text>
-                <text x="189" y="117" class="svg-mono" font-size="9.5" fill="#8fe3d8">captured in real time</text>
+                <rect x="184" y="47" width="24" height="24" rx="6" fill="#8fe3d8" fill-opacity="0.14" stroke="#8fe3d8" stroke-opacity="0.38" stroke-width="0.9" />
+                <path d="M196.9 52.3 191.3 59.5h4.2l-.7 5.2 5.6-7.2h-4.2l.7-5.2Z" fill="#8fe3d8" />
+                <circle class="wg-pulse-ring" cx="270" cy="59" r="5" fill="#8fe3d8" opacity="0.45" />
+                <circle cx="270" cy="59" r="2.8" fill="#8fe3d8" />
+                <text x="279" y="63" class="svg-mono" font-size="11.5" font-weight="600" fill="#bfe9ee" letter-spacing="0.4">LIVE</text>
+                <text x="184" y="96" class="svg-sans" font-size="15.5" font-weight="700" fill="#ffffff">Live Inbox</text>
+                <text x="184" y="117" class="svg-sans" font-size="12" fill="#d9f4f1">Whiteboard &amp; notes</text>
+                <text x="184" y="136" class="svg-mono" font-size="11.5" fill="#8fe3d8">live capture</text>
 
                 {/* Branching fork: Live Inbox -> Decisions (amber) + Actions (mint) */}
-                <circle cx="328" cy="80" r="2.8" fill="#006a61" />
-                <path d="M328 80 C342 80, 341 54, 353 54" stroke="#9a5300" stroke-width="1.5" stroke-linecap="round" />
-                <path d="M349.5 50 354.5 54l-5 4" stroke="#9a5300" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M328 80 C342 80, 341 110, 353 110" stroke="#006a61" stroke-width="1.5" stroke-linecap="round" />
-                <path d="M349.5 106 354.5 110l-5 4" stroke="#006a61" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="324" cy="94" r="2.8" fill="#006a61" />
+                <path d="M324 94 C336 94, 336 62, 345 62" stroke="#9a5300" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M341.5 58 346.5 62l-5 4" stroke="#9a5300" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M324 94 C336 94, 336 126, 345 126" stroke="#006a61" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M341.5 122 346.5 126l-5 4" stroke="#006a61" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 
                 {/* Col 3 Top: Decisions (warm dashed amber) */}
                 <g filter="url(#wg01-shadow-sm)">
-                  <rect x="356" y="30" width="154" height="48" rx="9" fill="#fffaf2" stroke="#9a5300" stroke-width="1.35" stroke-dasharray="4.5 3" />
+                  <rect x="348" y="34" width="164" height="56" rx="10" fill="#fffaf2" stroke="#9a5300" stroke-width="1.35" stroke-dasharray="4.5 3" />
                 </g>
-                <circle cx="375" cy="54" r="9.5" fill="#fbe8cf" stroke="#9a5300" stroke-width="1" />
-                <path d="M370.8 54.3 373.8 57.3 379.4 51" stroke="#7c4200" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                <text x="392" y="51" class="svg-sans" font-size="11.5" font-weight="700" fill="#7c4200">2 Decisions</text>
-                <text x="392" y="66" class="svg-sans" font-size="9.5" font-weight="600" fill="#9a5300">Facilitator approved</text>
+                <circle cx="367" cy="62" r="9.5" fill="#fbe8cf" stroke="#9a5300" stroke-width="1" />
+                <path d="M362.8 62.3 365.8 65.3 371.4 59" stroke="#7c4200" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                <text x="383" y="57.5" class="svg-sans" font-size="13.5" font-weight="700" fill="#7c4200">2 Decisions</text>
+                <text x="383" y="75.5" class="svg-sans" font-size="11.5" font-weight="600" fill="#9a5300">Facilitator approved</text>
 
                 {/* Col 3 Bottom: Owner actions (mint-accented white) */}
                 <g filter="url(#wg01-shadow-sm)">
-                  <rect x="356" y="86" width="154" height="48" rx="9" fill="#ffffff" stroke="#85c4bc" stroke-width="1.2" />
+                  <rect x="348" y="98" width="164" height="56" rx="10" fill="#ffffff" stroke="#85c4bc" stroke-width="1.2" />
                 </g>
-                <rect x="362" y="96" width="3" height="28" rx="1.5" fill="#006a61" />
-                <circle cx="379" cy="110" r="9.5" fill="#e0f2f2" stroke="#006a61" stroke-width="1" />
-                <path d="M374.8 110h8.2M379.8 106.8 383.2 110l-3.4 3.2" stroke="#004149" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                <text x="395" y="107" class="svg-sans svg-title-ink" font-size="11.5">4 Owner actions</text>
-                <text x="395" y="122" class="svg-sans" font-size="9.5" font-weight="600" fill="#006a61">Linked to project</text>
+                <rect x="354" y="110" width="3" height="32" rx="1.5" fill="#006a61" />
+                <circle cx="371" cy="126" r="9.5" fill="#e0f2f2" stroke="#006a61" stroke-width="1" />
+                <path d="M366.8 126h8.2M371.8 122.8 375.2 126l-3.4 3.2" stroke="#004149" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <text x="387" y="121.5" class="svg-sans svg-title-ink" font-size="13.5">4 Owner actions</text>
+                <text x="387" y="139.5" class="svg-sans" font-size="11.5" font-weight="600" fill="#006a61">Linked to project</text>
               </svg>
+              <div class="wg-mobile-viz">
+                <div class="wgm-card">
+                  <span class="wgm-tag">BEFORE</span>
+                  <strong>Brief</strong>
+                  <span>3 attendees &middot; 4 prior decisions</span>
+                </div>
+                <span class="wgm-arrow">&darr;</span>
+                <div class="wgm-card wgm-card--teal">
+                  <div class="wgm-row-top">
+                    <span class="wgm-tag wgm-tag--mint">DURING</span>
+                    <span class="wgm-live">&bull; LIVE</span>
+                  </div>
+                  <strong>Live Inbox</strong>
+                  <span>Whiteboard &amp; notes captured live</span>
+                </div>
+                <span class="wgm-arrow">&darr;</span>
+                <div class="wgm-2col">
+                  <div class="wgm-card wgm-card--amber">
+                    <strong>2 Decisions</strong>
+                    <span>Facilitator approved</span>
+                  </div>
+                  <div class="wgm-card wgm-card--mint">
+                    <strong>4 Owner actions</strong>
+                    <span>Linked to project</span>
+                  </div>
+                </div>
+              </div>
+              </>
             )}
 
             {wf.id === "crm" && (
-              <svg class="wg-viz" viewBox="0 0 520 154" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <>
+              <svg class="wg-viz" viewBox="0 0 520 182" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                   <filter id="wg02-shadow" x="-8%" y="-12%" width="116%" height="136%">
                     <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#091d2e" flood-opacity="0.06" />
@@ -171,85 +201,100 @@ const workflows: WorkflowCard[] = [
                 </defs>
 
                 {/* Top Graph Label */}
-                <circle cx="15" cy="18" r="2.8" fill="#006a61" />
-                <text x="23" y="21.5" class="svg-mono svg-label-teal" font-size="9.5" letter-spacing="0.9">ACCOUNT GRAPH · HOFFMANN AUTOMOTIVE</text>
-                <line x1="274" y1="18" x2="509" y2="18" stroke="#d9e5ec" stroke-width="1" />
+                <circle cx="14" cy="21" r="3" fill="#006a61" />
+                <text x="23" y="25" class="svg-mono svg-label-teal" font-size="11.5" letter-spacing="0.6">ACCOUNT GRAPH · HOFFMANN AUTOMOTIVE</text>
+                <line x1="364" y1="21" x2="510" y2="21" stroke="#d9e5ec" stroke-width="1" />
 
                 {/* Node 1: Lead */}
                 <g filter="url(#wg02-shadow)">
-                  <rect x="10" y="38" width="90" height="56" rx="10" fill="#ffffff" stroke="#c5d7df" stroke-width="1.2" />
+                  <rect x="8" y="42" width="96" height="66" rx="10" fill="#ffffff" stroke="#c5d7df" stroke-width="1.2" />
                 </g>
-                <rect x="33" y="38" width="44" height="3" rx="1.5" fill="#9fb6c1" />
-                <text x="55" y="62" text-anchor="middle" class="svg-sans svg-title-ink" font-size="12">Lead</text>
-                <text x="55" y="79" text-anchor="middle" class="svg-mono" font-size="9.5" font-weight="500" fill="#516068">Qualified</text>
+                <rect x="34" y="42" width="44" height="3" rx="1.5" fill="#9fb6c1" />
+                <text x="56" y="70" text-anchor="middle" class="svg-sans svg-title-ink" font-size="13.5">Lead</text>
+                <text x="56" y="90" text-anchor="middle" class="svg-mono" font-size="11.5" font-weight="500" fill="#516068">Qualified</text>
 
                 {/* Connector 1 -> 2 */}
-                <line x1="100" y1="66" x2="117" y2="66" stroke="#006a61" stroke-width="1.5" />
-                <circle cx="100" cy="66" r="2.5" fill="#006a61" />
-                <path d="M113.5 62.3 118.5 66l-5 3.7" stroke="#006a61" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <line x1="104" y1="75" x2="117" y2="75" stroke="#006a61" stroke-width="1.5" />
+                <circle cx="104" cy="75" r="2.5" fill="#006a61" />
+                <path d="M113.5 71.3 118.5 75l-5 3.7" stroke="#006a61" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 
                 {/* Node 2: Opportunity */}
                 <g filter="url(#wg02-shadow)">
-                  <rect x="120" y="38" width="114" height="56" rx="10" fill="#edf4ff" stroke="#1d5962" stroke-width="1.3" />
+                  <rect x="120" y="42" width="122" height="66" rx="10" fill="#edf4ff" stroke="#1d5962" stroke-width="1.3" />
                 </g>
-                <rect x="150" y="38" width="54" height="3" rx="1.5" fill="#1d5962" />
-                <text x="177" y="62" text-anchor="middle" class="svg-sans svg-title-ink" font-size="12">Opportunity</text>
-                <text x="177" y="79" text-anchor="middle" class="svg-mono" font-size="9.5" font-weight="600" fill="#1d5962">€184k · ERP</text>
+                <rect x="154" y="42" width="54" height="3" rx="1.5" fill="#1d5962" />
+                <text x="181" y="70" text-anchor="middle" class="svg-sans svg-title-ink" font-size="13.5">Opportunity</text>
+                <text x="181" y="90" text-anchor="middle" class="svg-mono" font-size="11.5" font-weight="600" fill="#1d5962">€184k · ERP</text>
 
                 {/* Connector 2 -> 3 */}
-                <line x1="234" y1="66" x2="251" y2="66" stroke="#006a61" stroke-width="1.5" />
-                <circle cx="234" cy="66" r="2.5" fill="#006a61" />
-                <path d="M247.5 62.3 252.5 66l-5 3.7" stroke="#006a61" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <line x1="242" y1="75" x2="255" y2="75" stroke="#006a61" stroke-width="1.5" />
+                <circle cx="242" cy="75" r="2.5" fill="#006a61" />
+                <path d="M251.5 71.3 256.5 75l-5 3.7" stroke="#006a61" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 
                 {/* Node 3: Project */}
                 <g filter="url(#wg02-shadow)">
-                  <rect x="254" y="38" width="106" height="56" rx="10" fill="#e0f2f2" stroke="#006a61" stroke-width="1.3" />
+                  <rect x="258" y="42" width="102" height="66" rx="10" fill="#e0f2f2" stroke="#006a61" stroke-width="1.3" />
                 </g>
-                <rect x="282" y="38" width="50" height="3" rx="1.5" fill="#006a61" />
-                <text x="307" y="62" text-anchor="middle" class="svg-sans" font-size="12" font-weight="700" fill="#003a42">Project</text>
-                <text x="307" y="79" text-anchor="middle" class="svg-mono" font-size="9.5" font-weight="600" fill="#006a61">3 sites</text>
+                <rect x="284" y="42" width="50" height="3" rx="1.5" fill="#006a61" />
+                <text x="309" y="70" text-anchor="middle" class="svg-sans" font-size="13.5" font-weight="700" fill="#003a42">Project</text>
+                <text x="309" y="90" text-anchor="middle" class="svg-mono" font-size="11.5" font-weight="600" fill="#006a61">3 sites</text>
 
                 {/* Connector 3 -> 4 (amber transition to owner review) */}
-                <line x1="360" y1="66" x2="377" y2="66" stroke="#9a5300" stroke-width="1.5" />
-                <circle cx="360" cy="66" r="2.5" fill="#9a5300" />
-                <path d="M373.5 62.3 378.5 66l-5 3.7" stroke="#9a5300" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <line x1="360" y1="75" x2="373" y2="75" stroke="#9a5300" stroke-width="1.5" />
+                <circle cx="360" cy="75" r="2.5" fill="#9a5300" />
+                <path d="M369.5 71.3 374.5 75l-5 3.7" stroke="#9a5300" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 
                 {/* Node 4: Renewal 2027 (warm dashed amber) */}
                 <g filter="url(#wg02-shadow)">
-                  <rect x="380" y="38" width="130" height="56" rx="10" fill="#fffaf2" stroke="#9a5300" stroke-width="1.4" stroke-dasharray="4.5 3" />
+                  <rect x="376" y="42" width="136" height="66" rx="10" fill="#fffaf2" stroke="#9a5300" stroke-width="1.4" stroke-dasharray="4.5 3" />
                 </g>
-                <text x="445" y="62" text-anchor="middle" class="svg-sans" font-size="12" font-weight="700" fill="#7c4200">Renewal 2027</text>
-                <text x="445" y="79" text-anchor="middle" class="svg-mono" font-size="9.5" font-weight="600" fill="#9a5300">Owner review</text>
+                <text x="444" y="70" text-anchor="middle" class="svg-sans" font-size="13.5" font-weight="700" fill="#7c4200">Renewal 2027</text>
+                <text x="444" y="90" text-anchor="middle" class="svg-mono" font-size="11.5" font-weight="600" fill="#9a5300">Owner review</text>
 
                 {/* Vertical dashed ties to supporting rail */}
-                <line x1="177" y1="94" x2="177" y2="114" stroke="#006a61" stroke-width="1.25" stroke-dasharray="3 2.5" />
-                <circle cx="177" cy="94" r="2.2" fill="#ffffff" stroke="#006a61" stroke-width="1.2" />
-                <circle cx="177" cy="114" r="2.2" fill="#006a61" />
+                <line x1="181" y1="108" x2="181" y2="132" stroke="#006a61" stroke-width="1.25" stroke-dasharray="3 2.5" />
+                <circle cx="181" cy="108" r="2.2" fill="#ffffff" stroke="#006a61" stroke-width="1.2" />
+                <circle cx="181" cy="132" r="2.2" fill="#006a61" />
 
-                <line x1="307" y1="94" x2="307" y2="114" stroke="#1d5962" stroke-width="1.25" stroke-dasharray="3 2.5" />
-                <circle cx="307" cy="94" r="2.2" fill="#ffffff" stroke="#1d5962" stroke-width="1.2" />
-                <circle cx="307" cy="114" r="2.2" fill="#1d5962" />
+                <line x1="309" y1="108" x2="309" y2="132" stroke="#1d5962" stroke-width="1.25" stroke-dasharray="3 2.5" />
+                <circle cx="309" cy="108" r="2.2" fill="#ffffff" stroke="#1d5962" stroke-width="1.2" />
+                <circle cx="309" cy="132" r="2.2" fill="#1d5962" />
 
                 {/* Bottom Supporting Rail Badges */}
-                <rect x="18" y="114" width="252" height="27" rx="13.5" fill="#ffffff" stroke="#85c4bc" stroke-width="1.15" />
-                <circle cx="34" cy="127.5" r="5" fill="#006a61" fill-opacity="0.14" />
-                <circle cx="34" cy="127.5" r="2.7" fill="#006a61" />
-                <text x="45" y="130.8" class="svg-mono" font-size="9.5" font-weight="600" fill="#004149">Live ERP orders (synced in place)</text>
+                <rect x="10" y="132" width="254" height="32" rx="16" fill="#ffffff" stroke="#85c4bc" stroke-width="1.15" />
+                <circle cx="27" cy="148" r="5" fill="#006a61" fill-opacity="0.14" />
+                <circle cx="27" cy="148" r="2.7" fill="#006a61" />
+                <text x="39" y="152" class="svg-mono" font-size="11.5" font-weight="600" fill="#004149">Live ERP orders (in place)</text>
 
-                <rect x="282" y="114" width="220" height="27" rx="13.5" fill="#ffffff" stroke="#c5d7df" stroke-width="1.15" />
-                <circle cx="297" cy="127.5" r="2.5" fill="#1d5962" />
-                <text x="306" y="130.8" class="svg-mono" font-size="9.5" font-weight="600" fill="#1d5962">3 contacts · 12 emails linked</text>
+                <rect x="276" y="132" width="234" height="32" rx="16" fill="#ffffff" stroke="#c5d7df" stroke-width="1.15" />
+                <circle cx="293" cy="148" r="2.5" fill="#1d5962" />
+                <text x="304" y="152" class="svg-mono" font-size="11.5" font-weight="600" fill="#1d5962">3 contacts · 12 emails</text>
               </svg>
+              <div class="wg-mobile-viz">
+                <span class="wgm-eyebrow">ACCOUNT GRAPH &middot; HOFFMANN AUTOMOTIVE</span>
+                <div class="wgm-2col">
+                  <div class="wgm-card"><strong>Lead</strong><span>Qualified</span></div>
+                  <div class="wgm-card wgm-card--blue"><strong>Opportunity</strong><span>&euro;184k &middot; ERP</span></div>
+                  <div class="wgm-card wgm-card--mint"><strong>Project</strong><span>3 sites</span></div>
+                  <div class="wgm-card wgm-card--amber"><strong>Renewal 2027</strong><span>Owner review</span></div>
+                </div>
+                <div class="wgm-pills">
+                  <span class="wgm-pill">Live ERP orders (in place)</span>
+                  <span class="wgm-pill">3 contacts &middot; 12 emails</span>
+                </div>
+              </div>
+              </>
             )}
 
             {wf.id === "supplier" && (
-              <svg class="wg-viz" viewBox="0 0 520 154" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <>
+              <svg class="wg-viz" viewBox="0 0 520 182" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
-                  <linearGradient id="wg03-breach-fill" x1="0" y1="38" x2="0" y2="82" gradientUnits="userSpaceOnUse">
+                  <linearGradient id="wg03-breach-fill" x1="0" y1="42" x2="0" y2="96" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#f0b46a" stop-opacity="0.5" />
                     <stop offset="100%" stop-color="#f0b46a" stop-opacity="0.06" />
                   </linearGradient>
-                  <linearGradient id="wg03-calm-fill" x1="0" y1="82" x2="0" y2="116" gradientUnits="userSpaceOnUse">
+                  <linearGradient id="wg03-calm-fill" x1="0" y1="96" x2="0" y2="136" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#006a61" stop-opacity="0.12" />
                     <stop offset="100%" stop-color="#006a61" stop-opacity="0.01" />
                   </linearGradient>
@@ -258,80 +303,111 @@ const workflows: WorkflowCard[] = [
                   </filter>
                 </defs>
 
-                {/* Left 62% Chart Panel */}
+                {/* Left Chart Panel */}
                 <g filter="url(#wg03-shadow)">
-                  <rect x="12" y="14" width="308" height="126" rx="10" fill="#ffffff" fill-opacity="0.88" stroke="#eadfce" stroke-width="1.1" />
+                  <rect x="10" y="14" width="302" height="152" rx="11" fill="#ffffff" fill-opacity="0.88" stroke="#eadfce" stroke-width="1.1" />
                 </g>
 
-                <text x="26" y="31" class="svg-mono" font-size="9.5" font-weight="600" fill="#516068" letter-spacing="0.6">LEAD TIME (DAYS)</text>
+                <text x="24" y="34" class="svg-mono" font-size="11.5" font-weight="600" fill="#516068" letter-spacing="0.4">LEAD TIME (DAYS)</text>
 
                 {/* Subtle chart gridlines */}
-                <line x1="26" y1="54" x2="302" y2="54" stroke="#f0e8dc" stroke-width="1" />
-                <line x1="26" y1="115" x2="302" y2="115" stroke="#e2e8f0" stroke-width="1" />
+                <line x1="24" y1="62" x2="298" y2="62" stroke="#f0e8dc" stroke-width="1" />
+                <line x1="24" y1="136" x2="298" y2="136" stroke="#e2e8f0" stroke-width="1" />
 
                 {/* Calm area under teal trend */}
-                <path d="M36 96 C62 94, 72 89, 88 90 C106 91, 118 95, 136 93 C156 91, 170 86, 184 82 L184 115 L36 115 Z" fill="url(#wg03-calm-fill)" />
+                <path d="M36 112 C62 110, 72 104, 88 105 C106 106, 118 111, 136 109 C156 106, 170 100, 184 96 L184 136 L36 136 Z" fill="url(#wg03-calm-fill)" />
 
                 {/* Warm amber area under breach above SLA 14d */}
-                <path d="M184 82 C198 76, 206 68, 222 62 C240 55, 258 49, 282 42 L282 82 Z" fill="url(#wg03-breach-fill)" />
+                <path d="M184 96 C198 89, 206 79, 222 72 C240 64, 258 57, 278 49 L278 96 Z" fill="url(#wg03-breach-fill)" />
 
                 {/* SLA 14d dashed baseline */}
-                <line x1="26" y1="82" x2="302" y2="82" stroke="#006a61" stroke-width="1.25" stroke-dasharray="4 3" />
-                <rect x="26" y="65" width="52" height="14" rx="4" fill="#ffffff" fill-opacity="0.9" />
-                <text x="29" y="75.5" class="svg-mono" font-size="9.5" font-weight="700" fill="#006a61">SLA 14d</text>
+                <line x1="24" y1="96" x2="298" y2="96" stroke="#006a61" stroke-width="1.25" stroke-dasharray="4 3" />
+                <rect x="24" y="75" width="66" height="17" rx="4" fill="#ffffff" fill-opacity="0.92" />
+                <text x="28" y="88" class="svg-mono" font-size="11.5" font-weight="700" fill="#006a61">SLA 14d</text>
 
                 {/* Calm teal trend line */}
-                <path d="M36 96 C62 94, 72 89, 88 90 C106 91, 118 95, 136 93 C156 91, 170 86, 184 82" stroke="#006a61" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M36 112 C62 110, 72 104, 88 105 C106 106, 118 111, 136 109 C156 106, 170 100, 184 96" stroke="#006a61" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
 
                 {/* Sharp amber breach line */}
-                <path d="M184 82 C198 76, 206 68, 222 62 C240 55, 258 49, 282 42" stroke="#b45309" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M184 96 C198 89, 206 79, 222 72 C240 64, 258 57, 278 49" stroke="#b45309" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
 
                 {/* Breach peak glowing dot */}
-                <circle cx="282" cy="42" r="9.5" fill="#f0b46a" fill-opacity="0.34" />
-                <circle cx="282" cy="42" r="5.2" fill="#fffaf2" stroke="#b45309" stroke-width="1.9" />
-                <circle cx="282" cy="42" r="2.4" fill="#b45309" />
+                <circle cx="278" cy="49" r="9.5" fill="#f0b46a" fill-opacity="0.34" />
+                <circle cx="278" cy="49" r="5.2" fill="#fffaf2" stroke="#b45309" stroke-width="1.9" />
+                <circle cx="278" cy="49" r="2.4" fill="#b45309" />
 
                 {/* +14d drift callout pill */}
-                <line x1="248" y1="31" x2="274" y2="39" stroke="#b45309" stroke-width="1" stroke-dasharray="2 2" />
-                <rect x="169" y="20" width="80" height="20" rx="10" fill="#fff3df" stroke="#b45309" stroke-width="1.15" />
-                <text x="209" y="33.5" text-anchor="middle" class="svg-mono" font-size="9.5" font-weight="700" fill="#9a4300">+14d drift</text>
+                <line x1="245" y1="36" x2="270" y2="45" stroke="#b45309" stroke-width="1" stroke-dasharray="2 2" />
+                <rect x="150" y="21" width="96" height="24" rx="12" fill="#fff3df" stroke="#b45309" stroke-width="1.15" />
+                <text x="198" y="37" text-anchor="middle" class="svg-mono" font-size="11.5" font-weight="700" fill="#9a4300">+14d drift</text>
 
                 {/* Minimal x-axis labels */}
-                <text x="42" y="131" text-anchor="middle" class="svg-mono" font-size="9.5" fill="#516068">Q1</text>
-                <text x="122" y="131" text-anchor="middle" class="svg-mono" font-size="9.5" fill="#516068">Q2</text>
-                <text x="202" y="131" text-anchor="middle" class="svg-mono" font-size="9.5" fill="#516068">Q3</text>
-                <text x="282" y="131" text-anchor="middle" class="svg-mono" font-size="9.5" font-weight="700" fill="#9a4300">Now</text>
+                <text x="42" y="154" text-anchor="middle" class="svg-mono" font-size="11.5" fill="#516068">Q1</text>
+                <text x="120" y="154" text-anchor="middle" class="svg-mono" font-size="11.5" fill="#516068">Q2</text>
+                <text x="199" y="154" text-anchor="middle" class="svg-mono" font-size="11.5" fill="#516068">Q3</text>
+                <text x="278" y="154" text-anchor="middle" class="svg-mono" font-size="11.5" font-weight="700" fill="#9a4300">Now</text>
 
                 {/* Connector arrow from chart to reaction tiles */}
-                <line x1="320" y1="77" x2="331" y2="77" stroke="#b45309" stroke-width="1.5" />
-                <path d="M328.2 73.6 332.8 77l-4.6 3.4" stroke="#b45309" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <line x1="312" y1="90" x2="324" y2="90" stroke="#b45309" stroke-width="1.5" />
+                <path d="M321 86.5 326 90l-5 3.5" stroke="#b45309" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 
-                {/* Right 38% Tile 1: Live SQL Exposure */}
+                {/* Right Tile 1: Live SQL Exposure */}
                 <g filter="url(#wg03-shadow)">
-                  <rect x="334" y="14" width="174" height="66" rx="10" fill="#ffffff" stroke="#dce4e8" stroke-width="1.2" />
+                  <rect x="328" y="14" width="182" height="78" rx="11" fill="#ffffff" stroke="#dce4e8" stroke-width="1.2" />
                 </g>
-                <text x="347" y="31" class="svg-mono svg-label-teal" font-size="9.5" letter-spacing="0.4">LIVE SQL EXPOSURE</text>
-                <circle cx="491" cy="27.5" r="5" fill="#006a61" fill-opacity="0.14" />
-                <circle cx="491" cy="27.5" r="2.6" fill="#006a61" />
-                <text x="347" y="54" class="svg-sans svg-title-ink" font-size="20" font-weight="800" letter-spacing="-0.4">€132.4k</text>
-                <text x="347" y="69.5" class="svg-sans" font-size="10" font-weight="600" fill="#9a5300">4 late orders</text>
+                <text x="342" y="34" class="svg-mono svg-label-teal" font-size="11.5" letter-spacing="0.2">SQL EXPOSURE</text>
+                <circle cx="493" cy="30" r="5" fill="#006a61" fill-opacity="0.14" />
+                <circle cx="493" cy="30" r="2.6" fill="#006a61" />
+                <text x="342" y="61" class="svg-sans svg-title-ink" font-size="22" font-weight="800" letter-spacing="-0.4">€132.4k</text>
+                <text x="342" y="80" class="svg-sans" font-size="12" font-weight="600" fill="#9a5300">4 late orders</text>
 
-                {/* Right 38% Tile 2: Escalation draft (warm dashed amber) */}
+                {/* Right Tile 2: Escalation draft (warm dashed amber) */}
                 <g filter="url(#wg03-shadow)">
-                  <rect x="334" y="88" width="174" height="52" rx="10" fill="#fffaf2" stroke="#9a5300" stroke-width="1.35" stroke-dasharray="4.5 3" />
+                  <rect x="328" y="102" width="182" height="64" rx="11" fill="#fffaf2" stroke="#9a5300" stroke-width="1.35" stroke-dasharray="4.5 3" />
                 </g>
-                <rect x="347" y="102.5" width="23" height="23" rx="6" fill="#fbe8cf" stroke="#9a5300" stroke-width="1" />
-                <rect x="354.5" y="108.5" width="3" height="11" rx="1" fill="#7c4200" />
-                <rect x="359.5" y="108.5" width="3" height="11" rx="1" fill="#7c4200" />
-                <text x="378" y="111.5" class="svg-sans" font-size="11.5" font-weight="700" fill="#7c4200">Escalation draft</text>
-                <text x="378" y="126.5" class="svg-sans" font-size="9.5" font-weight="600" fill="#9a5300">Owner approves</text>
+                <rect x="341" y="122" width="23" height="23" rx="6" fill="#fbe8cf" stroke="#9a5300" stroke-width="1" />
+                <rect x="348.5" y="128" width="3" height="11" rx="1" fill="#7c4200" />
+                <rect x="353.5" y="128" width="3" height="11" rx="1" fill="#7c4200" />
+                <text x="372" y="129.5" class="svg-sans" font-size="13.5" font-weight="700" fill="#7c4200">Escalation draft</text>
+                <text x="372" y="148.5" class="svg-sans" font-size="11.5" font-weight="600" fill="#9a5300">Owner approves</text>
               </svg>
+              <div class="wg-mobile-viz">
+                <svg class="wgm-chart" viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="1" y="1" width="318" height="94" rx="10" fill="#ffffff" stroke="#eadfce" stroke-width="1.2" />
+                  <text x="14" y="21" class="svg-mono" font-size="12" font-weight="600" fill="#516068">LEAD TIME (DAYS)</text>
+                  <rect x="208" y="9" width="96" height="22" rx="11" fill="#fff3df" stroke="#b45309" stroke-width="1.15" />
+                  <text x="256" y="24" text-anchor="middle" class="svg-mono" font-size="12" font-weight="700" fill="#9a4300">+14d drift</text>
+                  <line x1="14" y1="62" x2="306" y2="62" stroke="#006a61" stroke-width="1.2" stroke-dasharray="4 3" />
+                  <text x="16" y="57" class="svg-mono" font-size="11.5" font-weight="700" fill="#006a61">SLA 14d</text>
+                  <path d="M24 72 C78 68, 128 70, 184 62" stroke="#006a61" stroke-width="2.2" stroke-linecap="round" />
+                  <path d="M184 62 C220 52, 256 44, 294 36 L294 62 Z" fill="#f0b46a" fill-opacity="0.32" />
+                  <path d="M184 62 C220 52, 256 44, 294 36" stroke="#b45309" stroke-width="2.4" stroke-linecap="round" />
+                  <circle cx="294" cy="36" r="4.5" fill="#fffaf2" stroke="#b45309" stroke-width="2" />
+                  <text x="28" y="87" class="svg-mono" font-size="11.5" fill="#516068">Q1</text>
+                  <text x="120" y="87" class="svg-mono" font-size="11.5" fill="#516068">Q2</text>
+                  <text x="206" y="87" class="svg-mono" font-size="11.5" fill="#516068">Q3</text>
+                  <text x="290" y="87" text-anchor="middle" class="svg-mono" font-size="11.5" font-weight="700" fill="#9a4300">Now</text>
+                </svg>
+                <div class="wgm-2col">
+                  <div class="wgm-card">
+                    <span class="wgm-tag wgm-tag--teal">SQL EXPOSURE</span>
+                    <strong class="wgm-kpi">&euro;132.4k</strong>
+                    <span>4 late orders</span>
+                  </div>
+                  <div class="wgm-card wgm-card--amber">
+                    <strong>Escalation draft</strong>
+                    <span>Owner approves</span>
+                  </div>
+                </div>
+              </div>
+              </>
             )}
 
             {wf.id === "sop" && (
-              <svg class="wg-viz" viewBox="0 0 520 154" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <>
+              <svg class="wg-viz" viewBox="0 0 520 182" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
-                  <linearGradient id="wg04-teal-card" x1="334" y1="14" x2="508" y2="80" gradientUnits="userSpaceOnUse">
+                  <linearGradient id="wg04-teal-card" x1="328" y1="14" x2="510" y2="92" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#004d56" />
                     <stop offset="100%" stop-color="#003840" />
                   </linearGradient>
@@ -343,23 +419,23 @@ const workflows: WorkflowCard[] = [
                   </filter>
                 </defs>
 
-                {/* Left 62% Forecast Fan Chart Panel */}
+                {/* Left Forecast Fan Chart Panel */}
                 <g filter="url(#wg04-shadow)">
-                  <rect x="12" y="14" width="308" height="126" rx="10" fill="#ffffff" fill-opacity="0.9" stroke="#d7e5ef" stroke-width="1.15" />
+                  <rect x="10" y="14" width="302" height="152" rx="11" fill="#ffffff" fill-opacity="0.9" stroke="#d7e5ef" stroke-width="1.15" />
                 </g>
 
                 {/* Minimal top legend */}
-                <line x1="25" y1="27" x2="38" y2="27" stroke="#004149" stroke-width="2.2" stroke-linecap="round" />
-                <text x="43" y="30.5" class="svg-mono" font-size="9.5" font-weight="600" fill="#004149">Actual</text>
-                <line x1="90" y1="27" x2="104" y2="27" stroke="#006a61" stroke-width="2" stroke-dasharray="3.5 2.5" stroke-linecap="round" />
-                <text x="109" y="30.5" class="svg-mono" font-size="9.5" font-weight="600" fill="#006a61">Forecast</text>
+                <line x1="24" y1="30" x2="37" y2="30" stroke="#004149" stroke-width="2.2" stroke-linecap="round" />
+                <text x="42" y="34" class="svg-mono" font-size="11.5" font-weight="600" fill="#004149">Actual</text>
+                <line x1="98" y1="30" x2="112" y2="30" stroke="#006a61" stroke-width="2" stroke-dasharray="3.5 2.5" stroke-linecap="round" />
+                <text x="117" y="34" class="svg-mono" font-size="11.5" font-weight="600" fill="#006a61">Forecast</text>
 
                 {/* Chart axis baseline */}
-                <line x1="24" y1="115" x2="304" y2="115" stroke="#e2e8f0" stroke-width="1" />
+                <line x1="22" y1="136" x2="300" y2="136" stroke="#e2e8f0" stroke-width="1" />
 
                 {/* Confidence fan polygon (#bfe9ee) */}
                 <polygon
-                  points="138,66 176,63 214,68 252,75 292,82 292,113 252,107 214,96 176,81 138,66"
+                  points="134,76 172,72 210,78 248,86 288,95 288,133 248,125 210,112 172,94 134,76"
                   fill="#bfe9ee"
                   fill-opacity="0.62"
                   stroke="#7ec9d1"
@@ -367,58 +443,87 @@ const workflows: WorkflowCard[] = [
                 />
 
                 {/* Safety stock horizontal dashed baseline */}
-                <line x1="24" y1="91" x2="304" y2="91" stroke="#627882" stroke-width="1.15" stroke-dasharray="4 3" stroke-opacity="0.8" />
-                <text x="26" y="85.5" class="svg-mono" font-size="9.5" font-weight="600" fill="#516068">Safety stock</text>
+                <line x1="22" y1="106" x2="300" y2="106" stroke="#627882" stroke-width="1.15" stroke-dasharray="4 3" stroke-opacity="0.8" />
+                <text x="24" y="100" class="svg-mono" font-size="11.5" font-weight="600" fill="#516068">Safety stock</text>
 
                 {/* Vertical dashed Today hairline */}
-                <line x1="138" y1="39" x2="138" y2="115" stroke="#004149" stroke-width="1.15" stroke-dasharray="3 2.5" stroke-opacity="0.55" />
+                <line x1="134" y1="45" x2="134" y2="136" stroke="#004149" stroke-width="1.15" stroke-dasharray="3 2.5" stroke-opacity="0.55" />
 
                 {/* Solid deep-teal Actual demand/stock line */}
-                <path d="M36 56 L70 51 L104 62 L138 66" stroke="#004149" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
-                <circle cx="138" cy="66" r="3.4" fill="#004149" />
+                <path d="M34 65 L68 59 L102 72 L134 76" stroke="#004149" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="134" cy="76" r="3.4" fill="#004149" />
 
                 {/* Dashed teal Forecast median crossing Safety stock at Wk +3 */}
-                <path d="M138 66 L176 72 L214 82 L252 91 L292 99" stroke="#006a61" stroke-width="2.1" stroke-dasharray="4.5 3" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M134 76 L172 83 L210 95 L248 106 L288 116" stroke="#006a61" stroke-width="2.1" stroke-dasharray="4.5 3" stroke-linecap="round" stroke-linejoin="round" />
 
                 {/* Warm amber Stockout risk crossing dot at Wk +3 */}
-                <circle cx="252" cy="91" r="9" fill="#f0b46a" fill-opacity="0.38" />
-                <circle cx="252" cy="91" r="5" fill="#fffaf2" stroke="#b45309" stroke-width="1.9" />
-                <circle cx="252" cy="91" r="2.2" fill="#b45309" />
+                <circle cx="248" cy="106" r="9" fill="#f0b46a" fill-opacity="0.38" />
+                <circle cx="248" cy="106" r="5" fill="#fffaf2" stroke="#b45309" stroke-width="1.9" />
+                <circle cx="248" cy="106" r="2.2" fill="#b45309" />
 
                 {/* Stockout risk callout pill */}
-                <line x1="252" y1="59" x2="252" y2="82" stroke="#b45309" stroke-width="1.1" stroke-dasharray="2 2" />
-                <rect x="206" y="38" width="92" height="20" rx="10" fill="#fff3df" stroke="#b45309" stroke-width="1.15" />
-                <text x="252" y="51.5" text-anchor="middle" class="svg-mono" font-size="9.5" font-weight="700" fill="#9a4300">Stockout risk</text>
+                <line x1="248" y1="68" x2="248" y2="96" stroke="#b45309" stroke-width="1.1" stroke-dasharray="2 2" />
+                <rect x="192" y="44" width="112" height="24" rx="12" fill="#fff3df" stroke="#b45309" stroke-width="1.15" />
+                <text x="248" y="60" text-anchor="middle" class="svg-mono" font-size="11.5" font-weight="700" fill="#9a4300">Stockout risk</text>
 
                 {/* X-axis labels */}
-                <text x="39" y="131" text-anchor="middle" class="svg-mono" font-size="9.5" fill="#516068">Wk -3</text>
-                <text x="138" y="131" text-anchor="middle" class="svg-mono" font-size="9.5" font-weight="700" fill="#004149">Today</text>
-                <text x="195" y="131" text-anchor="middle" class="svg-mono" font-size="9.5" fill="#516068">Wk 1</text>
-                <text x="252" y="131" text-anchor="middle" class="svg-mono" font-size="9.5" font-weight="700" fill="#9a4300">Wk 3</text>
-                <text x="294" y="131" text-anchor="middle" class="svg-mono" font-size="9.5" fill="#516068">Wk 4</text>
+                <text x="40" y="154" text-anchor="middle" class="svg-mono" font-size="11.5" fill="#516068">Wk -3</text>
+                <text x="134" y="154" text-anchor="middle" class="svg-mono" font-size="11.5" font-weight="700" fill="#004149">Today</text>
+                <text x="195" y="154" text-anchor="middle" class="svg-mono" font-size="11.5" fill="#516068">Wk 1</text>
+                <text x="248" y="154" text-anchor="middle" class="svg-mono" font-size="11.5" font-weight="700" fill="#9a4300">Wk 3</text>
+                <text x="290" y="154" text-anchor="middle" class="svg-mono" font-size="11.5" fill="#516068">Wk 4</text>
 
                 {/* Connector arrow from forecast panel to planner tiles */}
-                <line x1="320" y1="77" x2="331" y2="77" stroke="#006a61" stroke-width="1.5" />
-                <path d="M328.2 73.6 332.8 77l-4.6 3.4" stroke="#006a61" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <line x1="312" y1="90" x2="324" y2="90" stroke="#006a61" stroke-width="1.5" />
+                <path d="M321 86.5 326 90l-5 3.5" stroke="#006a61" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 
-                {/* Right 38% Tile 1: Optimal Order (deep teal focal) */}
+                {/* Right Tile 1: Optimal Order (deep teal focal) */}
                 <g filter="url(#wg04-shadow-teal)">
-                  <rect x="334" y="14" width="174" height="66" rx="10" fill="url(#wg04-teal-card)" stroke="#006a61" stroke-width="1.2" />
+                  <rect x="328" y="14" width="182" height="78" rx="11" fill="url(#wg04-teal-card)" stroke="#006a61" stroke-width="1.2" />
                 </g>
-                <text x="347" y="31" class="svg-mono" font-size="9.5" font-weight="600" fill="#8fe3d8" letter-spacing="0.5">OPTIMAL ORDER</text>
-                <text x="347" y="54" class="svg-sans" font-size="19" font-weight="800" fill="#ffffff" letter-spacing="-0.3">+420 units</text>
-                <text x="347" y="69.5" class="svg-mono" font-size="9.5" font-weight="600" fill="#bfe9ee">98.4% fill rate</text>
+                <text x="342" y="34" class="svg-mono" font-size="11.5" font-weight="600" fill="#8fe3d8" letter-spacing="0.4">OPTIMAL ORDER</text>
+                <text x="342" y="61" class="svg-sans" font-size="21" font-weight="800" fill="#ffffff" letter-spacing="-0.3">+420 units</text>
+                <text x="342" y="80" class="svg-mono" font-size="11.5" font-weight="600" fill="#bfe9ee">98.4% fill rate</text>
 
-                {/* Right 38% Tile 2: Order plan draft (warm dashed amber) */}
+                {/* Right Tile 2: Order plan draft (warm dashed amber) */}
                 <g filter="url(#wg04-shadow)">
-                  <rect x="334" y="88" width="174" height="52" rx="10" fill="#fffaf2" stroke="#9a5300" stroke-width="1.35" stroke-dasharray="4.5 3" />
+                  <rect x="328" y="102" width="182" height="64" rx="11" fill="#fffaf2" stroke="#9a5300" stroke-width="1.35" stroke-dasharray="4.5 3" />
                 </g>
-                <rect x="347" y="102.5" width="23" height="23" rx="6" fill="#fbe8cf" stroke="#9a5300" stroke-width="1" />
-                <rect x="354.5" y="108.5" width="3" height="11" rx="1" fill="#7c4200" />
-                <rect x="359.5" y="108.5" width="3" height="11" rx="1" fill="#7c4200" />
-                <text x="378" y="111.5" class="svg-sans" font-size="11.5" font-weight="700" fill="#7c4200">Order plan draft</text>
-                <text x="378" y="126.5" class="svg-sans" font-size="9.5" font-weight="600" fill="#9a5300">Planner approves</text>
+                <rect x="341" y="122" width="23" height="23" rx="6" fill="#fbe8cf" stroke="#9a5300" stroke-width="1" />
+                <rect x="348.5" y="128" width="3" height="11" rx="1" fill="#7c4200" />
+                <rect x="353.5" y="128" width="3" height="11" rx="1" fill="#7c4200" />
+                <text x="372" y="129.5" class="svg-sans" font-size="13.5" font-weight="700" fill="#7c4200">Order plan draft</text>
+                <text x="372" y="148.5" class="svg-sans" font-size="11.5" font-weight="600" fill="#9a5300">Planner approves</text>
               </svg>
+              <div class="wg-mobile-viz">
+                <svg class="wgm-chart" viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="1" y="1" width="318" height="94" rx="10" fill="#ffffff" stroke="#d7e5ef" stroke-width="1.2" />
+                  <text x="14" y="21" class="svg-mono" font-size="12" font-weight="600" fill="#004149">Actual · Forecast</text>
+                  <rect x="192" y="9" width="114" height="22" rx="11" fill="#fff3df" stroke="#b45309" stroke-width="1.15" />
+                  <text x="249" y="24" text-anchor="middle" class="svg-mono" font-size="12" font-weight="700" fill="#9a4300">Stockout risk</text>
+                  <polygon points="134,46 210,50 294,61 294,80 210,70 134,46" fill="#bfe9ee" fill-opacity="0.6" />
+                  <line x1="14" y1="64" x2="306" y2="64" stroke="#627882" stroke-width="1.2" stroke-dasharray="4 3" />
+                  <text x="16" y="59" class="svg-mono" font-size="11.5" font-weight="600" fill="#516068">Safety stock</text>
+                  <path d="M24 38 L78 44 L134 46" stroke="#004149" stroke-width="2.2" stroke-linecap="round" />
+                  <path d="M134 46 L248 64 L294 72" stroke="#006a61" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round" />
+                  <circle cx="248" cy="64" r="4.5" fill="#fffaf2" stroke="#b45309" stroke-width="2" />
+                  <text x="40" y="87" class="svg-mono" font-size="11.5" fill="#516068">Wk -3</text>
+                  <text x="134" y="87" text-anchor="middle" class="svg-mono" font-size="11.5" font-weight="700" fill="#004149">Today</text>
+                  <text x="248" y="87" text-anchor="middle" class="svg-mono" font-size="11.5" font-weight="700" fill="#9a4300">Wk 3</text>
+                </svg>
+                <div class="wgm-2col">
+                  <div class="wgm-card wgm-card--teal">
+                    <span class="wgm-tag wgm-tag--mint">OPTIMAL ORDER</span>
+                    <strong class="wgm-kpi">+420 units</strong>
+                    <span>98.4% fill rate</span>
+                  </div>
+                  <div class="wgm-card wgm-card--amber">
+                    <strong>Order plan draft</strong>
+                    <span>Planner approves</span>
+                  </div>
+                </div>
+              </div>
+              </>
             )}
           </div>
 
@@ -467,9 +572,9 @@ const workflows: WorkflowCard[] = [
   .wg-eyebrow {
     display: inline-block;
     font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.7rem;
+    font-size: 0.78rem;
     font-weight: 600;
-    letter-spacing: 0.17em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: #006a61;
     margin-bottom: 0.65rem;
@@ -626,9 +731,9 @@ const workflows: WorkflowCard[] = [
   .wg-card-eyebrow {
     display: block;
     font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 10.5px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.11em;
     text-transform: uppercase;
     color: #006a61;
     margin-bottom: 0.55rem;
@@ -671,7 +776,7 @@ const workflows: WorkflowCard[] = [
     border: 1px solid #d7e5ef;
     color: #1d5962;
     font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 500;
     line-height: 1.25;
   }
@@ -696,15 +801,94 @@ const workflows: WorkflowCard[] = [
     border-radius: 4px;
   }
 
+  .wg-mobile-viz {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .wgm-chart {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .wgm-eyebrow {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: #006a61;
+  }
+
+  .wgm-2col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .wgm-card {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1.2px solid #c5d7df;
+    font-size: 12.5px;
+    line-height: 1.3;
+    color: #40484d;
+  }
+
+  .wgm-card strong {
+    font-size: 14px;
+    color: #091d2e;
+  }
+
+  .wgm-kpi {
+    font-size: 18px !important;
+    font-weight: 800;
+  }
+
+  .wgm-card--teal {
+    background: linear-gradient(145deg, #004d56, #003940);
+    border-color: #006a61;
+    color: #d9f4f1;
+  }
+
+  .wgm-card--teal strong { color: #ffffff; }
+  .wgm-card--blue { background: #edf4ff; border-color: #1d5962; }
+  .wgm-card--mint { background: #e0f2f2; border-color: #006a61; }
+  .wgm-card--amber { background: #fffaf2; border: 1.3px dashed #9a5300; color: #9a5300; }
+  .wgm-card--amber strong { color: #7c4200; }
+
+  .wgm-row-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .wgm-tag { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11.5px; font-weight: 700; color: #516068; }
+  .wgm-tag--teal { color: #006a61; }
+  .wgm-tag--mint { color: #8fe3d8; }
+  .wgm-live { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11.5px; font-weight: 700; color: #8fe3d8; }
+  .wgm-arrow { text-align: center; font-size: 14px; font-weight: 700; color: #006a61; line-height: 1; }
+  .wgm-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .wgm-pill {
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #85c4bc;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: #004149;
+  }
+
   /* Tablet / Mobile Breakpoint */
-  @media (max-width: 52rem) {
+  @media (max-width: 64rem) {
     .wg-grid {
       grid-template-columns: minmax(0, 1fr);
-      gap: 16px;
+      gap: 18px;
     }
 
     .wg-stage {
-      padding: 8px 10px;
+      padding: 10px 12px;
     }
 
     .wg-body {
@@ -716,9 +900,17 @@ const workflows: WorkflowCard[] = [
     }
   }
 
-  @media (max-width: 26rem) {
+  @media (max-width: 36rem) {
+    .wg-viz {
+      display: none;
+    }
+
+    .wg-mobile-viz {
+      display: flex;
+    }
+
     .wg-stage {
-      padding: 7px 6px;
+      padding: 10px;
     }
 
     .wg-body {
