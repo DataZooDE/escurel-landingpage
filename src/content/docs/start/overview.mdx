@@ -1,0 +1,119 @@
+---
+title: What Is Escurel?
+description: "Escurel is a plain-Markdown knowledge base and MCP server backed by a derived DuckDB index for Claude, Codex, VS Code, and team deployments."
+---
+
+import DocDiagram from "../../../components/DocDiagram.astro";
+
+Escurel stores knowledge as plain Markdown files with YAML frontmatter plus unmodified binary originals (`blobs/`) inside a workspace folder (`~/Escurel/<workspace>/`). A local or remote daemon (`escurel-server`) builds a derived DuckDB index in OS app data, combining BM25 full-text search with optional DuckIR vector embeddings via Reciprocal Rank Fusion (RRF).
+
+AI clients read and write pages over the Model Context Protocol (MCP) via stdio (`escurel mcp`) or Streamable HTTP (`POST /mcp`): `escurel mcp` and the official plugins request the 10-tool `personal` profile (`< 8 KB` schema payload) by default, whereas bare HTTP `POST /mcp` follows the server's configured ceiling (up to `110` tools in `full`). Native extensions and plugins ship for Claude Desktop (`escurel.mcpb`), Claude Code, Codex, and VS Code, while ChatGPT, Copilot, Cursor, and any standard MCP client connect over HTTP or stdio.
+
+<DocDiagram
+  variant="architecture"
+  caption="Escurel components: AI clients talk over MCP to escurel-server, which separates canonical Markdown/blobs from the derived DuckDB index."
+/>
+
+## What a page looks like
+
+Every workspace separates **Escurel skills** (`markdown/skills/<id>.md`, declaring typed YAML fields, link targets, ACLs, and review policy) from **instances** (`markdown/instances/<skill>/<slug>.md`, the records governed by those schemas). Here is a `decision` instance from the 5-skill [`personal-kb`](/model/personal-kb/) pack:
+
+```markdown
+---
+kind: instance
+skill: decision
+id: adopt-duckir
+at: 2026-10-14T09:30:00Z
+title: Adopt DuckIR for hybrid search
+status: active
+project: "[[project::atlas-kb]]"
+justified_by: "[[document::q4-retrieval-eval]]"
+---
+
+Use DuckDB BM25 fused with DuckIR vectors so laptops and servers share one index format.
+```
+
+Frontmatter wikilinks must be quoted so YAML parses them as strings rather than nested lists. Escurel bundles [`personal-kb`](/model/personal-kb/) (5 Escurel skills) and [`project-memory`](/model/project-memory/) (15 Escurel skills), and custom schemas live directly in `markdown/skills/`. See [Skills, instances & typed wikilinks](/model/skills-and-instances/) for field kinds and validation rules.
+
+Instead of loading full folders into context, AI clients recall pages through the **`search → resolve → expand`** pattern over MCP: `search` returns ranked block snippets with `page_id`, `resolve` maps a `[[skill::id]]` wikilink to a `page_id` (skipped when `search` already returned `page_id`), and `expand` loads the full page. First, `search` (`{"q": "hybrid search index", "k": 3}`) returns ranked block snippets:
+
+```json
+{
+  "granularity": "block",
+  "retrieval_mode": "fts_only",
+  "hits": [
+    {
+      "page_id": "markdown/instances/decision/adopt-duckir.md",
+      "skill": "decision",
+      "anchor": "blk-0",
+      "snippet": "Use DuckDB BM25 fused with DuckIR vectors so laptops and servers share one index format.",
+      "frontmatter_excerpt": { "title": "Adopt DuckIR for hybrid search", "status": "active" }
+    }
+  ]
+}
+```
+
+Next, `expand` (`{"page_id": "markdown/instances/decision/adopt-duckir.md"}`) fetches the full page, typed outbound links, and `content_sha256` for guarded writes:
+
+```json
+{
+  "page": { "page_id": "markdown/instances/decision/adopt-duckir.md", "skill": "decision", "page_kind": "instance" },
+  "content_sha256": "9f86d081884c7d659a2feaa0c55ad015...",
+  "frontmatter": { "title": "Adopt DuckIR for hybrid search", "status": "active", "project": "[[project::atlas-kb]]" },
+  "body": "Use DuckDB BM25 fused with DuckIR vectors so laptops and servers share one index format.",
+  "wikilinks_out": [
+    { "skill": "project", "id": "atlas-kb" },
+    { "skill": "document", "id": "q4-retrieval-eval" }
+  ]
+}
+```
+
+Subsequent writes via `update_page` pass `content_sha256` as `base_sha256` so concurrent edits conflict instead of overwriting each other. See [MCP tool profiles & reference](/reference/mcp-tools/) for all four profile caps (`10`, `15`, `52`, and `110` tools).
+
+## Canonical vs. derived layout
+
+Escurel enforces a strict boundary between portable knowledge and machine-local runtime state:
+
+```text
+~/Escurel/personal/                 OS app data (machine-local)
+├── markdown/                       ├── config.toml
+│   ├── skills/                     ├── token         (mode 0600)
+│   │   ├── decision.md             ├── server.lock
+│   │   └── ...                     └── workspaces/
+│   └── instances/                      └── personal/
+│       └── decision/                       └── escurel.duckdb
+│           └── adopt-duckir.md
+└── blobs/
+    └── <sha256>
+```
+
+Only the left tree is synced or backed up; OS app data never enters `~/Escurel/`. Delete `escurel.duckdb` at any time and `escurel-server` rebuilds it from `markdown/` and `blobs/` on boot. See [Solo Local Mode](/deploy/local-mode/) for per-OS paths, loopback auth, and workspace endpoints.
+
+## Deployment tiers
+
+The canonical `markdown/` and `blobs/` format stays identical across all three deployment tiers:
+
+| Tier | Scope | Where daemon runs | Auth |
+|---|---|---|---|
+| **Solo** | `1 person` | Local loopback (`127.0.0.1:8080`, `ESCUREL_MODE=local`) | Local `0600` bearer token |
+| **Team & Department (Hosted)** | `2–25 people` | Managed EU/Frankfurt instance (Early Access) | SSO / OIDC + pre-retrieval ACLs |
+| **Organisation (Self-Hosted)** | `Multi-team` | Your Linux VM, container, or VPC (`ESCUREL_MODE=server`) | Multi-issuer OIDC RBAC + scoped tokens |
+
+See [Deployment tiers](/deploy/) for selection criteria, trade-offs, and migration paths.
+
+## Learning loops
+
+Separating typed Markdown schemas from transient chat sessions supports fast single-loop fixes (in AI clients over seconds and in personal workspaces over minutes to days) alongside a slow double-loop cycle (weeks), where Escurel skills marked `autonomy: review` hold proposed edits as diffs until an owner promotes them. See [Why learning loops beat chat memory](/start/why-loops/) and [Draft reviews, ACLs & learning loops](/model/review-and-loops/).
+
+## Non-goals & when not to use Escurel
+
+- **Not a real-time collaborative document editor:** Loro CRDT sessions coordinate concurrent edits on Markdown pages, not rich layout, inline comments, or presence features like Google Docs.
+- **Not a high-throughput log store or SQL analytics warehouse:** The derived DuckDB database serves search, link traversal, and bounded provenance queries over knowledge pages, not raw telemetry ingestion or ad-hoc BI pipelines.
+- **Not a hosted vector-DB SaaS:** Embeddings are an optional derived retrieval lane over Markdown; if you only need an API for unstructured vectors without schemas or provenance, a standalone vector store is simpler.
+- **No multi-user ACLs in Solo mode:** Local mode authenticates one user with a loopback bearer token. For shared workspaces with role-based pre-retrieval ACLs and owner approval queues, use [Hosted Escurel Cloud](/deploy/hosted-team/) or [Organisation Server Mode](/deploy/server-mode/).
+
+## Next steps
+
+- [Install Escurel](/start/install/) — choose an AI client extension, Escurel Desktop, or CLI package.
+- [Solo Quickstart](/start/quickstart/) — initialize `~/Escurel/personal/`, verify the daemon, and run `search → resolve → expand`.
+- [Why learning loops beat chat memory](/start/why-loops/) — compare failure modes of chat transcripts and vector-only RAG.

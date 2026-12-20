@@ -1,29 +1,27 @@
 ---
 title: "Organisation — Self-Hosted Server Mode"
-description: "Deploy self-hosted Organisation Escurel servers via Docker Compose or systemd with OIDC RBAC, scoped agent tokens, S3/GCS, DuckLake, and review queues."
+description: "Deploy self-hosted Organisation Escurel servers with Docker Compose or systemd, OIDC RBAC, scoped agent tokens, S3/GCS, DuckLake, and review queues."
 ---
 
 import LeadCaptureForm from "../../../components/LeadCaptureForm.astro";
 
-Server mode (`ESCUREL_MODE=server`, the default for `escurel-server`) powers the **Organisation (Multi-team — Self-Hosted Custom)** tier. It runs Escurel as a production HTTP/WebSocket gateway on your own Linux VMs, VPC, or sovereign cloud with OIDC authentication, group-based RBAC, outbound egress protection, Prometheus metrics, OTLP tracing, and optional S3/GCS or DuckLake storage.
+Server mode (`ESCUREL_MODE=server`, the default for `escurel-server`) runs Escurel as a production HTTP/WebSocket gateway on your own Linux VMs, VPC, Kubernetes cluster, or on-premises hardware with OIDC authentication, group RBAC, outbound egress controls, Prometheus metrics, OTLP tracing, and optional S3/GCS or DuckLake storage.
 
-:::tip[Running a 2–25 person team without managing servers?]
-For **Team & Department (2–25 people)**, we recommend **[Hosted Escurel Cloud](/deploy/hosted-team/)** — managed EU/Frankfurt workspaces with owner-approval diff queues, SSO/OIDC, zero sync-conflict ops, and full plain-Markdown export anytime.
-:::
+For 2–25 person teams that do not want to manage servers, see [Hosted Escurel Cloud (Early Access)](/deploy/hosted-team/).
 
-## Organisation Guardrails in Server Mode
+## Server Mode Guardrails
 
-`ESCUREL_MODE=server` enforces strict boundaries at boot — invalid or unsafe settings refuse to start rather than silently falling back:
+`ESCUREL_MODE=server` fails fast at boot when unsafe or local-only settings are present:
 
-- **Refuses `ESCUREL_MIRROR_MODE=peer`:** Ownerless peer cloud sync is permitted **only** in `ESCUREL_MODE=local`. Organisation server deployments must use the default `ESCUREL_MIRROR_MODE=four-eyes` (single-owner marker + store proposals).
-- **Refuses `ESCUREL_LOCAL_TOKEN_FILE`:** Server mode uses OIDC JWT verification (`ESCUREL_AUTH_OIDC_ISSUER`) rather than a shared desktop token file.
-- **Refuses multi-workspace local configs:** Each server process hosts one gateway tenant (`ESCUREL_TENANT`) or a multi-tenant setup managed through admin APIs.
-- **Stop-first single-writer DuckDB:** Do **not** run rolling restarts or multiple writer replicas against the same single-file `escurel.duckdb`. Stop the old container first, or enable DuckLake (`ESCUREL_INDEX_BACKEND=ducklake`) with `ESCUREL_ROLE=writer` (one writer guarded by `ESCUREL_WRITER_LEASE=on`) plus read-only `ESCUREL_ROLE=reader` replicas.
-- **Out-of-the-box JSON logs & metrics:** `ESCUREL_LOG_FORMAT=auto` emits structured JSON on stdout, and Prometheus `/metrics` listens on `ESCUREL_OBSERVABILITY_METRICS_LISTEN` (default `0.0.0.0:9090`).
+- **Enforces `ESCUREL_MIRROR_MODE=four-eyes` (refuses `peer`):** Ownerless `peer` sync is permitted only in `ESCUREL_MODE=local`. In `four-eyes` mode, the server writes a single-owner marker to the remote store so only one gateway instance writes directly. External edits made on the remote store arrive as **store proposals** rather than overwriting local state, and a reviewer distinct from the original editor must promote each proposal before it lands—preventing multiple writers from clobbering the remote store.
+- **Refuses `ESCUREL_LOCAL_TOKEN_FILE`:** Server mode requires OIDC JWT verification (`ESCUREL_AUTH_OIDC_ISSUER`) rather than a local token file.
+- **Single gateway topology per process:** Multi-workspace local configs are rejected; each server process hosts a single tenant (`ESCUREL_TENANT`) or multi-tenant storage managed via admin APIs.
+- **Stop-first single-writer DuckDB:** Never run rolling restarts or multiple writer replicas against one `escurel.duckdb` file. Stop the existing process before starting the new container, or enable DuckLake (`ESCUREL_INDEX_BACKEND=ducklake`) with one `ESCUREL_ROLE=writer` (guarded by `ESCUREL_WRITER_LEASE=on`) plus read-only `ESCUREL_ROLE=reader` replicas.
+- **Structured telemetry:** `ESCUREL_LOG_FORMAT=auto` emits JSON logs to stdout, and Prometheus `/metrics` listens on `ESCUREL_OBSERVABILITY_METRICS_LISTEN` (default `0.0.0.0:9090`).
 
 ## Deploy with Docker Compose
 
-The repository includes a baseline Compose setup under `deploy/compose/` with a persistent `/data` volume and zero external substrate dependencies:
+The repository includes a baseline Compose setup under `deploy/compose/` with a persistent `/data` volume and no external database requirement:
 
 ```sh
 cd deploy/compose
@@ -32,7 +30,7 @@ docker compose up -d --build
 curl -fsS http://127.0.0.1:8080/healthz
 ```
 
-Run `./smoke.sh` to verify build, startup, and restart health checks. Remember to deploy **stop-first** when upgrading and snapshot the `/data` volume while stopped (`tar -C /data -czf backup.tar.gz tenants/<t>`).
+Run `./smoke.sh` to verify build, startup, and restart health checks. Deploy **stop-first** during upgrades and snapshot `/data` while stopped (`tar -C /data -czf backup.tar.gz tenants/<t>`).
 
 ## Deploy with systemd on a Linux VM
 
@@ -72,7 +70,7 @@ ESCUREL_SERVER_DATA_DIR=/var/lib/escurel
 ESCUREL_SERVER_LISTEN_HTTP=0.0.0.0:8080
 ESCUREL_STORAGE_BACKEND=fs
 
-# Embeddings (use gemini/openai/openrouter, zero, or --features embeddinggemma build)
+# Embeddings (gemini, openai, openrouter, alibaba, openai-compatible, zero, or --features embeddinggemma)
 ESCUREL_EMBEDDING_PROVIDER=gemini
 ESCUREL_GEMINI_API_KEY=<secret>
 ESCUREL_EMBEDDER_REQUIRED=true
@@ -100,7 +98,7 @@ journalctl -u escurel.service -f
 
 ## OIDC RBAC, Agent Tokens & Run Tokens
 
-Configure one primary issuer (`ESCUREL_AUTH_OIDC_ISSUER`) and optional additional trusted issuers (`ESCUREL_AUTH_OIDC_ISSUER_2`, `_3`, …). Built-in service roles keep automation least-privileged:
+Configure one primary issuer (`ESCUREL_AUTH_OIDC_ISSUER`) and optional additional trusted issuers (`ESCUREL_AUTH_OIDC_ISSUER_2`, `_3`, …). Built-in service roles enforce least privilege:
 
 - `escurel:admin` — full tenant administration and operator MCP tools.
 - `escurel:operator` — cross-tenant registry, export, and import operations.
@@ -124,14 +122,14 @@ Set `ESCUREL_CURSOR_KEY` (at least 32 bytes, e.g. `openssl rand -hex 32`) identi
 
 ### Lane Store (`ESCUREL_STORAGE_BACKEND`)
 
-- `fs` — local filesystem (default, ideal for Docker volumes and VM disks).
-- `s3` — AWS S3 or S3-compatible stores (Hetzner Object Storage, RustFS, MinIO) via `ESCUREL_STORAGE_S3_BUCKET`, `ENDPOINT`, `REGION`, `PREFIX`, `ACCESS_KEY_ID`, `SECRET_ACCESS_KEY`.
+- `fs` — local filesystem (default, suited for Docker volumes and VM disks).
+- `s3` — AWS S3 or S3-compatible object stores (Hetzner Object Storage, RustFS, MinIO) via `ESCUREL_STORAGE_S3_BUCKET`, `ENDPOINT`, `REGION`, `PREFIX`, `ACCESS_KEY_ID`, `SECRET_ACCESS_KEY`.
 - `gcs` — Google Cloud Storage via `ESCUREL_STORAGE_GCS_BUCKET`, `PREFIX`, and optional `CREDENTIALS_PATH` (defaults to ADC).
 - `duckvfs` — SharePoint (`sharepoint://...`) or Google Drive (`gdrive://...`) Shared Drive backends via `ESCUREL_STORAGE_DUCKVFS_*`.
 
 ### Lake-Backed Multi-Reader Scaling (`ESCUREL_INDEX_BACKEND=ducklake`)
 
-Switch from `single-file` to `ducklake` to decouple one writer from horizontally scalable readers:
+Switch from `single-file` to `ducklake` to separate a single writer from horizontally scalable readers:
 
 ```sh
 ESCUREL_INDEX_BACKEND=ducklake
@@ -152,27 +150,29 @@ If `ESCUREL_CRDT_PG_DSN` is unset, Loro CRDT ops default to the catalog Postgres
 |---|---|---|
 | `GET /healthz` | `200 OK` | Liveness, dependency-free |
 | `GET /version` | `200 OK` | Returns `ESCUREL_VERSION` |
-| `GET /readyz` | **Body JSON**, not just HTTP code | Returns `503` if store/indexer/embedder is down; `200` with `notices[]` for `quarantined`, `semantic_search_disabled`, `unauthenticated_exposed`, or `pages_skipped` |
-| `GET :9090/metrics` | Prometheus scrape | Watch `escurel_tenant_quarantined`, `escurel_migration_pending`, `escurel_semantic_search_enabled`, `escurel_egress_total{outcome="refused"}`, `escurel_write_back_total{outcome="dead_letter"}` |
+| `GET /readyz` | **Body JSON**, not only HTTP status | Returns `503` if store/indexer/embedder is down; `200` with `notices[]` for `quarantined`, `semantic_search_disabled`, `unauthenticated_exposed`, or `pages_skipped` |
+| `GET :9090/metrics` | Prometheus scrape | Alert on `escurel_tenant_quarantined`, `escurel_migration_pending`, `escurel_semantic_search_enabled`, `escurel_egress_total{outcome="refused"}`, `escurel_write_back_total{outcome="dead_letter"}` |
 
-> **Never expose an unauthenticated server.** If `ESCUREL_AUTH_OIDC_ISSUER` is unset on a non-loopback listener, `/readyz` emits `unauthenticated_exposed` and every caller acts as a tenant admin.
+:::caution[Never expose an unauthenticated server]
+If `ESCUREL_AUTH_OIDC_ISSUER` is unset on a non-loopback listener, `/readyz` emits `unauthenticated_exposed` and every caller operates with tenant admin privileges.
+:::
 
 ## Outbound Egress & Secret Hygiene
 
-REST/MCP connectors and SQL row sources run behind strict operator-controlled egress rules:
+REST/MCP connectors and SQL row sources run behind operator-controlled egress rules:
 
-- Leave `ESCUREL_EGRESS_ALLOW_LOOPBACK=false` in production (SSRF guard).
+- Keep `ESCUREL_EGRESS_ALLOW_LOOPBACK=false` in production (SSRF protection).
 - Scope per-tenant secrets with `ESCUREL_SECRET_<TENANT>__<NAME>`, allow-listed `ESCUREL_SECRET_ENV_ALLOW`, and `ESCUREL_SECRET_FILE_DIRS` (default `/run/secrets`).
 - Restrict `sqlite`, `json_dir`, and `parquet_dir` paths with `ESCUREL_SQL_FILE_DIRS` and object prefixes with `ESCUREL_SQL_OBJECT_PREFIXES`.
 
 ## Talk to DataZoo About an Organisation Rollout
 
-Planning a multi-team deployment with custom OIDC RBAC, DuckLake scaling, live SQL/SAP connectors, or sovereign VPC hosting? Book an architecture consultation directly with the engineering team behind Escurel:
+Planning a multi-team deployment with custom OIDC RBAC, DuckLake scaling, live SQL/SAP connectors, or sovereign VPC hosting? Request an architecture consultation with the engineering team:
 
 <LeadCaptureForm variant="org-custom" id="consultation" />
 
 ## Next Steps
 
 - Connect live SQL, SAP (ERPL), `escurel-runner`, and Microsoft Teams in [SQL, SAP (ERPL), Runner & Teams Bridge](/deploy/integrations/).
-- Browse the full generated env var matrix in [Environment Variables & config.toml](/reference/env/).
+- Browse all environment variables in [Environment Variables & config.toml](/reference/env/).
 - Review approval queues and pre-retrieval ACL enforcement in [Draft Reviews, ACLs & Learning Loops](/model/review-and-loops/).

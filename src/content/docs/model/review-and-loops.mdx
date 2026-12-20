@@ -1,0 +1,134 @@
+---
+title: Draft Reviews, ACLs & Learning Loops
+description: "Enforce autonomy: review and confirm draft queues, fail-closed pre-retrieval ACLs, and Loro CRDT co-editing for governed AI client writes."
+---
+
+import DocDiagram from "../../../components/DocDiagram.astro";
+
+Escurel governs writes from AI clients and automated runners with explicit approval boundaries: machine callers propose changes through the same Markdown validation pipeline as humans, while sensitive Escurel skills hold those edits as drafts until a human promotes them.
+
+## Operational Governance Pipeline
+
+Every governed knowledge update moves through five mechanical stages on the same Markdown files:
+
+1. **Record** — Capture work events (`capture_event`), uploaded artifacts (`escurel ingest`), execution traces, and decisions linked via typed `[[wikilinks]]`.
+2. **Evaluate** — Run bounded provenance checks (`provenance drift`, `provenance abandoned`), `validate` frontmatter contracts, and inspect run tool calls and transcripts.
+3. **Propose** — Machine callers stage edits against protected instances or skills as held drafts (`create_draft` or grouped `changeset`) instead of mutating canonical files directly.
+4. **Approve** — A human inspects the diff (`escurel draft diff --draft <id>`), verifies provenance, and either promotes (`draft promote` / `changeset promote`) or discards the proposal.
+5. **Retain provenance** — Promoted pages preserve `base_sha256` ancestry, `supersedes` chains, and links back to the triggering event and evidence.
+
+For how these review gates connect fast single-loop task and personal fixes with double-loop organisational skill updates, see [Why Learning Loops Beat Chat Memory](/start/why-loops/).
+
+## Held Writes: `autonomy: review` vs. `autonomy: confirm`
+
+An Escurel skill's `autonomy:` frontmatter field controls how the gateway handles writes from machine callers (automated runs and agent tokens):
+
+| `autonomy:` value | Write Behavior for Machine Callers | Intended Workflow |
+|---|---|---|
+| `auto` *(or omitted)* | Commits directly to canonical Markdown via `base_sha256` CAS. | Low-risk scratchpads, notes, and automated logs. |
+| `review` | Blocks direct mutation, returns `held_for_review: true`, and stages an open draft (or run changeset) in the review queue. | Asynchronous human review and promotion (`draft diff` → `draft promote`) for policies, decisions, and shared schemas. |
+| `confirm` | Interactive confirmation gate before applying a write: blocks silent mutation, returns `held_for_review: true` with an open draft, and tags run events with `autonomy: confirm` so interactive clients and workbenches prompt the user for explicit confirmation before promotion. | Human-in-the-loop operations where the user expects an interactive confirmation prompt rather than a background queue. |
+
+Unrecognised `autonomy:` values fail closed and are held for review rather than falling back to `auto`; set `ESCUREL_AUTONOMY_LINT=enforce` to reject unrecognised values at write time. Machine edits targeting any `kind: skill` page are always held regardless of the skill's own `autonomy:` value, so an agent cannot edit a skill to relax its own gate.
+
+```yaml
+---
+kind: skill
+id: pricing-policy
+autonomy: review
+acl:
+  read: [public]
+  create: [owner, sales]
+  update: [owner, sales]
+---
+```
+
+<DocDiagram
+  variant="review-flow"
+  caption="Held-write lifecycle: skills marked autonomy: review route agent edits into drafts/changesets until a human inspects the diff and promotes them."
+/>
+
+### End-to-End Held-Write Walkthrough
+
+When an agent calls `update_page` against `markdown/instances/pricing-policy/eu-enterprise.md` (governed by `autonomy: review`), the canonical file does not change. The gateway returns a held draft response:
+
+```json
+{
+  "ok": true,
+  "held_for_review": true,
+  "draft": {
+    "draft_id": "drf_01J8X3K9P2",
+    "target_page_id": "markdown/instances/pricing-policy/eu-enterprise.md",
+    "base_sha256": "8c1f4a2e...",
+    "status": "open"
+  },
+  "message": "`pricing-policy` asks for human review (`autonomy`), so this write was held as an open draft; nothing changed on the page until a reviewer promotes it"
+}
+```
+
+A human reviewer inspects the queue, checks the structured diff, and promotes the draft:
+
+```sh
+# 1. List open drafts
+escurel draft list --format table
+# DRAFT_ID      TARGET                                             STATUS
+# drf_01J8X3K9P2 markdown/instances/pricing-policy/eu-enterprise.md open
+
+# 2. Inspect frontmatter and block changes (checks whether base_sha256 moved)
+escurel draft diff --draft drf_01J8X3K9P2
+# {"ok":true,"target_page_id":"markdown/instances/pricing-policy/eu-enterprise.md","exists":true,"base_moved":false,"frontmatter_changes":[...],"block_changes":[...]}
+
+# 3. Promote through the standard update_page CAS path
+escurel draft promote --draft drf_01J8X3K9P2
+# {"ok":true,"issues":[]}
+```
+
+If another writer modified the target page between drafting and promotion, `base_moved` is `true` and `draft promote` rejects with a conflict rather than overwriting the newer revision.
+
+### Managing Drafts, Changesets, and Branches via CLI
+
+When a single runner invocation proposes multiple coordinated edits, Escurel groups those drafts into a **changeset** so a reviewer can decide them atomically:
+
+```sh
+# Single drafts
+escurel draft list --format table
+escurel draft diff --draft <draft_id>
+escurel draft promote --draft <draft_id>
+escurel draft discard --draft <draft_id> --reason "Superseded by Q4 revision"
+
+# Multi-page run changesets (all-or-nothing)
+escurel changeset list --format table
+escurel changeset promote --changeset <changeset_id>
+escurel changeset discard --changeset <changeset_id> --reason "Needs updated forecast"
+```
+
+:::note[Skill edits & human promotion]
+In server mode, modifying a `kind: skill` page (or promoting a draft of one) requires `escurel:admin` or membership in `ESCUREL_SKILL_ADMIN_GROUPS`. Write-back drafts targeting external SQL, REST, or MCP backends require a non-agent human promoter (`promote_requires_human`).
+:::
+
+For isolated multi-page experiments before merging onto the base timeline, use **branches**: `escurel branch create --name <name>`, `escurel branch list`, `escurel branch merge --name <name>`, and `escurel branch abandon --name <name>`.
+
+## Pre-Retrieval ACLs (Fail-Closed)
+
+Access control runs inside the query layer before candidates reach an AI client's prompt:
+
+- **Read ACLs fail closed:** Predicate filtering executes inside DuckDB before BM25 and vector hits are ranked. Unreadable instances never appear in `search`, `list_instances`, `neighbours`, or `provenance_report`. Multi-hop `provenance_ancestry` paths through unreadable nodes return `reachable: false` without confirming the hidden node exists.
+- **Symmetric write ACLs:** Controlled by `ESCUREL_WRITE_ACL` (default `enforce`; also supports `log` or explicit opt-out `off`). Only the owner, admin, or listed groups may mutate restricted instances; unowned public instances are admin-write-only under enforcement.
+- **Role-scoped tool narrowing:** `ESCUREL_AUTH_ROLE_TOOLS` limits service roles to an explicit allow-list of agent-scope tools (`role=tool,tool;role=tool`), and `ESCUREL_AUTH_ROLE_REQUIRES_RUN` can require signed run tokens for `create_draft`.
+- **Event ACLs:** Optional per-event visibility via `ESCUREL_EVENT_ACL=off|log|enforce`.
+
+## Live Co-Editing with Loro CRDT Sessions
+
+When multiple people and agents edit the same page simultaneously (for example in VS Code or the Web Workbench), Escurel coordinates edits through server-hosted **Loro CRDT** sessions persisted in DuckDB's `crdt_ops` and `crdt_snapshots` tables:
+
+- Open a session with `open_session` (`escurel session open <page_id>` or `escurel session open --draft <draft_id>`).
+- Stream incremental operations over WebSocket (`/ws`) or HTTP (`apply_op` / `escurel session apply <session>`).
+- Close and commit with `close_session` (`escurel session close <session>`), which writes the merged canonical Markdown through the standard validation pipeline.
+
+Every session records verified principal attribution (`escurel page op-authors <page_id>`) and discrete snapshot cuts (`escurel page snapshots <page_id>`).
+
+## Next Steps
+
+- Compare governance across tiers in [Deployment Tiers: Solo, Hosted Team & Organisation](/deploy/).
+- Review held drafts visually in [Escurel Desktop, VS Code Extension & TUI](/deploy/vscode-and-tui/).
+- Configure `ESCUREL_WRITE_ACL`, `ESCUREL_AUTONOMY_LINT`, `ESCUREL_SKILL_ADMIN_GROUPS`, and `ESCUREL_AUTH_ROLE_TOOLS` in [Environment Variables & config.toml](/reference/env/).

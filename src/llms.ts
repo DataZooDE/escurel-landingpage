@@ -75,7 +75,7 @@ export async function pages(kind: "index" | "full") {
   const header = [
     "# Escurel",
     "",
-    "> Plain Markdown knowledge base backed by DuckDB 2.0.1 + DuckIR and MCP. Start locally in 3 minutes with a < 8 KB 10-tool memory for Claude, Codex, and VS Code, then scale the exact same typed skills and files into governed organisational learning loops.",
+    "> Plain Markdown knowledge base and MCP server backed by a derived DuckDB BM25 + DuckIR index. Connect AI clients locally with a < 8 KB 10-tool personal profile (up to 110 tools in full), then run the same typed skills and files in Hosted Team or Self-Hosted Organisation deployments.",
     "",
   ];
 

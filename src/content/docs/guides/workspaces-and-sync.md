@@ -1,23 +1,21 @@
 ---
 title: Workspaces & Solo Multi-Device Sync
-description: "Run multiple workspaces in ~/Escurel and sync your laptops cleanly via OneDrive, Google Drive, Dropbox, Obsidian, or PeerMirror with conflict safety."
+description: "Run multiple workspaces in ~/Escurel and sync devices via OneDrive, Google Drive, Dropbox, Obsidian, or PeerMirror with explicit conflict triage."
 ---
 
-Escurel lets **Solo (1 person)** users run multiple isolated workspaces on a single laptop and sync canonical plain-Markdown files across all of their own devices (macOS, Windows, and Linux) via **OneDrive, Google Drive, Dropbox, Obsidian, or `PeerMirror`** — with zero central server and zero hidden files polluting your synced folder.
+Solo local mode lets one user run multiple isolated workspaces on a single daemon and synchronize canonical plain-Markdown files across personal machines (macOS, Windows, and Linux) via a synced cloud folder (`--sync-dir`) or direct Cloud API (`PeerMirror`), with no central server.
 
-:::tip[Sharing with a Team & Department (2–25 people)?]
-For multi-person collaboration, we recommend **[Hosted Escurel Cloud](/deploy/hosted-team/)**: you get managed shared workspaces, owner-approval diff queues, SSO/OIDC, and zero sync-conflict operations without managing a server. Small teams that prefer DIY infrastructure can still share a cloud folder (`--sync-dir`) or run a self-hosted bridge if needed.
-:::
+> **Working with multiple people?** Once two or more teammates edit shared files concurrently, file-level sync generates conflict copies and lacks owner-approval queues. For 2–25 people, move to [Hosted Escurel Cloud (Early Access)](/deploy/hosted-team/) or [Organisation — Self-Hosted Server Mode](/deploy/server-mode/).
 
-## Named workspaces on one daemon
+## Named Workspaces on One Daemon
 
-A single local daemon (`escurel-server --local`) serves every configured workspace on distinct URL prefixes (`/w/<name>/mcp` and `/w/<name>/readyz`), while each visible folder under `~/Escurel/<workspace>/` stays clean plain Markdown plus `blobs/`:
+A single local daemon (`escurel-server --local`) serves every configured workspace under `/w/<name>/mcp` and `/w/<name>/readyz`. Each visible folder under `~/Escurel/<workspace>/` contains only canonical `markdown/` and `blobs/`; derived DuckDB indexes, `config.toml`, `server.lock`, and tokens remain in OS app data (see [Solo Local Mode](/deploy/local-mode/) for exact per-platform paths and overlap guards).
 
 ```sh
 # List configured workspaces
 escurel workspace list --format table
 
-# Add a second workspace synced across your own laptops via OneDrive
+# Add a second workspace synced across your own machines via OneDrive
 escurel workspace add work --pack personal-kb --sync-dir ~/OneDrive/Escurel/work
 
 # Switch the default active workspace
@@ -27,44 +25,41 @@ escurel workspace use work
 escurel workspace remove scratch
 ```
 
-Target a specific workspace on any CLI command without changing the default:
+Target a specific workspace on any CLI invocation without changing the default:
 
 ```sh
 escurel --workspace personal search "tax receipts"
 ESCUREL_WORKSPACE=work escurel search "Q4 roadmap"
 ```
 
-You can also switch active workspaces in one click from the **Escurel Tray popover**, inside `escurel ui`, or via the VS Code extension's Workspace Switcher.
+You can also switch active workspaces in **Escurel Desktop**, `escurel ui`, or the VS Code extension's Workspace Switcher.
 
-## Choosing the right sync or hosting option
+## Choosing a Solo Multi-Device Sync Strategy
 
-| Scope | Strategy | Central server? | Best for |
-|---|---|---|---|
-| **Solo · Multi-Device** | **Synced folder (`--sync-dir`)** — OneDrive, Google Drive, Dropbox, iCloud, or Obsidian | None | Syncing your own laptops and desktops when a desktop sync client is already installed |
-| **Solo · Multi-Device** | **Ownerless Cloud API (`PeerMirror`)** — `escurel mirror login onedrive\|gdrive` | None | Syncing your own Linux or headless machines without installing a desktop sync client |
-| **Team & Department (2–25)** | **[Hosted Escurel Cloud](/deploy/hosted-team/)** *(Recommended)* | Managed EU Cloud | Shared team workspaces, owner-approval diff queues, SSO/OIDC, zero sync-conflict ops |
-| **Organisation (Multi-team)** | **[Self-Hosted Server Mode](/deploy/server-mode/)** (`ESCUREL_MODE=server`) | Self-hosted | Multi-team OIDC RBAC, event inbox cascades, S3/GCS/DuckLake, live SQL/SAP connectors |
+| Strategy | How It Syncs | Best for |
+|---|---|---|
+| **Synced folder (`--sync-dir`)** | Delegates file transport to OneDrive, Google Drive, Dropbox, iCloud, or Obsidian Sync | Laptops and desktops already running a native cloud-drive client |
+| **Direct Cloud API (`PeerMirror`)** | Talks directly to personal OneDrive (Microsoft Graph) or Google Drive My Drive via RFC 8628 OAuth | Linux or headless workstations without a desktop cloud-drive client |
 
-## Strategy A — Clean synced folder (OneDrive, Google Drive, Dropbox, Obsidian)
+## Strategy A — Synced Cloud Folder (`--sync-dir`)
 
-Point a workspace at any folder synced by your desktop cloud drive client — or let the `escurel-setup` skill (*"Set up Escurel for me"*) detect your existing OneDrive, Google Drive, iCloud, or Obsidian folder automatically:
+Point a workspace at any folder managed by your desktop sync client (or run `/escurel:setup` to detect existing OneDrive, Google Drive, iCloud, or Obsidian folders):
 
 ```sh
 escurel init --workspace personal --pack personal-kb --sync-dir ~/OneDrive/Escurel/personal
 
-# Or add a second synced workspace later:
+# Add a second synced workspace later
 escurel workspace add research --pack project-memory --sync-dir ~/Google\ Drive/My\ Drive/Escurel/research
 ```
 
-Why this stays clean and corruption-free across devices:
+Operational mechanics:
 
-- **Zero hidden clutter:** Inside `~/Escurel/<workspace>/` (or `--sync-dir`), Escurel writes **only** canonical `markdown/` and `blobs/`. Derived indexes (`escurel.duckdb` and WAL files), `config.toml`, `server.lock`, `0600` bearer tokens, OAuth credentials, and cached binaries live strictly in your OS-local app data directory (`~/Library/Application Support/escurel/`, `~/.local/share/escurel/`, or `%LOCALAPPDATA%\escurel\`).
-- **Live cross-platform watcher:** Local mode watches your synced folder via native OS file events (`notify`), debounces bursts, and automatically re-indexes edits synced down from your other devices.
-- **No DuckDB corruption:** Because `escurel.duckdb` never enters the synced folder, two laptops can never corrupt each other's database.
+- **No DuckDB corruption:** Because `escurel.duckdb` and its WAL stay inside OS app data (never inside `--sync-dir`), two devices never write to the same SQLite/DuckDB file over cloud storage.
+- **Native file watching:** Local mode watches `--sync-dir` via OS file events (`notify`), debounces burst writes from sync clients, and re-indexes incoming edits automatically.
 
 ## Strategy B — Ownerless `PeerMirror` Cloud API (RFC 8628)
 
-If you want multi-device sync on Linux or a headless workstation without running a desktop sync client, Escurel talks directly to **personal OneDrive** (Microsoft Graph) and **Google Drive My Drive** using RFC 8628 device-code OAuth:
+On Linux or headless hosts without a desktop sync client, configure `PeerMirror` directly against personal OneDrive or Google Drive My Drive:
 
 ```sh
 # Personal OneDrive
@@ -82,41 +77,43 @@ escurel mirror login gdrive \
   --sync-secs 30
 ```
 
-Run `escurel mirror login` on each of your devices pointing at the same cloud folder with a distinct `--device-name`. Preview without running OAuth or editing `config.toml` using `--dry-run`.
+Run `escurel mirror login` on each personal device pointing at the same cloud folder with a distinct `--device-name`. Pass `--dry-run` to inspect planned configuration changes without running OAuth or editing `config.toml`.
 
-Key properties:
+Operational properties:
 
-- **Strict local secret storage:** OAuth tokens stay strictly inside OS-local `0700` / `0600` storage — never inside the synced folder or `escurel backup` archives.
-- **Content-hashed sync:** Local writes push their SHA-256 content hash to the remote folder; deletions propagate cleanly; background pulls fetch peer updates every `--sync-secs` seconds (default `30`).
-- **National cloud / test overrides:** Optional `--device-code-url`, `--token-url`, and `--api-base` flags let you target sovereign or test endpoints.
+- **Local-only OAuth tokens:** Credentials remain inside OS-local `0700` / `0600` storage—never inside the synced folder or `escurel backup` archives.
+- **Content-hashed sync:** Local writes push their SHA-256 content hash to the remote folder; deletions propagate explicitly; background pulls poll every `--sync-secs` seconds (default `30`).
+- **Endpoint overrides:** Optional `--device-code-url`, `--token-url`, and `--api-base` flags support sovereign clouds and local test fixtures.
 
-:::caution[Organisation server guardrail]
-`ESCUREL_MIRROR_MODE=peer` is permitted **only** in `ESCUREL_MODE=local`. Self-hosted `ESCUREL_MODE=server` deployments refuse `peer` mirror mode at boot to preserve single-owner `StoreMirror` invariants.
+:::caution[Local mode only]
+`ESCUREL_MIRROR_MODE=peer` is allowed only in `ESCUREL_MODE=local`. Self-hosted `ESCUREL_MODE=server` rejects `peer` at boot and enforces single-owner `four-eyes` store proposals instead.
 :::
 
-## Visible conflict resolution
+## Conflict Detection & Step-by-Step Resolution
 
-Neither multi-device sync mode silently drops concurrent offline edits:
+Neither sync strategy overwrites concurrent offline edits silently:
 
-- **Desktop sync clients** create OS conflict copies (such as `note-LAPTOP-A.md` or `note (conflicted copy ...).md`).
-- **`PeerMirror`** saves concurrent remote revisions alongside the canonical file as `<name>.conflict-<device>-<timestamp>.md`.
+- **Desktop sync clients** create provider-specific conflict copies (for example `note-LAPTOP-A.md` or `note (conflicted copy ...).md`).
+- **`PeerMirror`** writes the diverging remote revision alongside the canonical page as `<name>.conflict-<device>-<timestamp>.md`.
 
 Escurel surfaces detected conflicts in five places:
 
-1. **Escurel Desktop Tray popover** (sync conflict badge & direct jump)
+1. **Escurel Desktop** (conflict badge in the menu bar / system tray)
 2. `GET /w/<name>/readyz` (`components.sync_conflicts`)
 3. `escurel doctor --format table`
 4. `escurel ui` (Conflicts view)
 5. VS Code (**Sync Conflicts** tree view)
 
-### Resolving a conflict safely
+### Step-by-Step Conflict Triage
 
-1. Inspect the conflict file alongside its canonical page (via the Tray alert, VS Code, `escurel ui`, or `/escurel:sync-check` in Claude Code / Codex).
-2. Merge any changes you want to keep into the canonical page (using `update_page` with `base_sha256`, or your editor).
-3. Delete the conflict copy once merged. The folder watcher clears the conflict notice automatically.
+1. **List active conflicts:** Run `escurel doctor --format table` (or open the Sync Conflicts view in VS Code / `escurel ui` / `/escurel:sync-check`).
+2. **Diff the conflict copy against the canonical page:** Open both `<name>.md` and its conflict file side by side (in VS Code's diff viewer or `diff -u`).
+3. **Merge retained edits into the canonical file:** Edit the canonical page in your editor—or via MCP `update_page` supplying the current `base_sha256` from `expand`—so all kept changes live in one file.
+4. **Remove the conflict copy:** Delete the conflict file once merged. The local folder watcher detects the deletion and clears the conflict notice automatically.
+5. **Verify clean status:** Re-run `escurel doctor --format table` (or check `GET /w/<name>/readyz`) and confirm `sync_conflicts` is empty.
 
-## Next steps
+## Next Steps
 
-- Ready to collaborate across 2–25 people without sync conflicts? Explore [Hosted Escurel Cloud (Team & Department)](/deploy/hosted-team/)
-- Protect canonical files with scheduled snapshots: [Backups & recovery](/guides/backups-and-recovery/)
-- Review conflicts visually in your editor or terminal: [Desktop Tray, VS Code Extension & TUI](/deploy/vscode-and-tui/)
+- Review canonical OS app-data vs `~/Escurel` paths: [Solo Local Mode (`ESCUREL_MODE=local`)](/deploy/local-mode/)
+- Protect canonical files with scheduled backups: [Backups, Restore & Self-Healing DuckDB](/guides/backups-and-recovery/)
+- Resolve conflicts visually in VS Code or `escurel ui`: [Escurel Desktop, VS Code Extension & TUI](/deploy/vscode-and-tui/)

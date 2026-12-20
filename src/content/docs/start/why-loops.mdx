@@ -1,0 +1,67 @@
+---
+title: Why Learning Loops Beat Chat Memory
+description: "Why chat transcripts and vector-only RAG fail over time, and how Escurel implements single-loop and double-loop learning over Markdown skills."
+---
+
+import DocDiagram from "../../../components/DocDiagram.astro";
+
+Most teams start with chat transcripts and later add a vector database (RAG). Both break down on recurring operational work because neither tracks structure, supersession, or rule ownership:
+
+| Approach | Storage unit | Concrete failure modes & trade-offs |
+|---|---|---|
+| **Chat transcripts** | Vendor session log | Unstructured prose with no schema, bound to one vendor's history, and no provenance distinguishing settled decisions from discarded guesses. |
+| **Vector-only RAG** | Unstructured text chunks | Similarity search with no typed link graph; cannot distinguish a superseded policy from an active one, and rarely enforces pre-retrieval ACLs. |
+| **Escurel** | Typed Markdown + link graph | Requires defining Escurel skills upfront; trades freeform chat convenience for schema validation, `base_sha256` CAS writes, pre-retrieval ACLs, and explicit review gates. |
+
+<DocDiagram
+  variant="three-loops"
+  caption="Single-loop fixes inside AI clients (seconds) and personal workflows (minutes to days) versus double-loop rule updates in the Organisational loop (weeks)."
+/>
+
+## Single-loop vs. double-loop learning
+
+Argyris & Schön (1978) distinguish **single-loop learning** — correcting an output while keeping governing rules fixed — from **double-loop learning**, which inspects recurring errors and updates the governing rules themselves.
+
+Escurel maps that split directly to file ownership and review cadence:
+
+1. Fast loops run inside AI clients and personal workspaces where latency matters and shared rules stay fixed.
+2. Slow loops operate on shared Escurel skills (`markdown/skills/<id>.md`) where an owner reviews evidence before changing a rule.
+3. Because AI clients and foundation models change frequently while personal workarounds stay isolated to one workspace, keeping durable rules as plain Markdown in the slow loop prevents institutional memory from resetting when tools change.
+
+## Mechanism of the three loops
+
+### 01 · Agent loop (`seconds` · single-loop)
+
+Runs inside AI clients — Claude Desktop, Claude Code, Codex, VS Code, ChatGPT, Copilot, or an autonomous `escurel-runner` harness (`ESCUREL_RUNNER_HARNESS`).
+
+- **Read path:** Queries Escurel over MCP (`search → resolve → expand`) using the compact 10-tool `< 8 KB` `personal` profile (or a wider profile when authorized), loading only matching blocks and Escurel skill contracts.
+- **Write path:** Fixes the immediate task under existing rules and writes changes back into Escurel: page edits use `update_page` (included in `personal`), while structured execution traces use `capture_event` (`knowledge`, `agent`, or `full` profile).
+- **Loop exchange:** Writes flow upward through MCP tool calls (`update_page`, `capture_event`); updated Escurel skills take effect automatically on the next `search` or `expand` read.
+
+### 02 · Personal loop (`minutes to days` · single-loop)
+
+Runs inside an individual user's Escurel workspace (`~/Escurel/<workspace>/`).
+
+- **Mechanism:** You record notes, decisions, and corrections across AI clients and synced devices; `update_page` checks `base_sha256` compare-and-swap hashes so concurrent writes never clobber silently. Personal Escurel skills and instances evolve without altering shared team policies.
+- **Loop exchange:** Consumes pages and traces written by AI clients in the local workspace, sends corrections upward via drafts or shared edits, and picks up promoted team skills on the next `search` or `expand` read.
+
+### 03 · Organisational loop (`weeks` · double-loop)
+
+Runs across shared workspaces in Team & Department or Organisation deployments where shared rules, checklists, and KPI expectations can change.
+
+- **KPI and provenance review:** Event inbox cascades and periodic audits inspect accumulated traces with two bounded SQL queries over `resolved_links`:
+  - `escurel provenance drift` — finds active pages linked via `motivated_by` or `addresses` to an expectation that a newer `supersedes` edge has since replaced.
+  - `escurel provenance abandoned` — lists targets retired by `supersedes` or `abandons` edges.
+- **Held diffs and owner promotion:** Instances governed by `autonomy: review` — and all machine edits targeting `kind: skill` definitions — refuse direct agent mutation. An agent's `update_page` or `create_draft` call stages a held diff instead. An owner inspects the diff (`escurel draft diff --draft <id>`) and promotes it (`escurel draft promote --draft <id>`), verifying `base_sha256` before updating canonical Markdown and re-indexing DuckDB.
+- **Read-time propagation:** No broadcast step is needed. Every personal workspace and connected AI client reads the updated skill automatically on its next `search` or `expand` call.
+
+## Related mechanics
+
+- For `autonomy: review` vs. `autonomy: confirm`, pre-retrieval ACLs, and Loro CRDT sessions, see [Draft reviews, ACLs & learning loops](/model/review-and-loops/).
+- For the `< 8 KB` `personal` MCP profile (`10` tools) vs. `knowledge` (`15`), `agent` (`52`), and `full` (`110`), see [MCP tool profiles & reference](/reference/mcp-tools/).
+
+## Next steps
+
+- [Solo Quickstart](/start/quickstart/) — initialize `~/Escurel/personal/` and run your first `search → resolve → expand` cycle.
+- [Draft reviews, ACLs & learning loops](/model/review-and-loops/) — walk through a complete `held_for_review` draft diff and promotion.
+- [Data Science Project Memory & Provenance](/model/project-memory/) — see `expectation_drift` and `abandoned_paths` on a dual-graph workspace.

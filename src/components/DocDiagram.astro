@@ -1,0 +1,1606 @@
+---
+/**
+ * DocDiagram.astro
+ * Zero-dependency, Nidorel-styled technical SVG architecture diagrams for Starlight docs.
+ * Renders crisp light-surface vector figures with deterministic variant-scoped SVG IDs.
+ */
+export interface Props {
+  variant:
+    | "architecture"
+    | "three-loops"
+    | "review-flow"
+    | "ingest-pipeline"
+    | "two-graphs";
+  caption?: string;
+}
+
+const { variant, caption } = Astro.props;
+
+const ARIA_LABELS: Record<Props["variant"], string> = {
+  architecture:
+    "Escurel system architecture: AI clients (Claude Desktop, Claude Code, Codex, VS Code, TUI, Escurel Desktop) connect over MCP transport (escurel mcp stdio or HTTP POST /mcp) to escurel-server (ESCUREL_MODE=local or server), which writes canonical Markdown and blobs to ~/Escurel/<workspace>/ and maintains a derived DuckDB BM25 and DuckIR index, config.toml, and 0600 token in OS app data.",
+  "three-loops":
+    "Three interlocked learning loops: AI clients run the Agent loop in seconds (single-loop). Escurel owns the Personal loop in minutes to days (single-loop) and Organisational loop in weeks (double-loop, where rules can change and the slow loop holds memory). Traces flow fast to slow; approved skills and rules return slow to fast.",
+  "review-flow":
+    "Held-write review flow: Agent calls update_page through the skill autonomy gate. If review is not required, base_sha256 CAS writes straight to Canonical Markdown and DuckDB. If autonomy is review, the edit returns held_for_review into a draft or changeset until a human runs draft diff and draft promote to update Canonical Markdown and re-index DuckDB.",
+  "ingest-pipeline":
+    "Document ingestion pipeline: Source files (PDF, DOCX, PPTX, XLSX, MD) split into untouched original bytes in blobs/<sha> and a Markdown overlay in markdown/instances/document/<slug>.md, which feeds a 800-char, 80-overlap chunker into DuckDB BM25 FTS and DuckIR vectors.",
+  "two-graphs":
+    "Two-graph project memory model: Expectation Graph (stakeholder to goal to expectation or constraint with a supersedes loop) and Knowledge Graph (dataset to analysis to result to hypothesis) are bridged by decision via motivated_by and justified_by edges, flagging expectation_drift when an expectation is superseded.",
+};
+
+const ariaLabel = ARIA_LABELS[variant];
+---
+
+<figure class="doc-diag not-content" data-variant={variant}>
+  <div class="doc-diag-frame">
+    {variant === "architecture" && (
+      <svg
+        class="doc-diag-svg"
+        viewBox="0 0 780 326"
+        role="img"
+        aria-label={ariaLabel}
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <title>{ariaLabel}</title>
+        <defs>
+          <pattern
+            id="dd-arch-grid"
+            width="20"
+            height="20"
+            patternUnits="userSpaceOnUse"
+          >
+            <circle cx="10" cy="10" r="0.85" fill="#c6d6dc" opacity="0.55" />
+          </pattern>
+          <marker
+            id="dd-arch-arrow-teal"
+            viewBox="0 0 10 10"
+            refX="8.5"
+            refY="5"
+            markerWidth="6.5"
+            markerHeight="6.5"
+            orient="auto-start-reverse"
+          >
+            <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#006a61" />
+          </marker>
+          <marker
+            id="dd-arch-arrow-muted"
+            viewBox="0 0 10 10"
+            refX="8.5"
+            refY="5"
+            markerWidth="6.5"
+            markerHeight="6.5"
+            orient="auto-start-reverse"
+          >
+            <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#52626b" />
+          </marker>
+        </defs>
+
+        <rect width="780" height="326" fill="#faf9f5" />
+        <rect width="780" height="326" fill="url(#dd-arch-grid)" />
+
+        {/* Left column: AI Clients */}
+        <g>
+          <rect
+            x="16"
+            y="22"
+            width="156"
+            height="282"
+            rx="10"
+            fill="#ffffff"
+            stroke="#b8cbd3"
+            stroke-width="1.4"
+          />
+          <path
+            d="M 26 22 H 162 Q 172 22 172 32 V 54 H 16 V 32 Q 16 22 26 22 Z"
+            fill="#eef4f8"
+          />
+          <line x1="16" y1="54" x2="172" y2="54" stroke="#d6e2e6" stroke-width="1" />
+          <text class="dd-eyebrow" x="94" y="42" text-anchor="middle">
+            AI CLIENTS
+          </text>
+
+          <rect x="28" y="66" width="132" height="30" rx="6" fill="#faf9f5" stroke="#d6e2e6" stroke-width="1" />
+          <text class="dd-pill-text" x="94" y="85.5" text-anchor="middle">Claude Desktop</text>
+
+          <rect x="28" y="104" width="132" height="30" rx="6" fill="#faf9f5" stroke="#d6e2e6" stroke-width="1" />
+          <text class="dd-pill-text" x="94" y="123.5" text-anchor="middle">Claude Code</text>
+
+          <rect x="28" y="142" width="132" height="30" rx="6" fill="#faf9f5" stroke="#d6e2e6" stroke-width="1" />
+          <text class="dd-pill-text" x="94" y="161.5" text-anchor="middle">Codex</text>
+
+          <rect x="28" y="180" width="132" height="30" rx="6" fill="#faf9f5" stroke="#d6e2e6" stroke-width="1" />
+          <text class="dd-pill-text" x="94" y="199.5" text-anchor="middle">VS Code</text>
+
+          <rect x="28" y="218" width="132" height="30" rx="6" fill="#faf9f5" stroke="#d6e2e6" stroke-width="1" />
+          <text class="dd-pill-text" x="94" y="237.5" text-anchor="middle">TUI</text>
+
+          <rect x="28" y="256" width="132" height="30" rx="6" fill="#faf9f5" stroke="#d6e2e6" stroke-width="1" />
+          <text class="dd-pill-text" x="94" y="275.5" text-anchor="middle">Escurel Desktop</text>
+        </g>
+
+        {/* Connector: AI Clients -> Transport */}
+        <line
+          x1="172"
+          y1="80"
+          x2="213"
+          y2="80"
+          stroke="#006a61"
+          stroke-width="1.8"
+          marker-end="url(#dd-arch-arrow-teal)"
+        />
+
+        {/* Middle column: Transport -> escurel-server */}
+        <g>
+          {/* Transport box */}
+          <rect
+            x="216"
+            y="26"
+            width="236"
+            height="108"
+            rx="10"
+            fill="#ffffff"
+            stroke="#006a61"
+            stroke-width="1.5"
+          />
+          <text class="dd-eyebrow dd-eyebrow--teal" x="334" y="48" text-anchor="middle">
+            MCP TRANSPORT
+          </text>
+          <rect x="232" y="59" width="204" height="28" rx="6" fill="#f1f9f8" stroke="#c8e3e0" stroke-width="1" />
+          <text class="dd-mono" x="334" y="77.5" text-anchor="middle">escurel mcp (stdio)</text>
+
+          <rect x="232" y="95" width="204" height="28" rx="6" fill="#f1f9f8" stroke="#c8e3e0" stroke-width="1" />
+          <text class="dd-mono" x="334" y="113.5" text-anchor="middle">HTTP POST /mcp</text>
+
+          {/* Down arrow: Transport -> escurel-server */}
+          <line
+            x1="334"
+            y1="134"
+            x2="334"
+            y2="171"
+            stroke="#006a61"
+            stroke-width="1.8"
+            marker-end="url(#dd-arch-arrow-teal)"
+          />
+
+          {/* escurel-server core hub */}
+          <rect
+            x="216"
+            y="174"
+            width="236"
+            height="128"
+            rx="10"
+            fill="#004149"
+            stroke="#004149"
+            stroke-width="1.8"
+          />
+          <text class="dd-eyebrow dd-eyebrow--inv" x="334" y="198" text-anchor="middle">
+            RUNTIME DAEMON
+          </text>
+          <text class="dd-server-title" x="334" y="224" text-anchor="middle">
+            escurel-server
+          </text>
+          <rect
+            x="224"
+            y="238"
+            width="220"
+            height="28"
+            rx="6"
+            fill="#0b555f"
+            stroke="#4e9aa0"
+            stroke-width="1"
+          />
+          <text class="dd-mono dd-mono--inv" x="334" y="256.5" text-anchor="middle">
+            ESCUREL_MODE=local | server
+          </text>
+          <text class="dd-sub dd-sub--inv" x="334" y="287" text-anchor="middle">
+            ACL gate · CAS writes · indexing
+          </text>
+        </g>
+
+        {/* Connectors: escurel-server -> Right storage boxes */}
+        <path
+          d="M 452 214 H 477 V 94 H 499"
+          fill="none"
+          stroke="#006a61"
+          stroke-width="1.8"
+          marker-end="url(#dd-arch-arrow-teal)"
+        />
+        <line
+          x1="452"
+          y1="246"
+          x2="499"
+          y2="246"
+          stroke="#52626b"
+          stroke-width="1.6"
+          stroke-dasharray="5 3"
+          marker-end="url(#dd-arch-arrow-muted)"
+        />
+
+        {/* Right column, Top: Canonical Workspace */}
+        <g>
+          <rect
+            x="502"
+            y="22"
+            width="262"
+            height="146"
+            rx="10"
+            fill="#ffffff"
+            stroke="#004149"
+            stroke-width="2"
+          />
+          <path
+            d="M 512 22 H 754 Q 764 22 764 32 V 54 H 502 V 32 Q 502 22 512 22 Z"
+            fill="#e5f4f2"
+          />
+          <line x1="502" y1="54" x2="764" y2="54" stroke="#b9dcd8" stroke-width="1" />
+          <text class="dd-badge-teal" x="516" y="42.5">
+            Canonical · synced &amp; backed up
+          </text>
+
+          <text class="dd-path-title" x="516" y="79">
+            ~/Escurel/&lt;workspace&gt;/
+          </text>
+          <text class="dd-mono dd-mono--tree" x="520" y="104">
+            ├─ markdown/skills/
+          </text>
+          <text class="dd-mono dd-mono--tree" x="520" y="126">
+            ├─ markdown/instances/
+          </text>
+          <text class="dd-mono dd-mono--tree" x="520" y="148">
+            └─ blobs/
+          </text>
+        </g>
+
+        {/* Right column, Bottom: Derived OS app data */}
+        <g>
+          <rect
+            x="502"
+            y="184"
+            width="262"
+            height="120"
+            rx="10"
+            fill="#eef4f8"
+            stroke="#8da0ab"
+            stroke-width="1.5"
+          />
+          <path
+            d="M 512 184 H 754 Q 764 184 764 194 V 214 H 502 V 194 Q 502 184 512 184 Z"
+            fill="#e2ecf2"
+          />
+          <line x1="502" y1="214" x2="764" y2="214" stroke="#c8d6df" stroke-width="1" />
+          <text class="dd-badge-muted" x="516" y="203">
+            Derived · rebuilt on boot
+          </text>
+
+          <text class="dd-node-title" x="516" y="238">
+            OS app data
+          </text>
+          <text class="dd-mono dd-mono--muted" x="520" y="263">
+            ├─ escurel.duckdb <tspan class="dd-sub-inline">(BM25 + DuckIR)</tspan>
+          </text>
+          <text class="dd-mono dd-mono--muted" x="520" y="286">
+            └─ config.toml · 0600 token
+          </text>
+        </g>
+      </svg>
+    )}
+
+    {variant === "three-loops" && (
+      <svg
+        class="doc-diag-svg"
+        viewBox="0 0 780 350"
+        role="img"
+        aria-label={ariaLabel}
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <title>{ariaLabel}</title>
+        <defs>
+          <pattern
+            id="dd-loops-grid"
+            width="20"
+            height="20"
+            patternUnits="userSpaceOnUse"
+          >
+            <circle cx="10" cy="10" r="0.85" fill="#c6d6dc" opacity="0.55" />
+          </pattern>
+          <marker
+            id="dd-loops-arrow-teal"
+            viewBox="0 0 10 10"
+            refX="8.5"
+            refY="5"
+            markerWidth="6.5"
+            markerHeight="6.5"
+            orient="auto"
+          >
+            <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#006a61" />
+          </marker>
+          <marker
+            id="dd-loops-arrow-amber"
+            viewBox="0 0 10 10"
+            refX="8.5"
+            refY="5"
+            markerWidth="6.5"
+            markerHeight="6.5"
+            orient="auto"
+          >
+            <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#9a5300" />
+          </marker>
+        </defs>
+
+        <rect width="780" height="350" fill="#faf9f5" />
+        <rect width="780" height="350" fill="url(#dd-loops-grid)" />
+
+        {/* Left Zone: AI CLIENTS YOU BUY */}
+        <g>
+          <rect
+            x="14"
+            y="26"
+            width="164"
+            height="252"
+            rx="14"
+            fill="#eef4f8"
+            fill-opacity="0.72"
+            stroke="#c5d4dc"
+            stroke-width="1.3"
+          />
+          <rect
+            x="22"
+            y="13"
+            width="148"
+            height="26"
+            rx="13"
+            fill="#ffffff"
+            stroke="#c5d4dc"
+            stroke-width="1.2"
+          />
+          <text class="dd-zone-left" x="96" y="30" text-anchor="middle">
+            AI CLIENTS YOU BUY
+          </text>
+        </g>
+
+        {/* Right Zone: ESCUREL · OWNED MEMORY, INBOX & SKILLS */}
+        <g>
+          <rect
+            x="230"
+            y="26"
+            width="536"
+            height="252"
+            rx="14"
+            fill="#ffffff"
+            stroke="#006a61"
+            stroke-width="1.5"
+          />
+          <rect
+            x="332"
+            y="13"
+            width="332"
+            height="26"
+            rx="13"
+            fill="#004149"
+          />
+          <text class="dd-zone-right" x="498" y="30" text-anchor="middle">
+            ESCUREL · OWNED MEMORY, INBOX &amp; SKILLS
+          </text>
+        </g>
+
+        {/* Fast -> Slow top arrows */}
+        <g>
+          <line
+            x1="166"
+            y1="134"
+            x2="248"
+            y2="134"
+            stroke="#006a61"
+            stroke-width="1.8"
+            marker-end="url(#dd-loops-arrow-teal)"
+          />
+          <text class="dd-edge-teal" x="204" y="122" text-anchor="middle">
+            traces
+          </text>
+
+          <line
+            x1="413"
+            y1="134"
+            x2="546"
+            y2="134"
+            stroke="#006a61"
+            stroke-width="1.8"
+            marker-end="url(#dd-loops-arrow-teal)"
+          />
+          <text class="dd-edge-teal" x="479" y="110" text-anchor="middle">
+            traces &amp;
+          </text>
+          <text class="dd-edge-teal" x="479" y="125" text-anchor="middle">
+            corrections
+          </text>
+        </g>
+
+        {/* Slow -> Fast bottom return arrows */}
+        <g>
+          <line
+            x1="547"
+            y1="186"
+            x2="414"
+            y2="186"
+            stroke="#9a5300"
+            stroke-width="1.8"
+            stroke-dasharray="5 3"
+            marker-end="url(#dd-loops-arrow-amber)"
+          />
+          <text class="dd-edge-amber" x="479" y="205" text-anchor="middle">
+            approved skills
+          </text>
+          <text class="dd-edge-amber" x="479" y="220" text-anchor="middle">
+            &amp; rules
+          </text>
+
+          <line
+            x1="248"
+            y1="186"
+            x2="167"
+            y2="186"
+            stroke="#006a61"
+            stroke-width="1.8"
+            stroke-dasharray="5 3"
+            marker-end="url(#dd-loops-arrow-teal)"
+          />
+          <text class="dd-edge-teal" x="204" y="206" text-anchor="middle">
+            skills
+          </text>
+        </g>
+
+        {/* Circle 01: Agent loop */}
+        <g>
+          <circle
+            cx="96"
+            cy="160"
+            r="70"
+            fill="#ffffff"
+            stroke="#52626b"
+            stroke-width="1.8"
+          />
+          <path
+            d="M 91 85.5 L 101 90 L 91 94.5"
+            fill="none"
+            stroke="#52626b"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <text class="dd-loop-idx" x="96" y="119" text-anchor="middle">01</text>
+          <text class="dd-loop-title" x="96" y="140" text-anchor="middle">Agent loop</text>
+          <text class="dd-loop-time" x="96" y="160" text-anchor="middle">seconds</text>
+          <text class="dd-loop-sub" x="96" y="182" text-anchor="middle">Fixes one task</text>
+        </g>
+
+        {/* Circle 02: Personal loop */}
+        <g>
+          <circle
+            cx="330"
+            cy="160"
+            r="82"
+            fill="#f1f9f8"
+            stroke="#006a61"
+            stroke-width="1.8"
+          />
+          <path
+            d="M 325 73.5 L 335 78 L 325 82.5"
+            fill="none"
+            stroke="#006a61"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <text class="dd-loop-idx dd-loop-idx--teal" x="330" y="109" text-anchor="middle">02</text>
+          <text class="dd-loop-title" x="330" y="131" text-anchor="middle">Personal loop</text>
+          <text class="dd-loop-time dd-loop-time--teal" x="330" y="152" text-anchor="middle">minutes to days</text>
+          <text class="dd-loop-sub" x="330" y="175" text-anchor="middle">Fixes one person’s</text>
+          <text class="dd-loop-sub" x="330" y="192" text-anchor="middle">workflow</text>
+        </g>
+
+        {/* Circle 03: Organisational loop (with amber dashed double-loop halo) */}
+        <g>
+          <circle
+            cx="652"
+            cy="160"
+            r="104"
+            fill="#fff6ea"
+            fill-opacity="0.65"
+            stroke="#9a5300"
+            stroke-width="1.8"
+            stroke-dasharray="6 4"
+          />
+          <circle
+            cx="652"
+            cy="160"
+            r="96"
+            fill="#ffffff"
+            stroke="#004149"
+            stroke-width="2"
+          />
+          <path
+            d="M 647 59.5 L 657 64 L 647 68.5"
+            fill="none"
+            stroke="#004149"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <text class="dd-loop-idx dd-loop-idx--amber" x="652" y="92" text-anchor="middle">03</text>
+          <text class="dd-loop-title dd-loop-title--lg" x="652" y="114" text-anchor="middle">Organisational</text>
+          <text class="dd-loop-title dd-loop-title--lg" x="652" y="131" text-anchor="middle">loop</text>
+          <text class="dd-loop-time dd-loop-time--amber" x="652" y="152" text-anchor="middle">weeks</text>
+          <text class="dd-loop-sub" x="652" y="174" text-anchor="middle">Changes shared</text>
+          <text class="dd-loop-sub" x="652" y="190" text-anchor="middle">skills &amp; rules</text>
+          <text class="dd-loop-mem" x="652" y="213" text-anchor="middle">Slow loop holds memory</text>
+        </g>
+
+        {/* Bottom brackets: Single-loop vs Double-loop learning */}
+        <g>
+          <path
+            d="M 24 288 V 298 H 412 V 288"
+            fill="none"
+            stroke="#52626b"
+            stroke-width="1.5"
+          />
+          <text class="dd-bracket-title" x="218" y="318" text-anchor="middle">
+            Single-loop learning
+          </text>
+          <text class="dd-bracket-sub" x="218" y="335" text-anchor="middle">
+            rules stay fixed
+          </text>
+
+          <path
+            d="M 546 288 V 298 H 758 V 288"
+            fill="none"
+            stroke="#9a5300"
+            stroke-width="1.8"
+          />
+          <text class="dd-bracket-title dd-bracket-title--amber" x="652" y="318" text-anchor="middle">
+            Double-loop learning
+          </text>
+          <text class="dd-bracket-sub dd-bracket-sub--amber" x="652" y="335" text-anchor="middle">
+            rules can change
+          </text>
+        </g>
+      </svg>
+    )}
+
+    {variant === "review-flow" && (
+      <svg
+        class="doc-diag-svg"
+        viewBox="0 0 780 298"
+        role="img"
+        aria-label={ariaLabel}
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <title>{ariaLabel}</title>
+        <defs>
+          <pattern
+            id="dd-review-grid"
+            width="20"
+            height="20"
+            patternUnits="userSpaceOnUse"
+          >
+            <circle cx="10" cy="10" r="0.85" fill="#c6d6dc" opacity="0.55" />
+          </pattern>
+          <marker
+            id="dd-review-arrow-teal"
+            viewBox="0 0 10 10"
+            refX="8.5"
+            refY="5"
+            markerWidth="6.5"
+            markerHeight="6.5"
+            orient="auto"
+          >
+            <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#006a61" />
+          </marker>
+          <marker
+            id="dd-review-arrow-amber"
+            viewBox="0 0 10 10"
+            refX="8.5"
+            refY="5"
+            markerWidth="6.5"
+            markerHeight="6.5"
+            orient="auto"
+          >
+            <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#9a5300" />
+          </marker>
+        </defs>
+
+        <rect width="780" height="298" fill="#faf9f5" />
+        <rect width="780" height="298" fill="url(#dd-review-grid)" />
+
+        {/* Node 1: Agent update_page */}
+        <g>
+          <rect
+            x="16"
+            y="32"
+            width="136"
+            height="74"
+            rx="10"
+            fill="#ffffff"
+            stroke="#004149"
+            stroke-width="1.6"
+          />
+          <text class="dd-node-title" x="84" y="62" text-anchor="middle">
+            Agent
+          </text>
+          <text class="dd-mono dd-mono--teal" x="84" y="84" text-anchor="middle">
+            update_page
+          </text>
+        </g>
+
+        {/* Arrow: Agent -> Gate */}
+        <line
+          x1="152"
+          y1="69"
+          x2="181"
+          y2="69"
+          stroke="#006a61"
+          stroke-width="1.8"
+          marker-end="url(#dd-review-arrow-teal)"
+        />
+
+        {/* Node 2: Chamfered Policy Gate */}
+        <g>
+          <polygon
+            points="196,24 334,24 346,36 346,102 334,114 196,114 184,102 184,36"
+            fill="#ffffff"
+            stroke="#004149"
+            stroke-width="2"
+          />
+          <text class="dd-eyebrow dd-eyebrow--teal" x="265" y="48" text-anchor="middle">
+            SKILL POLICY
+          </text>
+          <text class="dd-node-title" x="265" y="72" text-anchor="middle">
+            Skill autonomy:
+          </text>
+          <text class="dd-mono dd-mono--strong" x="265" y="94" text-anchor="middle">
+            review?
+          </text>
+        </g>
+
+        {/* No branch: Direct CAS write -> Canonical .md + DuckDB */}
+        <g>
+          <line
+            x1="346"
+            y1="69"
+            x2="401"
+            y2="69"
+            stroke="#006a61"
+            stroke-width="1.8"
+            marker-end="url(#dd-review-arrow-teal)"
+          />
+          <rect x="357" y="42" width="32" height="20" rx="10" fill="#e5f4f2" stroke="#006a61" stroke-width="1" />
+          <text class="dd-branch-teal" x="373" y="56" text-anchor="middle">No</text>
+
+          <rect
+            x="404"
+            y="32"
+            width="158"
+            height="74"
+            rx="10"
+            fill="#ffffff"
+            stroke="#006a61"
+            stroke-width="1.6"
+          />
+          <text class="dd-mono dd-mono--strong" x="483" y="62" text-anchor="middle">
+            base_sha256
+          </text>
+          <text class="dd-node-title" x="483" y="84" text-anchor="middle">
+            CAS write
+          </text>
+
+          <line
+            x1="562"
+            y1="69"
+            x2="593"
+            y2="69"
+            stroke="#006a61"
+            stroke-width="1.8"
+            marker-end="url(#dd-review-arrow-teal)"
+          />
+
+          {/* Converged canonical target */}
+          <rect
+            x="596"
+            y="26"
+            width="168"
+            height="86"
+            rx="10"
+            fill="#e5f4f2"
+            stroke="#004149"
+            stroke-width="2"
+          />
+          <text class="dd-eyebrow dd-eyebrow--teal" x="680" y="48" text-anchor="middle">
+            CANONICAL STORE
+          </text>
+          <text class="dd-node-title dd-node-title--teal" x="680" y="72" text-anchor="middle">
+            Canonical .md
+          </text>
+          <text class="dd-mono dd-mono--teal" x="680" y="94" text-anchor="middle">
+            + DuckDB index
+          </text>
+        </g>
+
+        {/* Yes branch: Down into Amber Held Review Queue */}
+        <g>
+          {/* Dashed amber enclosure painted first so connectors render crisply on top */}
+          <rect
+            x="166"
+            y="164"
+            width="458"
+            height="116"
+            rx="12"
+            fill="#fff6ea"
+            stroke="#9a5300"
+            stroke-width="1.5"
+            stroke-dasharray="6 4"
+          />
+
+          <line
+            x1="265"
+            y1="114"
+            x2="265"
+            y2="179"
+            stroke="#9a5300"
+            stroke-width="1.8"
+            stroke-dasharray="5 3"
+            marker-end="url(#dd-review-arrow-amber)"
+          />
+          <rect x="245" y="128" width="40" height="22" rx="11" fill="#fff6ea" stroke="#9a5300" stroke-width="1.2" />
+          <text class="dd-branch-amber" x="265" y="143" text-anchor="middle">Yes</text>
+
+          {/* Step 1: held_for_review -> draft / changeset (centered directly on x=265) */}
+          <rect
+            x="176"
+            y="182"
+            width="178"
+            height="82"
+            rx="8"
+            fill="#ffffff"
+            stroke="#9a5300"
+            stroke-width="1.5"
+          />
+          <text class="dd-mono dd-mono--amber" x="265" y="206" text-anchor="middle">
+            held_for_review
+          </text>
+          <text class="dd-mono" x="265" y="228" text-anchor="middle">
+            <tspan class="dd-arrow-glyph">→</tspan> draft / changeset
+          </text>
+          <text class="dd-sub dd-sub--amber" x="265" y="249" text-anchor="middle">
+            base .md untouched
+          </text>
+
+          {/* Arrow: Draft -> Human review */}
+          <line
+            x1="354"
+            y1="223"
+            x2="394"
+            y2="223"
+            stroke="#9a5300"
+            stroke-width="1.8"
+            marker-end="url(#dd-review-arrow-amber)"
+          />
+
+          {/* Step 2: Human review: draft diff -> draft promote */}
+          <rect
+            x="398"
+            y="182"
+            width="212"
+            height="82"
+            rx="8"
+            fill="#ffffff"
+            stroke="#9a5300"
+            stroke-width="1.5"
+          />
+          <text class="dd-eyebrow dd-eyebrow--amber" x="504" y="204" text-anchor="middle">
+            HUMAN REVIEW
+          </text>
+          <text class="dd-mono" x="504" y="226" text-anchor="middle">
+            draft diff
+          </text>
+          <text class="dd-mono dd-mono--strong" x="504" y="247" text-anchor="middle">
+            <tspan class="dd-arrow-glyph">→</tspan> draft promote
+          </text>
+
+          {/* Promote return arrow up into Canonical .md + DuckDB re-index */}
+          <path
+            d="M 610 223 H 680 V 115"
+            fill="none"
+            stroke="#006a61"
+            stroke-width="1.8"
+            marker-end="url(#dd-review-arrow-teal)"
+          />
+          <rect x="640" y="156" width="80" height="24" rx="12" fill="#e5f4f2" stroke="#006a61" stroke-width="1.1" />
+          <text class="dd-mono dd-mono--teal" x="680" y="172" text-anchor="middle">
+            re-index
+          </text>
+        </g>
+
+        {/* Quiet Legend Card (bottom-left) */}
+        <g>
+          <rect
+            x="16"
+            y="182"
+            width="136"
+            height="82"
+            rx="8"
+            fill="#ffffff"
+            stroke="#d6e2e6"
+            stroke-width="1.2"
+          />
+          <text class="dd-eyebrow" x="30" y="204">PATH KEY</text>
+          <line x1="30" y1="224" x2="54" y2="224" stroke="#006a61" stroke-width="2" />
+          <text class="dd-sub" x="62" y="228">Direct CAS</text>
+          <line x1="30" y1="248" x2="54" y2="248" stroke="#9a5300" stroke-width="2" stroke-dasharray="4 3" />
+          <text class="dd-sub dd-sub--amber" x="62" y="252">Held draft</text>
+        </g>
+      </svg>
+    )}
+
+    {variant === "ingest-pipeline" && (
+      <svg
+        class="doc-diag-svg"
+        viewBox="0 0 780 278"
+        role="img"
+        aria-label={ariaLabel}
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <title>{ariaLabel}</title>
+        <defs>
+          <pattern
+            id="dd-ingest-grid"
+            width="20"
+            height="20"
+            patternUnits="userSpaceOnUse"
+          >
+            <circle cx="10" cy="10" r="0.85" fill="#c6d6dc" opacity="0.55" />
+          </pattern>
+          <marker
+            id="dd-ingest-arrow-teal"
+            viewBox="0 0 10 10"
+            refX="8.5"
+            refY="5"
+            markerWidth="6.5"
+            markerHeight="6.5"
+            orient="auto"
+          >
+            <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#006a61" />
+          </marker>
+          <marker
+            id="dd-ingest-arrow-muted"
+            viewBox="0 0 10 10"
+            refX="8.5"
+            refY="5"
+            markerWidth="6.5"
+            markerHeight="6.5"
+            orient="auto"
+          >
+            <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#52626b" />
+          </marker>
+        </defs>
+
+        <rect width="780" height="278" fill="#faf9f5" />
+        <rect width="780" height="278" fill="url(#dd-ingest-grid)" />
+
+        {/* Stage 1: Source File */}
+        <g>
+          <rect
+            x="14"
+            y="72"
+            width="138"
+            height="144"
+            rx="10"
+            fill="#ffffff"
+            stroke="#8da0ab"
+            stroke-width="1.5"
+          />
+          <text class="dd-eyebrow" x="83" y="96" text-anchor="middle">
+            INPUT
+          </text>
+          <text class="dd-node-title" x="83" y="120" text-anchor="middle">
+            Source file
+          </text>
+          <rect x="24" y="132" width="118" height="44" rx="6" fill="#eef4f8" stroke="#d6e2e6" stroke-width="1" />
+          <text class="dd-fmt" x="83" y="150" text-anchor="middle">
+            PDF · DOCX · PPTX
+          </text>
+          <text class="dd-fmt" x="83" y="168" text-anchor="middle">
+            XLSX · MD
+          </text>
+          <text class="dd-mono dd-mono--muted" x="83" y="200" text-anchor="middle">
+            escurel ingest
+          </text>
+        </g>
+
+        {/* Stage 2: Canonical Workspace Split (enclosure painted before cross-zone connectors) */}
+        <g>
+          <rect
+            x="190"
+            y="18"
+            width="244"
+            height="242"
+            rx="12"
+            fill="#f1f9f8"
+            stroke="#006a61"
+            stroke-width="1.3"
+            stroke-dasharray="5 4"
+          />
+          <text class="dd-eyebrow dd-eyebrow--teal" x="312" y="37" text-anchor="middle">
+            CANONICAL WORKSPACE
+          </text>
+
+          {/* Top box: blobs/<sha> */}
+          <rect
+            x="202"
+            y="48"
+            width="220"
+            height="76"
+            rx="8"
+            fill="#ffffff"
+            stroke="#004149"
+            stroke-width="1.8"
+          />
+          <text class="dd-mono dd-mono--strong" x="312" y="79" text-anchor="middle">
+            blobs/&lt;sha&gt;
+          </text>
+          <text class="dd-sub" x="312" y="103" text-anchor="middle">
+            Original bytes (untouched)
+          </text>
+
+          {/* Bottom box: markdown overlay */}
+          <rect
+            x="202"
+            y="144"
+            width="220"
+            height="102"
+            rx="8"
+            fill="#ffffff"
+            stroke="#004149"
+            stroke-width="1.8"
+          />
+          <text class="dd-eyebrow dd-eyebrow--teal" x="312" y="165" text-anchor="middle">
+            MARKDOWN OVERLAY
+          </text>
+          <text class="dd-mono dd-mono--strong" x="312" y="187" text-anchor="middle">
+            markdown/instances/
+          </text>
+          <text class="dd-mono dd-mono--strong" x="312" y="205" text-anchor="middle">
+            document/&lt;slug&gt;.md
+          </text>
+          <text class="dd-sub" x="312" y="229" text-anchor="middle">
+            YAML blob ref + extracted text
+          </text>
+        </g>
+
+        {/* Stage 3 & 4: Derived Index Zone (Chunker -> DuckDB) */}
+        <g>
+          <rect
+            x="454"
+            y="56"
+            width="312"
+            height="176"
+            rx="12"
+            fill="#eef4f8"
+            stroke="#8da0ab"
+            stroke-width="1.3"
+          />
+          <text class="dd-eyebrow" x="610" y="78" text-anchor="middle">
+            DERIVED SEARCH INDEX
+          </text>
+
+          {/* Chunker */}
+          <rect
+            x="466"
+            y="94"
+            width="118"
+            height="112"
+            rx="8"
+            fill="#ffffff"
+            stroke="#52626b"
+            stroke-width="1.5"
+          />
+          <text class="dd-node-title" x="525" y="124" text-anchor="middle">
+            Chunker
+          </text>
+          <text class="dd-mono dd-mono--teal" x="525" y="152" text-anchor="middle">
+            800 chars
+          </text>
+          <text class="dd-mono dd-mono--muted" x="525" y="174" text-anchor="middle">
+            80 overlap
+          </text>
+
+          {/* Arrow: Chunker -> DuckDB */}
+          <line
+            x1="584"
+            y1="150"
+            x2="609"
+            y2="150"
+            stroke="#52626b"
+            stroke-width="1.8"
+            marker-end="url(#dd-ingest-arrow-muted)"
+          />
+
+          {/* DuckDB */}
+          <rect
+            x="612"
+            y="94"
+            width="142"
+            height="112"
+            rx="8"
+            fill="#ffffff"
+            stroke="#004149"
+            stroke-width="1.6"
+          />
+          <text class="dd-node-title dd-node-title--teal" x="683" y="122" text-anchor="middle">
+            DuckDB
+          </text>
+          <text class="dd-mono dd-mono--strong" x="683" y="148" text-anchor="middle">
+            BM25 FTS
+          </text>
+          <text class="dd-mono dd-mono--muted" x="683" y="170" text-anchor="middle">
+            + DuckIR vectors
+          </text>
+          <text class="dd-sub" x="683" y="193" text-anchor="middle">
+            rebuilt on boot
+          </text>
+        </g>
+
+        {/* Cross-zone connectors painted on top for crisp full-contrast arrowheads */}
+        <path
+          d="M 152 144 H 171 V 86 H 199"
+          fill="none"
+          stroke="#006a61"
+          stroke-width="1.8"
+          marker-end="url(#dd-ingest-arrow-teal)"
+        />
+        <path
+          d="M 171 144 V 195 H 199"
+          fill="none"
+          stroke="#006a61"
+          stroke-width="1.8"
+          marker-end="url(#dd-ingest-arrow-teal)"
+        />
+        <path
+          d="M 422 195 H 444 V 150 H 463"
+          fill="none"
+          stroke="#52626b"
+          stroke-width="1.8"
+          marker-end="url(#dd-ingest-arrow-muted)"
+        />
+      </svg>
+    )}
+
+    {variant === "two-graphs" && (
+      <svg
+        class="doc-diag-svg"
+        viewBox="0 0 780 338"
+        role="img"
+        aria-label={ariaLabel}
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <title>{ariaLabel}</title>
+        <defs>
+          <pattern
+            id="dd-graphs-grid"
+            width="20"
+            height="20"
+            patternUnits="userSpaceOnUse"
+          >
+            <circle cx="10" cy="10" r="0.85" fill="#c6d6dc" opacity="0.55" />
+          </pattern>
+          <marker
+            id="dd-graphs-arrow-teal"
+            viewBox="0 0 10 10"
+            refX="8.5"
+            refY="5"
+            markerWidth="6.5"
+            markerHeight="6.5"
+            orient="auto"
+          >
+            <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#006a61" />
+          </marker>
+          <marker
+            id="dd-graphs-arrow-amber"
+            viewBox="0 0 10 10"
+            refX="8.5"
+            refY="5"
+            markerWidth="6.5"
+            markerHeight="6.5"
+            orient="auto"
+          >
+            <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#9a5300" />
+          </marker>
+        </defs>
+
+        <rect width="780" height="338" fill="#faf9f5" />
+        <rect width="780" height="338" fill="url(#dd-graphs-grid)" />
+
+        {/* Left Box: Expectation Graph */}
+        <g>
+          <rect
+            x="14"
+            y="18"
+            width="210"
+            height="302"
+            rx="12"
+            fill="#ffffff"
+            stroke="#004149"
+            stroke-width="1.5"
+          />
+          <path
+            d="M 26 18 H 212 Q 224 18 224 30 V 50 H 14 V 30 Q 14 18 26 18 Z"
+            fill="#e5f4f2"
+          />
+          <line x1="14" y1="50" x2="224" y2="50" stroke="#b9dcd8" stroke-width="1" />
+          <text class="dd-eyebrow dd-eyebrow--teal" x="119" y="38.5" text-anchor="middle">
+            EXPECTATION GRAPH
+          </text>
+
+          {/* stakeholder */}
+          <rect x="34" y="64" width="170" height="36" rx="8" fill="#faf9f5" stroke="#006a61" stroke-width="1.4" />
+          <text class="dd-mono dd-mono--node" x="119" y="86.5" text-anchor="middle">stakeholder</text>
+
+          <line x1="119" y1="100" x2="119" y2="124" stroke="#006a61" stroke-width="1.6" marker-end="url(#dd-graphs-arrow-teal)" />
+
+          {/* goal */}
+          <rect x="34" y="130" width="170" height="36" rx="8" fill="#faf9f5" stroke="#006a61" stroke-width="1.4" />
+          <text class="dd-mono dd-mono--node" x="119" y="152.5" text-anchor="middle">goal</text>
+
+          <line x1="119" y1="166" x2="119" y2="190" stroke="#006a61" stroke-width="1.6" marker-end="url(#dd-graphs-arrow-teal)" />
+
+          {/* expectation / constraint */}
+          <rect x="28" y="196" width="182" height="52" rx="8" fill="#e5f4f2" stroke="#004149" stroke-width="1.8" />
+          <text class="dd-mono dd-mono--strong" x="119" y="218" text-anchor="middle">expectation</text>
+          <text class="dd-mono dd-mono--muted" x="119" y="237" text-anchor="middle">/ constraint</text>
+
+          {/* supersedes loop */}
+          <path
+            d="M 164 248 V 278 Q 164 286 156 286 H 82 Q 74 286 74 278 V 251"
+            fill="none"
+            stroke="#9a5300"
+            stroke-width="1.7"
+            stroke-dasharray="5 3"
+            marker-end="url(#dd-graphs-arrow-amber)"
+          />
+          <text class="dd-mono dd-mono--amber" x="119" y="306" text-anchor="middle">
+            supersedes
+          </text>
+        </g>
+
+        {/* Right Box: Knowledge Graph */}
+        <g>
+          <rect
+            x="556"
+            y="18"
+            width="210"
+            height="302"
+            rx="12"
+            fill="#ffffff"
+            stroke="#004149"
+            stroke-width="1.5"
+          />
+          <path
+            d="M 568 18 H 754 Q 766 18 766 30 V 50 H 556 V 30 Q 556 18 568 18 Z"
+            fill="#eef4f8"
+          />
+          <line x1="556" y1="50" x2="766" y2="50" stroke="#c8d6df" stroke-width="1" />
+          <text class="dd-eyebrow" x="661" y="38.5" text-anchor="middle">
+            KNOWLEDGE GRAPH
+          </text>
+
+          {/* dataset */}
+          <rect x="576" y="64" width="170" height="36" rx="8" fill="#faf9f5" stroke="#52626b" stroke-width="1.4" />
+          <text class="dd-mono dd-mono--node" x="661" y="86.5" text-anchor="middle">dataset</text>
+
+          <line x1="661" y1="100" x2="661" y2="124" stroke="#006a61" stroke-width="1.6" marker-end="url(#dd-graphs-arrow-teal)" />
+
+          {/* analysis */}
+          <rect x="576" y="130" width="170" height="36" rx="8" fill="#faf9f5" stroke="#52626b" stroke-width="1.4" />
+          <text class="dd-mono dd-mono--node" x="661" y="152.5" text-anchor="middle">analysis</text>
+
+          <line x1="661" y1="166" x2="661" y2="194" stroke="#006a61" stroke-width="1.6" marker-end="url(#dd-graphs-arrow-teal)" />
+
+          {/* result */}
+          <rect x="576" y="200" width="170" height="44" rx="8" fill="#e5f4f2" stroke="#004149" stroke-width="1.8" />
+          <text class="dd-mono dd-mono--strong" x="661" y="226.5" text-anchor="middle">result</text>
+
+          <line x1="661" y1="244" x2="661" y2="266" stroke="#006a61" stroke-width="1.6" marker-end="url(#dd-graphs-arrow-teal)" />
+
+          {/* hypothesis */}
+          <rect x="576" y="272" width="170" height="36" rx="8" fill="#faf9f5" stroke="#52626b" stroke-width="1.4" />
+          <text class="dd-mono dd-mono--node" x="661" y="294.5" text-anchor="middle">hypothesis</text>
+        </g>
+
+        {/* Center Bridge: expectation_drift callout + decision + typed edges */}
+        <g>
+          {/* expectation_drift callout (amber dashed) */}
+          <rect
+            x="252"
+            y="42"
+            width="276"
+            height="88"
+            rx="10"
+            fill="#fff6ea"
+            stroke="#9a5300"
+            stroke-width="1.6"
+            stroke-dasharray="6 4"
+          />
+          <text class="dd-mono dd-mono--amber" x="390" y="68" text-anchor="middle">
+            expectation_drift
+          </text>
+          <text class="dd-sub" x="390" y="92" text-anchor="middle">
+            Detected when an expectation
+          </text>
+          <text class="dd-sub" x="390" y="111" text-anchor="middle">
+            is superseded (orphaned decision)
+          </text>
+
+          {/* Amber dashed connector from expectation_drift down to decision */}
+          <line
+            x1="390"
+            y1="130"
+            x2="390"
+            y2="181"
+            stroke="#9a5300"
+            stroke-width="1.7"
+            stroke-dasharray="5 3"
+            marker-end="url(#dd-graphs-arrow-amber)"
+          />
+
+          {/* Bridge arrows from decision to Expectation (left) and Knowledge (right) */}
+          <line
+            x1="326"
+            y1="222"
+            x2="213"
+            y2="222"
+            stroke="#006a61"
+            stroke-width="1.9"
+            marker-end="url(#dd-graphs-arrow-teal)"
+          />
+          <text class="dd-mono dd-mono--strong" x="275" y="209" text-anchor="middle">
+            motivated_by
+          </text>
+
+          <line
+            x1="454"
+            y1="222"
+            x2="573"
+            y2="222"
+            stroke="#006a61"
+            stroke-width="1.9"
+            marker-end="url(#dd-graphs-arrow-teal)"
+          />
+          <text class="dd-mono dd-mono--strong" x="505" y="209" text-anchor="middle">
+            justified_by
+          </text>
+
+          {/* Highlighted Center Bridge Box: decision */}
+          <rect
+            x="326"
+            y="184"
+            width="128"
+            height="76"
+            rx="10"
+            fill="#004149"
+            stroke="#004149"
+            stroke-width="2"
+          />
+          <text class="dd-eyebrow dd-eyebrow--inv" x="390" y="206" text-anchor="middle">
+            BRIDGE
+          </text>
+          <text class="dd-server-title" x="390" y="230" text-anchor="middle">
+            decision
+          </text>
+          <text class="dd-sub dd-sub--inv" x="390" y="249" text-anchor="middle">
+            typed “why” link
+          </text>
+        </g>
+      </svg>
+    )}
+  </div>
+
+  {caption && <figcaption class="doc-diag-caption">{caption}</figcaption>}
+</figure>
+
+<style>
+  .doc-diag {
+    margin: 1.5rem 0;
+    background: #faf9f5;
+    border: 1px solid #d6e2e6;
+    border-radius: 12px;
+    box-shadow: 0 1px 0 #d6e2e6, 0 8px 24px -18px rgba(9, 29, 46, 0.14);
+    overflow: hidden;
+  }
+
+  .doc-diag-frame {
+    padding: 0.65rem 0.65rem 0.5rem;
+    background: #faf9f5;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .doc-diag-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    font-family: var(--font-sans, "Lato", system-ui, -apple-system, sans-serif);
+  }
+
+  .doc-diag-caption {
+    margin: 0;
+    padding: 0.72rem 1rem;
+    border-top: 1px solid #d6e2e6;
+    background: #ffffff;
+    font-family: var(--font-sans, "Lato", system-ui, -apple-system, sans-serif);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: #40484d;
+  }
+
+  /* Shared SVG typography classes (minimum 12px inside 780px viewBox) */
+  .dd-eyebrow {
+    font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    fill: #52626b;
+  }
+
+  .dd-eyebrow--teal {
+    fill: #006a61;
+  }
+
+  .dd-eyebrow--amber {
+    fill: #9a5300;
+  }
+
+  .dd-eyebrow--inv {
+    fill: #8fe3d8;
+  }
+
+  .dd-pill-text {
+    font-size: 12.5px;
+    font-weight: 700;
+    fill: #091d2e;
+  }
+
+  .dd-node-title {
+    font-size: 14px;
+    font-weight: 700;
+    fill: #091d2e;
+  }
+
+  .dd-node-title--teal {
+    fill: #004149;
+  }
+
+  .dd-server-title {
+    font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+    font-size: 15px;
+    font-weight: 500;
+    fill: #ffffff;
+  }
+
+  .dd-path-title {
+    font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+    font-size: 13px;
+    font-weight: 500;
+    fill: #004149;
+  }
+
+  .dd-mono {
+    font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+    font-size: 12px;
+    font-weight: 400;
+    fill: #091d2e;
+  }
+
+  .dd-mono--strong {
+    font-size: 12.5px;
+    font-weight: 500;
+    fill: #004149;
+  }
+
+  .dd-mono--node {
+    font-size: 13px;
+    font-weight: 500;
+    fill: #091d2e;
+  }
+
+  .dd-mono--teal {
+    font-weight: 500;
+    fill: #006a61;
+  }
+
+  .dd-mono--amber {
+    font-size: 12.5px;
+    font-weight: 500;
+    fill: #9a5300;
+  }
+
+  .dd-mono--tree {
+    font-size: 12px;
+    fill: #243842;
+  }
+
+  .dd-mono--muted {
+    font-size: 12px;
+    fill: #44555e;
+  }
+
+  .dd-mono--inv {
+    font-size: 12px;
+    font-weight: 500;
+    fill: #ffffff;
+  }
+
+  .dd-sub {
+    font-size: 12px;
+    font-weight: 400;
+    fill: #52626b;
+  }
+
+  .dd-sub--inv {
+    fill: #bfe9ee;
+  }
+
+  .dd-sub--amber {
+    fill: #7d4506;
+  }
+
+  .dd-sub-inline {
+    font-family: var(--font-sans, "Lato", system-ui, sans-serif);
+    font-size: 12px;
+    fill: #52626b;
+  }
+
+  .dd-arrow-glyph {
+    font-family: var(--font-sans, "Lato", system-ui, sans-serif);
+    font-weight: 700;
+  }
+
+  .dd-badge-teal {
+    font-size: 12px;
+    font-weight: 700;
+    fill: #004149;
+  }
+
+  .dd-badge-muted {
+    font-size: 12px;
+    font-weight: 700;
+    fill: #52626b;
+  }
+
+  .dd-fmt {
+    font-size: 12px;
+    font-weight: 700;
+    fill: #004149;
+  }
+
+  /* Three-loops specific typography */
+  .dd-zone-left {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    fill: #44555e;
+  }
+
+  .dd-zone-right {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    fill: #ffffff;
+  }
+
+  .dd-loop-idx {
+    font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+    font-size: 12px;
+    font-weight: 500;
+    fill: #52626b;
+  }
+
+  .dd-loop-idx--teal {
+    fill: #006a61;
+  }
+
+  .dd-loop-idx--amber {
+    fill: #9a5300;
+  }
+
+  .dd-loop-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    fill: #091d2e;
+  }
+
+  .dd-loop-title--lg {
+    font-size: 14px;
+    fill: #004149;
+  }
+
+  .dd-loop-time {
+    font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+    font-size: 12px;
+    font-weight: 500;
+    fill: #52626b;
+  }
+
+  .dd-loop-time--teal {
+    fill: #006a61;
+  }
+
+  .dd-loop-time--amber {
+    fill: #9a5300;
+  }
+
+  .dd-loop-sub {
+    font-size: 12px;
+    font-weight: 400;
+    fill: #40484d;
+  }
+
+  .dd-loop-mem {
+    font-size: 12px;
+    font-weight: 700;
+    fill: #006a61;
+  }
+
+  .dd-edge-teal {
+    font-size: 12px;
+    font-weight: 700;
+    fill: #006a61;
+  }
+
+  .dd-edge-amber {
+    font-size: 12px;
+    font-weight: 700;
+    fill: #9a5300;
+  }
+
+  .dd-branch-teal {
+    font-size: 12px;
+    font-weight: 700;
+    fill: #004149;
+  }
+
+  .dd-branch-amber {
+    font-size: 12px;
+    font-weight: 700;
+    fill: #9a5300;
+  }
+
+  .dd-bracket-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    fill: #091d2e;
+  }
+
+  .dd-bracket-title--amber {
+    fill: #9a5300;
+  }
+
+  .dd-bracket-sub {
+    font-size: 12px;
+    font-weight: 400;
+    fill: #52626b;
+  }
+
+  .dd-bracket-sub--amber {
+    fill: #9a5300;
+  }
+
+  @media (max-width: 30rem) {
+    .doc-diag-frame {
+      padding: 0.45rem 0.35rem 0.35rem;
+    }
+
+    .doc-diag-caption {
+      padding: 0.6rem 0.75rem;
+      font-size: 0.8125rem;
+    }
+  }
+</style>

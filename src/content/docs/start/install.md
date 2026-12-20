@@ -1,157 +1,103 @@
 ---
-title: Install Escurel (AI Apps, Desktop Tray, CLI)
-description: "Install Escurel inside Claude Desktop, Claude Code, or Codex in one step, or run the Desktop Tray app and CLI on macOS, Windows, Linux, or via uvx."
+title: Install Escurel (AI Clients, Desktop & CLI)
+description: "Install Escurel via Claude Desktop, Claude Code, or Codex plugins, or install Escurel Desktop and CLI via Homebrew, WinGet, uvx, or source."
 ---
 
-Choose the entry point that matches how you work today: **install directly inside your AI app** with zero separate setup, or **install Escurel Desktop (Tauri Tray App) & CLI** across macOS, Windows, and Linux. Every path writes the exact same clean plain-Markdown files under `~/Escurel/<workspace>/` and bundles **DuckDB 2.0.1 (`libduckdb`)**, the **`personal-kb` and `project-memory` starter packs**, and the embedded **VS Code `.vsix` extension**.
+Choose the entry point matching your workflow. Every Solo install writes the same canonical `~/Escurel/<workspace>/` Markdown layout, ships the `personal-kb` and `project-memory` starter packs (`escurel init` seeds `personal-kb` by default; pass `--pack project-memory` for the 15-skill pack), and bundles the embedded VS Code `.vsix` extension.
 
-Deploying for a team or organisation? See [Hosted Escurel Cloud (Team & Department)](/deploy/hosted-team/) or [Organisation Self-Hosted Server Mode](/deploy/server-mode/).
+## Install decision table
 
-## Path A — Install inside your AI app (zero separate install)
+| If you use... | Recommended path | Command / artifact | Result |
+|---|---|---|---|
+| **Claude Desktop** | Path A · Extension | `escurel.mcpb` ([GitHub Releases](https://github.com/DataZooDE/escurel/releases)) | Installs desktop extension; opens folder picker for `~/Escurel` |
+| **Claude Code** | Path A · Plugin | `/plugin marketplace add DataZooDE/escurel` then `/plugin install escurel@escurel` | Self-bootstraps binary, initializes `~/Escurel/personal/`, starts Escurel Desktop |
+| **Codex (CLI & Desktop)** | Path A · Plugin | `codex plugin marketplace add DataZooDE/escurel` then `codex plugin add escurel` | Self-bootstraps binary, initializes `~/Escurel/personal/`, starts Escurel Desktop |
+| **macOS (Apple Silicon)** | Path B · Desktop & CLI | `brew install --cask datazoode/tap/escurel` | Installs Escurel Desktop, `escurel`, and `escurel-server` (`.dmg` also available) |
+| **Windows (`amd64`)** | Path B · Desktop & CLI | `winget install DataZoo.Escurel` | Installs Escurel Desktop, `escurel`, and `escurel-server` (`.msi` / Scoop also available) |
+| **Linux (`amd64`)** | Path B · Desktop & CLI | `brew install datazoode/tap/escurel` | Installs Escurel Desktop + CLI (`.AppImage` / `.deb`; headless fallback) |
+| **Zero-install CLI** | Path B · Ephemeral | `uvx escurel --version` | Runs `escurel` without a permanent package install |
+| **Team & Department (2–25)** | Hosted (Early Access) | [Hosted Escurel Cloud](/deploy/hosted-team/) | Managed EU/Frankfurt workspaces, SSO/OIDC, owner approval queues |
+| **Organisation (Multi-team)** | Self-Hosted Server | [Organisation Server Mode](/deploy/server-mode/) | `ESCUREL_MODE=server` via Docker Compose or systemd |
 
-Start straight from the AI harness you already use — no manual binary download, no Docker, and no server boilerplate.
+## Path A — AI client extensions & plugins
 
-### Claude Desktop (`escurel.mcpb` — 1-click Desktop Extension)
+### Claude Desktop (`escurel.mcpb`)
 
-1. Download **`escurel.mcpb`** from [GitHub Releases](https://github.com/DataZooDE/escurel/releases).
-2. **Double-click** `escurel.mcpb` or drag it into Claude Desktop under **Settings → Extensions**.
-3. Confirm your workspace folder in Claude Desktop's **native Folder Picker** (defaults to `~/Escurel`).
-
-`escurel.mcpb` runs on Claude Desktop's built-in extension runtime with **zero terminal steps** and immediately exposes Escurel's `< 8 KB` 10-tool `personal` MCP profile.
+Download `escurel.mcpb` from [GitHub Releases](https://github.com/DataZooDE/escurel/releases), double-click it (or drag into **Settings → Extensions**), and confirm `~/Escurel` in the native folder picker. It runs on Claude Desktop's extension runtime with no terminal steps and exposes the 10-tool `< 8 KB` `personal` MCP profile.
 
 ### Claude Code
-
-Inside Claude Code, add the official marketplace and install the Escurel plugin:
 
 ```text
 /plugin marketplace add DataZooDE/escurel
 /plugin install escurel@escurel
 ```
 
-On first use, the plugin **self-bootstraps** the signed GitHub Release binary with `SHA256SUMS` verification into OS app data, automatically initializes `~/Escurel/personal` with the `personal-kb` pack, and starts the Escurel tray icon.
-
-### Codex (CLI & Desktop app)
-
-Install the official Escurel plugin in Codex:
+### Codex (CLI & Desktop)
 
 ```sh
 codex plugin marketplace add DataZooDE/escurel
 codex plugin add escurel
 ```
 
-Just like the Claude Code plugin, first use self-bootstraps the signed GitHub Release binary with `SHA256SUMS` verification, auto-initializes `~/Escurel/personal`, and launches the Escurel tray icon.
+On first use, both plugins fetch the matching release binary, verify its digest against `SHA256SUMS`, initialize `~/Escurel/personal/`, and launch Escurel Desktop. After installing, ask the client to set up Escurel or run `/escurel:setup` (the `escurel-setup` plugin skill) to detect sync folders, connect other AI clients, and run `escurel doctor` — see [Claude Code & Codex plugins](/guides/claude-code-plugin/) for launcher and plugin skill details.
 
-### Agent-native setup (`escurel-setup` / `/escurel:setup`)
+## Path B — Escurel Desktop & CLI
 
-Once installed in Claude Desktop, Claude Code, or Codex, tell your agent:
+Install **Escurel Desktop** (menu-bar / system-tray app), `escurel`, and `escurel-server` directly:
 
-> **"Set up Escurel for me"** *(or run `/escurel:setup`)*
-
-The `escurel-setup` skill interviews you in **3 quick questions**, detects existing cloud sync folders (**OneDrive, Google Drive, iCloud, Obsidian**) and installed AI clients (**Claude Desktop, Claude Code, Codex, VS Code**), wires them up automatically, verifies health with `escurel doctor`, and ingests your first folder.
-
-## Path B — Install Escurel Desktop (Tauri Tray App) & CLI
-
-Prefer a standalone desktop installer or CLI-first setup? Install **Escurel Desktop** — a cross-platform **Tauri v2 Menu Bar / System Tray companion** plus the `escurel` CLI and `escurel-server` daemon.
-
-### Supported platforms at a glance
-
-| Platform | Architecture | Recommended install | Also available |
-|---|---|---|---|
-| **macOS** | Apple Silicon (`arm64`) | `brew install --cask datazoode/tap/escurel` | Signed & notarized `.dmg` |
-| **Windows** | `amd64` | `winget install DataZoo.Escurel` | Signed `.msi` · Scoop fallback |
-| **Linux** | `amd64` | `brew install datazoode/tap/escurel` | `.AppImage` · `.deb` *(graceful headless daemon fallback)* |
-| **Zero-install CLI** | macOS / Linux / Windows | `uvx escurel` | Runs without permanent install |
-| **Source** | Any supported Rust target | `cargo build --release -p escurel-cli -p escurel-server` | Rust ≥ 1.91 |
-
-### macOS (Apple Silicon)
-
-Install the Escurel Desktop Tray app and CLI via Homebrew Cask (or download the signed `.dmg` from [GitHub Releases](https://github.com/DataZooDE/escurel/releases)):
+### macOS (`arm64`)
 
 ```sh
 brew install --cask datazoode/tap/escurel
-```
-
-Verify the CLI is ready:
-
-```sh
 escurel --version
 ```
 
-### Windows (`amd64`)
+A signed, notarized `.dmg` is also published on [GitHub Releases](https://github.com/DataZooDE/escurel/releases).
 
-Install via WinGet (or download the signed `.msi` installer from [GitHub Releases](https://github.com/DataZooDE/escurel/releases)):
+### Windows (`amd64`)
 
 ```powershell
 winget install DataZoo.Escurel
+escurel --version
 ```
 
-Prefer Scoop? Use the Scoop bucket fallback:
+Signed `.msi` installers are on GitHub Releases. Scoop fallback:
 
 ```powershell
 scoop bucket add datazoode https://github.com/DataZooDE/scoop-bucket
 scoop install escurel
 ```
 
-Verify the installation:
-
-```powershell
-escurel --version
-```
-
 ### Linux (`amd64`)
-
-Install via Homebrew or grab the `.AppImage` or `.deb` package from [GitHub Releases](https://github.com/DataZooDE/escurel/releases):
 
 ```sh
 brew install datazoode/tap/escurel
+escurel --version
 ```
 
-On desktop sessions, Escurel launches the System Tray companion. On headless workstations, WSL, or SSH servers without a display server, Escurel falls back cleanly to the local background daemon (`escurel-server --local`) and `escurel ui`.
+`.AppImage` and `.deb` packages are also on GitHub Releases. On headless machines, WSL, and SSH sessions without a display server, Escurel runs `escurel-server --local` and `escurel ui` directly.
 
 ### Zero-install CLI (`uvx`)
-
-Try or script Escurel without installing a permanent package:
 
 ```sh
 uvx escurel --version
 uvx escurel init --pack personal-kb
 ```
 
-### What the Tauri v2 Menu Bar / System Tray app includes
+For Escurel Desktop controls alongside the VS Code extension and `escurel ui` TUI, see [Escurel Desktop, VS Code & TUI](/deploy/vscode-and-tui/). For the canonical `~/Escurel/<workspace>/` vs. OS app-data layout and per-OS config paths, see [Solo Local Mode](/deploy/local-mode/).
 
-Escurel Desktop delivers a 1Password / Dropbox-style slim setup wizard and quiet status popover wrapping the CLI:
+## Platform & runtime compatibility
 
-- **Live status dot:** See at a glance that the local daemon and index are healthy.
-- **Workspace switcher:** Jump between `personal`, `work`, or synced workspaces on `/w/<name>/mcp`.
-- **Open `~/Escurel`:** Jump straight to your plain `.md` and `blobs/` folders in Finder, Explorer, or Files.
-- **1-click AI app connectors:** Wire up Claude Desktop, Claude Code, Codex, and VS Code without hand-editing JSON.
-- **Sync conflicts, backup & doctor:** Surface sync conflict copies immediately, trigger backups, run `escurel doctor`, and toggle login autostart.
+This table is the single reference for pinned runtime versions across Escurel releases:
 
-See [Desktop Tray, VS Code Extension & TUI](/deploy/vscode-and-tui/) for how the Tray app, VS Code, and `escurel ui` complement each other.
-
-## Clean folder split on disk
-
-Regardless of whether you install via Path A or Path B, Escurel enforces a strict split between your portable files and machine-local runtime state:
-
-| Layer | Location | Contents |
+| Component | Requirement / Pin | Notes |
 |---|---|---|
-| **Visible workspace folder** | `~/Escurel/<workspace>/` | **Only** plain `.md` files (`markdown/skills/`, `markdown/instances/`) and `blobs/` — zero hidden clutter. |
-| **OS app data directory** | macOS `~/Library/Application Support/escurel/` · Linux `~/.local/share/escurel/` & `~/.config/escurel/` · Windows `%LOCALAPPDATA%\escurel\` & `%APPDATA%\escurel\` | `config.toml`, `0600` bearer token, `server.lock`, `escurel.duckdb`, and cached signed binaries. |
+| **Embedded index engine** | DuckDB 2.0.1 (`libduckdb`) | Bundled in release packages; downloaded automatically during source builds |
+| **Prebuilt binary targets** | `macos-arm64`, `windows-amd64`, `linux-amd64` | Signed GitHub Releases with `SHA256SUMS` verification |
+| **VS Code extension** | VS Code `≥ 1.104` | Embedded `.vsix` installed offline via `escurel connect vscode` |
+| **Source build toolchain** | Rust `≥ 1.91` | Workspace MSRV declared in `Cargo.toml` |
 
-## Team & Department or Organisation deployment
-
-- **Team & Department (2–25 people — Recommended):** Skip self-hosting and start with managed shared workspaces, owner-approval diff queues, SSO/OIDC, and EU/Frankfurt hosting on [Hosted Escurel Cloud](/deploy/hosted-team/).
-- **Organisation (Multi-team — Self-Hosted Custom):** Deploy `ESCUREL_MODE=server` with Docker Compose or systemd:
-
-```sh
-git clone https://github.com/DataZooDE/escurel.git
-cd escurel/deploy/compose
-docker compose up -d --build
-```
-
-See [Organisation — Self-Hosted Server Mode](/deploy/server-mode/) for OIDC RBAC, TLS termination, S3/GCS, DuckLake, and systemd units.
-
-## Build from source (Rust ≥ 1.91)
+## Build from source
 
 ```sh
 git clone https://github.com/DataZooDE/escurel.git
@@ -159,10 +105,10 @@ cd escurel
 cargo build --release -p escurel-cli -p escurel-server
 ```
 
-`libduckdb` downloads automatically during the build. The compiled binaries land in `target/release/escurel` and `target/release/escurel-server`.
+`libduckdb` downloads automatically during compilation. Binaries land in `target/release/escurel` and `target/release/escurel-server`.
 
 ## Next steps
 
-- Follow the end-to-end Solo walkthrough: [3-minute Solo quickstart](/start/quickstart/)
-- Explore all 6 skills and 6 slash commands: [Claude Code & Codex plugins](/guides/claude-code-plugin/)
-- Configure Gemini, OpenAI, or OpenRouter hybrid search: [Embeddings & search](/guides/embeddings-and-search/)
+- [Solo Quickstart](/start/quickstart/) — initialize `~/Escurel/personal/`, verify health, and run `search → resolve → expand`.
+- [Connect AI clients & MCP](/guides/mcp-and-clients/) — wire ChatGPT, Copilot, Cursor, VS Code, or custom MCP clients.
+- [Deployment tiers](/deploy/) — compare Solo, Hosted Team & Department, and Self-Hosted Organisation.

@@ -3,24 +3,31 @@ title: Data Science Project Memory & Provenance
 description: "Track datasets, hypotheses, decisions, and stakeholder goals with the 15-skill project-memory pack and detect expectation drift directly over DuckDB."
 ---
 
-The optional **`project-memory`** starter pack (`examples/project-memory/`, ratified by ADR-0010) turns an Escurel workspace or tenant into a persistent, hypothesis-centric, expectation-aware memory for long-running data-science and analytics projects.
+import DocDiagram from "../../../components/DocDiagram.astro";
 
-A tenant that never subscribes remains a standard Escurel KB. Subscribing adds 15 read-only base skills while your team authors instances in its own overlay — zero changes to the underlying storage format or closed `skill` / `instance` page model.
+The optional `project-memory` starter pack (`examples/project-memory/`, ratified by ADR-0010) configures an Escurel workspace or tenant as a persistent, hypothesis-centric, expectation-aware memory for long-running data-science and analytics projects.
+
+Subscribing adds 15 read-only base Escurel skills while your team authors instances in its own overlay, without changing the storage format or the closed `skill` / `instance` page model. Tenants that never subscribe remain standard Escurel workspaces.
 
 ## Why Two Graphs?
 
-Long-running analytics projects hold two evolving networks, and most lost context originates in the second:
+Long-running analytics projects maintain two evolving networks, and most lost context originates in the second:
 
 - **Knowledge graph** — how understanding is built: `dataset → analysis → result → hypothesis`.
 - **Expectation graph** — what stakeholders want and how it shifts: `stakeholder → goal → expectation / constraint → success_criterion`, ranked by `priority`.
 
-**`decision` is the bridge**: `motivated_by` points into the expectation graph (*why we wanted this*), while `justified_by` points into the knowledge graph (*what the data showed*). When a stakeholder reframes an expectation (`supersedes`), earlier decisions resting on the old expectation become detectable immediately.
+`decision` is the bridge between the two graphs: `motivated_by` points into the expectation graph (why the work was requested), while `justified_by` points into the knowledge graph (what the data showed). When a stakeholder reframes an expectation (`supersedes`), earlier decisions resting on the old expectation become queryable immediately.
+
+<DocDiagram
+  variant="two-graphs"
+  caption="Project memory bridges the Expectation Graph (stakeholder goals and constraints) with the Knowledge Graph (datasets, analyses, results) through typed decision links."
+/>
 
 ## The 15 Skills in `project-memory`
 
-Thirteen first-class entity skills plus two documentation/assistant skills:
+Thirteen entity Escurel skills plus two documentation and playbook skills:
 
-| Skill | Graph / Layer | Event-typed | Purpose |
+| Escurel Skill | Graph / Layer | Event-typed | Purpose |
 |---|---|---|---|
 | `stakeholder` | Expectation | No | Person or role whose goals shape the project |
 | `goal` | Expectation | Yes | Desired outcome held by a stakeholder |
@@ -32,15 +39,15 @@ Thirteen first-class entity skills plus two documentation/assistant skills:
 | `dataset` | Knowledge | No | Data source consumed by an analysis |
 | `analysis` | Knowledge | Yes | Unit of analytical work over datasets |
 | `result` | Knowledge | Yes | Measured finding produced by an analysis |
-| `decision` | **Bridge** | Yes | Committed choice — the primary "why" record |
+| `decision` | Bridge | Yes | Committed choice — the primary "why" record |
 | `project` | Structure | No | Bounded effort with lifecycle; nests via `part_of` |
 | `conclusion` | Structure | Yes | Durable takeaway a closed project hands off via `builds_on` |
 | `project-memory` | Documentation | No | Overview skill describing the two-graph model and relation vocabulary |
-| `project-memory-assistant` | Playbook | No | Conversational playbook turning any MCP chat client into a guided assistant |
+| `project-memory-assistant` | Playbook | No | Conversational playbook guiding an AI client through authoring and checks |
 
 ## Relation Vocabulary (Typed Provenance Edges)
 
-Provenance points backward in time so pages name their causes at write time without editing historical records. Each frontmatter field becomes a typed edge in DuckDB's `resolved_links` view:
+Provenance points backward in time so pages name their causes at write time without editing historical records. Each frontmatter link field materialises as a typed edge in DuckDB's `resolved_links` view:
 
 - **Expectation graph:** `held_by`, `refines`, `prioritized_by`, `measured_by`, `constrains`, `supersedes`
 - **Knowledge graph:** `uses`, `derived_from`, `produced_by`, `supports`, `refutes`, `prev_result`
@@ -49,7 +56,7 @@ Provenance points backward in time so pages name their causes at write time with
 
 ## Worked Example: Detecting Expectation Drift
 
-In the bundled churn-project fixture, the team builds a GBM (AUC 0.82) under `expectation::churn-v1` ("one model for the whole customer base") and decides to ship it. Later, stakeholders reframe the target to high-value customers only (`expectation::churn-v2`):
+In the bundled churn-project fixture, the team builds a GBM (AUC 0.82) under `expectation::churn-v1` ("one model for the whole customer base") and decides to ship it. Later, stakeholders narrow the target to high-value customers (`expectation::churn-v2`):
 
 ```markdown
 ---
@@ -86,26 +93,28 @@ status: orphaned
 Rests on [[expectation::churn-v1]], which was superseded by [[expectation::churn-v2]].
 ```
 
-*(Wikilinks above are quoted for strict YAML safety. Always quote `"[[skill::slug]]"` in your own frontmatter.)*
+Frontmatter wikilinks are quoted (`"[[skill::slug]]"`) so YAML parses them as strings rather than nested arrays; see [Skills, Instances & Typed Wikilinks](/model/skills-and-instances/).
 
 ## Four Bounded Read-Only Provenance Queries
 
-Under ADR-0010, Escurel computes multi-hop graph queries over the derived `resolved_links` view using **stock DuckDB recursive CTEs** — zero external graph database and zero raw SQL supplied by agents. All traversals are depth-bounded, cycle-guarded, and **ACL-filtered fail-closed** (a multi-hop path through an unreadable node reports `reachable: false` so private pages never leak).
+Under ADR-0010, Escurel computes multi-hop graph queries over the derived `resolved_links` view using DuckDB recursive CTEs — no separate graph database and no raw SQL accepted from AI clients. Every traversal is depth-bounded, cycle-guarded, and ACL-filtered fail-closed: a multi-hop path through an unreadable node reports `reachable: false` so private pages do not leak.
 
 | Logical Query (ADR-0010) | CLI Command | MCP Tool Surface | What It Returns |
 |---|---|---|---|
 | `provenance_ancestry` | `escurel provenance ancestry <page_id>` | `provenance_ancestry` | Multi-hop upstream causes (`--direction up`) or downstream dependents (`--direction down`), filterable by `--relation` and `--max-hops` |
 | `provenance_path` | `escurel provenance path <from_page> <to_page>` | `provenance_ancestry` (with `to_page`) | `{reachable, path, depth}` showing whether one page reaches another within `max_hops` |
-| `expectation_drift` | `escurel provenance drift [--skill <id>]` | `provenance_report` (`kind: "drift"`) | Decisions resting on a since-superseded expectation (orphaned decisions / lost context) |
+| `expectation_drift` | `escurel provenance drift [--skill <id>]` | `provenance_report` (`kind: "drift"`) | Decisions resting on a since-superseded expectation (orphaned decisions) |
 | `abandoned_paths` | `escurel provenance abandoned [--skill <id>]` | `provenance_report` (`kind: "abandoned"`) | Dead-ended branches retired by `supersedes` or `abandons` (including overturned conclusions) |
 
-> **Profile note:** `provenance_ancestry` is included in the default `< 8 KB` `personal` MCP profile. `provenance_report` (`drift` and `abandoned`) is available on the `agent` and `full` MCP profiles, and all four queries are always available via the `escurel provenance` CLI.
+:::note[MCP profile availability]
+`provenance_ancestry` is included in the default `< 8 KB` 10-tool `personal` MCP profile. `provenance_report` (`drift` and `abandoned`) is available on the `agent` (52 tools) and `full` (110 tools) profiles, and all four queries are always available via `escurel provenance` in the CLI.
+:::
 
 ```sh
 # Trace everything upstream of a decision
 escurel provenance ancestry markdown/instances/decision/ship-full-base-model.md --direction up --max-hops 5
 
-# Check if a decision traces back to a dataset
+# Check whether a decision traces back to a dataset
 escurel provenance path markdown/instances/decision/ship-full-base-model.md markdown/instances/dataset/customer-events.md
 
 # Surface orphaned decisions resting on superseded expectations
@@ -115,19 +124,19 @@ escurel provenance drift --format table
 escurel provenance abandoned --skill conclusion --format table
 ```
 
-## Using `project-memory` Without a Custom App
+## Using `project-memory` Directly
 
-Initialize a local workspace with the pack directly:
+Initialize a local workspace with the pack:
 
 ```sh
 escurel init --pack project-memory
 escurel up
 ```
 
-Then point any MCP client at the workspace and load `[[skill::project-memory-assistant]]` to classify notes into the right entities, validate frontmatter before writing, and proactively flag `expectation_drift`.
+Point any connected AI client at the workspace and load `[[skill::project-memory-assistant]]` to classify notes into the appropriate entities, validate frontmatter before writing, and flag `expectation_drift`.
 
 ## Next Steps
 
-- Understand typed frontmatter and CAS updates in [Skills, Instances & Typed Wikilinks](/model/skills-and-instances/).
+- Review typed frontmatter and CAS updates in [Skills, Instances & Typed Wikilinks](/model/skills-and-instances/).
 - Check exact tool availability in [MCP Tool Profiles & Reference](/reference/mcp-tools/).
-- Read every provenance flag in the [CLI Command Reference](/reference/cli/).
+- Inspect every provenance flag in the [CLI Command Reference](/reference/cli/).

@@ -3,19 +3,17 @@ title: Environment Variables & config.toml
 description: "Configure Escurel via OS-local config.toml or ESCUREL_* env overrides for embedding providers, DuckIR indexing, workspaces, OIDC auth, and server mode."
 ---
 
-Escurel reads one optional TOML configuration file (`${ESCUREL_CONFIG:-/etc/escurel/server.toml}` in server mode, or OS-local `config.toml` in local mode) and allows any field to be overridden with an `ESCUREL_<UPPER_SNAKE>` environment variable (for example, `[server] data_dir` → `ESCUREL_SERVER_DATA_DIR`).
+Escurel reads one optional TOML configuration file (`${ESCUREL_CONFIG:-/etc/escurel/server.toml}` in server mode, or OS-local `config.toml` in local mode) and allows any field to be overridden with an `ESCUREL_<UPPER_SNAKE>` environment variable (for example, `[server] data_dir` maps to `ESCUREL_SERVER_DATA_DIR`).
 
-In the Escurel source repository, `docs/deploy/env.md` is auto-generated from `escurel-server --print-config-keys` so it can never drift from the binary.
+Run `escurel-server --print-config-keys` against your installed binary to inspect the authoritative key list for your exact build.
 
-## OS-Local `config.toml` Layout (`ESCUREL_MODE=local`)
+**Jump by area:** [Config layout](#config-layout) · [Mode & lifecycle](#mode-server--lifecycle) · [Embeddings](#embedding-providers) · [Vector & search](#vector-index-search--retrieval) · [Auth & ACLs](#authentication-rbac--acls) · [Storage & DuckLake](#storage-mirror--ducklake) · [Egress & SQL](#egress-secrets--sql-sources) · [Observability](#observability--cli)
 
-| Platform | Default `config.toml` | Default OS-Local Data Dir |
-|---|---|---|
-| **macOS** | `$XDG_CONFIG_HOME/escurel/config.toml` or `~/.config/escurel/config.toml` | `~/Library/Application Support/escurel/` |
-| **Linux** | `$XDG_CONFIG_HOME/escurel/config.toml` or `~/.config/escurel/config.toml` | `$XDG_DATA_HOME/escurel/` or `~/.local/share/escurel/` |
-| **Windows** | `%APPDATA%\escurel\config.toml` | `%LOCALAPPDATA%\escurel\` |
+## Config Layout
 
-A minimal multi-workspace `config.toml` (unknown sections such as `[storage]`, `[retrieval]`, and `[observability]` are preserved losslessly):
+For default OS-local `config.toml` and app-data paths across macOS, Linux, and Windows, see [Solo Local Mode (ESCUREL_MODE=local)](/deploy/local-mode/).
+
+A minimal multi-workspace `config.toml` for Solo local mode (additional sections such as `[storage]`, `[retrieval]`, and `[observability]` are preserved when `escurel` updates the file):
 
 ```toml
 [server]
@@ -25,7 +23,7 @@ default_workspace = "personal"
 # allow_non_loopback = false
 
 [embedding]
-provider = "zero"                  # zero | gemini | openai | openrouter
+provider = "zero"                  # zero | gemini | openai | openrouter | alibaba | openai-compatible | embeddinggemma
 # model = "gemini-embedding-001"
 # reembed_confirm_threshold = 100
 
@@ -35,12 +33,12 @@ provider = "zero"                  # zero | gemini | openai | openrouter
 [workspaces.personal]
 pack = "personal-kb"
 
-[workspaces.team]
+[workspaces.work]
 pack = "personal-kb"
 
-[workspaces.team.sync]
+[workspaces.work.sync]
 kind = "local_folder"              # local_folder | onedrive | gdrive
-path = "~/OneDrive/Shared/TeamKB"
+path = "~/OneDrive/Escurel/work"
 ```
 
 ## Mode, Server & Lifecycle
@@ -48,7 +46,7 @@ path = "~/OneDrive/Shared/TeamKB"
 | Variable | Default | Meaning |
 |---|---|---|
 | `ESCUREL_CONFIG` | — | Path to TOML base file; env vars override TOML keys |
-| `ESCUREL_MODE` | `server` | `server` (enterprise, `/data`, `0.0.0.0:8080`, JSON logs, refuses `peer`) or `local` (OS-local paths, `127.0.0.1:8080`, pretty logs, `/w/<name>/*`, `server.lock`) |
+| `ESCUREL_MODE` | `server` | `server` (Organisation self-hosted: `/data`, `0.0.0.0:8080`, JSON logs, refuses `peer`) or `local` (Solo local mode: OS-local paths, `127.0.0.1:8080`, pretty logs, `/w/<name>/*`, `server.lock`) |
 | `ESCUREL_LOG_FORMAT` | `auto` | `auto` (`json` in server mode, `pretty` in local mode), `pretty`, or `json` |
 | `ESCUREL_LOCAL_TOKEN_FILE` | `<data_dir>/token` | Path to `0600` local bearer token file (`local` mode only; refused in `server` mode) |
 | `ESCUREL_SERVER_DATA_DIR` | `/data` | Host-volume root for DuckDB, FsStore, and tenants |
@@ -57,7 +55,7 @@ path = "~/OneDrive/Shared/TeamKB"
 | `ESCUREL_SEED_DIR` | — | Markdown corpus seeded idempotently at boot |
 | `ESCUREL_REBUILD_INDEX_ON_BOOT` | `if-missing` | `if-missing` (reuse existing DuckDB) or `always` (drop and rebuild; re-embeds corpus) |
 | `ESCUREL_SHUTDOWN_DRAIN_SECS` | `25` | Graceful SIGTERM / `/shutdown` request drain timeout |
-| `ESCUREL_MCP_TOOL_PROFILE` | `full` | Server MCP profile ceiling: `full` \| `agent` \| `knowledge` \| `personal` (per-request `?profile=` / `X-Escurel-Profile` can only narrow) |
+| `ESCUREL_MCP_TOOL_PROFILE` | `full` | Server-side MCP profile ceiling (`full` \| `agent` \| `knowledge` \| `personal`) and default for bare HTTP `POST /mcp` requests without `?profile=` or `X-Escurel-Profile`. Per-request selectors can only narrow this ceiling; `escurel mcp` (stdio), `escurel connect`, and the Claude/Codex plugins request `?profile=personal` (`10` tools, `< 8 KB`) by default. |
 | `ESCUREL_MCP_MAX_BODY_BYTES` | `16777216` | Max `POST /mcp` request body size (16 MiB; larger returns `413`) |
 | `ESCUREL_INGEST_MAX_BODY_BYTES` | `16777216` | Max `POST /ingest/upload` base64 JSON body size (16 MiB) |
 | `ESCUREL_CURSOR_KEY` | random per process | List-cursor signing key (≥ 32 bytes; set identically across replicas) |
@@ -91,7 +89,10 @@ path = "~/OneDrive/Shared/TeamKB"
 | `ESCUREL_RETRIEVAL_TWO_PASS` | `false` | Enable Matryoshka two-pass coarse/fine vector search |
 | `ESCUREL_RETRIEVAL_COARSE_DIM` | `128` | Matryoshka prefix dimension for coarse pass |
 | `ESCUREL_RETRIEVAL_COARSE_CANDIDATES` | `500` | Coarse candidates passed to fine stage |
-| `ESCUREL_RETRIEVAL_RERANK` | `bge` *(with `rerank` feature)* / `off` | Second-stage cross-encoder (`off` \| `bge`, model `BAAI/bge-reranker-v2-m3`) |
+| `ESCUREL_RETRIEVAL_RERANK` | `bge` *(with `rerank` feature)* / `off` | Second-stage cross-encoder (`off` \| `bge`) |
+| `ESCUREL_RETRIEVAL_RERANK_CANDIDATES` | `100` | Number of first-stage candidates scored by the reranker |
+| `ESCUREL_RETRIEVAL_RERANK_MODEL` | `BAAI/bge-reranker-v2-m3` | Cross-encoder reranker model ID |
+| `ESCUREL_RETRIEVAL_RERANK_DEVICE` | `cpu` | Reranker compute device |
 | `ESCUREL_INGEST_CONTEXTUALIZE` | `structural` | Chunk contextualisation: `structural`, `off`, or `llm` (`ESCUREL_CONTEXTUALIZE_LLM_ENDPOINT` / `_API_KEY`) |
 
 ## Authentication, RBAC & ACLs
@@ -120,7 +121,7 @@ path = "~/OneDrive/Shared/TeamKB"
 | `ESCUREL_STORAGE_S3_*` | — | `BUCKET`, `ENDPOINT`, `PREFIX`, `REGION` (`us-east-1`), `ACCESS_KEY_ID`, `SECRET_ACCESS_KEY` |
 | `ESCUREL_STORAGE_GCS_*` | — | `BUCKET`, `PREFIX`, `CREDENTIALS_PATH` (unset = ADC) |
 | `ESCUREL_STORAGE_DUCKVFS_*` | — | `ROOT` (`gdrive://` / `sharepoint://`), `EXTENSION_REPO`, Drive/SharePoint credentials, retry knobs |
-| `ESCUREL_MIRROR_MODE` | `four-eyes` | `four-eyes` (server default) or `peer` (**local mode only**, refused in server mode) |
+| `ESCUREL_MIRROR_MODE` | `four-eyes` | `four-eyes` (server default) or `peer` (`local` mode only; refused in server mode) |
 | `ESCUREL_MIRROR_REMOTE` | — | Enterprise remote mirror: `graph`, `drive`, or `fake` (pairs with `ESCUREL_MIRROR_KINDS`, `ESCUREL_MIRROR_SYNC_SECS`, `ESCUREL_MIRROR_SETTLE_SECS`) |
 | `ESCUREL_INDEX_BACKEND` | `single-file` | `single-file` or `ducklake` |
 | `ESCUREL_ROLE` | `writer` | `writer` or `reader` (`reader` requires `ducklake`) |
@@ -134,7 +135,7 @@ path = "~/OneDrive/Shared/TeamKB"
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `ESCUREL_EGRESS_ALLOW_LOOPBACK` | `false` | Dev/tests only — **never** enable in production (widens SSRF guard) |
+| `ESCUREL_EGRESS_ALLOW_LOOPBACK` | `false` | Dev/tests only — never enable in production (widens SSRF guard) |
 | `ESCUREL_EGRESS_TIMEOUT_MS` | `10000` | Per-call outbound timeout (clamped to `30000`) |
 | `ESCUREL_EGRESS_MAX_RESPONSE_BYTES` | `4194304` | Max response body bytes (4 MiB) |
 | `ESCUREL_EGRESS_MAX_CONCURRENCY` / `_RATE_PER_SEC` | `8` / `50` | Per-endpoint concurrency and rate limits |
@@ -158,6 +159,6 @@ path = "~/OneDrive/Shared/TeamKB"
 
 ## Next Steps
 
-- Print the exact list for your installed binary with `escurel-server --print-config-keys`.
-- See runner and Teams bridge configuration in [SQL, SAP (ERPL), Runner & Teams Bridge](/deploy/integrations/).
-- Troubleshoot common config errors in [FAQ & Troubleshooting](/reference/faq/).
+- Inspect OS-local directory layouts in [Solo Local Mode (ESCUREL_MODE=local)](/deploy/local-mode/).
+- Review runner (`ESCUREL_RUNNER_HARNESS`) and Teams bridge configuration in [SQL, SAP (ERPL), Runner & Teams Bridge](/deploy/integrations/).
+- Diagnose `/readyz` notices and startup issues in [FAQ & Troubleshooting](/reference/faq/).

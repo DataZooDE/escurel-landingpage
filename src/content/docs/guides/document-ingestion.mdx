@@ -1,0 +1,74 @@
+---
+title: Ingest PDF, DOCX, PPTX, XLSX & Markdown
+description: "Extract and chunk PDF, DOCX, PPTX, XLSX, and Markdown files recursively with escurel ingest while retaining original binaries untouched in blobs/."
+---
+
+import DocDiagram from "../../../components/DocDiagram.astro";
+
+Escurel indexes binary documents (PDFs, Word documents, slide decks, spreadsheets) alongside plain Markdown notes in the same workspace while retaining every original file byte-for-byte under `blobs/`.
+
+## How Document Ingestion Works
+
+Workspaces initialized with [`personal-kb`](/model/personal-kb/) include a `document`-backend Escurel skill (`markdown/skills/document.md`). When a file is ingested:
+
+1. The original binary or text file is stored untouched under `blobs/`.
+2. A canonical Markdown **overlay page** is written under `markdown/instances/<skill>/<slug>.md` with YAML frontmatter pointing to the blob.
+3. Text is extracted, contextualized, chunked, and indexed into DuckDB for BM25 and optional DuckIR hybrid search.
+
+<DocDiagram variant="ingest-pipeline" caption="Document ingestion pipeline: originals remain untouched in blobs/ while extracted text chunks index into DuckDB." />
+
+### Supported Formats & MIME Inference
+
+When `--content-type` is omitted, Escurel infers MIME types from the filename extension:
+
+- **Office & PDF:** `.pdf`, `.docx`, `.pptx`, `.xlsx`
+- **Markdown & text:** `.md`, `.txt`, `.csv`, `.json`, `.html`, `.xml` (and common text/office formats)
+
+## CLI Ingestion (`escurel ingest`)
+
+```sh
+# Single file (MIME type inferred from extension)
+escurel ingest ./reports/q4-review.pdf
+
+# Multiple files and directories recursively
+escurel ingest ./notes/ ./reports/q4-review.pdf --recursive
+
+# Script / CI mode: exit non-zero if any file fails (JSON summary still emitted)
+escurel ingest ./archive/ --recursive --fail-on-error
+
+# Override MIME type, display title, or handling skill
+escurel ingest ./export.dat --content-type text/plain --title "Q4 Export" --skill document
+```
+
+| Flag | Short | Purpose |
+|---|---|---|
+| `--recursive` | `-r` | Walk directories recursively. |
+| `--fail-on-error` | — | Exit non-zero if any file fails in a batch (summary is still printed). |
+| `--content-type <mime>` | — | Override extension-based MIME inference (e.g. `application/pdf`, `text/plain`). |
+| `--title <text>` | — | Set display title (multi-file runs default to each filename). |
+| `--skill <name>` | — | Pin the target `document`-backend skill instead of resolving from MIME type. |
+
+Verify searchability immediately after ingest:
+
+```sh
+escurel search "q4 revenue" --skill document --k 5 --format table
+```
+
+## MCP & HTTP Upload (`ingest_upload` / `POST /ingest/upload`)
+
+The `ingest_upload` tool is part of the default 10-tool (`< 8 KB`) `personal` MCP profile and calls `POST /ingest/upload` with base64-encoded bytes (`bytes_b64`), `content_type`, and an optional idempotency key (`event_id`).
+
+- **16 MiB request-body limit (`ESCUREL_INGEST_MAX_BODY_BYTES`):** `POST /ingest/upload` caps the JSON request body at **16 MiB** (`16777216` bytes) by default. Because base64 encoding adds ~33% overhead, the effective raw file limit over `ingest_upload` is roughly **12 MiB** (and per-tenant `max_blob_bytes` still applies after decoding).
+- **When to use `escurel ingest` vs `ingest_upload`:** Use `ingest_upload` for small attachments already inside an agent session; prefer `escurel ingest` from the shell for larger files or directory trees so binary bytes do not pass through the LLM context window.
+
+## Practical Gotchas
+
+- **Requires a `document`-backend skill:** If ingest reports no matching skill, run `escurel skill list` to confirm a skill declares the `document` backend for that MIME type.
+- **Ignored junk & symlink protection:** Recursive `escurel ingest` skips `.DS_Store`, `Thumbs.db`, temporary Office `~$*` lock files, and `.git/`, and rejects symlink escapes outside the input tree.
+- **Plain `.md` files in synced folders:** Markdown files placed directly in `markdown/` (or `--sync-dir`) are indexed automatically by the local folder watcher—you only need `escurel ingest` for binary formats or when uploading to a remote server.
+- **Reading full documents over MCP:** Pass `expand(page_id=..., full=true)` when an agent genuinely needs every extracted chunk instead of the default top-ranked preview.
+
+## Next Steps
+
+- Configure BM25, DuckIR embeddings, and BGE reranking: [Embeddings & Search](/guides/embeddings-and-search/)
+- Back up canonical `markdown/` and `blobs/`: [Backups & Recovery](/guides/backups-and-recovery/)

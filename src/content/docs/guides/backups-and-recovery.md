@@ -1,11 +1,11 @@
 ---
 title: Backups, Restore & Self-Healing DuckDB
-description: Back up canonical Markdown and blobs cleanly without tokens or derived indexes, restore in one command, and rely on self-healing DuckDB 2.0.1 rebuilds.
+description: "Back up canonical Markdown and blobs without tokens or derived indexes, restore with escurel restore, and rely on automatic DuckDB index rebuilds."
 ---
 
-Escurel treats your plain files as the sole source of truth. Your local `escurel.duckdb` database is a **pure derived index** that can be deleted or rebuilt at any time without losing knowledge.
+Your plain files under `markdown/` and `blobs/` are the only source of truth. The local `escurel.duckdb` database is a **derived index** that can be deleted or rebuilt at any time without losing workspace content.
 
-## Create a canonical backup (`escurel backup`)
+## Create a Canonical Backup (`escurel backup`)
 
 ```sh
 # Create a timestamped .tar.gz archive and retain the latest 7 for this workspace
@@ -14,7 +14,7 @@ escurel backup --keep 7
 # Write archives to a custom directory (and disable pruning with --keep 0)
 escurel backup --out ~/Backups/escurel --keep 0
 
-# Back up a specific workspace
+# Back up a specific named workspace
 escurel --workspace team backup --keep 7
 ```
 
@@ -22,20 +22,24 @@ By default, archives are written to `<data_dir>/backups/` as `escurel-<workspace
 
 | Flag | Default | Purpose |
 |---|---|---|
-| `--out <dir>` | `<data_dir>/backups` | Directory where `.tar.gz` archives are saved. |
-| `--keep <n>` | `7` | Number of backup archives to keep for this workspace (`0` disables pruning). |
+| `--out <dir>` | `<data_dir>/backups` | Output directory for `.tar.gz` archives. |
+| `--keep <n>` | `7` | Number of archives to retain per workspace (`0` disables pruning). |
 
-## What is included vs excluded
+## What Is Included vs Excluded (Workspace vs OS App Data)
 
-`escurel backup` is deliberately designed so archives are portable, small, and safe to store without leaking credentials:
+`escurel backup` reads canonical inputs from both the visible workspace folder (`~/Escurel/<workspace>/` or `--sync-dir`) and OS config, while stripping derived indexes, runtime locks, and secrets. See [Solo Local Mode](/deploy/local-mode/) for exact per-platform directory paths.
 
-| Included (canonical inputs) | Excluded (derived state & secrets) |
-|---|---|
-| `markdown/` (skills, instances, document overlay pages) | `*.duckdb`, `*.duckdb.wal`, `*.duckdb.tmp`, `*.duckdb.corrupt.*` |
-| `blobs/` (original ingested PDF, DOCX, PPTX, XLSX files) | `token`, `*.token`, `oauth/`, `credentials.json`, `client_secret.json`, `secrets.*`, `.env` / `.env.*` |
-| `config.toml` (workspace layout & settings) | `server.lock`, `server.log`, `watch-state.json`, `peer-state.json`, `*.md.tmp`, `blobs/inbox/`, `.DS_Store`, `Thumbs.db` |
+| Location | Path | Status | Reason |
+|---|---|---|---|
+| **Workspace folder** | `markdown/` | **Included** | Canonical skills, instances, and document overlay pages |
+| **Workspace folder** | `blobs/` | **Included** | Original ingested PDF, DOCX, PPTX, XLSX, and binary files |
+| **Workspace folder** | `blobs/inbox/`, `*.md.tmp`, `.DS_Store`, `Thumbs.db` | **Excluded** | Transient staging files and OS metadata |
+| **OS config dir** | `config.toml` | **Included** | Workspace layout and non-secret settings |
+| **OS app data** | `*.duckdb`, `*.duckdb.wal`, `*.duckdb.tmp`, `*.duckdb.corrupt.*` | **Excluded** | Derived DuckDB index rebuilt automatically on startup |
+| **OS app data** | `token`, `*.token`, `oauth/`, `credentials.json`, `client_secret.json`, `secrets.*`, `.env` / `.env.*` | **Excluded** | Machine-local bearer tokens and OAuth/API secrets |
+| **OS app data** | `server.lock`, `server.log`, `watch-state.json`, `peer-state.json` | **Excluded** | Ephemeral daemon locks, logs, and sync cursors |
 
-## Restore from a backup (`escurel restore`)
+## Restore from a Backup (`escurel restore`)
 
 ```sh
 # Restore into an empty target workspace
@@ -48,23 +52,23 @@ escurel restore /path/to/archive.tar.gz --force
 escurel --workspace team restore /path/to/archive.tar.gz --force
 ```
 
-After restoring, run `escurel up` — Escurel detects the restore marker and rebuilds `escurel.duckdb` cleanly from the restored `markdown/` and `blobs/` files.
+Run `escurel up` after restoring—Escurel detects the restore marker and rebuilds `escurel.duckdb` from the restored `markdown/` and `blobs/` trees.
 
 :::tip[Verify before overwriting]
-Pass `--force` only when you intentionally want to replace existing canonical files in the target workspace. Archives are checked against path-traversal, reserved-name, and size limits during restore.
+Pass `--force` only when you intend to replace existing canonical files in the target workspace. Restore validates archives against path-traversal, reserved-name, and size limits before extracting.
 :::
 
-## Self-healing DuckDB 2.0.1 rebuilds
+## Self-Healing DuckDB Rebuilds
 
-If your local `escurel.duckdb` file is accidentally deleted, truncated, or corrupted (for instance after a hard power loss):
+If `escurel.duckdb` is deleted, truncated, or corrupted (for example after an unexpected power loss):
 
 1. On startup (`escurel up`), local mode runs a read-only integrity check.
-2. If corruption is detected, Escurel quarantines the damaged file (`*.duckdb.corrupt.*`).
-3. It rebuilds a fresh DuckDB 2.0.1 index directly from canonical `markdown/` and `blobs/`.
+2. If corruption is detected, Escurel moves the damaged database aside (`*.duckdb.corrupt.*`).
+3. It builds a fresh DuckDB index from canonical `markdown/` and `blobs/`.
 
-Your notes, decisions, wikilinks, and original documents remain intact.
+Notes, decisions, `[[wikilinks]]`, and uploaded blobs remain intact.
 
-## Check health after recovery
+## Post-Recovery Verification
 
 ```sh
 escurel up
@@ -72,9 +76,9 @@ escurel status --format table
 escurel doctor --format table
 ```
 
-Confirm `/readyz` shows your expected workspace, `retrieval_mode` (`fts_only` or `hybrid`), and zero unresolved `sync_conflicts` or `pages_skipped` notices.
+Confirm `/readyz` reports the expected workspace, `retrieval_mode` (`fts_only` or `hybrid`), and zero unresolved `sync_conflicts` or `pages_skipped` notices.
 
-## Next steps
+## Next Steps
 
-- Check how local mode isolates OS data and tokens: [Local mode](/deploy/local-mode/)
-- Troubleshoot `/readyz` notices and common errors: [FAQ & troubleshooting](/reference/faq/)
+- Per-platform workspace vs OS app-data layout: [Solo Local Mode (`ESCUREL_MODE=local`)](/deploy/local-mode/)
+- Troubleshoot `/readyz` notices and startup errors: [FAQ & Troubleshooting](/reference/faq/)

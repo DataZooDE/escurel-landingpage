@@ -67,7 +67,7 @@ export default defineConfig({
             { label: "Overview", slug: "start/overview" },
             { label: "Why learning loops", slug: "start/why-loops" },
             { label: "Install", slug: "start/install" },
-            { label: "3-minute quickstart", slug: "start/quickstart" },
+            { label: "Solo quickstart", slug: "start/quickstart" },
           ],
         },
         {
@@ -97,7 +97,7 @@ export default defineConfig({
             { label: "Solo (Local)", slug: "deploy/local-mode", badge: { text: "Solo", variant: "success" } },
             { label: "Team & Department", slug: "deploy/hosted-team", badge: { text: "Hosted", variant: "note" } },
             { label: "Organisation (Server)", slug: "deploy/server-mode", badge: { text: "Custom", variant: "tip" } },
-            { label: "Tray, VS Code & TUI", slug: "deploy/vscode-and-tui" },
+            { label: "Desktop, VS Code & TUI", slug: "deploy/vscode-and-tui" },
             { label: "Integrations", slug: "deploy/integrations", badge: { text: "Organisation", variant: "tip" } },
           ],
         },
