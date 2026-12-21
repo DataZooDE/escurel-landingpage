@@ -49,7 +49,7 @@ Local mode binds to `127.0.0.1:8080` by default and refuses non-loopback address
 
 ### 3. Provider API Keys Isolated in OS App Data
 
-When enabling hosted embeddings (`gemini`, `openai`, `openrouter`), Escurel Desktop detects existing environment variables (`GEMINI_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `ESCUREL_EMBEDDING_*_API_KEY`) and proposes or saves explicit overrides atomically to `<data_dir>/secrets/<provider>.key` with mode `0600` on Unix. Key files are refused if they point inside `~/Escurel/` or any synced folder (symlink targets included). Configure them from the CLI via `escurel embedding set --provider <p> --api-key-file <path>`.
+When enabling hosted embeddings (`gemini`, `openai`, `openrouter`), Escurel Desktop detects existing environment variables (`GEMINI_API_KEY`, `GOOGLE_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `ESCUREL_EMBEDDING_GEMINI_API_KEY`, `ESCUREL_EMBEDDING_OPENAI_API_KEY`) and proposes or saves explicit overrides atomically to `<data_dir>/secrets/<provider>.key` with mode `0600` on Unix. Key files are refused if they point inside `~/Escurel/` or any synced folder (symlink targets included). Configure them from the CLI via `escurel embedding set --provider <p> --api-key-file <path>`.
 
 ### 4. Single-Daemon `server.lock`
 
@@ -108,7 +108,7 @@ escurel runner status
 escurel runner down
 ```
 
-Starting the local runner unlocks the **Workbench** views in Escurel Desktop (**Inbox & Events**, **Runs & Harnesses**, **Chat**, **Inspector**), **Run with Harness…** inside the Knowledge Explorer, and live run controls (**Pause Runner**, **Resume Runner**, **Cancel run**, **Retry**, **Steer**).
+Starting the local runner unlocks **Inbox & Events** and **Runs & Harnesses** in Escurel Desktop, **Run with Harness…** inside the Knowledge Explorer, and live run controls (**Pause Runner**, **Resume Runner**, **Cancel run**, **Retry**, **Steer**). **Inspector** in Solo mode is toggled separately under **Settings → Developer Inspector**, and **Chat** appears only when connected to a remote Team or Organisation gateway whose capabilities expose it.
 
 When using `escurel mcp --autostart` (the default for `escurel.mcpb`, the Claude Code & Codex plugins, and `escurel connect`), the stdio bridge starts `escurel-server --local` on demand if no daemon is running.
 
