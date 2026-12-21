@@ -37,7 +37,7 @@ escurel draft diff --draft <draft_id> && escurel draft promote --draft <draft_id
 
 | Command | Flags & Notes |
 |---|---|
-| `escurel init` | `--workspace <name>` (default `personal`), `--provider <zero\|gemini\|openai\|openrouter>` (default `zero`; configure additional providers such as `alibaba`, `openai-compatible`, or `embeddinggemma` via `config.toml` or `ESCUREL_EMBEDDING_PROVIDER` in [Environment Variables & config.toml](/reference/env/)), `--pack <personal-kb\|project-memory>`, `--sync-dir <path>`, `--listen <addr>` (default `127.0.0.1:8080`), `--allow-non-loopback`, `--force` |
+| `escurel init` | `--workspace <name>` (default `personal`), `--provider <zero\|gemini\|openai\|openrouter>` (default `zero`; configure additional providers such as `alibaba`, `openai-compatible`, or `embeddinggemma` via `config.toml` or `ESCUREL_EMBEDDING_PROVIDER` in [Environment Variables & config.toml](/reference/env/)), `--pack <personal-kb\|project-memory>`, `--sync-dir <path>`, `--listen <addr>` (default `127.0.0.1:8080`, falling back to `127.0.0.1:18420-18499` if busy), `--allow-non-loopback`, `--force` |
 | `escurel workspace list` | List configured local workspaces |
 | `escurel workspace add <name>` | `--pack <personal-kb\|project-memory>`, `--sync-dir <path>` |
 | `escurel workspace use <name>` | Set the active default workspace |
@@ -48,7 +48,20 @@ escurel draft diff --draft <draft_id> && escurel draft promote --draft <draft_id
 | `escurel doctor` | Local environment, token permission, sync-conflict, and daemon diagnostics (`--server-bin <path>`) |
 | `escurel backup` | Timestamped `.tar.gz` archive of canonical files (`markdown/`, `blobs/`, `config.toml`); `--out <path>`, `--keep <n>` (default `7`) |
 | `escurel restore <archive>` | Restore canonical `markdown/` and `blobs/` from backup (`--force` to overwrite) |
+| `escurel embedding status` | Show configured embedding provider and model from `config.toml` |
+| `escurel embedding set` | `--provider <zero\|gemini\|openai\|openrouter>`, `--model <name>`, `--api-key-file <path>` (must live in OS app data, never inside `~/Escurel/`) |
 | `escurel mirror login <onedrive\|gdrive>` | Configure ownerless `PeerMirror` cloud sync (RFC 8628 device-code OAuth): `--folder`, `--client-id`, `--device-name`, `--sync-secs`, `--dry-run` (plus `--device-code-url`, `--token-url`, `--api-base` overrides) |
+
+### Opt-In Solo Local Runner (`escurel runner`)
+
+Bundled alongside `escurel` and `escurel-server`, off by default. Auto-detects local agent CLI harnesses (`claude`, `codex`, `gemini`, `agy`) and unlocks the Desktop Workbench when running:
+
+| Command | Flags & Notes |
+|---|---|
+| `escurel runner detect` | Detect locally installed agent CLI harnesses (`claude`, `codex`, `gemini`, `agy`) |
+| `escurel runner up` | `--harness <claude\|codex\|gemini\|agy\|echo>`, `--allow-harness <list>`, `--listen <addr>` (default free port in `127.0.0.1:18520-18599`), `--runner-bin <path>` (`ESCUREL_RUNNER_BIN`), `--poll-interval-secs <n>` (default `2`), `--timeout-secs <n>` (default `15`) |
+| `escurel runner status` | Show local `escurel-runner` lock/process state and detected harnesses |
+| `escurel runner down` | Stop local `escurel-runner` (`--force` to terminate if unresponsive) |
 
 ## AI Clients & MCP Stdio Bridge
 

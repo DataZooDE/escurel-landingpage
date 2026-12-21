@@ -81,6 +81,22 @@ Adds the `58` `admin`-scope tools (gated by the `escurel:admin` role, except nar
 - **External connectors & credentials:** `register_credential`, `list_credentials`, `delete_credential`, `validate_bindings`, `create_sql_instance`, `register_endpoint`, `list_endpoints`, `delete_endpoint`, `validate_endpoints`, `describe_endpoint`, `create_remote_instance`
 - **Remote store mirror controls:** `store_status`, `store_sync`, `store_seed`, `store_resume`, `store_adopt`, `store_take_over`, `store_original_ack`, `store_detach`
 
+## MCP Apps (`ui://`, SEP-1865)
+
+Alongside JSON tools, `escurel-server` embeds 7 self-contained single-file HTML MCP App bundles (`crates/escurel-server/src/mcp/ui_resources.rs`, built from `packages/escurel-ui/dist/mcp-apps/`) advertised via `resources/list` and fetched via `resources/read` using MIME type `text/html;profile=mcp-app` (extension `io.modelcontextprotocol/ui`).
+
+Every resource returns `_meta.ui.csp` with empty `connectDomains: []` and `resourceDomains: []` so views render offline with zero external network calls. Embedding these UI resources does not enlarge `tools/list`: `?profile=personal` stays at `10` tools and strictly `< 8192` bytes.
+
+| Resource URI | View | Associated Tools |
+|---|---|---|
+| `ui://escurel/explorer.html` | Knowledge Explorer | `search`, `list_skills`, `list_instances` |
+| `ui://escurel/page.html` | Page View (frontmatter, body, provenance) | `expand` |
+| `ui://escurel/skill.html` | Skill View (schema, fields, instances) | *(resource URI)* |
+| `ui://escurel/review.html` | Draft Review (approve / discard) | `update_page`, `get_draft`, `list_drafts` |
+| `ui://escurel/inspector.html` | Inspector (runtimes, bindings, credentials, endpoints, webhooks) | `list_runtimes`, `validate_bindings`, `validate_endpoints`, `list_credentials`, `list_endpoints`, `admin_webhook_deliveries` |
+| `ui://escurel/run.html` | Run View (tool calls, lineage, events) | `get_run_tool_calls`, `list_lineage`, `list_events` |
+| `ui://escurel/inbox.html` | Inbox (triage, capture, assign events) | `list_inbox`, `capture_event`, `assign_event` |
+
 ## Next Steps
 
 - Wire AI clients with the appropriate profile in [Connect Claude Desktop, Codex, VS Code & MCP](/guides/mcp-and-clients/).

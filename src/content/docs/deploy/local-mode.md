@@ -12,7 +12,7 @@ Need shared workspaces with owner-approval diff queues for 2–25 people? See [H
 Compared with the self-hosted server default (`ESCUREL_MODE=server`), setting `ESCUREL_MODE=local`:
 
 - Separates portable workspace content in `~/Escurel/<workspace>/` (`markdown/` and `blobs/` only) from machine-local runtime state (`config.toml`, `token`, `server.lock`, `workspaces/<name>/escurel.duckdb`, and cached binaries) in native OS app-data directories.
-- Defaults the HTTP listener to `127.0.0.1:8080` with a loopback-only bind guard.
+- Defaults the HTTP listener to `127.0.0.1:8080` with a loopback-only bind guard and automatic fallback to a free port in `127.0.0.1:18420..=18499` when `8080` is occupied (the opt-in Solo runner uses `127.0.0.1:18520..=18599`).
 - Disables the dedicated Prometheus `/metrics` listener and sets `ESCUREL_FTS_REFRESH_SECS=2` for rapid lexical index updates after local file edits.
 - Selects human-readable logs (`ESCUREL_LOG_FORMAT=auto` resolves to `pretty` in local mode and `json` in server mode).
 - Mounts the multi-workspace router at `/w/<name>/*` alongside root aliases for `default_workspace`.
@@ -33,7 +33,7 @@ Path-overlap guards reject any configuration where a synced workspace folder ove
 
 ## Escurel Desktop & Headless Linux Fallback
 
-On macOS, Windows, and desktop Linux, **Escurel Desktop** wraps this local daemon in a menu-bar and system-tray interface providing daemon status, workspace switching, direct folder access, 1-click AI client wiring, conflict badges, backup triggers, and login autostart. See [Escurel Desktop, VS Code Extension & TUI](/deploy/vscode-and-tui/) for full UI details.
+On macOS, Windows, and desktop Linux, **Escurel Desktop** wraps this local daemon in a native app with menu-bar/system-tray controls, a built-in **Knowledge Explorer** (`Explore`, shared Lit UI kit with VS Code and MCP Apps), a clickable **Running** status opening **Runtime Details** (live processes, DuckDB sizes, MCP tools/apps, and ANSI-stripped redacted logs), workspace switching, direct folder access, 1-click AI client wiring, conflict badges, backup triggers, and login autostart. See [Escurel Desktop, VS Code Extension & TUI](/deploy/vscode-and-tui/) for full UI details.
 
 On headless Linux workstations, WSL, or SSH sessions without a display server, Escurel skips the GUI layer and runs `escurel-server --local` in the background alongside the CLI and `escurel ui`.
 
@@ -43,11 +43,15 @@ On headless Linux workstations, WSL, or SSH sessions without a display server, E
 
 `escurel init` (or first-use plugin self-bootstrap) generates a random hex bearer token written atomically with mode `0600` at `ESCUREL_LOCAL_TOKEN_FILE` (default `<data_dir>/token`). The CLI, Escurel Desktop, and the VS Code extension (`escurel.auth.localTokenFile`) authenticate using this token. In `ESCUREL_MODE=server`, setting `ESCUREL_LOCAL_TOKEN_FILE` is refused at boot.
 
-### 2. Loopback-Only Guard
+### 2. Loopback-Only Guard & Self-Healing Ports
 
-Local mode binds to `127.0.0.1:8080` by default and refuses non-loopback addresses unless you explicitly pass `escurel init --allow-non-loopback` (or set `allow_non_loopback = true` under `[server]` in `config.toml`). The VS Code extension also refuses to transmit `localTokenFile` to non-loopback URLs.
+Local mode binds to `127.0.0.1:8080` by default and refuses non-loopback addresses unless you explicitly pass `escurel init --allow-non-loopback` (or set `allow_non_loopback = true` under `[server]` in `config.toml`). If `8080` is already bound by another process, `escurel up` automatically picks the first free loopback port in `127.0.0.1:18420..=18499` (falling back to an ephemeral `127.0.0.1:0` port if the range is full). The opt-in Solo `escurel-runner` applies the same rule across `127.0.0.1:18520..=18599`. The VS Code extension also refuses to transmit `localTokenFile` to non-loopback URLs.
 
-### 3. Single-Daemon `server.lock`
+### 3. Provider API Keys Isolated in OS App Data
+
+When enabling hosted embeddings (`gemini`, `openai`, `openrouter`), Escurel Desktop detects existing environment variables (`GEMINI_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `ESCUREL_EMBEDDING_*_API_KEY`) and proposes or saves explicit overrides atomically to `<data_dir>/secrets/<provider>.key` with mode `0600` on Unix. Key files are refused if they point inside `~/Escurel/` or any synced folder (symlink targets included). Configure them from the CLI via `escurel embedding set --provider <p> --api-key-file <path>`.
+
+### 4. Single-Daemon `server.lock`
 
 `escurel up` acquires `server.lock` in OS app data so two daemons never contend over the same single-writer DuckDB database. `escurel status`, `escurel doctor`, and Escurel Desktop inspect this lock to report running, stale, or stopped state accurately.
 
@@ -87,6 +91,24 @@ escurel doctor --format table
 # 5. Stop gracefully (sends authenticated loopback POST /shutdown)
 escurel down          # add --force if the process is unresponsive
 ```
+
+### Opt-In Solo Local Runner (`escurel runner`)
+
+`escurel-runner` ships bundled alongside `escurel` and `escurel-server` but stays **off by default** so Solo remains lightweight. Enable it only when you want event-driven local runs via your installed agent CLIs:
+
+```sh
+# 1. Detect locally installed CLIs (claude, codex, gemini, agy)
+escurel runner detect
+
+# 2. Start on a free loopback port in 127.0.0.1:18520..=18599 (writes runner.lock & runner.log in OS app data)
+escurel runner up --harness claude
+
+# 3. Inspect running state and detected harnesses, or stop cleanly
+escurel runner status
+escurel runner down
+```
+
+Starting the local runner unlocks the **Workbench** views in Escurel Desktop (**Inbox & Events**, **Runs & Harnesses**, **Chat**, **Inspector**), **Run with Harness…** inside the Knowledge Explorer, and live run controls (**Pause Runner**, **Resume Runner**, **Cancel run**, **Retry**, **Steer**).
 
 When using `escurel mcp --autostart` (the default for `escurel.mcpb`, the Claude Code & Codex plugins, and `escurel connect`), the stdio bridge starts `escurel-server --local` on demand if no daemon is running.
 

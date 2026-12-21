@@ -119,7 +119,17 @@ POST http://127.0.0.1:8080/w/<workspace>/mcp?profile=personal
 Authorization: Bearer <token>
 ```
 
+If port `8080` was occupied when the local daemon started, check `escurel status` or **Escurel Desktop → Runtime Details** for the active loopback port (`127.0.0.1:18420..=18499`).
+
 Against [Hosted Escurel Cloud](/deploy/hosted-team/) or [Organisation self-hosted servers](/deploy/server-mode/), call `POST https://<gateway>/mcp?profile=<profile>` with your OIDC or scoped agent bearer token.
+
+## MCP Apps (`ui://`, SEP-1865)
+
+`escurel-server` embeds **7 offline single-file HTML MCP App views** (`explorer`, `page`, `skill`, `review`, `inspector`, `run`, `inbox`) built from the shared Lit UI kit (`packages/escurel-ui`) and served via MCP `resources/list` and `resources/read` with MIME type `text/html;profile=mcp-app` (extension `io.modelcontextprotocol/ui`).
+
+- Every view ships with a strict offline CSP (`connectDomains: []`, `resourceDomains: []`) — zero external network or asset domains.
+- Tool discovery under `?profile=personal` remains unaffected: **10 tools, strictly `< 8 KB` (`< 8192` bytes)**.
+- See the full `ui://escurel/*.html` URI table and tool mappings in [MCP Tool Profiles & Reference](/reference/mcp-tools/#mcp-apps-ui-sep-1865).
 
 ## Next Steps
 

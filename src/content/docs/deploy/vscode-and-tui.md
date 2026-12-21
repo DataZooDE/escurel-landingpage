@@ -9,7 +9,7 @@ Alongside AI clients (Claude Desktop, Claude Code, Codex, ChatGPT) and the CLI, 
 
 | Interface | Primary Role | Best for |
 |---|---|---|
-| **Escurel Desktop** | Daily status & local setup | Checking daemon health, switching workspaces, opening `~/Escurel`, 1-click AI client wiring, conflict badges, backups, and login autostart |
+| **Escurel Desktop** | Daily status, browsing & local setup | Checking daemon health, inspecting Runtime Details/logs, browsing pages/skills (Knowledge Explorer), switching workspaces, opening `~/Escurel`, 1-click AI client wiring, conflict badges, backups, login autostart, and optional local runner control |
 | **VS Code Extension** *(embedded `.vsix`)* | Deep editing, diff review & governed runs | Authoring typed forms or raw Markdown, reviewing `Awaiting you` approval queues, tracing live run transcripts, and diff-merging sync conflicts |
 | **Terminal UI (`escurel ui`)** *(k9s-style TUI)* | Keyboard-driven shell workflows | Browsing over SSH, inside `tmux`, or on headless Linux—searching, switching workspaces, reading `/readyz`, and triaging conflicts |
 
@@ -20,9 +20,13 @@ Alongside AI clients (Claude Desktop, Claude Code, Codex, ChatGPT) and the CLI, 
 What Escurel Desktop provides:
 
 - **Guided setup:** Selects your `~/Escurel` workspace path (or an existing OneDrive, Google Drive, iCloud, or Obsidian folder), seeds `personal-kb`, and keeps runtime state in OS app data (see [Solo Local Mode](/deploy/local-mode/) for exact per-platform paths).
-- **Daemon & index status:** Live indicator backed by `/readyz` showing running state and retrieval mode (`fts_only` vs `hybrid`).
+- **Built-in Knowledge Explorer (`Explore`):** Browse skills and instances, inspect **Page-as-UI** forms or toggle **Raw Markdown** (with `base_sha256` compare-and-swap save), follow inbound **backlinks** and outbound wikilinks, run hybrid search, and review **held-for-review drafts** directly inside the native app. Powered by the shared Lit UI kit (`packages/escurel-ui`) reused across the VS Code `.vsix` extension and the 7 embedded `ui://` MCP Apps.
+- **Clickable `Running` → Runtime Details inspector:** Clicking the live daemon status pill opens **Runtime Details** with four tabs: **Processes & Databases** (live `escurel-server` / `escurel-runner` PIDs, workspace DuckDB paths, and on-disk sizes), **MCP Tools & Apps** (active MCP endpoints, embedded `ui://` MCP Apps, and a filterable tool catalogue), **Server Log**, and **Runner Log** (ANSI-stripped plain output with bearer tokens and API keys redacted).
+- **Daemon & index status:** Live indicator backed by `/readyz` showing running state, bound loopback port (`127.0.0.1:8080`, or automatic fallback in `18420..=18499`), and retrieval mode (`fts_only` vs `hybrid`).
 - **Workspace switcher & folder shortcut:** Switch active workspaces on `/w/<name>/mcp` and open `~/Escurel/<workspace>/` directly in Finder, Explorer, or Files.
 - **1-click AI client connectors:** Configure Claude Desktop, Claude Code, Codex, and VS Code without editing JSON files manually.
+- **Safe API-key detection & `0600` override:** Detects provider keys already present in your environment (`GEMINI_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `ESCUREL_EMBEDDING_*_API_KEY`) and lets you propose or override them into `<data_dir>/secrets/<provider>.key` (mode `0600` on Unix) without ever placing keys inside `~/Escurel/`.
+- **Opt-in Workbench unlock (`escurel-runner`):** Off by default so Solo stays lightweight. Starting the bundled local runner (`escurel runner up`) — or connecting to a remote Team/Organisation gateway — unlocks the sidebar **Workbench** section (**Inbox & Events**, **Runs & Harnesses**, **Chat**, and **Inspector**), **Run with Harness…**, and live run controls (**Pause Runner**, **Resume Runner**, **Cancel run**, **Retry**, and **Steer**).
 - **Operations & autostart:** Surface sync-conflict badges, run `escurel backup` or `escurel doctor`, and toggle login autostart.
 - **Headless Linux fallback:** On Linux servers, WSL, or SSH sessions without a display server, Escurel skips the GUI layer and runs `escurel-server --local` in the background alongside the CLI and `escurel ui`.
 

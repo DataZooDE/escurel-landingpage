@@ -33,7 +33,7 @@ escurel admin health
 
 ## Event-Driven Automation: `escurel-runner`
 
-`escurel-runner` is a separate worker process that polls the gateway's event inbox (`claim_event`), accepts HMAC-signed `POST /trigger` webhooks, evaluates `schedule:` windows, and runs configured **runner harnesses** (`ESCUREL_RUNNER_HARNESS`) with short-lived per-run tokens.
+`escurel-runner` is a separate worker process that polls the gateway's event inbox (`claim_event`), accepts HMAC-signed `POST /trigger` webhooks, evaluates `schedule:` windows, and runs configured **runner harnesses** (`ESCUREL_RUNNER_HARNESS`) with short-lived per-run tokens. For Solo local mode, the same runner ships bundled and **off by default** via `escurel runner up|down|status|detect` (see [Solo Local Mode](/deploy/local-mode/#opt-in-solo-local-runner-escurel-runner)).
 
 ### Supported Runner Harnesses (`ESCUREL_RUNNER_HARNESS`)
 

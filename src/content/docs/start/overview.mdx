@@ -7,7 +7,7 @@ import DocDiagram from "../../../components/DocDiagram.astro";
 
 Escurel stores knowledge as plain Markdown files with YAML frontmatter plus unmodified binary originals (`blobs/`) inside a workspace folder (`~/Escurel/<workspace>/`). A local or remote daemon (`escurel-server`) builds a derived DuckDB index in OS app data, combining BM25 full-text search with optional DuckIR vector embeddings via Reciprocal Rank Fusion (RRF).
 
-AI clients read and write pages over the Model Context Protocol (MCP) via stdio (`escurel mcp`) or Streamable HTTP (`POST /mcp`): `escurel mcp` and the official plugins request the 10-tool `personal` profile (`< 8 KB` schema payload) by default, whereas bare HTTP `POST /mcp` follows the server's configured ceiling (up to `110` tools in `full`). Native extensions and plugins ship for Claude Desktop (`escurel.mcpb`), Claude Code, Codex, and VS Code, while ChatGPT, Copilot, Cursor, and any standard MCP client connect over HTTP or stdio.
+AI clients read and write pages over the Model Context Protocol (MCP) via stdio (`escurel mcp`) or Streamable HTTP (`POST /mcp`): `escurel mcp` and the official plugins request the 10-tool `personal` profile (`< 8 KB` schema payload) by default, whereas bare HTTP `POST /mcp` follows the server's configured ceiling (up to `110` tools in `full`). Alongside JSON tools, `escurel-server` serves 7 offline single-file HTML MCP Apps (`ui://`, SEP-1865) with zero external network domains. Native extensions and plugins ship for Claude Desktop (`escurel.mcpb`), Claude Code, Codex, and VS Code, while ChatGPT, Copilot, Cursor, and any standard MCP client connect over HTTP or stdio.
 
 <DocDiagram
   variant="architecture"
@@ -101,7 +101,7 @@ The canonical `markdown/` and `blobs/` format stays identical across all three d
 
 | Tier | Scope | Where daemon runs | Auth |
 |---|---|---|---|
-| **Solo** | `1 person` | Local loopback (`127.0.0.1:8080`, `ESCUREL_MODE=local`) | Local `0600` bearer token |
+| **Solo** | `1 person` | Local loopback (`127.0.0.1:8080`, fallback `18420..=18499`, `ESCUREL_MODE=local`; opt-in runner `18520..=18599`) | Local `0600` bearer token |
 | **Team & Department (Hosted)** | `2–25 people` | Managed EU/Frankfurt instance (Early Access) | SSO / OIDC + pre-retrieval ACLs |
 | **Organisation (Self-Hosted)** | `Multi-team` | Your Linux VM, container, or VPC (`ESCUREL_MODE=server`) | Multi-issuer OIDC RBAC + scoped tokens |
 

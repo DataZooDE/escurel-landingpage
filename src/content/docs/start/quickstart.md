@@ -60,7 +60,7 @@ ls ~/Escurel/personal/
 
 Expected result:
 
-- `escurel status` reports the loopback daemon (`127.0.0.1:8080`) and the `personal` workspace as ready.
+- `escurel status` reports the loopback daemon (`127.0.0.1:8080`, or automatic fallback in `127.0.0.1:18420..=18499` if `8080` is busy) and the `personal` workspace as ready.
 - `escurel doctor` verifies the `0600` bearer token, lock file, and zero sync conflicts.
 - `~/Escurel/personal/` contains only `markdown/` (`skills/` and `instances/`) and `blobs/`.
 
@@ -103,6 +103,8 @@ What each call verifies:
 - `page expand` returns parsed frontmatter, body text, outbound wikilinks, and `content_sha256` (passed as `base_sha256` on subsequent compare-and-swap updates).
 
 Stop the local daemon cleanly anytime from Escurel Desktop or with `escurel down`.
+
+In **Escurel Desktop**, open **Explore** to browse skills, instances, Page-as-UI, Raw Markdown, backlinks, search, and held-for-review drafts natively — or click **Running** to open **Runtime Details** (live processes, DuckDB sizes, MCP tools/apps, and redacted logs). To enable opt-in local agent automation later, run `escurel runner detect` and `escurel runner up`.
 
 ## Next steps
 
