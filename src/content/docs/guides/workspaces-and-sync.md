@@ -9,7 +9,7 @@ Solo local mode lets one user run multiple isolated workspaces on a single daemo
 
 ## Named Workspaces on One Daemon
 
-A single local daemon (`escurel-server --local`) serves every configured workspace under `/w/<name>/mcp` and `/w/<name>/readyz`. Each visible folder under `~/Escurel/<workspace>/` contains only canonical `markdown/` and `blobs/`; derived DuckDB indexes, `config.toml`, `server.lock`, and tokens remain in OS app data (see [Solo Local Mode](/deploy/local-mode/) for exact per-platform paths and overlap guards).
+A single local daemon (`escurel-server --local`) serves every configured workspace under `/w/<name>/mcp` and `/w/<name>/readyz`. Each visible folder under `~/Escurel/<workspace>/` contains only canonical `markdown/` and `blobs/`; `config.toml` lives in the OS config directory, while derived DuckDB indexes, `server.lock`, and tokens remain in OS app data (see [Solo Local Mode](/deploy/local-mode/) for exact per-platform paths and overlap guards).
 
 ```sh
 # List configured workspaces
@@ -54,7 +54,7 @@ escurel workspace add research --pack project-memory --sync-dir ~/Google\ Drive/
 
 Operational mechanics:
 
-- **No DuckDB corruption:** Because `escurel.duckdb` and its WAL stay inside OS app data (never inside `--sync-dir`), two devices never write to the same SQLite/DuckDB file over cloud storage.
+- **No DuckDB corruption:** Because `escurel.duckdb` and its WAL stay inside OS app data (never inside `--sync-dir`), two devices never write to the same DuckDB file over cloud storage.
 - **Native file watching:** Local mode watches `--sync-dir` via OS file events (`notify`), debounces burst writes from sync clients, and re-indexes incoming edits automatically.
 
 ## Strategy B — Ownerless `PeerMirror` Cloud API (RFC 8628)
@@ -99,7 +99,7 @@ Neither sync strategy overwrites concurrent offline edits silently:
 Escurel surfaces detected conflicts in five places:
 
 1. **Escurel Desktop** (conflict badge in the menu bar / system tray)
-2. `GET /w/<name>/readyz` (`components.sync_conflicts`)
+2. `GET /w/<name>/readyz` (`watch.conflicts` for synced folders, `peer_sync.conflicts` for `PeerMirror`, each with a matching `watch_conflicts` / `peer_conflicts` notice)
 3. `escurel doctor --format table`
 4. `escurel ui` (Conflicts view)
 5. VS Code (**Sync Conflicts** tree view)
@@ -110,7 +110,7 @@ Escurel surfaces detected conflicts in five places:
 2. **Diff the conflict copy against the canonical page:** Open both `<name>.md` and its conflict file side by side (in VS Code's diff viewer or `diff -u`).
 3. **Merge retained edits into the canonical file:** Edit the canonical page in your editor—or via MCP `update_page` supplying the current `base_sha256` from `expand`—so all kept changes live in one file.
 4. **Remove the conflict copy:** Delete the conflict file once merged. The local folder watcher detects the deletion and clears the conflict notice automatically.
-5. **Verify clean status:** Re-run `escurel doctor --format table` (or check `GET /w/<name>/readyz`) and confirm `sync_conflicts` is empty.
+5. **Verify clean status:** Re-run `escurel doctor --format table` (or check `GET /w/<name>/readyz`) and confirm `watch.conflicts` and `peer_sync.conflicts` are empty and the `watch_conflicts` / `peer_conflicts` notices are gone.
 
 ## Next Steps
 

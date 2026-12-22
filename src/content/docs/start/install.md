@@ -13,18 +13,19 @@ Every Solo package ships the same canonical `~/Escurel/<workspace>/` layout, bun
 |---|---|---|
 | **Claude Desktop** | `escurel.mcpb` ([GitHub Releases](https://github.com/DataZooDE/escurel/releases)) | Native folder picker for `~/Escurel`; see [Solo Quickstart](/start/quickstart/) |
 | **Claude Code & Codex** | Official marketplace plugins | Self-bootstrapping with `SHA256SUMS`; see [Claude Code & Codex plugins](/guides/claude-code-plugin/) |
-| **macOS (`arm64`)** | `brew install --cask datazoode/tap/escurel` | Signed, notarized `.dmg` on GitHub Releases |
+| **macOS (`arm64`, `amd64`)** | `brew install --cask datazoode/tap/escurel` *(Apple Silicon)* | Signed, notarized `.dmg` on GitHub Releases for both architectures |
 | **Windows (`amd64`)** | `winget install DataZoo.Escurel` | Signed `.msi` on GitHub Releases; Scoop bucket fallback |
 | **Linux (`amd64`)** | `brew install datazoode/tap/escurel` | `.AppImage` / `.deb`; headless daemon + `escurel ui` fallback |
+| **Linux (`arm64`)** | CLI/server `.tar.gz` on [GitHub Releases](https://github.com/DataZooDE/escurel/releases) | No Escurel Desktop bundle (`.AppImage` / `.deb`); use the headless daemon + `escurel ui` |
 | **Ephemeral CLI** | `uvx escurel --version` | No permanent package install |
 | **Team & Department (2–25)** | [Hosted Escurel Cloud](/deploy/hosted-team/) | Managed EU/Frankfurt workspaces (Early Access) |
 | **Organisation (Multi-team)** | [Organisation Server Mode](/deploy/server-mode/) | `ESCUREL_MODE=server` via Docker Compose or systemd |
 
 ## Alternate OS installers
 
-### macOS (`arm64`)
+### macOS (`arm64` and `amd64`)
 
-Download the signed, notarized `.dmg` from [GitHub Releases](https://github.com/DataZooDE/escurel/releases) or install via Homebrew Cask:
+Download the signed, notarized `.dmg` for your architecture from [GitHub Releases](https://github.com/DataZooDE/escurel/releases) or, on Apple Silicon, install via Homebrew Cask:
 
 ```sh
 brew install --cask datazoode/tap/escurel
@@ -45,6 +46,10 @@ escurel --version
 
 Download `.AppImage` or `.deb` packages from [GitHub Releases](https://github.com/DataZooDE/escurel/releases) or install via Homebrew (`brew install datazoode/tap/escurel`). On headless machines, WSL, and SSH sessions without a display server, Escurel runs `escurel-server --local` and `escurel ui` directly.
 
+### Linux (`arm64`)
+
+Download the `linux-arm64` `.tar.gz` from [GitHub Releases](https://github.com/DataZooDE/escurel/releases). It contains the CLI and server only; there is no Desktop bundle for this target.
+
 ### Ephemeral CLI (`uvx`)
 
 ```sh
@@ -52,7 +57,7 @@ uvx escurel --version
 uvx escurel init --pack personal-kb
 ```
 
-For Escurel Desktop controls alongside the VS Code extension and `escurel ui` TUI, see [Escurel Desktop, VS Code & TUI](/deploy/vscode-and-tui/). For the canonical `~/Escurel/<workspace>/` vs. OS app-data layout and per-OS config paths, see [Solo Local Mode](/deploy/local-mode/).
+For Escurel Desktop controls alongside the VS Code extension and `escurel ui` TUI, see [Escurel Desktop, VS Code & TUI](/deploy/vscode-and-tui/) and the [Desktop visual tour](/guides/desktop-ui/). For the canonical `~/Escurel/<workspace>/` vs. OS app-data layout and per-OS config paths, see [Solo Local Mode](/deploy/local-mode/).
 
 ## Platform & runtime compatibility
 
@@ -61,7 +66,8 @@ This table is the single reference for pinned runtime versions across Escurel re
 | Component | Requirement / Pin | Notes |
 |---|---|---|
 | **Embedded index engine** | DuckDB 2.0.1 (`libduckdb`) | Bundled in release packages; downloaded automatically during source builds |
-| **Prebuilt binary targets** | `macos-arm64`, `windows-amd64`, `linux-amd64` | Signed GitHub Releases with `SHA256SUMS` verification |
+| **Prebuilt CLI/server targets** | `macos-arm64`, `macos-amd64`, `windows-amd64`, `linux-amd64`, `linux-arm64` | GitHub Releases with `SHA256SUMS` checksum verification |
+| **Escurel Desktop bundles** | `macos-arm64`, `macos-amd64`, `windows-amd64`, `linux-amd64` | `linux-arm64` ships as CLI/server `.tar.gz` only |
 | **VS Code extension** | VS Code `≥ 1.104` | Embedded `.vsix` installed offline via `escurel connect vscode` |
 | **Source build toolchain** | Rust `≥ 1.91` | Workspace MSRV declared in `Cargo.toml` |
 

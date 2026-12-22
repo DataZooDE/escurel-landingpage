@@ -24,6 +24,7 @@ const ORDER = [
   "start/install",
   "guides/claude-code-plugin",
   "guides/mcp-and-clients",
+  "guides/desktop-ui",
   "guides/workspaces-and-sync",
   "guides/embeddings-and-search",
   "guides/document-ingestion",
@@ -49,7 +50,7 @@ const clean = (body: string) =>
     .replace(/^import .*$/gm, "")
     .replace(/<Badge text="([^"]*)"[^>]*\/>/g, "[$1]")
     .replace(/<[A-Z][^>]*\/>/g, "")
-    .replace(/<img [^>]*\/>/g, "")
+    .replace(/[ \t]*<\/?(picture|source|img)\b[^>]*>\n?/g, "")
     .replace(/<\/?(div|details|summary|figure|figcaption|section|article|span)[^>]*>/g, "")
     .replace(/!\[[^\]]*\]\([^)]*\)\n?/g, "")
     .replace(/\n{3,}/g, "\n\n")
@@ -75,7 +76,7 @@ export async function pages(kind: "index" | "full") {
   const header = [
     "# Escurel",
     "",
-    "> Plain Markdown knowledge base and MCP server backed by a derived DuckDB BM25 + DuckIR index. Connect AI clients locally with a < 8 KB 10-tool personal profile (up to 110 tools in full), then run the same typed skills and files in Hosted Team or Self-Hosted Organisation deployments.",
+    "> Plain Markdown knowledge base and MCP server backed by a derived DuckDB BM25 + DuckIR index. Connect AI clients locally with a < 8 KB 10-tool personal profile (up to 76 tools in Solo full, 110 in server full), then run the same typed skills and files in Hosted Team or Self-Hosted Organisation deployments.",
     "",
   ];
 
@@ -107,7 +108,7 @@ export async function pages(kind: "index" | "full") {
     "",
     "## Links",
     "",
-    `- [Homepage](${site}/): Overview, 5-step ladder, and interactive MCP/Sync comparisons`,
+    `- [Homepage](${site}/): Product overview with Solo, Team, and Organisation tiers, feature tour, interactive product interfaces, example workflows, and data sovereignty`,
     "- [GitHub repository](https://github.com/DataZooDE/escurel): Source code (BSL-1.1), releases, and issues",
     "- [GitHub Discussions](https://github.com/DataZooDE/escurel/discussions): Community Q&A",
     `- [Imprint](${site}/imprint/): Legal notice (DataZoo GmbH, Stuttgart)`,

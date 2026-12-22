@@ -32,6 +32,7 @@ escurel draft diff --draft <draft_id> && escurel draft promote --draft <draft_id
 | `--workspace <name>` | `ESCUREL_WORKSPACE` | Target workspace name in local multi-workspace mode (`/w/<name>`) |
 | `--config <path>` | `ESCUREL_CONFIG` | Path to `config.toml` |
 | `--format <json\|table>` | — | Output format (default: `json`) |
+| `--json` | — | Shorthand for `--format json` |
 
 ## Local Lifecycle, Workspaces, Sync & Backups
 
@@ -48,29 +49,32 @@ escurel draft diff --draft <draft_id> && escurel draft promote --draft <draft_id
 | `escurel doctor` | Local environment, token permission, sync-conflict, and daemon diagnostics (`--server-bin <path>`) |
 | `escurel backup` | Timestamped `.tar.gz` archive of canonical files (`markdown/`, `blobs/`, `config.toml`); `--out <path>`, `--keep <n>` (default `7`) |
 | `escurel restore <archive>` | Restore canonical `markdown/` and `blobs/` from backup (`--force` to overwrite) |
+| `escurel uninstall` | Remove local configuration and runtime data, keeping workspace folders by default: `--dry-run` (preview), `--yes` (skip the prompt), `--remove-workspaces` (also delete workspace content) |
 | `escurel embedding status` | Show configured embedding provider and model from `config.toml` |
 | `escurel embedding set` | `--provider <zero\|gemini\|openai\|openrouter>`, `--model <name>`, `--api-key-file <path>` (must live in OS app data, never inside `~/Escurel/`) |
 | `escurel mirror login <onedrive\|gdrive>` | Configure ownerless `PeerMirror` cloud sync (RFC 8628 device-code OAuth): `--folder`, `--client-id`, `--device-name`, `--sync-secs`, `--dry-run` (plus `--device-code-url`, `--token-url`, `--api-base` overrides) |
 
 ### Opt-In Solo Local Runner (`escurel runner`)
 
-Bundled alongside `escurel` and `escurel-server`, off by default. Auto-detects local agent CLI harnesses (`claude`, `codex`, `gemini`, `agy`) and unlocks the Desktop Workbench when running:
+Bundled alongside `escurel` and `escurel-server`, off by default. Auto-detects agent harnesses (`claude`, `codex`, `gemini`, `agy`, plus `pi` as detect-only and the built-in `echo`) and unlocks the Desktop Workbench when running:
 
 | Command | Flags & Notes |
 |---|---|
-| `escurel runner detect` | Detect locally installed agent CLI harnesses (`claude`, `codex`, `gemini`, `agy`) |
+| `escurel runner detect` | Detect agent harnesses: `claude`, `codex`, `gemini` (executes via API key), `agy`, `pi` (detect-only), and `echo` (built-in test harness) |
 | `escurel runner up` | `--harness <claude\|codex\|gemini\|agy\|echo>`, `--allow-harness <list>`, `--listen <addr>` (default free port in `127.0.0.1:18520-18599`), `--runner-bin <path>` (`ESCUREL_RUNNER_BIN`), `--poll-interval-secs <n>` (default `2`), `--timeout-secs <n>` (default `15`) |
 | `escurel runner status` | Show local `escurel-runner` lock/process state and detected harnesses |
 | `escurel runner down` | Stop local `escurel-runner` (`--force` to terminate if unresponsive) |
+| `escurel-runner --version` | Print the bundled runner version without starting it |
 
 ## AI Clients & MCP Stdio Bridge
 
 | Command | Flags & Notes |
 |---|---|
-| `escurel connect claude-code` | `--scope <user\|project\|local>`, `--profile <personal\|knowledge\|agent\|full>` (default `personal`), `--dry-run`, `--skill` / `--no-skill` |
+| `escurel connect claude-code` | `--scope <user\|project>` (default `user`), `--profile <personal\|knowledge\|agent\|full>` (default `personal`), `--dry-run`, `--skill` / `--no-skill` |
 | `escurel connect claude-desktop` | `--profile <personal\|knowledge\|agent\|full>` (default `personal`), `--config-path <path>`, `--dry-run` |
+| `escurel connect codex` | Merge an MCP entry into the Codex `config.toml`: `--profile <personal\|knowledge\|agent\|full>` (default `personal`), `--config-path <path>`, `--dry-run` |
 | `escurel connect vscode` | Install embedded `.vsix` and write user settings: `--code-bin <bin>` (default `code`), `--vsix <path>`, `--settings-path <path>`, `--dry-run` |
-| `escurel mcp` | Concurrent JSON-RPC 2.0 stdio bridge: `--profile <personal\|knowledge\|agent\|full>` (default `personal`), `--autostart` (default `true`) / `--no-autostart`, `--server-bin <path>` |
+| `escurel mcp` | Concurrent JSON-RPC 2.0 stdio bridge: `--profile <personal\|knowledge\|agent\|full>` (default `personal`), `--autostart` (default `true`) / `--no-autostart`, `--auto-init` (initialize the default workspace first if none exists), `--server-bin <path>` |
 
 ## Search, Resolve, Identity & Ingestion
 
@@ -115,7 +119,7 @@ Bundled alongside `escurel` and `escurel-server`, off by default. Auto-detects l
 | `escurel query` | `instance <query_ref> [--params <json>]` — execute a stored query |
 | `escurel chat` | `append -g <group> [--role user] [--content] [--author] [--ts] [--metadata] [--msg-id] [--no-embed] [--page-revision-sha256]` \| `list -g <group> [--since] [--until] [--limit] [--cursor] [--direction desc]` |
 | `escurel session` | `open [page_id \| --draft <draft_id>]` \| `apply <session> [--op <json>]` \| `close <session> [--no-commit]` |
-| `escurel workflow` | `run <skill> [--run <id>] [--params <json>]` \| `status <run>` |
+| `escurel workflow` | `run <skill> [--run <id>] [--params <json>]` \| `status <run>` \| `stop <run>` |
 
 ## Operator Admin Commands (`escurel admin`)
 
@@ -127,7 +131,7 @@ Requires an admin-role token (except `health`, offline `pack verify`, and local 
 | `escurel admin tenant` | `create --id <id> [--name]` \| `list` \| `get` \| `update` \| `delete` \| `export` \| `import` |
 | `escurel admin pack` | `import --tenant <t> --in <path> [--manifest] [--allow-vertical-mismatch]` \| `rebase` \| `verify <input>` *(local, offline)* \| `unsubscribe` \| `list` \| `submit-promotion` \| `export` |
 | `escurel admin audit` | `--tenant <t> [--scope <scope>]` |
-| `escurel admin quota` | Inspect or update tenant quotas |
+| `escurel admin quota` | Show current quota usage and limits for a tenant (`--tenant <t>`; read-only) |
 | `escurel admin delete-chat-history` | `--tenant <t> [--group] [--before-ts] [--author]` |
 | `escurel admin purge-events` | `--tenant <t> --label <label> [--before] [--keep-latest] [--apply] [--allow-protected]` |
 | `escurel admin attach-external` | Attach external backend |

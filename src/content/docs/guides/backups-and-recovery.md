@@ -76,7 +76,7 @@ escurel status --format table
 escurel doctor --format table
 ```
 
-Confirm `/readyz` reports the expected workspace, `retrieval_mode` (`fts_only` or `hybrid`), and zero unresolved `sync_conflicts` or `pages_skipped` notices.
+Confirm `/readyz` reports the expected workspace, `retrieval_mode` (`fts_only` or `hybrid`), and no `watch_conflicts`, `peer_conflicts`, or `pages_skipped` notices.
 
 ## Next Steps
 

@@ -75,6 +75,7 @@ export default defineConfig({
           items: [
             { label: "Claude Code & Codex", slug: "guides/claude-code-plugin" },
             { label: "MCP & clients", slug: "guides/mcp-and-clients" },
+            { label: "Desktop UI & visual tour", slug: "guides/desktop-ui" },
             { label: "Workspaces & sync", slug: "guides/workspaces-and-sync" },
             { label: "Embeddings & search", slug: "guides/embeddings-and-search" },
             { label: "Document ingestion", slug: "guides/document-ingestion" },

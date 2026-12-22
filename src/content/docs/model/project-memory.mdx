@@ -107,7 +107,7 @@ Under ADR-0010, Escurel computes multi-hop graph queries over the derived `resol
 | `abandoned_paths` | `escurel provenance abandoned [--skill <id>]` | `provenance_report` (`kind: "abandoned"`) | Dead-ended branches retired by `supersedes` or `abandons` (including overturned conclusions) |
 
 :::note[MCP profile availability]
-`provenance_ancestry` is included in the default `< 8 KB` 10-tool `personal` MCP profile. `provenance_report` (`drift` and `abandoned`) is available on the `agent` (52 tools) and `full` (110 tools) profiles, and all four queries are always available via `escurel provenance` in the CLI.
+`provenance_ancestry` is included in the default `< 8 KB` 10-tool `personal` MCP profile. `provenance_report` (`drift` and `abandoned`) is available on the `agent` (49 Solo / 52 server) and `full` (76 Solo / 110 server) profiles, and all four queries are always available via `escurel provenance` in the CLI.
 :::
 
 ```sh

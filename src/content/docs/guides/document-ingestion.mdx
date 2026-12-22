@@ -22,7 +22,9 @@ Workspaces initialized with [`personal-kb`](/model/personal-kb/) include a `docu
 When `--content-type` is omitted, Escurel infers MIME types from the filename extension:
 
 - **Office & PDF:** `.pdf`, `.docx`, `.pptx`, `.xlsx`
-- **Markdown & text:** `.md`, `.txt`, `.csv`, `.json`, `.html`, `.xml` (and common text/office formats)
+- **Markdown & text:** `.md`, `.markdown`, `.txt`, `.csv`, `.json`
+
+This list is exact; pass `--content-type` for any other extension. The `document` skill in `personal-kb` accepts PDF, DOCX, PPTX, XLSX, Markdown, and plain text by default. To ingest CSV or JSON, add those types to its `accepts:` list first.
 
 ## CLI Ingestion (`escurel ingest`)
 

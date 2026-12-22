@@ -3,7 +3,7 @@ title: Environment Variables & config.toml
 description: "Configure Escurel via OS-local config.toml or ESCUREL_* env overrides for embedding providers, DuckIR indexing, workspaces, OIDC auth, and server mode."
 ---
 
-Escurel reads one optional TOML configuration file (`${ESCUREL_CONFIG:-/etc/escurel/server.toml}` in server mode, or OS-local `config.toml` in local mode) and allows any field to be overridden with an `ESCUREL_<UPPER_SNAKE>` environment variable (for example, `[server] data_dir` maps to `ESCUREL_SERVER_DATA_DIR`).
+Escurel reads one optional TOML configuration file (named by `ESCUREL_CONFIG` or `escurel-server --config` in server mode, or the OS-local `config.toml` in local mode) and allows any field to be overridden with an `ESCUREL_<UPPER_SNAKE>` environment variable (for example, `[server] data_dir` maps to `ESCUREL_SERVER_DATA_DIR`).
 
 Run `escurel-server --print-config-keys` against your installed binary to inspect the authoritative key list for your exact build.
 
@@ -71,6 +71,7 @@ path = "~/OneDrive/Escurel/work"
 | `ESCUREL_GEMINI_API_KEY` | — | Gemini key (also reads `GEMINI_API_KEY`; unset falls back to `zero`) |
 | `ESCUREL_OPENAI_API_KEY` | — | OpenAI key (also reads `OPENAI_API_KEY`) |
 | `ESCUREL_OPENROUTER_API_KEY` | — | OpenRouter key (also reads `OPENROUTER_API_KEY`) |
+| `ESCUREL_EMBEDDING_GEMINI_API_KEY_FILE` | — | File holding the Gemini key; takes precedence over `ESCUREL_GEMINI_API_KEY` / `GEMINI_API_KEY` and must live outside synced folders |
 | `ESCUREL_EMBEDDING_OPENAI_API_KEY_FILE` | — | Secret file taking precedence over env keys; required for `alibaba` / `openai-compatible` |
 | `ESCUREL_EMBEDDING_OPENAI_BASE_URL` | provider default | Base `.../v1` URL (HTTPS, or plain HTTP only to literal loopback) |
 | `ESCUREL_EMBEDDING_OPENAI_BATCH` | `16` (`10` Alibaba) | Texts per `/embeddings` request |
@@ -156,6 +157,12 @@ path = "~/OneDrive/Escurel/work"
 | `ESCUREL_SERVER` / `ESCUREL_TOKEN` | `http://127.0.0.1:8080` / — | Default server URL and bearer token for the `escurel` CLI |
 | `ESCUREL_WORKSPACE` | — | Default target workspace name for the `escurel` CLI |
 | `ESCUREL_SERVER_BIN` | — | Explicit path to `escurel-server` used by `up`, `doctor`, and `mcp --autostart` |
+| `ESCUREL_WORKSPACE_ROOT` | `~/Escurel` | Root folder for local workspaces (`<root>/<workspace>`; `%USERPROFILE%\Escurel` on Windows) |
+| `ESCUREL_DEFAULT_SYNC_DIR` | — | Set to `0` to skip creating the default visible workspace folder when no `--sync-dir` is given |
+| `ESCUREL_DESKTOP_BIN` | — | Explicit path to the `escurel-desktop` binary that `escurel mcp` may open |
+| `ESCUREL_NO_TRAY` | — | Set to `1` to stop `escurel mcp` from opening Escurel Desktop |
+| `ESCUREL_RUNNER_BIN` | — | Explicit path to `escurel-runner` used by `escurel runner up` (`--runner-bin`) |
+| `ESCUREL_ECHO_HARNESS_BIN` | — | Explicit path to the built-in `escurel-echo-harness` found by `escurel runner detect` |
 
 ## Next Steps
 

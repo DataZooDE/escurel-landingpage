@@ -3,7 +3,7 @@ title: Claude Code & Codex Plugins
 description: "Install Escurel in Claude Code or Codex with self-bootstrapping verified binaries, 6 plugin skills, 6 slash commands, and a <8 KB dual-mode MCP server."
 ---
 
-Escurel ships official plugins for [Claude Code](https://claude.com/claude-code) and Codex (CLI & Desktop app) directly from the `DataZooDE/escurel` repository. Neither plugin requires a separate install: on first use, the bundled launcher downloads the matching release binary, verifies `SHA256SUMS`, initializes `~/Escurel/personal/`, starts **Escurel Desktop**, and exposes the `< 8 KB` 10-tool `personal` MCP profile.
+Escurel ships official plugins for [Claude Code](https://claude.com/claude-code) and Codex (CLI & Desktop app) directly from the `DataZooDE/escurel` repository. Neither plugin requires a separate install: on first use, the bundled launcher downloads the matching release binary, verifies `SHA256SUMS`, initializes `~/Escurel/personal/`, starts the local daemon (and opens **Escurel Desktop** if it is already installed), and exposes the `< 8 KB` 10-tool `personal` MCP profile.
 
 :::note[Terminology: Plugin skills vs Escurel skills]
 **Plugin skills** are `SKILL.md` agent instructions bundled inside the Claude Code / Codex plugin that teach your AI client how to call Escurel. **Escurel skills** (`kind: skill` Markdown files under `markdown/skills/`) are the typed schemas that define entities inside your knowledge base.
@@ -32,8 +32,8 @@ codex plugin add escurel
 Neither plugin requires Homebrew, WinGet, or Docker ahead of time:
 
 1. **Verified binary download:** The cross-platform launcher (`${CLAUDE_PLUGIN_ROOT}/bin/escurel-launcher`) downloads the matching platform binary from [GitHub Releases](https://github.com/DataZooDE/escurel/releases), verifies its digest against `SHA256SUMS`, and caches it inside your OS app-data directory.
-2. **Workspace auto-initialization:** Creates `~/Escurel/personal/` seeded with the 5-skill `personal-kb` pack (containing only plain `.md` files and `blobs/`), while storing `config.toml`, your `0600` bearer token, `server.lock`, and `escurel.duckdb` in OS app data (see [Solo Local Mode](/deploy/local-mode/) for per-platform paths).
-3. **Daemon & Escurel Desktop start:** Launches the local daemon (`escurel-server --local`) and Escurel Desktop for menu-bar status, workspace switching, and 1-click connectors to your other AI clients.
+2. **Workspace auto-initialization:** Creates `~/Escurel/personal/` seeded with the 5-skill `personal-kb` pack (containing only plain `.md` files and `blobs/`), while storing `config.toml` in your OS config directory and your `0600` bearer token, `server.lock`, and `escurel.duckdb` in OS app data (see [Solo Local Mode](/deploy/local-mode/) for per-platform paths).
+3. **Daemon start:** Launches the local daemon (`escurel-server --local`). If [Escurel Desktop](/guides/desktop-ui/) is already installed and a display is available, it opens too, for menu-bar status, workspace switching, and 1-click connectors to your other AI clients. The plugin does not install Desktop.
 
 To verify a cached release binary manually at any time, download `SHA256SUMS` from the release page and run `sha256sum -c SHA256SUMS --ignore-missing` (or `shasum -a 256 -c SHA256SUMS` on macOS).
 
@@ -83,13 +83,7 @@ The plugin ships a stdio MCP entry in `plugins/escurel/.mcp.json` that invokes t
     "escurel": {
       "type": "stdio",
       "command": "${CLAUDE_PLUGIN_ROOT}/bin/escurel-launcher",
-      "args": [
-        "mcp",
-        "--profile",
-        "${ESCUREL_MCP_TOOL_PROFILE:-personal}",
-        "--autostart",
-        "--auto-init"
-      ]
+      "args": ["mcp", "--autostart", "--auto-init"]
     }
   }
 }
@@ -97,11 +91,11 @@ The plugin ships a stdio MCP entry in `plugins/escurel/.mcp.json` that invokes t
 
 How this differs from direct CLI wiring and how it adapts across tiers:
 
-- **Plugin launcher (`escurel-launcher`):** Ensures a verified `escurel` binary is cached in OS app data, then execs `escurel mcp --profile <profile> --autostart --auto-init`.
+- **Plugin launcher (`escurel-launcher`):** Ensures a verified `escurel` binary is cached in OS app data, then execs `escurel mcp --autostart --auto-init`. `escurel mcp` reads `ESCUREL_MCP_TOOL_PROFILE` itself and defaults to `personal`.
 - **Direct CLI wiring (`escurel connect claude-code`):** If you already installed the `escurel` CLI and want separate per-workspace entries (`escurel-personal`, `escurel-work`) in `~/.claude.json` or a repo-local `./.mcp.json`, direct wiring calls `escurel mcp` directly without the launcher wrapper. See [Connect Claude Desktop, Codex, VS Code & MCP](/guides/mcp-and-clients/).
 - **Solo local mode (default, no env vars):** Reads your OS `config.toml`, loads the `0600` local bearer token, starts `escurel-server --local` on demand, and routes to `/w/<active_workspace>/mcp?profile=personal` (10 tools, `< 8 KB`).
   - Switch workspaces with `ESCUREL_WORKSPACE=<name>`, `escurel workspace use <name>`, or Escurel Desktop.
-  - Widen the requested profile via `ESCUREL_MCP_TOOL_PROFILE` (`personal`: 10 tools, `knowledge`: 15 tools, `agent`: 52 tools, `full`: 110 tools).
+  - Widen the requested profile via `ESCUREL_MCP_TOOL_PROFILE` (`personal`: 10 tools, `knowledge`: 21 tools, `agent`: 49 Solo / 52 server, `full`: 76 Solo / 110 server).
 - **Hosted Escurel Cloud or Organisation Server:** Export `ESCUREL_SERVER=https://<gateway>` and `ESCUREL_TOKEN=<token>` before launching Claude Code or Codex (plus optional `ESCUREL_WORKSPACE` and `ESCUREL_MCP_TOOL_PROFILE`). `escurel mcp` detects the remote URL, skips `--autostart`, probes `/healthz`, and forwards JSON-RPC requests with `Authorization: Bearer $ESCUREL_TOKEN`.
 - **Direct remote HTTP MCP in Claude Code (no local binary):** Register a remote gateway directly via the Claude Code CLI (`claude mcp add`; for other HTTP MCP clients, see [Connect Claude Desktop, Codex, VS Code & MCP](/guides/mcp-and-clients/)):
   ```sh
@@ -130,4 +124,4 @@ bash scripts/test-plugin.sh
 ## Next steps
 
 - Wire Claude Desktop (`escurel.mcpb`), VS Code, ChatGPT, or custom MCP clients: [Connect Claude Desktop, Codex, VS Code & MCP](/guides/mcp-and-clients/)
-- Inspect all tool definitions across `personal` (10), `knowledge` (15), `agent` (52), and `full` (110): [MCP tools reference](/reference/mcp-tools/)
+- Inspect all tool definitions across `personal` (10), `knowledge` (21), `agent` (49 Solo / 52 server), and `full` (76 Solo / 110 server): [MCP tools reference](/reference/mcp-tools/)

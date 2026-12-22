@@ -53,7 +53,9 @@ escurel page expand markdown/instances/project/atlas-kb.md
 | `person` | `name` | `role`, `org`, `email`, `tags`, `notes` | People referenced by projects, decisions, and notes |
 | `document` | *(none required)* | `title`, `source`, `project`, `about`, `author`, `tags` | `backend.kind: document` — extracts and chunks PDF, DOCX, PPTX, XLSX, MD, TXT (`max_chars: 800`, `overlap: 80`) |
 
-All five starter skills ship with `acl: { read: [public], create: [public], update: [public], delete: [public] }` for direct Solo use.
+Four of the five starter skills (`note`, `project`, `decision`, `person`) ship with `acl: { read: [public], create: [public], update: [public], delete: [public] }` for direct Solo use. `document` declares only `read: [public]` and `create: [public]`, because uploaded document overlays are read-only.
+
+The pack is embedded in the `escurel` binary and materializes on `escurel init` or first start. Each starter skill carries a Title Case `title:` (`Note`, `Project`, `Decision`, `Person`, `Document`) that Escurel Desktop, VS Code, and the MCP Apps show in place of the bare id.
 
 ## Example Instance Pages
 
@@ -113,7 +115,11 @@ The `personal-kb` Markdown schema does not change as usage grows; only the hosti
 
 - **Solo across multiple devices:** Keep the same `markdown/` and `blobs/` tree in sync across your own machines using `--sync-dir` or `PeerMirror`. See [Workspaces & Solo Multi-Device Sync](/guides/workspaces-and-sync/).
 - **Team & Department (2–25 people):** Move the workspace into managed hosting for shared workspaces, SSO/OIDC authentication, and owner-reviewed draft queues without coordinating file sync across teammates. See [Team & Department — Hosted Escurel Cloud](/deploy/hosted-team/).
-- **Organisation (self-hosted multi-team):** Deploy `ESCUREL_MODE=server` with OIDC RBAC, tightened skill `acl:` rules (for example `read: [owner, engineering]`), and `autonomy: review` on high-impact skills such as `decision` and `project`. Seed a server tenant directly with `ESCUREL_SEED_DIR=examples/personal-kb` and `ESCUREL_MCP_TOOL_PROFILE=personal` (clients calling `create_draft` or `validate` need `--profile knowledge` or `--profile agent`, because the 10-tool `personal` profile omits them). See [Organisation — Self-Hosted Server Mode](/deploy/server-mode/).
+- **Organisation (self-hosted multi-team):** Deploy `ESCUREL_MODE=server` with OIDC RBAC, tightened skill `acl:` rules (for example `read: [owner, engineering]`), and `autonomy: review` on high-impact skills such as `decision` and `project`. Seed a server tenant directly with `ESCUREL_SEED_DIR=examples/personal-kb` and `ESCUREL_MCP_TOOL_PROFILE=personal` (use `--profile knowledge` for `validate` and the draft review tools, or `--profile agent` for explicit `create_draft` calls). See [Organisation — Self-Hosted Server Mode](/deploy/server-mode/).
+
+## Reviewing Writes in Solo
+
+You do not need a larger profile to get review. In Solo local mode, `update_page` in the 10-tool `personal` profile already holds a write as an open draft when the target skill declares `autonomy: review` or `confirm`, and `list_skills` reports `open_draft_count` for that skill while drafts are open. The starter skills default to `auto`; add `autonomy: review` to `decision` if you want to approve each recorded decision. See [Draft Reviews, ACLs & Learning Loops](/model/review-and-loops/).
 
 ## Next Steps
 

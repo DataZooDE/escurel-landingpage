@@ -15,20 +15,44 @@ Alongside AI clients (Claude Desktop, Claude Code, Codex, ChatGPT) and the CLI, 
 
 ## Escurel Desktop
 
-**Escurel Desktop** is a native menu-bar and system-tray interface installed via `brew install --cask datazoode/tap/escurel` (macOS), `winget install DataZoo.Escurel` (Windows), or `.AppImage`/`.deb` (Linux), and launched on first use by the Claude Code and Codex plugins.
+**Escurel Desktop** is a native menu-bar and system-tray interface installed via `brew install --cask datazoode/tap/escurel` (macOS), `winget install DataZoo.Escurel` (Windows), or `.AppImage`/`.deb` (Linux), and opened automatically by the Claude Code and Codex plugins when installed.
+
+<figure class="doc-shot">
+  <img src="/images/ui/desktop-overview.png" width="1220" height="780" loading="lazy" decoding="async" alt="Escurel Desktop Overview showing the personal workspace, daemon status, page counts, Quick Actions, and prompts for Claude." />
+  <figcaption>Escurel Desktop Overview at the default 1220×780 window size.</figcaption>
+</figure>
+
+For a screen-by-screen walkthrough, see [Escurel Desktop UI & Visual Tour](/guides/desktop-ui/).
 
 What Escurel Desktop provides:
 
 - **Guided setup:** Selects your `~/Escurel` workspace path (or an existing OneDrive, Google Drive, iCloud, or Obsidian folder), seeds `personal-kb`, and keeps runtime state in OS app data (see [Solo Local Mode](/deploy/local-mode/) for exact per-platform paths).
 - **Built-in Knowledge Explorer (`Explore`):** Browse skills and instances, inspect **Page-as-UI** forms or toggle **Raw Markdown** (with `base_sha256` compare-and-swap save), follow inbound **backlinks** and outbound wikilinks, run hybrid search, and review **held-for-review drafts** directly inside the native app. Powered by the shared Lit UI kit (`packages/escurel-ui`) reused across the VS Code `.vsix` extension and the 7 embedded `ui://` MCP Apps.
-- **Clickable `Running` → Runtime Details inspector:** Clicking either the top-right `Running` pill or the bottom-left status footer opens **Runtime Details** with four tabs: **Processes & Databases** (live `escurel-server` / `escurel-runner` PIDs, workspace DuckDB paths, and on-disk sizes), **MCP Tools & Apps** (active MCP endpoints, all `7` embedded `ui://` MCP Apps, and a searchable tool catalogue with **`Personal (10)` | `Knowledge (15)` | `All`** profile filter pills defaulting to `Personal (10)` in Solo mode), **Server Log**, and **Runner Log** (ANSI-stripped plain output with bearer tokens and API keys redacted). The same profile filter pills appear in **Inspector → Tools**.
+- **Clickable `Running` → Runtime Details inspector:** Clicking either the top-right `Running` pill or the bottom-left status footer opens **Runtime Details** with four tabs: **Processes & Databases** (live `escurel-server` / `escurel-runner` PIDs, workspace DuckDB paths, and on-disk sizes), **MCP Tools & Apps** (active MCP endpoints, all `7` embedded `ui://` MCP Apps, and a searchable tool catalogue with **`Personal (10)` | `Knowledge (21)` | `All (76)`** profile filter pills defaulting to `Personal (10)` in Solo mode), **Server Log**, and **Runner Log** (ANSI-stripped plain output with bearer tokens and API keys redacted). The same profile filter pills appear in **Inspector → Tools**.
+- **Layout that fits small windows:** Desktop opens at `1220×780` (minimum `900×640`). When the Explorer is `860px` wide or narrower, the right pane folds into a `Context` button that opens the **Backlinks & Context** drawer. Built-in **System skills** stay collapsed so your own skills come first.
+- **Structured Draft Diff:** Held drafts show frontmatter field changes, body block changes, and the raw proposed Markdown before you **Approve** or **Discard**.
 - **Daemon & index status:** Live indicator backed by `/readyz` showing running state, bound loopback port (`127.0.0.1:8080`, or automatic fallback in `18420..=18499`), and retrieval mode (`fts_only` vs `hybrid`).
 - **Workspace switcher & folder shortcut:** Switch active workspaces on `/w/<name>/mcp` and open `~/Escurel/<workspace>/` directly in Finder, Explorer, or Files.
 - **1-click AI client connectors:** Configure Claude Desktop, Claude Code, Codex, and VS Code without editing JSON files manually.
-- **Safe API-key detection & `0600` override:** Detects provider keys already present in your environment (`GEMINI_API_KEY`, `GOOGLE_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `ESCUREL_EMBEDDING_GEMINI_API_KEY`, `ESCUREL_EMBEDDING_OPENAI_API_KEY`) and lets you propose or override them into `<data_dir>/secrets/<provider>.key` (mode `0600` on Unix) without ever placing keys inside `~/Escurel/`.
+- **Safe API-key detection & `0600` override:** Detects provider keys already present in your environment (`GEMINI_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`) and lets you accept or override them into `<data_dir>/secrets/<provider>.key` (mode `0600` on Unix) without ever placing keys inside `~/Escurel/`.
 - **Opt-in Workbench unlock (`escurel-runner`):** Off by default so Solo stays lightweight. Starting the bundled local runner (`escurel runner up`) unlocks **Inbox & Events** and **Runs & Harnesses**, **Run with Harness…**, and live run controls (**Pause Runner**, **Resume Runner**, **Cancel run**, **Retry**, and **Steer**). **Inspector** is toggled separately via **Settings → Developer Inspector** in Solo mode, while **Chat** (and capability-gated **Inbox**, **Runs**, and **Inspector**) unlocks only when connected to a remote Team/Organisation gateway.
 - **Operations & autostart:** Surface sync-conflict badges, run `escurel backup` or `escurel doctor`, and toggle login autostart.
 - **Headless Linux fallback:** On Linux servers, WSL, or SSH sessions without a display server, Escurel skips the GUI layer and runs `escurel-server --local` in the background alongside the CLI and `escurel ui`.
+
+<figure class="doc-shot">
+  <img src="/images/ui/desktop-explore.png" width="1220" height="780" loading="lazy" decoding="async" alt="Knowledge Explorer with the skills tree on the left, the SUP-05 Motors supplier page in the center, and provenance, backlinks, and outbound links on the right." />
+  <figcaption>Explore: skills tree and pending drafts, Page-as-UI, and provenance with 8 backlinks.</figcaption>
+</figure>
+
+<figure class="doc-shot">
+  <img src="/images/ui/desktop-draft-diff.png" width="1220" height="780" loading="lazy" decoding="async" alt="Draft diff for SUP-05 Lead-Time Mean Review with Approve and Discard buttons, a review summary, four frontmatter changes, and one replaced body block." />
+  <figcaption>Structured Draft Diff: four changed fields and one replaced block, held until you approve.</figcaption>
+</figure>
+
+<figure class="doc-shot">
+  <img src="/images/ui/desktop-runtime-tools.png" width="1220" height="780" loading="lazy" decoding="async" alt="Runtime Details MCP Tools and Apps tab with two endpoints, seven MCP Apps, and Personal, Knowledge, and All tool filters." />
+  <figcaption>Runtime Details → MCP Tools &amp; Apps: endpoints, 7 <code>ui://</code> apps, and the 76-tool Solo catalogue.</figcaption>
+</figure>
 
 ## VS Code Extension (`editors/vscode`)
 

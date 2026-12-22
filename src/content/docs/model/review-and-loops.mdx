@@ -29,12 +29,17 @@ An Escurel skill's `autonomy:` frontmatter field controls how the gateway handle
 | `review` | Blocks direct mutation, returns `held_for_review: true`, and stages an open draft (or run changeset) in the review queue. | Asynchronous human review and promotion (`draft diff` → `draft promote`) for policies, decisions, and shared schemas. |
 | `confirm` | Interactive confirmation gate before applying a write: blocks silent mutation, returns `held_for_review: true` with an open draft, and tags run events with `autonomy: confirm` so interactive clients and workbenches prompt the user for explicit confirmation before promotion. | Human-in-the-loop operations where the user expects an interactive confirmation prompt rather than a background queue. |
 
+:::note[Solo local mode holds writes from every caller]
+In `ESCUREL_MODE=local`, an instance write to an `autonomy: review | confirm` skill is held as a draft for **every** caller, not only machine callers, so local behavior matches what the skill declares. Skill pages themselves stay directly editable. `list_skills` returns `open_draft_count` on each skill that has open drafts (omitted at zero), so an AI client can report pending reviews without extra calls. Approve or discard them in [Escurel Desktop](/guides/desktop-ui/), VS Code, or with `escurel draft`.
+:::
+
 Unrecognised `autonomy:` values fail closed and are held for review rather than falling back to `auto`; set `ESCUREL_AUTONOMY_LINT=enforce` to reject unrecognised values at write time. Machine edits targeting any `kind: skill` page are always held regardless of the skill's own `autonomy:` value, so an agent cannot edit a skill to relax its own gate.
 
 ```yaml
 ---
 kind: skill
 id: pricing-policy
+summary: Enterprise pricing guardrails requiring owner approval.
 autonomy: review
 acl:
   read: [public]
@@ -57,7 +62,7 @@ When an agent calls `update_page` against `markdown/instances/pricing-policy/eu-
   "ok": true,
   "held_for_review": true,
   "draft": {
-    "draft_id": "drf_01J8X3K9P2",
+    "draft_id": "01J8X3K9P2M4N6Q8R0S2T4V6W8",
     "target_page_id": "markdown/instances/pricing-policy/eu-enterprise.md",
     "base_sha256": "8c1f4a2e...",
     "status": "open"
@@ -71,15 +76,15 @@ A human reviewer inspects the queue, checks the structured diff, and promotes th
 ```sh
 # 1. List open drafts
 escurel draft list --format table
-# DRAFT_ID      TARGET                                             STATUS
-# drf_01J8X3K9P2 markdown/instances/pricing-policy/eu-enterprise.md open
+# DRAFT_ID                   TARGET                                             STATUS
+# 01J8X3K9P2M4N6Q8R0S2T4V6W8 markdown/instances/pricing-policy/eu-enterprise.md open
 
 # 2. Inspect frontmatter and block changes (checks whether base_sha256 moved)
-escurel draft diff --draft drf_01J8X3K9P2
+escurel draft diff --draft 01J8X3K9P2M4N6Q8R0S2T4V6W8
 # {"ok":true,"target_page_id":"markdown/instances/pricing-policy/eu-enterprise.md","exists":true,"base_moved":false,"frontmatter_changes":[...],"block_changes":[...]}
 
 # 3. Promote through the standard update_page CAS path
-escurel draft promote --draft drf_01J8X3K9P2
+escurel draft promote --draft 01J8X3K9P2M4N6Q8R0S2T4V6W8
 # {"ok":true,"issues":[]}
 ```
 

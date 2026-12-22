@@ -13,7 +13,7 @@ Every Escurel tier reads and writes the same canonical `markdown/` and `blobs/` 
 | **How it starts** | `escurel.mcpb`, Claude Code/Codex plugin, Escurel Desktop, or CLI | Provisioned workspace via Early Access onboarding | Docker Compose or systemd (`ESCUREL_MODE=server`) |
 | **Storage & sync** | `~/Escurel/<workspace>/`; cloud folder or `PeerMirror` | Managed tenant storage with Loro CRDT sessions | `fs`, `s3`, `gcs`, `duckvfs`, optional DuckLake + Postgres |
 | **Auth & ACLs** | Local `0600` bearer token (loopback guard) | SSO / OIDC (Entra, Google, Okta) + pre-retrieval ACLs | Multi-issuer OIDC, group RBAC, scoped agent/run tokens |
-| **Governance** | `base_sha256` CAS edits + conflict alerts | Owner-approval diff queues (`autonomy: review`) | Multi-team queues, event cascades, `four-eyes` mirror |
+| **Governance** | `base_sha256` CAS + local `autonomy: review` drafts + conflict alerts | Owner-approval diff queues (`autonomy: review`) | Multi-team queues, event cascades, `four-eyes` mirror |
 | **Data sources** | Local documents (PDF, DOCX, PPTX, XLSX, MD) | Shared team documents and Markdown skills | Live SQL, Postgres, SAP (ERPL), REST/MCP, `escurel-runner`, Teams |
 | **Operational owner** | You (local daemon, offline-capable, no Docker) | DataZoo GmbH (backups, patching, TLS) | Your ops team (upgrades, OIDC, backups, monitoring) |
 | **Exit / portability** | Plain files directly on disk | Tarball export compatible with `escurel restore` or server import | Canonical `markdown/` + `blobs/` on your own storage |
@@ -24,7 +24,7 @@ Every Escurel tier reads and writes the same canonical `markdown/` and `blobs/` 
 
 Choose **Solo** when one person wants shared memory across Claude Desktop, Claude Code, Codex, ChatGPT, and VS Code with no server infrastructure, offline BM25 search (`$0`), and plain files under `~/Escurel/<workspace>/`.
 
-- **Trade-offs:** No central review queue, no multi-user OIDC RBAC, and multi-device sync relies on cloud folders or `PeerMirror`, which surface conflict copies if you edit the same page offline on two laptops.
+- **Trade-offs:** Local draft queue only (no multi-user OIDC RBAC or shared team queue), and multi-device sync relies on cloud folders or `PeerMirror`, which surface conflict copies if you edit the same page offline on two laptops.
 - **Start here:** [Install Escurel](/start/install/) or [Solo Local Mode (`ESCUREL_MODE=local`)](/deploy/local-mode/).
 
 ### Team & Department (`2–25 people` — Hosted Escurel Cloud, Early Access)

@@ -5,9 +5,13 @@
  * - Tab 1 (default): Authentic macOS Claude Desktop
  * - Tab 2: Authentic macOS VS Code (Light Modern) + Escurel Workbench (Appendix A2/A3/A4) with Page / Markdown toggle
  * - Tab 3: Authentic macOS dark Terminal running `escurel ui` (k9s-style TUI)
+ * - Tab 4: Real Escurel Desktop captures (animated WebP/GIF, static PNG under prefers-reduced-motion)
  *
  * Pure semantic HTML + scoped CSS + vanilla inline JS. Zero external dependencies.
  */
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const withBase = (p: string) => `${base}${p}`;
 
 interface TuiSkill {
   key: string;
@@ -24,69 +28,69 @@ interface TuiSkill {
 
 const tuiSkills: TuiSkill[] = [
   {
-    key: "vendor-sla",
-    label: "vendor-sla",
+    key: "vendor",
+    label: "vendor",
     count: 6,
-    instance: "vendor/nordic-pack",
+    instance: "vendor::nordic-pack",
     version: "v2",
     approval: "owner approval",
     updated: "2026-12-19",
-    source: "markdown/vendor/nordic-pack.md",
+    source: "markdown/instances/vendor/nordic-pack.md",
     excerpt:
       "Primary cold-chain carton supplier (Hamburg / Malmo). Escalate delays > 24h directly to @ops-lead; credit clause triggers at 48h.",
-    backlinks: ["decision/q4-logistics-sla", "inbox/2026-12-19-correction"],
+    backlinks: ["decision::q4-logistics-sla", "note::ops-standup-w51"],
   },
   {
     key: "decision",
     label: "decision",
     count: 18,
-    instance: "decision/q4-logistics-sla",
+    instance: "decision::q4-logistics-sla",
     version: "v1",
     approval: "owner approval",
     updated: "2026-12-14",
-    source: "markdown/decision/q4-logistics-sla.md",
+    source: "markdown/instances/decision/q4-logistics-sla.md",
     excerpt:
       "Tightened tier-1 carrier escalation threshold from 48h to 24h for seasonal perishable lots after two missed cross-dock windows.",
-    backlinks: ["vendor/nordic-pack", "project/eu-coldchain"],
+    backlinks: ["vendor::nordic-pack", "project::eu-coldchain"],
   },
   {
     key: "project",
     label: "project",
     count: 9,
-    instance: "project/eu-coldchain",
+    instance: "project::eu-coldchain",
     version: "v1",
     approval: "auto",
     updated: "2026-12-18",
-    source: "markdown/project/eu-coldchain.md",
+    source: "markdown/instances/project/eu-coldchain.md",
     excerpt:
       "Consolidate northern Europe cold-chain suppliers under unified SLA tracking with automated inbox intake for carrier delay notices.",
-    backlinks: ["decision/q4-logistics-sla", "document/carrier-audit-2026"],
+    backlinks: ["decision::q4-logistics-sla", "document::carrier-audit-2026"],
   },
   {
     key: "note",
     label: "note",
     count: 34,
-    instance: "note/ops-standup-w51",
+    instance: "note::ops-standup-w51",
     version: "v1",
     approval: "auto",
     updated: "2026-12-19",
-    source: "markdown/note/ops-standup-w51.md",
+    source: "markdown/instances/note/ops-standup-w51.md",
     excerpt:
       "Confirmed Lot #44 re-routing via Kiel ferry. Ops lead requested vendor-sla escalation rule v2 apply across all connected AI tools.",
-    backlinks: ["vendor/nordic-pack", "project/eu-coldchain"],
+    backlinks: ["vendor::nordic-pack", "project::eu-coldchain"],
   },
   {
     key: "document",
     label: "document",
     count: 17,
-    instance: "document/carrier-audit-2026",
+    instance: "document::carrier-audit-2026",
     version: "v1",
     approval: "owner approval",
     updated: "2026-12-12",
     source: "blobs/carrier-audit-2026.pdf -> .md",
     excerpt:
       "Original PDF preserved untouched in blobs/. Extracted 14 clauses covering delay penalties, temperature logs, and SLA notice windows.",
-    backlinks: ["project/eu-coldchain", "skill/vendor-sla"],
+    backlinks: ["project::eu-coldchain", "skill::vendor-sla"],
   },
 ];
 
@@ -221,7 +225,7 @@ const claudeStarters = [
       <span class="pm-eyebrow">PRODUCT TOUR &middot; REAL INTERFACES</span>
       <h2 id="pm-heading">Curate where you work.<br /><em>Zero black boxes.</em></h2>
       <p>
-        Connect Claude Desktop, ChatGPT, Codex, or Copilot &mdash; or review drafts in VS Code and the terminal.
+        Connect Claude Desktop, ChatGPT, Codex, or Copilot &mdash; or review drafts in Escurel Desktop, VS Code, and the terminal.
       </p>
     </header>
 
@@ -261,6 +265,17 @@ const claudeStarters = [
             tabindex="-1"
           >
             Terminal (<span class="pm-tab-mono">escurel ui</span>)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="pm-tab-desktop"
+            class="pm-tab"
+            aria-selected="false"
+            aria-controls="pm-panel-desktop"
+            tabindex="-1"
+          >
+            Escurel Desktop
           </button>
         </div>
       </div>
@@ -1684,30 +1699,28 @@ const claudeStarters = [
               <div class="vsc-code" data-vsc-pane="markdown" hidden>
                 <div data-vsc-md-static>
                   <div class="vsc-code-line"><span class="vsc-ln">1</span><span class="syn-delim">---</span></div>
-                  <div class="vsc-code-line"><span class="vsc-ln">2</span><span class="syn-key">id</span><span class="syn-punc">:</span> <span class="syn-str">4500123</span></div>
-                  <div class="vsc-code-line"><span class="vsc-ln">3</span><span class="syn-key">skill</span><span class="syn-punc">:</span> <span class="syn-str">customer-order</span></div>
-                  <div class="vsc-code-line"><span class="vsc-ln">4</span><span class="syn-key">status</span><span class="syn-punc">:</span> <span class="syn-str">open</span></div>
-                  <div class="vsc-code-line"><span class="vsc-ln">5</span><span class="syn-key">customer</span><span class="syn-punc">:</span> <span class="syn-str">"Hoffmann Automotive"</span></div>
-                  <div class="vsc-code-line"><span class="vsc-ln">6</span><span class="syn-key">value_eur</span><span class="syn-punc">:</span> <span class="syn-num">184200</span></div>
-                  <div class="vsc-code-line"><span class="vsc-ln">7</span><span class="syn-key">eta</span><span class="syn-punc">:</span> <span class="syn-str">2026-10-02</span></div>
-                  <div class="vsc-code-line"><span class="vsc-ln">8</span><span class="syn-key">urgent</span><span class="syn-punc">:</span> <span class="syn-kw">true</span></div>
-                  <div class="vsc-code-line"><span class="vsc-ln">9</span><span class="syn-key">review</span><span class="syn-punc">:</span> <span class="syn-str" data-vsc-md-review>awaiting_approval</span></div>
-                  <div class="vsc-code-line"><span class="vsc-ln">10</span><span class="syn-delim">---</span></div>
-                  <div class="vsc-code-line"><span class="vsc-ln">11</span><span>&nbsp;</span></div>
-                  <div class="vsc-code-line"><span class="vsc-ln">12</span><span class="syn-h"># Customer order 4500123 &mdash; Hoffmann Automotive</span></div>
-                  <div class="vsc-code-line"><span class="vsc-ln">13</span><span>&nbsp;</span></div>
-                  <div class="vsc-code-line"><span class="vsc-ln">14</span><span class="syn-txt">Supplier moved ETA by 14 days. Escalation governed by </span><span class="syn-link">[[vendor-sla]]</span><span class="syn-txt"> (v2).</span></div>
-                  <div class="vsc-code-line"><span class="vsc-ln">15</span><span>&nbsp;</span></div>
-                  <div class="vsc-code-line"><span class="vsc-ln">16</span><span class="syn-h">## Live impact query</span></div>
-                  <div class="vsc-code-line"><span class="vsc-ln">17</span><span class="syn-com">&lt;!-- Read-only ERP query executed on view; model never invents numbers --&gt;</span></div>
-                  <div class="vsc-code-line"><span class="vsc-ln">18</span><span class="syn-delim">```escurel-query</span></div>
-                  <div class="vsc-code-line"><span class="vsc-ln">19</span><span class="syn-key">source</span><span class="syn-punc">:</span> <span class="syn-str">erp.downstream_orders</span></div>
-                  <div class="vsc-code-line"><span class="vsc-ln">20</span><span class="syn-key">where</span><span class="syn-punc">:</span> <span class="syn-str">customer_order == "4500123"</span></div>
-                  <div class="vsc-code-line"><span class="vsc-ln">21</span><span class="syn-delim">```</span></div>
-                  <div class="vsc-code-line"><span class="vsc-ln">22</span><span>&nbsp;</span></div>
-                  <div class="vsc-code-line"><span class="vsc-ln">23</span><span class="syn-h">## Linked records</span></div>
-                  <div class="vsc-code-line"><span class="vsc-ln">24</span><span class="syn-txt">- </span><span class="syn-link">[[nordic-pack]]</span><span class="syn-txt"> &mdash; Lot #44 carrier notice</span></div>
-                  <div class="vsc-code-line"><span class="vsc-ln">25</span><span class="syn-txt">- </span><span class="syn-link">[[decision/q4-logistics-sla]]</span><span class="syn-txt"> &mdash; 24h threshold</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">2</span><span class="syn-key">kind</span><span class="syn-punc">:</span> <span class="syn-str">instance</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">3</span><span class="syn-key">id</span><span class="syn-punc">:</span> <span class="syn-str">4500123</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">4</span><span class="syn-key">skill</span><span class="syn-punc">:</span> <span class="syn-str">customer-order</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">5</span><span class="syn-key">status</span><span class="syn-punc">:</span> <span class="syn-str">open</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">6</span><span class="syn-key">customer</span><span class="syn-punc">:</span> <span class="syn-str">"Hoffmann Automotive"</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">7</span><span class="syn-key">value_eur</span><span class="syn-punc">:</span> <span class="syn-num">184200</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">8</span><span class="syn-key">eta</span><span class="syn-punc">:</span> <span class="syn-str">2026-10-02</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">9</span><span class="syn-key">urgent</span><span class="syn-punc">:</span> <span class="syn-kw">true</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">10</span><span class="syn-key">review</span><span class="syn-punc">:</span> <span class="syn-str" data-vsc-md-review>awaiting_approval</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">11</span><span class="syn-delim">---</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">12</span><span>&nbsp;</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">13</span><span class="syn-h"># Customer order 4500123 &mdash; Hoffmann Automotive</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">14</span><span>&nbsp;</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">15</span><span class="syn-txt">Supplier moved ETA by 14 days. Escalation governed by </span><span class="syn-link">[[skill::vendor-sla]]</span><span class="syn-txt"> (v2).</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">16</span><span>&nbsp;</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">17</span><span class="syn-h">## Live impact query</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">18</span><span class="syn-com">&lt;!-- Stored query page over a read-only sql_view binding; model never invents numbers --&gt;</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">19</span><span class="syn-txt">Late downstream orders: </span><span class="syn-link">[[query::erp-downstream-orders]]</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">20</span><span>&nbsp;</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">21</span><span class="syn-h">## Linked records</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">22</span><span class="syn-txt">- </span><span class="syn-link">[[vendor::nordic-pack]]</span><span class="syn-txt"> &mdash; Lot #44 carrier notice</span></div>
+                  <div class="vsc-code-line"><span class="vsc-ln">23</span><span class="syn-txt">- </span><span class="syn-link">[[decision::q4-logistics-sla]]</span><span class="syn-txt"> &mdash; 24h threshold</span></div>
                 </div>
                 <div data-vsc-md-dyn hidden></div>
               </div>
@@ -1821,10 +1834,10 @@ const claudeStarters = [
                 <button
                   type="button"
                   class="vsc-hbtn"
-                  data-vsc-harness="copilot"
+                  data-vsc-harness="gemini"
                   aria-pressed="false"
                 >
-                  Copilot
+                  Gemini
                 </button>
               </div>
 
@@ -1902,7 +1915,7 @@ const claudeStarters = [
             </div>
             <div class="term-title">
               <span class="term-title-icon" aria-hidden="true">&gt;_</span>
-              <span>escurel ui &mdash; ~/team-kb &mdash; 120&times;34</span>
+              <span>escurel ui &mdash; ~/Escurel/personal &mdash; 120&times;34</span>
             </div>
             <div class="term-tb-spacer" aria-hidden="true"></div>
           </header>
@@ -2006,6 +2019,66 @@ const claudeStarters = [
               <span><kbd>?</kbd> help</span>
               <span><kbd>q</kbd> quit</span>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           TAB 4: Escurel Desktop (real captures of the native app).
+           The scene switcher uses aria-pressed buttons, not ARIA tabs.
+           ================================================================ -->
+      <div
+        role="tabpanel"
+        id="pm-panel-desktop"
+        aria-labelledby="pm-tab-desktop"
+        class="pm-panel"
+        tabindex="0"
+        hidden
+      >
+        <div class="pm-shot" data-pm-shot>
+          <div class="pm-shot-bar">
+            <div class="pm-shot-switch" role="group" aria-label="Escurel Desktop walkthrough">
+              <button type="button" class="pm-shot-btn is-active" data-pm-shot-btn="explore" aria-pressed="true">
+                Explore &amp; Draft Review
+              </button>
+              <button type="button" class="pm-shot-btn" data-pm-shot-btn="runtime" aria-pressed="false">
+                Runtime &amp; Agent Runs
+              </button>
+            </div>
+            <span class="pm-shot-live">Real native app &middot; 1220&times;780</span>
+            <a class="pm-shot-cta" href={withBase("/guides/desktop-ui/")}>Full visual tour (12 views) &rarr;</a>
+          </div>
+          <div class="pm-shot-stage">
+            <figure class="pm-shot-scene is-active" data-pm-shot-scene="explore">
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset={withBase("/images/ui/desktop-explore.png")} />
+                <source type="image/webp" srcset={withBase("/images/ui/walkthrough-explore-review.webp")} />
+                <img
+                  src={withBase("/images/ui/walkthrough-explore-review.gif")}
+                  width="1040"
+                  height="664"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Escurel Desktop walkthrough: workspace overview, Knowledge Explorer with typed fields and backlinks, the compact context drawer, and a draft diff with Approve and Discard."
+                />
+              </picture>
+              <figcaption><strong>Browse pages, follow backlinks, approve drafts.</strong> Each held change shows its field and block diff before it reaches your Markdown.</figcaption>
+            </figure>
+            <figure class="pm-shot-scene" data-pm-shot-scene="runtime" hidden>
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset={withBase("/images/ui/desktop-runtime-processes.png")} />
+                <source type="image/webp" srcset={withBase("/images/ui/walkthrough-runtime-workbench.webp")} />
+                <img
+                  src={withBase("/images/ui/walkthrough-runtime-workbench.gif")}
+                  width="1040"
+                  height="664"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Escurel Desktop walkthrough: running processes and databases, MCP tools and apps, server log, search models, and agent runs with their thread graph."
+                />
+              </picture>
+              <figcaption><strong>See what runs on your machine.</strong> Processes, files, MCP tools, and logs, then each agent run traced step by step to the event that caused it.</figcaption>
+            </figure>
           </div>
         </div>
       </div>
@@ -2191,6 +2264,126 @@ const claudeStarters = [
   .pm-mark {
     display: block;
     flex: none;
+  }
+
+  /* ==========================================================================
+     Tab 4: Escurel Desktop (real captures)
+     ========================================================================== */
+  .pm-shot {
+    max-width: 1040px;
+    margin-inline: auto;
+    border: 1px solid rgba(209, 239, 242, 0.34);
+    border-radius: 14px;
+    background: #063036;
+    overflow: hidden;
+  }
+
+  .pm-shot-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    padding: 10px 14px;
+  }
+
+  .pm-shot-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pm-shot-btn {
+    min-height: 36px;
+    padding: 6px 13px;
+    border: 1px solid rgba(209, 239, 242, 0.34);
+    border-radius: 8px;
+    background: transparent;
+    color: #ffffff;
+    font-family: var(--font-sans, "Lato", system-ui, sans-serif);
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+  }
+
+  .pm-shot-btn:hover {
+    background: #0c444c;
+  }
+
+  .pm-shot-btn.is-active {
+    background: #d1eff2;
+    border-color: #d1eff2;
+    color: #002b31;
+  }
+
+  .pm-shot-live {
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 0.7rem;
+    color: #d6eef1;
+  }
+
+  .pm-shot-cta {
+    margin-left: auto;
+    padding: 8px 0;
+    color: #8fe3d8;
+    font-family: var(--font-sans, "Lato", system-ui, sans-serif);
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .pm-shot-cta:hover {
+    color: #ffffff;
+  }
+
+  .pm-shot-btn:focus-visible,
+  .pm-shot-cta:focus-visible {
+    outline: 2px solid #8fe3d8;
+    outline-offset: 2px;
+  }
+
+  .pm-shot-scene {
+    margin: 0;
+  }
+
+  .pm-shot-scene[hidden] {
+    display: none;
+  }
+
+  .pm-shot-scene img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    background: #f7f9ff;
+  }
+
+  .pm-shot-scene figcaption {
+    padding: 12px 14px 14px;
+    color: #d6eef1;
+    font-family: var(--font-sans, "Lato", system-ui, sans-serif);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .pm-shot-scene figcaption strong {
+    color: #ffffff;
+  }
+
+  @media (max-width: 36rem) {
+    .pm-shot-switch {
+      width: 100%;
+    }
+
+    .pm-shot-btn {
+      flex: 1 1 0;
+      padding-inline: 8px;
+    }
+
+    .pm-shot-cta {
+      margin-left: 0;
+    }
   }
 
   /* Shared authentic macOS traffic lights */
@@ -6386,8 +6579,9 @@ const claudeStarters = [
       root.dataset.pmBound = '1';
 
       /* 1. Outer Theater Tablist */
-      const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
-      const panels = Array.from(root.querySelectorAll('[role="tabpanel"]'));
+      // Scoped to the theater: the VS Code mock nests its own [role="tab"] buttons.
+      const tabs = Array.from(root.querySelectorAll('.pm-tablist [role="tab"]'));
+      const panels = Array.from(root.querySelectorAll('.pm-panel[role="tabpanel"]'));
 
       const selectTab = (nextTab, focus = false) => {
         const targetId = nextTab.getAttribute('aria-controls');
@@ -6415,6 +6609,25 @@ const claudeStarters = [
             e.preventDefault();
             selectTab(tabs[next], true);
           }
+        });
+      });
+
+      /* Tab 4: Escurel Desktop scene switcher */
+      const shotBtns = Array.from(root.querySelectorAll('[data-pm-shot-btn]'));
+      const shotScenes = Array.from(root.querySelectorAll('[data-pm-shot-scene]'));
+      shotBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-pm-shot-btn');
+          shotBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          shotScenes.forEach((scene) => {
+            const active = scene.getAttribute('data-pm-shot-scene') === key;
+            scene.classList.toggle('is-active', active);
+            scene.hidden = !active;
+          });
         });
       });
 
@@ -6857,7 +7070,7 @@ const claudeStarters = [
               if (line === '---' || line.startsWith('```')) html = `<span class="syn-delim">${escHtml(line)}</span>`;
               else if (line.startsWith('#')) html = `<span class="syn-h">${escHtml(line)}</span>`;
               else if (line.startsWith('<!--')) html = `<span class="syn-com">${escHtml(line)}</span>`;
-              else if (/^[a-z_]+:\s/.test(line)) {
+              else if (/^[a-z_]+:(\s|$)/.test(line)) {
                 const idx = line.indexOf(':');
                 html = `<span class="syn-key">${escHtml(line.slice(0, idx))}</span><span class="syn-punc">:</span> <span class="syn-str">${escHtml(line.slice(idx + 2))}</span>`;
               } else {
@@ -6881,10 +7094,10 @@ const claudeStarters = [
             crumbs: ['team-kb', 'instances', 'customer-order', '4500140.md'],
             scope: 'order-4500140',
             md: () => [
-              '---', 'id: 4500140', 'skill: customer-order', 'status: open', 'customer: "Stahlbau Weber"',
+              '---', 'kind: instance', 'id: 4500140', 'skill: customer-order', 'status: open', 'customer: "Stahlbau Weber"',
               'value_eur: 96500', 'eta: 2026-10-08', `review: ${orderState['order-4500140'] === 'pending' ? 'awaiting_approval' : orderState['order-4500140']}`,
               '---', '', '# Customer order 4500140 \u2014 Stahlbau Weber', '',
-              'Downstream delivery impacted by [[supplier-delay-4500123]]. Governed by [[customer-order]].',
+              'Downstream delivery impacted by [[note::supplier-delay-4500123]]. Governed by [[skill::customer-order]].',
             ],
             render: () => {
               const st = orderState['order-4500140'];
@@ -6902,10 +7115,10 @@ const claudeStarters = [
             crumbs: ['team-kb', 'skills', 'vendor-sla.md'],
             scope: 'skill:vendor-sla',
             md: () => [
-              '---', 'skill: vendor-sla', 'version: v2', 'agent_changes: wait_for_owner_approval',
+              '---', 'kind: skill', 'id: vendor-sla', 'summary: Service levels agreed with each vendor.', 'autonomy: review',
               'delay_threshold: 24h', 'escalation_owner: "@ops-lead"', '---', '',
               '# Skill: vendor-sla (v2)', '', 'Typed contract governing carrier and supplier delay escalation.',
-              '- Follow-up: notify [[ops-lead]] at >24h', '- Linked: [[nordic-pack]], [[order-4500123]]',
+              '- Follow-up: notify [[person::ops-lead]] at >24h', '- Linked: [[vendor::nordic-pack]], [[customer-order::4500123]]',
             ],
             render: () => `<div class="vsc-page-head"><div><h3>Skill: vendor-sla (v2)</h3><p>Markdown contract &middot; shared across Claude, ChatGPT, Codex &amp; Copilot</p></div><span class="vsc-status-badge is-approved">Active contract</span></div><dl class="vsc-fields"><div><dt>Vendor</dt><dd>required</dd></div><div><dt>Threshold</dt><dd>24h delay</dd></div><div><dt>Credit clause</dt><dd>48h</dd></div><div><dt>Owner</dt><dd>@ops-lead</dd></div><div><dt>Writes</dt><dd><span class="vsc-f-urgent">Wait for approval</span></dd></div></dl><ul class="vsc-dyn-list"><li><strong>Agent changes:</strong> wait for your approval (zero silent overwrites)</li><li><strong>Follow-ups declared:</strong> escalate to @ops-lead &middot; draft carrier credit claim</li><li><strong>Evals linked:</strong> 14 historical SLA cases &middot; 98% pass rate</li></ul><div class="vsc-dyn-links"><span class="vsc-foot-lbl">Linked instances:</span>${chip('nordic-pack', 'nordic-pack.md')}${chip('order-4500123', 'order-4500123.md')}${chip('kiel-reroute', 'kiel-reroute-note.md', 'run')}</div>`,
           },
@@ -6914,10 +7127,14 @@ const claudeStarters = [
             crumbs: ['team-kb', 'skills', 'customer-order.md'],
             scope: 'skill:customer-order',
             md: () => [
-              '---', 'skill: customer-order', 'version: v1', 'data_source: live_sql_sap_table',
-              'agent_changes: wait_for_owner_approval', 'fields: [customer, status, value_eur, eta]', '---', '',
+              '---', 'kind: skill', 'id: customer-order', 'summary: Customer orders with live ERP delivery status.',
+              'autonomy: review', 'fields:',
+              '  - { name: customer, kind: string, required: true }',
+              '  - { name: status, kind: enum, values: [open, closed], required: true }',
+              '  - { name: value_eur, kind: float }',
+              '  - { name: eta, kind: date }', '---', '',
               '# Skill: customer-order', '', 'Reads live ERP delivery schedules in place; model never guesses exposure.',
-              '- Linked instances: [[order-4500123]], [[order-4500140]]',
+              '- Linked instances: [[customer-order::4500123]], [[customer-order::4500140]]',
             ],
             render: () => `<div class="vsc-page-head"><div><h3>Skill: customer-order (v1)</h3><p>Data from: Live SQL / SAP table &middot; read-only ERP connector</p></div><span class="vsc-status-badge is-approved">Live connector</span></div><dl class="vsc-fields"><div><dt>Customer</dt><dd>text (req)</dd></div><div><dt>Status</dt><dd><span class="vsc-f-pill">open | closed</span></dd></div><div><dt>Value</dt><dd>EUR number</dd></div><div><dt>ETA</dt><dd>ISO date</dd></div><div><dt>Writes</dt><dd><span class="vsc-f-urgent">Wait for approval</span></dd></div></dl><ul class="vsc-dyn-list"><li><strong>Connector:</strong> erp.downstream_orders (real-time read-only query)</li><li><strong>Follow-ups:</strong> Reassess risk &middot; Draft customer notice</li><li><strong>Guardrail:</strong> Owner signs off every ETA or urgency update</li></ul><div class="vsc-dyn-links"><span class="vsc-foot-lbl">Linked instances:</span>${chip('order-4500123', 'order-4500123.md')}${chip('order-4500140', 'order-4500140.md')}${chip('run-supplier-risk', 'run: supplier-risk', 'run')}</div>`,
           },
@@ -6926,11 +7143,11 @@ const claudeStarters = [
             crumbs: ['team-kb', 'instances', 'vendor', 'nordic-pack.md'],
             scope: 'vendor/nordic-pack',
             md: () => [
-              '---', 'id: vendor/nordic-pack', 'skill: vendor-sla', 'route: "Hamburg / Malmo"',
+              '---', 'kind: instance', 'id: nordic-pack', 'skill: vendor', 'route: "Hamburg / Malmo"',
               'active_lot: "Lot #44 (Kiel ferry reroute)"', 'delay_hours: 30', '---', '',
               '# Nordic Pack &mdash; Cold-chain supplier', '',
-              'Primary carton supplier. Lot #44 rerouted via Kiel ferry per [[kiel-reroute-note]].',
-              'Governed by [[vendor-sla]]. Impacts [[order-4500123]].',
+              'Primary carton supplier. Lot #44 rerouted via Kiel ferry per [[note::kiel-reroute-note]].',
+              'Governed by [[skill::vendor-sla]]. Impacts [[customer-order::4500123]].',
             ],
             render: () => `<div class="vsc-page-head"><div><h3>Vendor: Nordic Pack (Hamburg / Malmo)</h3><p>Cold-chain cartons &middot; Skill: <button type="button" class="vsc-ilink vsc-ilink--skill" data-vsc-open="vendor-sla">vendor-sla</button></p></div><span class="vsc-status-badge">30h delay</span></div><dl class="vsc-fields"><div><dt>Corridor</dt><dd>Hamburg / Malmo</dd></div><div><dt>Active lot</dt><dd>Lot #44</dd></div><div><dt>Routing</dt><dd>Kiel ferry</dd></div><div><dt>Delay</dt><dd><span class="vsc-f-urgent">30h (&gt; 24h)</span></dd></div><div><dt>Owner</dt><dd>@ops-lead</dd></div></dl><div class="vsc-dyn-raw">Latest event: Carrier rerouted Lot #44 via Kiel ferry due to port congestion. Escalation triggered under vendor-sla v2 (&gt;24h threshold).</div><div class="vsc-dyn-links"><span class="vsc-foot-lbl">Linked:</span>${chip('vendor-sla', 'Skill: vendor-sla', 'skill')}${chip('order-4500123', 'Order 4500123')}${chip('kiel-reroute', 'kiel-reroute-note.md', 'run')}</div>`,
           },
@@ -6955,7 +7172,7 @@ const claudeStarters = [
               'source: ops-standup-w51', '---', '',
               '# Lot #44 Kiel ferry reroute', '',
               'Ops lead confirmed Nordic Pack Lot #44 moved onto Kiel ferry (+30h total transit).',
-              'Bound to [[nordic-pack]] and [[vendor-sla]].',
+              'Bound to [[vendor::nordic-pack]] and [[skill::vendor-sla]].',
             ],
             render: () => `<div class="vsc-page-head"><div><h3>Inbox note: kiel-reroute-note.md</h3><p>Captured chat note &middot; immutable event log entry</p></div><span class="vsc-dyn-badge-imm">Immutable &middot; captured once</span></div><div class="vsc-email-card"><dl class="vsc-email-head"><dt>From</dt><dd>#ops-standup (week 51)</dd><dt>Linked</dt><dd>Nordic Pack &middot; Lot #44</dd><dt>Subject</dt><dd><strong>Kiel ferry reroute (+30h transit)</strong></dd></dl><p class="vsc-email-body">Confirmed Lot #44 rerouting via Kiel ferry to avoid terminal backlog. Notify <strong>@ops-lead</strong> per <code>vendor-sla</code> v2 threshold (&gt; 24h delay).</p></div><div class="vsc-dyn-links"><span class="vsc-foot-lbl">Linked:</span>${chip('vendor-sla', 'Skill: vendor-sla', 'skill')}<span class="vsc-path-arr">&rarr;</span>${chip('nordic-pack', 'Vendor: Nordic Pack')}</div>`,
           },
@@ -7084,19 +7301,19 @@ const claudeStarters = [
             'order-4500123': {
               left: 'a/instances/customer-order/4500123.md',
               right: 'b/staged/changeset-000001/4500123.md',
-              hunk: '@@ -5,9 +5,11 @@ customer-order \u00b7 supplier-delay-4500123.eml',
+              hunk: '@@ -6,6 +6,8 @@ customer-order \u00b7 supplier-delay-4500123.eml',
               rows: [
-                ['ctx', 5, 5, 'customer: "Hoffmann Automotive"'],
-                ['ctx', 6, 6, 'value_eur: 184200'],
-                ['del', 7, '', 'eta: 2026-09-18'],
-                ['add', '', 7, 'eta: 2026-10-02'],
-                ['del', 8, '', 'urgent: false'],
-                ['add', '', 8, 'urgent: true'],
-                ['del', 9, '', 'review: clean'],
-                ['add', '', 9, `review: ${st123 === 'approved' ? 'approved' : st123 === 'discarded' ? 'discarded' : 'awaiting_approval'}`],
-                ['add', '', 10, 'late_orders_erp: 4  # live SQL'],
-                ['add', '', 11, 'penalty_exposure_eur: 132400'],
-                ['ctx', 10, 12, '---'],
+                ['ctx', 6, 6, 'customer: "Hoffmann Automotive"'],
+                ['ctx', 7, 7, 'value_eur: 184200'],
+                ['del', 8, '', 'eta: 2026-09-18'],
+                ['add', '', 8, 'eta: 2026-10-02'],
+                ['del', 9, '', 'urgent: false'],
+                ['add', '', 9, 'urgent: true'],
+                ['del', 10, '', 'review: clean'],
+                ['add', '', 10, `review: ${st123 === 'approved' ? 'approved' : st123 === 'discarded' ? 'discarded' : 'awaiting_approval'}`],
+                ['add', '', 11, 'late_orders_erp: 4  # live SQL'],
+                ['add', '', 12, 'penalty_exposure_eur: 132400'],
+                ['ctx', 11, 13, '---'],
               ],
               note: st123 === 'approved'
                 ? 'Changeset #000001 approved \u2014 working tree matches plain Markdown on disk.'
@@ -7107,42 +7324,41 @@ const claudeStarters = [
             'order-4500140': {
               left: 'a/instances/customer-order/4500140.md',
               right: 'b/staged/changeset-000002/4500140.md',
-              hunk: '@@ -5,6 +5,8 @@ customer-order \u00b7 downstream impact',
+              hunk: '@@ -6,4 +6,5 @@ customer-order \u00b7 downstream impact',
               rows: [
-                ['ctx', 5, 5, 'customer: "Stahlbau Weber"'],
-                ['del', 6, '', 'eta: 2026-10-04'],
-                ['add', '', 6, 'eta: 2026-10-08'],
-                ['del', 7, '', 'review: clean'],
-                ['add', '', 7, `review: ${st140 === 'approved' ? 'approved' : st140 === 'discarded' ? 'discarded' : 'awaiting_approval'}`],
-                ['add', '', 8, 'penalty_exposure_eur: 41200'],
+                ['ctx', 6, 6, 'customer: "Stahlbau Weber"'],
+                ['ctx', 7, 7, 'value_eur: 96500'],
+                ['del', 8, '', 'eta: 2026-10-04'],
+                ['add', '', 8, 'eta: 2026-10-08'],
+                ['del', 9, '', 'review: clean'],
+                ['add', '', 9, `review: ${st140 === 'approved' ? 'approved' : st140 === 'discarded' ? 'discarded' : 'awaiting_approval'}`],
+                ['add', '', 10, 'penalty_exposure_eur: 41200'],
               ],
               note: 'Re-slot draft linked to Hoffmann delay via read-only ERP query.',
             },
             'vendor-sla': {
               left: 'a/skills/vendor-sla.md (v1)',
               right: 'b/skills/vendor-sla.md (v2)',
-              hunk: '@@ -2,6 +2,7 @@ skill contract update',
+              hunk: '@@ -5,2 +5,3 @@ skill contract update',
               rows: [
-                ['del', 2, '', 'version: v1'],
-                ['add', '', 2, 'version: v2'],
-                ['del', 3, '', 'delay_threshold: 48h'],
-                ['add', '', 3, 'delay_threshold: 24h'],
-                ['ctx', 4, 4, 'agent_changes: wait_for_owner_approval'],
-                ['add', '', 5, 'escalation_owner: "@ops-lead"'],
+                ['ctx', 5, 5, 'autonomy: review'],
+                ['del', 6, '', 'delay_threshold: 48h'],
+                ['add', '', 6, 'delay_threshold: 24h'],
+                ['add', '', 7, 'escalation_owner: "@ops-lead"'],
               ],
               note: 'Active team contract enforced across Claude, ChatGPT, Codex & Copilot.',
             },
             'nordic-pack': {
               left: 'a/instances/vendor/nordic-pack.md',
               right: 'b/staged/nordic-pack-lot44.md',
-              hunk: '@@ -3,6 +3,7 @@ vendor-sla \u00b7 kiel-reroute-note.md',
+              hunk: '@@ -5,3 +5,4 @@ vendor-sla \u00b7 kiel-reroute-note.md',
               rows: [
-                ['ctx', 3, 3, 'route: "Hamburg / Malmo"'],
-                ['del', 4, '', 'status: "On schedule"'],
-                ['add', '', 4, 'status: "Re-routed via Kiel ferry"'],
-                ['del', 5, '', 'delay_hours: 0'],
-                ['add', '', 5, 'delay_hours: 30  # exceeds 24h SLA'],
-                ['add', '', 6, 'carrier_confirmed: true'],
+                ['ctx', 5, 5, 'route: "Hamburg / Malmo"'],
+                ['del', 6, '', 'status: "On schedule"'],
+                ['add', '', 6, 'status: "Re-routed via Kiel ferry"'],
+                ['del', 7, '', 'delay_hours: 0'],
+                ['add', '', 7, 'delay_hours: 30  # exceeds 24h SLA'],
+                ['add', '', 8, 'carrier_confirmed: true'],
               ],
               note: 'Source hash bound to inbox/kiel-reroute-note.md.',
             },
@@ -7338,8 +7554,8 @@ const claudeStarters = [
             label: 'Codex',
             reply: '\u201cMatched 4 late orders (\u20ac132,400) via read-only ERP. Changeset #000001 waiting on owner.\u201d',
           },
-          copilot: {
-            label: 'Copilot',
+          gemini: {
+            label: 'Gemini',
             reply: '\u201cFound 4 delayed deliveries (\u20ac132,400). Held changeset #000001 for your sign-off.\u201d',
           },
         };

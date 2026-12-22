@@ -7,7 +7,7 @@ import DocDiagram from "../../../components/DocDiagram.astro";
 
 Escurel stores knowledge as plain Markdown files with YAML frontmatter plus unmodified binary originals (`blobs/`) inside a workspace folder (`~/Escurel/<workspace>/`). A local or remote daemon (`escurel-server`) builds a derived DuckDB index in OS app data, combining BM25 full-text search with optional DuckIR vector embeddings via Reciprocal Rank Fusion (RRF).
 
-AI clients read and write pages over the Model Context Protocol (MCP) via stdio (`escurel mcp`) or Streamable HTTP (`POST /mcp`): `escurel mcp` and the official plugins request the 10-tool `personal` profile (`< 8 KB` schema payload) by default, whereas bare HTTP `POST /mcp` follows the server's configured ceiling (up to `110` tools in `full`). Alongside JSON tools, `escurel-server` serves 7 offline single-file HTML MCP Apps (`ui://`, SEP-1865) with zero external network domains. Native extensions and plugins ship for Claude Desktop (`escurel.mcpb`), Claude Code, Codex, and VS Code, while ChatGPT, Copilot, Cursor, and any standard MCP client connect over HTTP or stdio.
+AI clients read and write pages over the Model Context Protocol (MCP) via stdio (`escurel mcp`) or Streamable HTTP (`POST /mcp`): `escurel mcp` and the official plugins request the 10-tool `personal` profile (`< 8 KB` schema payload) by default, whereas bare HTTP `POST /mcp` follows the server's configured ceiling (up to `110` tools in `full` on a server, `76` in Solo local mode). Alongside JSON tools, `escurel-server` serves 7 offline single-file HTML MCP Apps (`ui://`, SEP-1865) with zero external network domains. Native extensions and plugins ship for Claude Desktop (`escurel.mcpb`), Claude Code, Codex, and VS Code, while ChatGPT, Copilot, Cursor, and any standard MCP client connect over HTTP or stdio.
 
 <DocDiagram
   variant="architecture"
@@ -74,7 +74,7 @@ Next, `expand` (`{"page_id": "markdown/instances/decision/adopt-duckir.md"}`) fe
 }
 ```
 
-Subsequent writes via `update_page` pass `content_sha256` as `base_sha256` so concurrent edits conflict instead of overwriting each other. See [MCP tool profiles & reference](/reference/mcp-tools/) for all four profile caps (`10`, `15`, `52`, and `110` tools).
+Subsequent writes via `update_page` pass `content_sha256` as `base_sha256` so concurrent edits conflict instead of overwriting each other. See [MCP tool profiles & reference](/reference/mcp-tools/) for all four profile caps (`10`, `21`, `49`/`52`, and `76`/`110` tools in Solo/server mode).
 
 ## Canonical vs. derived layout
 
@@ -82,18 +82,18 @@ Escurel enforces a strict boundary between portable knowledge and machine-local 
 
 ```text
 ~/Escurel/personal/                 OS app data (machine-local)
-├── markdown/                       ├── config.toml
-│   ├── skills/                     ├── token         (mode 0600)
-│   │   ├── decision.md             ├── server.lock
-│   │   └── ...                     └── workspaces/
-│   └── instances/                      └── personal/
-│       └── decision/                       └── escurel.duckdb
-│           └── adopt-duckir.md
-└── blobs/
+├── markdown/                       ├── token         (mode 0600)
+│   ├── skills/                     ├── server.lock
+│   │   ├── decision.md             └── workspaces/
+│   │   └── ...                         └── personal/
+│   └── instances/                          └── escurel.duckdb
+│       └── decision/
+│           └── adopt-duckir.md     OS config dir (machine-local)
+└── blobs/                          └── config.toml
     └── <sha256>
 ```
 
-Only the left tree is synced or backed up; OS app data never enters `~/Escurel/`. Delete `escurel.duckdb` at any time and `escurel-server` rebuilds it from `markdown/` and `blobs/` on boot. See [Solo Local Mode](/deploy/local-mode/) for per-OS paths, loopback auth, and workspace endpoints.
+`config.toml` lives in the OS config directory (`~/.config/escurel/` on macOS and Linux, `%APPDATA%\escurel\` on Windows), separate from OS app data. Only the left tree is synced; machine-local state never enters `~/Escurel/`. Delete `escurel.duckdb` at any time and `escurel-server` rebuilds it from `markdown/` and `blobs/` on boot. See [Solo Local Mode](/deploy/local-mode/) for per-OS paths, loopback auth, and workspace endpoints.
 
 ## Deployment tiers
 

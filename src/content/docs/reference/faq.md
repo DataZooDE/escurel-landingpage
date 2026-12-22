@@ -7,11 +7,11 @@ Concise technical answers and operational diagnostics for running Escurel across
 
 ## Does Escurel require Docker or an external embedding API key to start?
 
-No. Solo local mode (`ESCUREL_MODE=local`) runs natively on macOS (Apple Silicon), Linux (`amd64`), and Windows (`amd64`) without Docker or an API key. `escurel init --pack personal-kb` defaults to `provider = zero`, providing `$0` offline BM25 full-text search with no network egress; hosted embeddings can be enabled later behind a `--confirm-reembed` cost guard. See [Install Escurel (AI Clients, Desktop & CLI)](/start/install/) and [Embeddings, DuckDB DuckIR & Hybrid Search](/guides/embeddings-and-search/).
+No. Solo local mode (`ESCUREL_MODE=local`) runs natively on macOS (`arm64`, `amd64`), Linux (`amd64`, plus `arm64` as CLI/server only), and Windows (`amd64`) without Docker or an API key. `escurel init --pack personal-kb` defaults to `provider = zero`, providing `$0` offline BM25 full-text search with no network egress; hosted embeddings can be enabled later behind a `--confirm-reembed` cost guard. See [Install Escurel (AI Clients, Desktop & CLI)](/start/install/) and [Embeddings, DuckDB DuckIR & Hybrid Search](/guides/embeddings-and-search/).
 
 ## Why does Escurel default to a 10-tool (`< 8 KB`) MCP profile?
 
-Large MCP tool lists consume thousands of prompt tokens on every model turn before retrieval starts. `escurel mcp`, `escurel connect`, and the official Claude/Codex plugins request the `personal` profile by default, exposing `10` core tools in a discovery payload strictly under `8192` bytes paired with the `search → resolve → expand` pattern. Bare HTTP `POST /mcp` requests without a selector follow the server's `ESCUREL_MCP_TOOL_PROFILE` ceiling (`full`, `110` tools, unless narrowed via `?profile=` or `X-Escurel-Profile`); switch clients to `knowledge` (`15`), `agent` (`52`), or `full` (`110`) when you need drafts, events, or admin tools. See [MCP Tool Profiles & Reference](/reference/mcp-tools/).
+Large MCP tool lists consume thousands of prompt tokens on every model turn before retrieval starts. `escurel mcp`, `escurel connect`, and the official Claude/Codex plugins request the `personal` profile by default, exposing `10` core tools in a discovery payload strictly under `8192` bytes paired with the `search → resolve → expand` pattern. Bare HTTP `POST /mcp` requests without a selector follow the server's `ESCUREL_MCP_TOOL_PROFILE` ceiling (`full`: `110` tools on a server, `76` in Solo; unless narrowed via `?profile=` or `X-Escurel-Profile`); switch clients to `knowledge` (`21`) for inbox triage and draft review, `agent` (`49` Solo / `52` server) for sessions and runs, or `full` (`76` Solo / `110` server) for admin tools. See [MCP Tool Profiles & Reference](/reference/mcp-tools/).
 
 ## What happens if my local `escurel.duckdb` file is deleted or corrupted?
 
@@ -19,7 +19,7 @@ Only `markdown/` and `blobs/` hold canonical state. `escurel.duckdb` in OS-local
 
 ## How does Escurel sync via OneDrive or Google Drive without corrupting DuckDB?
 
-Live DuckDB files never enter a cloud-synced directory. When you configure `--sync-dir` (OneDrive, Google Drive Desktop, Dropbox, or an Obsidian vault), only `markdown/` and `blobs/` are placed in the synced folder; `escurel.duckdb`, `server.lock`, `config.toml`, and the `0600` bearer token stay in OS-local app data, and path-overlap guards reject overlapping paths. On headless Linux without a desktop sync client, use `escurel mirror login onedrive|gdrive` (`PeerMirror`). See [Solo Local Mode (ESCUREL_MODE=local)](/deploy/local-mode/) and [Workspaces & Solo Multi-Device Sync](/guides/workspaces-and-sync/).
+Live DuckDB files never enter a cloud-synced directory. When you configure `--sync-dir` (OneDrive, Google Drive Desktop, Dropbox, or an Obsidian vault), only `markdown/` and `blobs/` are placed in the synced folder; `escurel.duckdb`, `server.lock`, and the `0600` bearer token stay in OS app data, `config.toml` stays in the OS config directory, and path-overlap guards reject overlapping paths. On headless Linux without a desktop sync client, use `escurel mirror login onedrive|gdrive` (`PeerMirror`). See [Solo Local Mode (ESCUREL_MODE=local)](/deploy/local-mode/) and [Workspaces & Solo Multi-Device Sync](/guides/workspaces-and-sync/).
 
 ## What happens when two devices edit the same Markdown note offline?
 
@@ -31,7 +31,7 @@ Escurel never overwrites concurrent offline edits silently. Local folder watcher
 
 ## How do I connect Escurel to Claude Code or other AI clients?
 
-For Claude Code and Codex, install the marketplace plugin so the bundled launcher verifies signed binaries and wires `.mcp.json` automatically; see [Claude Code & Codex Plugins](/guides/claude-code-plugin/). For Claude Desktop (`escurel.mcpb`), VS Code, or any standard HTTP/stdio MCP client, use `escurel connect` or the MCP endpoint documented in [Connect Claude Desktop, Codex, VS Code & MCP](/guides/mcp-and-clients/).
+For Claude Code and Codex, install the marketplace plugin so the bundled launcher verifies SHA-256 checksums and wires `.mcp.json` automatically; see [Claude Code & Codex Plugins](/guides/claude-code-plugin/). For Claude Desktop (`escurel.mcpb`), VS Code, or any standard HTTP/stdio MCP client, use `escurel connect` or the MCP endpoint documented in [Connect Claude Desktop, Codex, VS Code & MCP](/guides/mcp-and-clients/).
 
 ## What is Escurel NOT built for?
 
@@ -57,6 +57,18 @@ Inspect the JSON body of `GET /readyz` (or `GET /w/<name>/readyz`), not just the
 | `unauthenticated_exposed` | No `ESCUREL_AUTH_OIDC_ISSUER` is configured on a non-loopback listener — every caller acts as a tenant admin. Set an OIDC issuer or bind `127.0.0.1`. |
 | `quarantined` | Legacy `type:` frontmatter pages detected. Run `escurel admin migrate-kind` (or offline `escurel admin migrate-kind-files`) before routing traffic. |
 | `pages_skipped` | One or more Markdown files failed parsing during boot rebuild (left untouched in `markdown/`). Fix the YAML/frontmatter and run `escurel admin rebuild`. |
+| `embedding_auth_failed`, `embedding_unavailable` | A hosted embedding provider rejected the key or could not be reached. Local mode keeps serving BM25 (`fts_only`); read `components.embedding_diagnostic` for provider and HTTP status, fix the key, and restart. |
+
+Solo local mode adds these per-workspace notices:
+
+| Notice | Meaning & Fix |
+|---|---|
+| `watch_conflicts` | A synced folder contains conflict copies, listed in `watch.conflicts`. Merge them into the canonical page and delete the copy. |
+| `watch_errors` | The folder watcher could not process one or more files, listed in `watch.errors`. |
+| `watch_degraded` | The watcher itself failed, so external edits are not picked up and the workspace reports not ready. Restart the daemon and check `ulimit -n`. |
+| `peer_conflicts` | `PeerMirror` wrote a diverging remote revision beside the canonical page, listed in `peer_sync.conflicts`. Merge as above. |
+| `peer_sync_errors` | A `PeerMirror` push or pull failed, listed in `peer_sync.errors`. Check network access, or run `escurel mirror login` again. |
+| `rebuilt_from_corruption` | The DuckDB index was corrupt and has been rebuilt from `markdown/` and `blobs/`; details are in `recovery`. |
 
 ### High file-descriptor counts (`ulimit -n`)
 

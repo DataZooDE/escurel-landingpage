@@ -11,7 +11,7 @@ Need shared workspaces with owner-approval diff queues for 2–25 people? See [H
 
 Compared with the self-hosted server default (`ESCUREL_MODE=server`), setting `ESCUREL_MODE=local`:
 
-- Separates portable workspace content in `~/Escurel/<workspace>/` (`markdown/` and `blobs/` only) from machine-local runtime state (`config.toml`, `token`, `server.lock`, `workspaces/<name>/escurel.duckdb`, and cached binaries) in native OS app-data directories.
+- Separates portable workspace content in `~/Escurel/<workspace>/` (`markdown/` and `blobs/` only) from machine-local state: `config.toml` in the OS config directory, and `token`, `server.lock`, `workspaces/<name>/escurel.duckdb`, and cached binaries in the OS app-data directory.
 - Defaults the HTTP listener to `127.0.0.1:8080` with a loopback-only bind guard and automatic fallback to a free port in `127.0.0.1:18420..=18499` when `8080` is occupied (the opt-in Solo runner uses `127.0.0.1:18520..=18599`).
 - Disables the dedicated Prometheus `/metrics` listener and sets `ESCUREL_FTS_REFRESH_SECS=2` for rapid lexical index updates after local file edits.
 - Selects human-readable logs (`ESCUREL_LOG_FORMAT=auto` resolves to `pretty` in local mode and `json` in server mode).
@@ -34,7 +34,21 @@ Path-overlap guards reject any configuration where a synced workspace folder ove
 
 ## Escurel Desktop & Headless Linux Fallback
 
-On macOS, Windows, and desktop Linux, **Escurel Desktop** wraps this local daemon in a native app with menu-bar/system-tray controls, a built-in **Knowledge Explorer** (`Explore`, shared Lit UI kit with VS Code and MCP Apps), a clickable **Running** status opening **Runtime Details** (live processes, DuckDB sizes, MCP tools/apps, and ANSI-stripped redacted logs), workspace switching, direct folder access, 1-click AI client wiring, conflict badges, backup triggers, and login autostart. See [Escurel Desktop, VS Code Extension & TUI](/deploy/vscode-and-tui/) for full UI details.
+On macOS, Windows, and desktop Linux, **Escurel Desktop** wraps this local daemon in a native app with menu-bar/system-tray controls, a built-in **Knowledge Explorer** (`Explore`, shared Lit UI kit with VS Code and MCP Apps), a clickable **Running** status opening **Runtime Details** (live processes, DuckDB sizes, MCP tools/apps, and ANSI-stripped redacted logs), workspace switching, direct folder access, 1-click AI client wiring, conflict badges, backup triggers, and login autostart. See the [Escurel Desktop UI & Visual Tour](/guides/desktop-ui/) for every view, or [Escurel Desktop, VS Code Extension & TUI](/deploy/vscode-and-tui/) to compare interfaces.
+
+<figure class="doc-shot">
+  <img src="/images/ui/desktop-runtime-processes.png" width="1220" height="780" loading="lazy" decoding="async" alt="Escurel Desktop Runtime Details, Processes and Databases tab: escurel-server and escurel-runner cards with PID, URL, binary, and lock file, above a table of config, DuckDB, WAL, and ledger files with sizes." />
+  <figcaption>Runtime Details → Processes &amp; Databases: the running daemon and runner, and every machine-local file with its size and a <code>Reveal</code> action.</figcaption>
+</figure>
+
+<figure class="doc-shot">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="/images/ui/desktop-runtime-processes.png" />
+    <source type="image/webp" srcset="/images/ui/walkthrough-runtime-workbench.webp" />
+    <img src="/images/ui/walkthrough-runtime-workbench.gif" width="1040" height="664" loading="lazy" decoding="async" alt="Animated walkthrough of Escurel Desktop: Runtime Details processes, MCP tools and apps, server log, Search and Models, then Runs and Harnesses with the thread graph." />
+  </picture>
+  <figcaption>Runtime Details → Search &amp; Models → Runs &amp; Harnesses → Thread Graph.</figcaption>
+</figure>
 
 On headless Linux workstations, WSL, or SSH sessions without a display server, Escurel skips the GUI layer and runs `escurel-server --local` in the background alongside the CLI and `escurel ui`.
 
@@ -50,7 +64,11 @@ Local mode binds to `127.0.0.1:8080` by default and refuses non-loopback address
 
 ### 3. Provider API Keys Isolated in OS App Data
 
-When enabling hosted embeddings (`gemini`, `openai`, `openrouter`), Escurel Desktop detects existing environment variables (`GEMINI_API_KEY`, `GOOGLE_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `ESCUREL_EMBEDDING_GEMINI_API_KEY`, `ESCUREL_EMBEDDING_OPENAI_API_KEY`) and proposes or saves explicit overrides atomically to `<data_dir>/secrets/<provider>.key` with mode `0600` on Unix. Key files are refused if they point inside `~/Escurel/` or any synced folder (symlink targets included). Configure them from the CLI via `escurel embedding set --provider <p> --api-key-file <path>`.
+When enabling hosted embeddings (`gemini`, `openai`, `openrouter`), Escurel Desktop detects keys already in your environment (`GEMINI_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`) and proposes or saves explicit overrides atomically to `<data_dir>/secrets/<provider>.key` with mode `0600` on Unix. Key files are refused if they point inside `~/Escurel/` or any synced folder (symlink targets included). Configure them from the CLI via `escurel embedding set --provider <p> --api-key-file <path>`.
+
+`escurel-server` itself reads `ESCUREL_GEMINI_API_KEY` / `GEMINI_API_KEY`, `ESCUREL_OPENAI_API_KEY` / `OPENAI_API_KEY`, `ESCUREL_OPENROUTER_API_KEY` / `OPENROUTER_API_KEY`, and the key-file variables `ESCUREL_EMBEDDING_GEMINI_API_KEY_FILE` and `ESCUREL_EMBEDDING_OPENAI_API_KEY_FILE`. Desktop's import scanner also recognises a few aliases such as `GOOGLE_API_KEY`; the server does not read those.
+
+If a hosted key fails when the daemon boots, local mode degrades to `fts_only` instead of refusing to start and reports the reason in `components.embedding_diagnostic` on `/readyz`. See [Embeddings & Hybrid Search](/guides/embeddings-and-search/#when-a-hosted-key-fails-on-local-boot).
 
 ### 4. Single-Daemon `server.lock` & `server.lock.guard`
 
@@ -63,7 +81,7 @@ One local daemon serves every workspace declared in `config.toml` under `/w/<nam
 | Endpoint | Purpose |
 |---|---|
 | `GET /w/<name>/healthz` | Dependency-free liveness probe for workspace `<name>` |
-| `GET /w/<name>/readyz` | Readiness, `components.embedding_provider`, `notices`, `watch` sync status, and `sync_conflicts` list |
+| `GET /w/<name>/readyz` | Readiness, `components.embedding_provider`, `components.embedding_diagnostic` (only after a failed key probe), `notices`, and sync state in `watch.conflicts` / `peer_sync.conflicts` (with `watch_conflicts` / `peer_conflicts` notices) |
 | `POST /w/<name>/mcp` | Streamable HTTP MCP endpoint scoped to workspace `<name>` |
 | `POST /w/<name>/ingest` | Direct document ingestion endpoint |
 | `POST /w/<name>/ingest/upload` | Base64 JSON document upload endpoint (`ingest_upload`, 16 MiB body cap) |
@@ -98,7 +116,7 @@ escurel down          # add --force if the process is unresponsive
 `escurel-runner` ships bundled alongside `escurel` and `escurel-server` but stays **off by default** so Solo remains lightweight. Enable it only when you want event-driven local runs via your installed agent CLIs:
 
 ```sh
-# 1. Detect locally installed CLIs (claude, codex, gemini, agy)
+# 1. Detect harnesses: claude, codex, gemini, agy, pi (detect-only), and the built-in echo
 escurel runner detect
 
 # 2. Start on a free loopback port in 127.0.0.1:18520..=18599 (writes runner.lock & runner.log in OS app data)
@@ -108,6 +126,8 @@ escurel runner up --harness claude
 escurel runner status
 escurel runner down
 ```
+
+`claude`, `codex`, and `agy` run as local CLI processes. `gemini` runs in-process inside `escurel-runner` against the Gemini API and needs an API key. `pi` is reported but cannot be started, and `echo` is a built-in test harness that calls no model. Check the bundled build with `escurel-runner --version`.
 
 Starting the local runner unlocks **Inbox & Events** and **Runs & Harnesses** in Escurel Desktop, **Run with Harness…** inside the Knowledge Explorer, and live run controls (**Pause Runner**, **Resume Runner**, **Cancel run**, **Retry**, **Steer**). **Inspector** in Solo mode is toggled separately under **Settings → Developer Inspector**, and **Chat** appears only when connected to a remote Team or Organisation gateway whose capabilities expose it.
 

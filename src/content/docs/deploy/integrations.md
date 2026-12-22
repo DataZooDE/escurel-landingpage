@@ -26,8 +26,9 @@ Alongside native Markdown pages and `document`-backed uploads, a skill can decla
 Keep `ESCUREL_EGRESS_ALLOW_LOOPBACK=false` outside local tests. Enabling it bypasses the SSRF guard and lets outbound SQL, REST, or MCP connectors reach localhost services or cloud metadata proxies.
 :::
 
+Validate SQL bindings and outbound endpoints with the admin MCP tools `validate_bindings` and `validate_endpoints` (also shown in **Inspector**). The CLI probe below checks only gateway liveness and version, not connectors:
+
 ```sh
-# Validate SQL bindings and outbound endpoints (admin)
 escurel admin health
 ```
 

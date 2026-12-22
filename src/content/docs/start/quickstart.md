@@ -21,7 +21,7 @@ This walkthrough initializes a local Solo workspace (`~/Escurel/personal/`) seed
   codex plugin add escurel
   ```
 
-On first use, both plugins fetch the signed release binary, verify `SHA256SUMS`, initialize `~/Escurel/personal/`, and start Escurel Desktop. Ask your AI client to set up Escurel or run `/escurel:setup` (`escurel-setup` plugin skill) to detect sync folders and wire other clients — see [Claude Code & Codex plugins](/guides/claude-code-plugin/).
+On first use, both plugins fetch the checksum-verified release binary (`SHA256SUMS`), initialize `~/Escurel/personal/`, and start the local daemon (opening Escurel Desktop too if it is already installed). Ask your AI client to set up Escurel or run `/escurel:setup` (`escurel-setup` plugin skill) to detect sync folders and wire other clients — see [Claude Code & Codex plugins](/guides/claude-code-plugin/).
 
 ### Option B — Escurel Desktop & CLI
 
@@ -62,9 +62,9 @@ Expected result:
 
 - `escurel status` reports the loopback daemon (`127.0.0.1:8080`, or automatic fallback in `127.0.0.1:18420..=18499` if `8080` is busy) and the `personal` workspace as ready.
 - `escurel doctor` verifies the `0600` bearer token, lock file, and zero sync conflicts.
-- `~/Escurel/personal/` contains only `markdown/` (`skills/` and `instances/`) and `blobs/`.
+- `~/Escurel/personal/` contains only `markdown/` (`skills/` and `instances/`) and `blobs/`. The `personal-kb` starter pack is embedded in the binary and materializes automatically, so `skills/` already holds the five starter skills with Title Case titles (`Note`, `Project`, `Decision`, `Person`, `Document`).
 
-Runtime state (`config.toml`, bearer token, `server.lock`, and `escurel.duckdb`) stays in OS app data — see [Solo Local Mode](/deploy/local-mode/) for per-OS paths and [Connect AI clients & MCP](/guides/mcp-and-clients/) for `escurel connect`.
+`config.toml` lives in the OS config directory (`~/.config/escurel/`, or `%APPDATA%\escurel\` on Windows); the bearer token, `server.lock`, and `escurel.duckdb` stay in OS app data — see [Solo Local Mode](/deploy/local-mode/) for per-OS paths and [Connect AI clients & MCP](/guides/mcp-and-clients/) for `escurel connect`.
 
 ## Step 3 — Write a decision page and run `search → resolve → expand`
 
@@ -104,7 +104,25 @@ What each call verifies:
 
 Stop the local daemon cleanly anytime from Escurel Desktop or with `escurel down`.
 
-In **Escurel Desktop**, open **Explore** to browse skills, instances, Page-as-UI, Raw Markdown, backlinks, search, and held-for-review drafts natively — or click **Running** to open **Runtime Details** (live processes, DuckDB sizes, MCP tools/apps, and redacted logs). To enable opt-in local agent automation later, run `escurel runner detect` and `escurel runner up`.
+## Step 4 — See the same workspace in Escurel Desktop
+
+<figure class="doc-shot">
+  <img src="/images/ui/desktop-overview.png" width="1220" height="780" loading="lazy" decoding="async" alt="Escurel Desktop Overview for the personal workspace: 9 skills, 28 pages, offline keyword search, zero sync conflicts, Quick Actions, and copyable Try Asking Claude prompts." />
+  <figcaption>Overview: workspace path, daemon address, page counts, retrieval mode, and prompts to paste into your AI client.</figcaption>
+</figure>
+
+Open **Explore** to browse skills, instances, Page-as-UI, Raw Markdown, backlinks, search, and held-for-review drafts natively — or click **Running** to open **Runtime Details** (live processes, DuckDB sizes, MCP tools/apps, and redacted logs). To enable opt-in local agent automation later, run `escurel runner detect` (finds `claude`, `codex`, `gemini`, and `agy`, plus `pi` as detect-only and the built-in `echo` test harness) and `escurel runner up`.
+
+<figure class="doc-shot">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="/images/ui/desktop-explore.png" />
+    <source type="image/webp" srcset="/images/ui/walkthrough-explore-review.webp" />
+    <img src="/images/ui/walkthrough-explore-review.gif" width="1040" height="664" loading="lazy" decoding="async" alt="Animated walkthrough of Escurel Desktop: Overview, Knowledge Explorer, the compact Backlinks and Context drawer, and a structured draft diff." />
+  </picture>
+  <figcaption>Overview → Explore → <code>Backlinks &amp; Context</code> drawer → draft diff review.</figcaption>
+</figure>
+
+For every view, see [Escurel Desktop UI & Visual Tour](/guides/desktop-ui/).
 
 ## Next steps
 

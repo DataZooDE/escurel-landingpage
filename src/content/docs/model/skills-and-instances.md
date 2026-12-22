@@ -51,9 +51,15 @@ Supported field kinds and constraints:
 | Field Kind | Purpose | Key Options |
 |---|---|---|
 | `string` | Plain text, titles, tags, URLs | `required`, `non_blank` |
+| `int` | Whole number | `required` |
+| `float` | Decimal number | `required` |
+| `bool` | `true` or `false` | `required` |
+| `date` | Calendar date (`YYYY-MM-DD`) | `required` |
 | `datetime` | ISO-8601 date or RFC 3339 timestamp | `required` |
 | `enum` | Closed set of allowed values | `values: [...]`, `required` |
-| `link` | Typed `[[skill::slug]]` wikilink reference | `to: <skill>` or `to: [...]`, `acyclic: true` |
+| `link` | Typed `[[skill::slug]]` wikilink reference | `target_skill: <skill>` or a list (aliases: `to:`, `skill:`), `acyclic: true` |
+
+These eight kinds are the complete set. `target_skill:` is the canonical link option; the bundled packs use its shorter alias `to:`.
 
 ## Instance Pages and Quoted Wikilinks
 

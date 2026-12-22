@@ -18,7 +18,7 @@ Escurel ships 7 providers (6 semantic + `zero` for offline BM25-only). The defau
 | Provider (`ESCUREL_EMBEDDING_PROVIDER`) | Credentials & Endpoint Variables | Cost & Deployment | Retrieval Mode |
 |---|---|---|---|
 | **`zero`** *(default for `escurel init`)* | None | `$0`, offline, no egress | `fts_only` (BM25) |
-| **`gemini`** *(default for `ESCUREL_MODE=server`)* | `ESCUREL_GEMINI_API_KEY` or `GEMINI_API_KEY` (`x-goog-api-key`) | Hosted API | `hybrid` (DuckIR + BM25) |
+| **`gemini`** *(default for `ESCUREL_MODE=server`)* | `ESCUREL_GEMINI_API_KEY`, `GEMINI_API_KEY`, or `ESCUREL_EMBEDDING_GEMINI_API_KEY_FILE` (takes precedence; sent as `x-goog-api-key`) | Hosted API | `hybrid` (DuckIR + BM25) |
 | **`openai`** | `ESCUREL_OPENAI_API_KEY`, `OPENAI_API_KEY`, or `ESCUREL_EMBEDDING_OPENAI_API_KEY_FILE` | Hosted API | `hybrid` (DuckIR + BM25) |
 | **`openrouter`** | `ESCUREL_OPENROUTER_API_KEY`, `OPENROUTER_API_KEY`, or `ESCUREL_EMBEDDING_OPENAI_API_KEY_FILE` | Hosted API | `hybrid` (DuckIR + BM25) |
 | **`alibaba`** | `ESCUREL_EMBEDDING_OPENAI_API_KEY_FILE` (batch default `10`) | Hosted DashScope API | `hybrid` (DuckIR + BM25) |
@@ -35,7 +35,14 @@ escurel init --pack personal-kb --provider gemini
 escurel up
 ```
 
-To switch providers later, edit `[embedding]` in your OS `config.toml`, ensure the key environment variable (or key file) is visible to the daemon, and restart (`escurel down && escurel up`).
+To switch providers later, use `escurel embedding set` and restart the daemon:
+
+```sh
+escurel embedding set --provider gemini --api-key-file <path>
+escurel down && escurel up
+```
+
+The key file must live in OS app data, never inside `~/Escurel/`. You can also edit `[embedding]` in your OS `config.toml` directly, or use **Search & Models** in [Escurel Desktop](/guides/desktop-ui/#search--models-offline-bm25-vs-hybrid-semantic-search).
 
 ## FTS-Only Fallback & `/readyz` Visibility
 
@@ -48,6 +55,16 @@ When configured with `zero`—or when a hosted provider's API key is missing fro
   - `components.semantic_search`: `false` or `true`
   - `notices`: includes `"semantic_search_disabled"` whenever running in `fts_only` mode
 - `escurel doctor --format table` and `escurel ui` surface the same fields.
+
+### When a hosted key fails on local boot
+
+In `ESCUREL_MODE=local`, the daemon probes a hosted provider before indexing. If the key is rejected or the provider is unreachable, the daemon still starts, serves BM25 results as `fts_only`, and explains itself in `components.embedding_diagnostic` on `/readyz`:
+
+```json
+{ "code": "embedding_auth_failed", "provider": "openai", "http_status": 401 }
+```
+
+`code` is `embedding_auth_failed` or `embedding_unavailable` and also appears in `notices`. The diagnostic never contains the key or the provider's response body. Fix the key and restart to return to `hybrid`.
 
 :::note[Fail-closed production servers]
 In server deployments where falling back to FTS-only search is unacceptable, set `ESCUREL_EMBEDDER_REQUIRED=true` so `escurel-server` aborts boot if the configured embedding provider fails to initialize.

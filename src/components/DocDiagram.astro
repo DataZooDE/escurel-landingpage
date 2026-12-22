@@ -18,7 +18,7 @@ const { variant, caption } = Astro.props;
 
 const ARIA_LABELS: Record<Props["variant"], string> = {
   architecture:
-    "Escurel system architecture: AI clients (Claude Desktop, Claude Code, Codex, VS Code, TUI, Escurel Desktop) connect over MCP transport (escurel mcp stdio or HTTP POST /mcp) to escurel-server (ESCUREL_MODE=local or server), which writes canonical Markdown and blobs to ~/Escurel/<workspace>/ and maintains a derived DuckDB BM25 and DuckIR index, config.toml, and 0600 token in OS app data.",
+    "Escurel system architecture: AI clients (Claude Desktop, Claude Code, Codex, VS Code, TUI, Escurel Desktop) connect over MCP transport (escurel mcp stdio or HTTP POST /mcp) to escurel-server (ESCUREL_MODE=local or server), which writes canonical Markdown and blobs to ~/Escurel/<workspace>/ and maintains a derived DuckDB BM25 and DuckIR index, 0600 token, and server.lock in OS app data.",
   "three-loops":
     "Three interlocked learning loops: AI clients run the Agent loop in seconds (single-loop). Escurel owns the Personal loop in minutes to days (single-loop) and Organisational loop in weeks (double-loop, where rules can change and the slow loop holds memory). Traces flow fast to slow; approved skills and rules return slow to fast.",
   "review-flow":
@@ -280,7 +280,7 @@ const ariaLabel = ARIA_LABELS[variant];
             ├─ escurel.duckdb <tspan class="dd-sub-inline">(BM25 + DuckIR)</tspan>
           </text>
           <text class="dd-mono dd-mono--muted" x="520" y="286">
-            └─ config.toml · 0600 token
+            └─ 0600 token · server.lock
           </text>
         </g>
       </svg>

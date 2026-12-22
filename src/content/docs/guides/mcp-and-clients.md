@@ -3,7 +3,7 @@ title: Connect Claude Desktop, Codex, VS Code & MCP
 description: "Connect Claude Desktop, Claude Code, Codex, VS Code, ChatGPT, and HTTP or stdio MCP clients using Escurel's 10-tool (<8 KB) to 110-tool profiles."
 ---
 
-Escurel keeps every AI client's prompt budget compact: `escurel mcp`, `escurel connect`, and the official plugins request the **10-tool (`< 8 KB`) `personal` MCP profile** by default rather than exposing all 110 server tools, while bare HTTP `POST /mcp` obeys the server's `ESCUREL_MCP_TOOL_PROFILE` ceiling (`full` unless narrowed). Pair the compact profile with selective `search → resolve → expand` retrieval.
+Escurel keeps every AI client's prompt budget compact: `escurel mcp`, `escurel connect`, and the official plugins request the **10-tool (`< 8 KB`) `personal` MCP profile** by default rather than exposing the full catalogue (110 tools on a server, 76 in Solo local mode), while bare HTTP `POST /mcp` obeys the server's `ESCUREL_MCP_TOOL_PROFILE` ceiling (`full` unless narrowed). Pair the compact profile with selective `search → resolve → expand` retrieval.
 
 ## Client Connection Decision Table
 
@@ -22,15 +22,33 @@ Escurel keeps every AI client's prompt budget compact: `escurel mcp`, `escurel c
 | Profile | Tools | Schema Size | Included Tools | Best for |
 |---|---|---|---|---|
 | `personal` *(local default)* | **10** | **`< 8 KB`** | `list_skills`, `list_instances`, `search`, `resolve`, `expand`, `neighbours`, `update_page`, `delete_page`, `ingest_upload`, `provenance_ancestry` | Daily Claude Desktop, Claude Code, Codex, Solo & team recall |
-| `knowledge` | **15** | Compact | `personal` + `fetch_blob`, `validate`, `capture_event`, `list_events`, `query_instance` | Authoring, validation, inbox events, stored queries |
-| `agent` | **52** | Medium | All `agent`-scope tools (adds drafts, changesets, branches, Loro CRDT sessions, chat, runs) | Background/autonomous agents under owner approval |
-| `full` *(server default)* | **110** | Full | 52 `agent` + 58 `admin` tools (admin-role gated when auth is enabled) | Platform operators & CI pipelines |
+| `knowledge` | **21** | Compact | `personal` + `fetch_blob`, `validate`, `capture_event`, `list_events`, `list_inbox`, `assign_event`, `query_instance`, `list_drafts`, `diff_draft`, `promote_draft`, `discard_draft` | Authoring, validation, inbox triage, draft review, stored queries |
+| `agent` | **52** server / **49** Solo | Medium | All `agent`-scope tools (adds `create_draft`, changesets, branches, Loro CRDT sessions, chat, runs) | Background/autonomous agents under owner approval |
+| `full` *(server default)* | **110** server / **76** Solo | Full | 52 `agent` + 58 `admin` tools on a server; 49 + 27 in Solo (admin-role gated when auth is enabled) | Platform operators & CI pipelines |
+
+In Solo local mode (`ESCUREL_MODE=local`), the daemon excludes 34 cloud and multi-tenant tools from both `tools/list` and `tools/call`; calling one returns JSON-RPC `-32001` with `data.code = "local_mode_restricted"`. Escurel Desktop shows the resulting counts live under **Runtime Details → MCP Tools & Apps**:
+
+<figure class="doc-shot">
+  <img src="/images/ui/desktop-runtime-tools.png" width="1220" height="780" loading="lazy" decoding="async" alt="Escurel Desktop Runtime Details, MCP Tools and Apps tab: two active MCP endpoints, seven ui:// MCP Apps, and the tool table filtered to Personal (10) of 76 tools." />
+  <figcaption>Runtime Details → MCP Tools &amp; Apps in Solo mode: <code>Personal (10)</code>, <code>Knowledge (21)</code>, and <code>All (76)</code> filters above the tool table, plus all 7 embedded <code>ui://</code> MCP Apps.</figcaption>
+</figure>
 
 ### Non-Widening Profile Enforcement
 
 Profiles are **strictly non-widening**. A client sending `?profile=full` (or header `X-Escurel-Profile: full`) against a server capped at `ESCUREL_MCP_TOOL_PROFILE=personal` stays capped at `personal`. Requesting a narrower profile (such as `?profile=personal` against a `knowledge` server) succeeds.
 
 See exact schemas and parameters in [MCP Tool Profiles & Reference](/reference/mcp-tools/).
+
+## One-Click Wiring in Escurel Desktop
+
+If Escurel Desktop is installed, its **AI Clients** view writes the same configuration as the `escurel connect` commands below. Each card shows whether the client is installed and connected, and **Technical details** expands to what is written.
+
+<figure class="doc-shot">
+  <img src="/images/ui/desktop-ai-clients.png" width="1220" height="780" loading="lazy" decoding="async" alt="Escurel Desktop AI Clients view with cards for Claude Desktop, Claude Code, Codex, and VS Code, each with Installed or Connected status and a Connect or Reconnect button." />
+  <figcaption>AI Clients: one card per client. Here Claude Code and VS Code are connected; Claude Desktop and Codex are installed but not yet configured.</figcaption>
+</figure>
+
+See [Escurel Desktop UI & Visual Tour](/guides/desktop-ui/) for the other views.
 
 ## Claude Desktop (`escurel.mcpb` or CLI)
 
@@ -56,7 +74,7 @@ escurel connect claude-desktop --dry-run
 
 ## Claude Code & Codex
 
-For the official self-bootstrapping plugins (signed `SHA256SUMS` verification, `escurel-launcher`, 6 plugin skills, 6 slash commands, and `escurel-setup`), follow the install commands in [Claude Code & Codex Plugins](/guides/claude-code-plugin/).
+For the official self-bootstrapping plugins (`SHA256SUMS` checksum verification, `escurel-launcher`, 6 plugin skills, 6 slash commands, and `escurel-setup`), follow the install commands in [Claude Code & Codex Plugins](/guides/claude-code-plugin/).
 
 If you prefer separate named MCP entries per workspace (`escurel-personal`, `escurel-work`) in `~/.claude.json` or a repository-local `./.mcp.json` invoking `escurel mcp` directly, run `escurel connect claude-code` (or use Escurel Desktop):
 
@@ -108,6 +126,7 @@ escurel --workspace work mcp --profile knowledge --no-autostart
 |---|---|
 | `--profile <personal\|knowledge\|agent\|full>` | Tool profile requested from the gateway (default: `personal`). |
 | `--autostart` / `--no-autostart` | Start `escurel-server --local` on demand if stopped (enabled by default for local targets; skipped for remote `ESCUREL_SERVER`). |
+| `--auto-init` | Initialize the default workspace and local config first if none exists yet (passed by the Claude Code & Codex plugins). |
 | `--server-bin <path>` | Override path to `escurel-server` (env: `ESCUREL_SERVER_BIN`). |
 
 ### Direct HTTP MCP
