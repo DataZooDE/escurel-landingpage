@@ -13,6 +13,7 @@ Large MCP tool catalogues consume thousands of prompt tokens on every model turn
 | `knowledge` | `15` tools | Compact | Knowledge authoring, stored queries, blob download, validation, inbox capture |
 | `agent` | `52` tools (all `agent`-scope) | Medium | Autonomous background agents (`escurel-runner`), draft reviews, Loro CRDT sessions, chat logs |
 | `full` *(server ceiling default)* | `110` tools (`52` `agent` + `58` `admin`) | Full | Platform operators, tenant administration, skill-pack publishing, CI pipelines |
+| `full` in `ESCUREL_MODE=local` *(Solo ceiling)* | `76` tools (`49` `agent` + `27` `admin`; `34` cloud-only tools excluded) | Reduced | Local Desktop, VS Code `.vsix`, and opt-in Solo `escurel-runner` |
 
 ### Non-Widening Security Guarantee
 
@@ -22,6 +23,18 @@ Set the server's ceiling with `ESCUREL_MCP_TOOL_PROFILE` (default `full` for bar
 - HTTP header: `X-Escurel-Profile: knowledge`
 
 Per-request selectors can only narrow, never widen, the server's configured ceiling. Role checks and ACLs apply independently: an agent-role token never receives `admin`-scope tools even under `full`.
+
+### Solo Local Mode Tool Trim (`ESCUREL_MODE=local`)
+
+In `ESCUREL_MODE=local`, the raw `/w/<workspace>/mcp` ceiling shrinks from `110` to **`76` tools** (`49` `agent` + `27` `admin`), excluding `34` cloud/multi-tenant tools that have no local equivalent (`LOCAL_MODE_EXCLUDED_TOOLS` in `crates/escurel-server/src/mcp/profile.rs`):
+
+- **Tenant control plane (7):** `tenant_create`, `tenant_list`, `tenant_get`, `tenant_update`, `tenant_delete`, `tenant_export`, `tenant_import`
+- **Cloud OIDC / bridge / external agent tokens (4):** `mint_agent_token`, `mint_user_token`, `issue_agent_token`, `revoke_agent_tokens` (`mint_run_token` stays enabled for Solo `escurel-runner`)
+- **Cloud RBAC groups (3):** `add_group_member`, `remove_group_member`, `list_group_members`
+- **Cloud quota, webhook, DuckLake & operator-only admin (10):** `admin_quota`, `admin_audit`, `admin_webhook_deliveries`, `admin_index_query`, `admin_delete_chat_history`, `admin_purge_events`, `admin_list_lanes`, `admin_lane_keys`, `admin_lane_blob`, `publish_snapshot`
+- **Owned remote store mirror (10):** `store_status`, `store_sync`, `store_seed`, `store_resume`, `store_restore_page`, `store_adopt`, `store_take_over`, `store_original_ack`, `store_detach`, `file_store_proposal`
+
+Exclusion is enforced on both `tools/list` and `tools/call` (post-alias resolution, returning JSON-RPC `-32001` with `data.code = "local_mode_restricted"`). Server mode (`ESCUREL_MODE=server`) keeps all `110` tools unchanged, and `?profile=personal` remains `10` tools (`6,533` bytes `< 8192`). In **Escurel Desktop**, both **Inspector → Tools** and **Runtime Details → MCP Tools & Apps** expose segmented **`Personal (10)` | `Knowledge (15)` | `All`** filter pills and default to **`Personal (10)`** in Solo mode.
 
 ## The 10 Core Tools in `personal` (`< 8 KB`)
 

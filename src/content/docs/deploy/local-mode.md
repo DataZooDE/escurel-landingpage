@@ -16,7 +16,8 @@ Compared with the self-hosted server default (`ESCUREL_MODE=server`), setting `E
 - Disables the dedicated Prometheus `/metrics` listener and sets `ESCUREL_FTS_REFRESH_SECS=2` for rapid lexical index updates after local file edits.
 - Selects human-readable logs (`ESCUREL_LOG_FORMAT=auto` resolves to `pretty` in local mode and `json` in server mode).
 - Mounts the multi-workspace router at `/w/<name>/*` alongside root aliases for `default_workspace`.
-- Acquires `server.lock` so only one local daemon opens a workspace's DuckDB index at a time.
+- Trims the raw `/w/<name>/mcp` tool ceiling from `110` to **`76` tools** (excluding `34` cloud, multi-tenant, OIDC-bridge, and remote-store-mirror tools on both `tools/list` and `tools/call` with `-32001` / `local_mode_restricted`); `?profile=personal` stays at `10` tools (`< 8 KB`).
+- Acquires `server.lock.guard` alongside `server.lock` so only one local daemon opens a workspace's DuckDB index at a time while keeping `server.lock` JSON atomically readable across macOS, Linux, and Windows.
 - Allows `ESCUREL_MIRROR_MODE=peer` for ownerless OneDrive / Google Drive multi-device sync (`PeerMirror`).
 
 ## Folder Split & Per-Platform OS Paths
@@ -51,9 +52,9 @@ Local mode binds to `127.0.0.1:8080` by default and refuses non-loopback address
 
 When enabling hosted embeddings (`gemini`, `openai`, `openrouter`), Escurel Desktop detects existing environment variables (`GEMINI_API_KEY`, `GOOGLE_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `ESCUREL_EMBEDDING_GEMINI_API_KEY`, `ESCUREL_EMBEDDING_OPENAI_API_KEY`) and proposes or saves explicit overrides atomically to `<data_dir>/secrets/<provider>.key` with mode `0600` on Unix. Key files are refused if they point inside `~/Escurel/` or any synced folder (symlink targets included). Configure them from the CLI via `escurel embedding set --provider <p> --api-key-file <path>`.
 
-### 4. Single-Daemon `server.lock`
+### 4. Single-Daemon `server.lock` & `server.lock.guard`
 
-`escurel up` acquires `server.lock` in OS app data so two daemons never contend over the same single-writer DuckDB database. `escurel status`, `escurel doctor`, and Escurel Desktop inspect this lock to report running, stale, or stopped state accurately.
+`escurel up` holds the OS advisory lock on `server.lock.guard` and writes `server.lock` atomically in OS app data so two daemons never contend over the same single-writer DuckDB database while `server.lock` stays readable on macOS, Linux, and Windows. `escurel status`, `escurel doctor`, and Escurel Desktop probe this lock using shared read locks to report running, stale, or stopped state accurately.
 
 ## Multi-Workspace HTTP & WebSocket Router
 
